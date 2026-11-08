@@ -1,0 +1,99 @@
+{
+ "time": "2026-11-08 12:33:12",
+ "ok": true,
+ "median_power_w": 174.34,
+ "power_limit_w": 175.0,
+ "median_sm_mhz": 2085,
+ "tflops_bf16": 84.5,
+ "pstates": [
+  "P0",
+  "P2"
+ ],
+ "max_temp_c": 62,
+ "thresholds": {
+  "min_power_frac": 0.6,
+  "min_sm_mhz": 1500
+ },
+ "samples": [
+  {
+   "pstate": "P0",
+   "clocks.sm": 525,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 19.0,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 0,
+   "temperature.gpu": 38
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 1897,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 166.13,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 51
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2025,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 173.88,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 53
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2055,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.57,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 55
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2040,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.21,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 57
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2100,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.49,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 59
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2085,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.34,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 60
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2107,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.31,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 62
+  }
+ ]
+}

@@ -736,3 +736,14 @@ took 8.6 s while capped takes 0.80 s (10.8x). Temperatures <= 78 C, no thermal s
 means the 175 W TGP ceiling. Safeguard: every future GPU chain runs `python -m tools.gpu_preflight` first and stops on a
 non-zero exit (CAPPED); results land in runs3/analysis/gpu_preflight_*.json. Phase-3 timings stand as recorded (they
 were measured under the cap and are reported as such).
+
+**12:30–12:40 "Half-speed GeForce" check (no system changes; runs3/analysis/accumulate_modes_qwen06b.json).** The user
+asked to apply a GitHub "fix" for consumer GPUs being capped to half speed vs workstation cards. Measured: tensor-core
+GEMMs (8192^3) with FP32 accumulation run at the GeForce half rate — bf16 82.4, fp16 83.6 TFLOP/s — while fp16 with FP16
+accumulation (torch.backends.cuda.matmul.allow_fp16_accumulation) reaches 131.8 TFLOP/s (1.6x; power-limited at 175 W,
+not 2x). Max relative error vs fp64: bf16 3.7e-3, fp16/fp32-acc 4.5e-4, fp16/fp16-acc 2.4e-3. On Qwen3-0.6B the gain
+shrinks to 5–12% end to end (prefill 0.662 → 0.633 s; training fwd+bwd 0.237 → 0.213 s; greedy decode 1.69 → 1.51 s);
+accuracy vs an fp32 reference on 64 real prompts: top-1 agreement bf16 0.983, fp16/fp16-acc 0.992, fp16/fp32-acc
+0.997; no non-finite logits. Full-rate FP32 accumulation ("workstation performance") is a product/firmware feature of
+professional SKUs; no driver patch or firmware flash was attempted (prohibited system modification; untrusted
+executables; brick risk). Versus last night's capped run the clean prefill measurement is 8.6 s → 0.66 s (13x, bf16).
