@@ -1,0 +1,40 @@
+{
+ "system": "C-act-0.6B",
+ "type": "llm",
+ "control": "act",
+ "model": "Qwen3-0.6B",
+ "proposals": 3584,
+ "parsed": 3246,
+ "certified_i_iv": 12,
+ "discoveries": [],
+ "yield": 0,
+ "status_counts": {
+  "certified": 12,
+  "invalid": 1243,
+  "trivial": 9,
+  "not_novel": 227,
+  "reducible": 7
+ },
+ "ruleset_utility": {
+  "n_tasks": 1064,
+  "n_clusters": 133,
+  "gain": 9.902304103179167e-05,
+  "mlr_base": 1.2439803692317093,
+  "mlr_rules": 1.2438813461906775,
+  "kernel_checks_saved": 1.0,
+  "cost": 0.0,
+  "net_value": 1.0,
+  "tasks_changed": 1,
+  "clusters_changed": 1,
+  "alpha": 0.05,
+  "lcb": 0.0,
+  "ucb": 0.000297069123095375,
+  "value_lcb": 0.0,
+  "value_ucb": 3.0,
+  "n_boot": 2000,
+  "resolution_limited": false
+ },
+ "ruleset_size": {
+  "LOOP": 12
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "n_examples": 3964,
+ "by_kind": {
+  "observe": 3849,
+  "imply": 115
+ },
+ "teacher": 387,
+ "train": {
+  "steps": 300,
+  "r": 40,
+  "n_examples": 3964,
+  "seconds": 1245.6,
+  "loss_first10": 0.9820711970329284,
+  "loss_last10": 0.25821642875671386,
+  "peak_vram_gb": 7.52
+ }
+}

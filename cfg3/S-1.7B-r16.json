@@ -1,0 +1,1 @@
+{"id": "S-1.7B-r16", "system": "single", "model": "Qwen3-1.7B", "r": 16, "steps": 150, "batch": 16, "kinds": ["observe", "imply"], "teacher_k": 4}

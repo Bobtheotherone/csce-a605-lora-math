@@ -166,4 +166,7 @@ check; final numbers-vs-JSON and theorem/Lean-name pass.
 - [ ] search-split experiments → gate3 → confirm3 (W1/U1) → replication (W2/U2) → P1–P3 decisions
 - [ ] Lean lifting of discoveries (Tier A)
 - [ ] SESSION_REPORT_PHASE3.md
-- [ ] paper v2 build + checks
+- [ ] paper v2 build + checks — plan and status in `paper_v2/PAPER_V2_PLAN.md` (re-read after compaction)
+- notes: GPU power-capped (P5, ~33 W) since ≥ 06:03 — LLM bursts ≈ 17 min on the 224-task subset; chains in
+  tools/chain3.ps1, tools/chain3b.ps1 (logs runs3/chain*.log; chain.log is UTF-16); burst records in
+  state.json["phase3"]["bursts"]; power analysis: criterion (v) unattainable (NOTEBOOK 06:30, 06:50).
