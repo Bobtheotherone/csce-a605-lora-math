@@ -296,7 +296,13 @@ def comparisons():
             bc = ", ".join(f"{c} {n}" for c, n in sorted(v["by_class"].items())) or "--"
             lines.append(f"{esc(s)} & {v['Y_iv']} & {bc} & [{v['ci95'][0]:.0f}, {v['ci95'][1]:.0f}]\\\\")
         lines += [r"\midrule", r"paired difference & mean & 95\% CI & Pr$[>0]$\\", r"\midrule"]
+        keep = {"C-base - C-act", "C-act - C-shuf", "C-act - B1", "C-tot - B1", "C-act - C-stat", "C-tot - B1-uniform",
+                "C-act - B1-uniform", "B1-uniform - C-stat", "B1-uniform - C-rand", "B1-uniform - C-brute",
+                "C-act - RL1", "C-act - S-1.7B", "RL1 - C-stat", "S-1.7B - C-stat", "B1-uniform - RL1",
+                "B1-uniform - S-1.7B", "C-shuf - B1-uniform"}
         for k, v in j["paired"].items():
+            if name == "final" and k not in keep:
+                continue
             lines.append(f"{esc(k)} & {v['mean']:.1f} & [{v['q025']:.1f}, {v['q975']:.1f}] & {v['frac_pos']:.2f}\\\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         write(f"tab_p3_compare_{re.sub(r'[^A-Za-z0-9]', '', name)}.tex", "\n".join(lines) + "\n")
@@ -328,11 +334,13 @@ def comparisons():
             xs = np.arange(len(names))
             ax.bar(xs, y, color="0.75", edgecolor="0.2", lw=0.6, label="certified (i)–(iv)")
             ax.bar(xs, known, color="0.35", edgecolor="0.2", lw=0.6, label="of which in a training corpus")
-            ax.errorbar(xs, y, yerr=[np.array(y) - np.array(lo), np.array(hi) - np.array(y)], fmt="none",
-                        ecolor="k", elinewidth=0.7, capsize=2)
+            ax.vlines(xs + 0.28, lo, hi, colors="k", lw=0.8, label="bootstrap 95% range")   # distinct counts: biased low
+            ax.plot(xs + 0.28, lo, "k_", ms=4)
+            ax.plot(xs + 0.28, hi, "k_", ms=4)
             ax.set_xticks(xs, names, rotation=45, ha="right")
             ax.set_ylabel(r"$Y_{\mathrm{iv}}$ on the burst subset")
-            ax.legend(fontsize=6, frameon=False)
+            ax.legend(fontsize=6, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+            fig.set_size_inches(3.3, 2.6)
             fig.tight_layout()
             fig.savefig(FIG / "p3_yields.pdf")
             (GEN / "_preview").mkdir(exist_ok=True)
