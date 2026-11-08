@@ -6,6 +6,12 @@
  "T": {"id": "C1", "spec": "runs/B006f3/spec.json", "kind": "repair",
        "what": "Qwen3-0.6B + LoRA r16 (all linear layers) trained 363 steps with ell_V on search folds A+B, + T6.4 hard pruning; never trained on WORD8",
        "select": "PASS 2026-11-08 00:39", "fresh": "t-fresh set 0: MLR 0.995 vs P0 1.167 (+0.172); set 1: +0.300; set 2: +0.013 (NOT replicated); pooled about +0.11 +- 0.05: positive but fragile"},
+ "R2_phase2": {"id": "K2p2", "spec": "runs/K201f/spec.json", "kind": "repair",
+       "what": "K2 recipe refitted on phase-2 in-family search (BOOL3, SET12, MAT2F3, PERM5)",
+       "select": "gate2 PASS (pending) 2026-11-08 03:41", "fresh": "confirm2 CONFIRMED + promoted on fresh set 0: 0.082 vs P0 1.177; replicated on set 1: 0.071 vs 1.172"},
+ "T2_phase2": {"id": "D1", "spec": "runs/B039f3/spec.json", "kind": "repair",
+       "what": "Qwen3-0.6B LoRA trained on phase-1 families only with ell_V + out-of-fold K2-teacher distillation (363 steps), + T6.4; never saw TERN5/PART16",
+       "select": "gate2 PASS (pending) 2026-11-08 03:41", "fresh": "confirm2 CONFIRMED + promoted on t-fresh 0: 0.976 vs P0 1.247; replicated on t-fresh 1: 0.958 vs 1.207; vs untrained LLM +0.148 (pre-registered)"},
  "F": {"id": "F1", "spec": "runs/F007f3/spec.json", "kind": "fde",
        "what": "Qwen3-0.6B + LoRA r16 trained 320 steps (B=16) on Belnap-Dunn FDE items of depth <= 2 (search folds A+B)",
        "select": "PASS 2026-11-08 01:20", "fresh": "FDE fresh set 0: error 0.123 (zero-shot 0.649; shuffled-label control 0.740); replicated on set 1: 0.122 vs 0.664"}

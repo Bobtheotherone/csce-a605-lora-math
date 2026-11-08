@@ -34,6 +34,19 @@ python -m protected.gate --track R --candidate runs/B012f0/spec.json --reason ".
 python -m protected.confirm --track R --set 0 --candidate ... --control ... --purpose "..."
 ```
 
+## Phase 2 (from 2026-11-08 03:20)
+New protected files with their own manifest `protected/MANIFEST2.sha256`: `families2.py` (BOOL3, SET12, MAT2F3,
+PERM5 in-family; TERN5, PART16 held out), `data2.py`, `ladder2.py`, `gate2.py` + `gate2_config.json`, `confirm2.py`,
+`make_sealed2.py`, `test_protected2.py`; ledger in `protected/ledger2/`. The ladder is fixed: `gate2` PASS only
+records a pending candidate; `confirm2` promotes on CONFIRMED and stores per-item fresh losses.
+```
+python -m protected.gate2 --track R2 --candidate runs/<id>/spec.json --reason "..."
+python -m protected.confirm2 --track R2 --set 0 --candidate ... [--control ...] [--negative ...] --purpose "..."
+python -m protected.confirm2 --track T2 --set 1 --replicate --candidate <incumbent spec> --baseline <spec> --purpose "..."
+python tools/fresh_pairwise.py T2 1 "incumbent|control:Z0H"      # post-hoc comparisons on a burned fresh set
+```
+Phase-2 sealed test (human only): `python -m protected.make_sealed2 --out <dir> --i-am-the-human`.
+
 ## For the human: the sealed test
 `python -m protected.make_sealed --out D:\sealed_md_lab --i-am-the-human` writes the sealed packs and a manifest.
 Score a final candidate with `src.evaluate.score_for_gate(spec, items, kind)` and `protected.metric`.
