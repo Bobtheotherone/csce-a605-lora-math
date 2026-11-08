@@ -1,0 +1,53 @@
+{
+ "id": "B018",
+ "track": "R",
+ "family": "R:prompt-aug",
+ "hypothesis": "T12.5 symmetrisation pays off only for an equivariantly trained proposer: the C3 adapter (trained on random option orders, canonical-order MLR 0.574) gains >= 0.05 from averaging log q over 2 orders. Third burst of R:prompt-aug; family retires if no progress.",
+ "parent": null,
+ "started": "2026-11-08 00:57:18",
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.5436280105691386,
+   "p@1": 0.550277918140475,
+   "p@3": 0.810510358767054,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.1027554212737332,
+    "mean_ce_validset": 1.4600878627577507
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.3788007075553579,
+    "FUN4": 0.41370802628672654,
+    "GRAPH5": 0.6411895312509087,
+    "REL3": 0.6131399446249691
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.2857142857142857,
+    "PairAcc": 0.4880952380952381,
+    "BothCorrect": 0.07142857142857142,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.07520850048217778,
+    "frac_pos": 0.001,
+    "q10": -0.1059993584521871,
+    "q90": -0.04446576113631487,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 60.46,
+ "total_s": 60.47,
+ "compute_s": 60.46,
+ "peak_mem_gb": 8.03,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.07520850048217778,
+  "frac_pos": 0.001,
+  "pass": false
+ }
+}

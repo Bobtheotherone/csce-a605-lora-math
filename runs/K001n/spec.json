@@ -1,0 +1,1 @@
+{"id": "K001n", "type": "count", "alpha": 0.5, "fit_folds": ["A", "B"], "label_shuffle": true, "hybrid": {"t64_beta": 100.0}}

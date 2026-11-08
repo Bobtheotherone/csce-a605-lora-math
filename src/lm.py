@@ -13,12 +13,16 @@ MODELS = Path(r"C:\Users\dimen\mdtools\models")
 
 
 def load(name: str = "Qwen3-0.6B", adapter: str | None = None, device: str = "cuda", trainable: bool = False,
-         merge: bool = True):
+         merge: bool = True, base_adapter: str | None = None):
     """merge=True folds the adapter into the weights for fast scoring (bf16 rounding of W + sBA);
-    merge=False keeps the exact unmerged algebra (needed for exact-retention measurements, T11.7)."""
+    merge=False keeps the exact unmerged algebra (needed for exact-retention measurements, T11.7).
+    base_adapter: an earlier adapter merged into the base FIRST (theta_0 of a continual-learning step)."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MODELS / name)
     model = AutoModelForCausalLM.from_pretrained(MODELS / name, dtype=torch.bfloat16).to(device)
+    if base_adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, base_adapter).merge_and_unload()
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter, is_trainable=trainable)

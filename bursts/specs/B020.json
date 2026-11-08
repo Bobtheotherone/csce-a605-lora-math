@@ -1,0 +1,28 @@
+{
+ "id": "B020",
+ "family": "R:approx-rank",
+ "parent": "B019",
+ "hypothesis": "Literature-derived (Qin, Liu & Li 2010, Inf. Retrieval 13:375): adding a smooth surrogate of ln(rank of the first certified repair) over T6.4 survivors (weight 1, tau 1) to the valid-set-mass loss optimises the evaluated effort directly; at equal compute it beats C1 (hybrid seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468). Segment 2.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 84,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 45,
+  "ar_weight": 1.0,
+  "ar_tau": 1.0
+ },
+ "track": "R",
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ }
+}

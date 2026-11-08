@@ -1,0 +1,53 @@
+{
+ "id": "B013",
+ "track": "R",
+ "family": "R:prompt-aug",
+ "hypothesis": "Monte-Carlo symmetrisation over option orders (paper T12.5: the symmetrised policy is permutation-invariant) removes position bias of the C1 proposer at inference; averaging log q over k orders lowers MLR on R:B (C1 single-order 0.468). k = 3, eval-only on the C1 fold-A adapter.",
+ "parent": null,
+ "started": "2026-11-08 00:47:59",
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.5178544073599475,
+   "p@1": 0.5553309752400202,
+   "p@3": 0.8246589186457807,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.9478628613158829,
+    "mean_ce_validset": 1.268933909793202
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.3906145661661816,
+    "FUN4": 0.3779939262606411,
+    "GRAPH5": 0.5785264264693514,
+    "REL3": 0.5972097878714541
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.5476190476190477,
+    "PairAcc": 0.47619047619047616,
+    "BothCorrect": 0.14285714285714285,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.049434897272986736,
+    "frac_pos": 0.0,
+    "q10": -0.06549091702180437,
+    "q90": -0.03430200013497509,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 67.06,
+ "total_s": 67.07,
+ "compute_s": 67.06,
+ "peak_mem_gb": 8.03,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.049434897272986736,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

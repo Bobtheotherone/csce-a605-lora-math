@@ -109,3 +109,50 @@ does not beat P0 on either track; N1 is +0.026 on R (below the 0.03 bar) and −
 BOTH training and kernel-certified labels: the learning mechanism of Sec. 12 is what produces it.
 Fresh counterfactual pairs are few (R 6, T 11): C1 Sens 1.00 / PairAcc 0.67 on R (P0 0.25).
 Effect size: e^0.643 ≈ 1.9× fewer kernel checks (geometric mean) on fresh R clusters.
+
+**00:42–00:47 Chain C2 = B009–B012 (R:t64-hybrid, NEW: T6.4-masked training).** Training softmax over T6.4
+survivors only. MLR by segment (C1 in brackets): 0.735 (0.743), 0.552 (0.596), 0.541 (0.502), 0.501 (0.468).
+Ahead early, behind at equal compute; final vs C1 −0.033 → fail. Tabu: masked training. (B009 overran
+to 73 s compute: incumbent-loss cache name mismatch `None` vs `""`; fixed.)
+
+**00:49 B013 (R:prompt-aug, paper T12.5 symmetrisation, eval-only on C1).** Averaging log q over 3 option orders:
+0.518 vs 0.468 → hurts a proposer trained on one order (permuted prompts are off-distribution). 67 s (overrun).
+
+**00:50–00:54 Chain C3 = B014–B017 (R:prompt-aug, option-order augmentation in training).** 0.813, 0.682,
+0.606, 0.574 vs C1 0.743/0.596/0.502/0.468: equivariant training is slower at fixed compute.
+**00:58 B018** (C3 adapter, 2-order symmetrisation): 0.574 → 0.544. T12.5 symmetrisation helps (+0.030) only
+when the proposer was trained equivariantly; still −0.075 vs C1. Family R:prompt-aug retired (3 tries).
+
+**00:55–01:00 S track: Lean.** `lab/proofs/EffortSharp.lean` (namespace MDLab.Effort) compiles against
+Mathlib with no errors or sorries (lake env lean; exit 0): `card_J_le` (S1), `card_J_le_compl`,
+`sharp_le_paper` (S1 never worse than the paper's 1/q), `card_J_le_loss` (S2), `checks_before_first_valid_le`
+(in any duplicate-free enumeration sorted by non-increasing q, every check before the first valid candidate is
+an invalid candidate of mass ≥ q a0), `first_valid_rank_sharp`:
+rank ≤ 1 + min(|Vᶜ|, (1 − q(V))/q a0). Status of S1/S2: [K] (lab module; paper files untouched).
+
+**00:59–01:03 Chain C4 = B019–B022 (R:approx-rank, literature: Qin, Liu & Li 2010 smooth-rank surrogate of
+ln rank over T6.4 survivors, weight 1, τ 1, added to ℓ_V).** 0.701, 0.623, 0.551, 0.503 vs C1
+0.743/0.596/0.502/0.468: faster at segment 1, slower after → −0.035 at equal compute; fail.
+B021/B022 compute 60.4/61.8 s (overrun ~2 s: per-row surrogate loop).
+
+**01:02 S003/S004 (S:scorer-count, NEW, CPU 1.3 s).** Non-neural verification-conditioned proposer: smoothed
+log-odds of certification over literal co-occurrence keys learned from certified labels of fold A —
+(family, axiom, Q, H), (family, Q, H), (family, axiom, H), (family, axiom, P_i, Q, H), (family, P_i, Q, H),
+(family, axiom, P_i, H), (family, axiom, P, Q, H) — summed, + T6.4 pruning. R:B **MLR 0.165, p@1 0.836**
+(α = 0.5; α = 2: 0.193) vs LoRA C1 0.468. Per family: ENDO 0.112, FUN 0.088, GRAPH 0.174, REL 0.217.
+**This is the most important finding so far:** in-family, the structure the proposer must learn is captured
+by literal co-occurrence statistics of certified repairs, and a tabular learner extracts it far more
+efficiently than 363 LoRA steps. On WORD8 the count model has no keys (all-zero scores; pessimistic ties
+→ 2.225, i.e. P0-level with random tie-break): transfer is the LLM's unique contribution.
+
+**01:03–01:05 K1 up the ladder.** K001 (fit A → R:B) 0.165, gain vs C1 +0.303 (P>0 1.00); K001x (fit B → R:A)
+0.157, +0.308 (P>0 1.00) → cross-fit PASS. **SELECT QUERY 3/8, track R, K001f (fit A+B) → PASS** (5 left).
+**FRESH CONFIRMATION R set 1 (472 tasks, 51 clusters):** K1 0.106 / p@1 0.890; C1 (previous incumbent, as
+control) 0.455 / 0.587 → gain 0.349 (Pr[C1 better] 0.00, q10 −0.411 for the C1 arm); negative control
+(count model on shuffled labels) 1.303 vs P0 1.292 → no gain without certified labels. **K1 CONFIRMED.**
+K1 needs e^(1.292−0.106) ≈ 3.3× fewer kernel checks than P0 (geometric mean). Fresh counterfactual pairs (10):
+K1 Sens 0.90 / PairAcc 0.90 vs C1 0.50 / 0.45 — axiom-sensitivity (T12.4, C3) also best with K1.
+
+**01:06–01:08 B027/B028 (R:hybrid-count-llm, product of experts count + λ log q_LLM, eval-only).**
+λ = 1: R:B 0.174; λ = 0.3: 0.167 (K1 0.165); T 1.119 (= C1). The LLM adds no in-family evidence beyond the
+counts; the mixture is best-of-both for deployment but beats neither incumbent on its own track.

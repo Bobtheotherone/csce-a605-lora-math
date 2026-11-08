@@ -41,6 +41,68 @@
                    "R":  {
                              "primary_set":  "R:B",
                              "incumbent":  {
+                                               "id":  "K1",
+                                               "recipe":  "count log-odds over certified literal co-occurrence keys (alpha 0.5) + T6.4 hybrid",
+                                               "per_fold":  {
+                                                                "A":  {
+                                                                          "id":  "K001x",
+                                                                          "type":  "count",
+                                                                          "alpha":  0.5,
+                                                                          "fit_folds":  [
+                                                                                            "B"
+                                                                                        ],
+                                                                          "hybrid":  {
+                                                                                         "t64_beta":  100
+                                                                                     }
+                                                                      },
+                                                                "B":  {
+                                                                          "id":  "K001",
+                                                                          "type":  "count",
+                                                                          "alpha":  0.5,
+                                                                          "fit_folds":  [
+                                                                                            "A"
+                                                                                        ],
+                                                                          "hybrid":  {
+                                                                                         "t64_beta":  100
+                                                                                     }
+                                                                      }
+                                                            },
+                                               "spec":  {
+                                                            "id":  "K001f",
+                                                            "type":  "count",
+                                                            "alpha":  0.5,
+                                                            "fit_folds":  [
+                                                                              "A",
+                                                                              "B"
+                                                                          ],
+                                                            "hybrid":  {
+                                                                           "t64_beta":  100.0
+                                                                       }
+                                                        },
+                                               "select":  "PASS 01:04",
+                                               "fresh":  "CONFIRMED set 1 01:05 (vs C1 -0.349; shuffled-label control = P0 level)"
+                                           },
+                             "burst_bar":  {
+                                               "gain":  0.05,
+                                               "frac_pos":  0.80
+                                           },
+                             "crossfit_bar":  {
+                                                  "gain":  0.04,
+                                                  "frac_pos":  0.85
+                                              },
+                             "select_bar":  {
+                                                "gain":  0.03,
+                                                "frac_pos":  0.90
+                                            },
+                             "history":  [
+                                             "P0 -\u003e C1 (B006f3) select PASS 2026-11-08 00:34",
+                                             "C1 fresh set 0 confirmed 00:40 (vs P0 -0.643; controls Z0H, N1 fail)",
+                                             "C1 -\u003e K1 (count model) select PASS 01:04; fresh set 1 confirmed 01:05"
+                                         ]
+                         },
+                   "T":  {
+                             "primary_set":  "T",
+                             "incumbent":  {
                                                "id":  "C1",
                                                "recipe":  "chain B001,B003,B005,B006 (79/84/100/100 steps, lr 2e-4, r16, validset loss) + T6.4 hybrid beta 100",
                                                "per_fold":  {
@@ -84,7 +146,8 @@
                                                             "fde_prompt":  null,
                                                             "trained_on":  "AB"
                                                         },
-                                               "select":  "PASS 00:34"
+                                               "select":  "PASS 00:39",
+                                               "fresh":  "CONFIRMED set 0 00:41"
                                            },
                              "burst_bar":  {
                                                "gain":  0.05,
@@ -99,33 +162,7 @@
                                                 "frac_pos":  0.90
                                             },
                              "history":  [
-                                             "P0 -\u003e C1 (B006f3) select PASS 2026-11-08 00:34"
-                                         ]
-                         },
-                   "T":  {
-                             "primary_set":  "T",
-                             "incumbent":  {
-                                               "id":  "P0",
-                                               "spec":  {
-                                                            "id":  "P0",
-                                                            "type":  "t64_random",
-                                                            "seed":  0
-                                                        }
-                                           },
-                             "burst_bar":  {
-                                               "gain":  0.05,
-                                               "frac_pos":  0.80
-                                           },
-                             "crossfit_bar":  {
-                                                  "gain":  0.04,
-                                                  "frac_pos":  0.85
-                                              },
-                             "select_bar":  {
-                                                "gain":  0.03,
-                                                "frac_pos":  0.90
-                                            },
-                             "history":  [
-
+                                             "P0 -\u003e C1 (B006f3) select PASS 00:39; fresh set 0 confirmed"
                                          ]
                          },
                    "F":  {
@@ -192,7 +229,7 @@
                                           "paper":  "T12.5 equivariance (option-order shuffling)",
                                           "bursts":  0,
                                           "since_progress":  0,
-                                          "status":  "active"
+                                          "status":  "retired"
                                       },
                      "R:cf-contrastive":  {
                                               "paper":  "D12.8 ell_cf; T12.4",
@@ -208,8 +245,8 @@
                                     },
                      "R:approx-rank":  {
                                            "paper":  "literature: Qin, Liu \u0026 Li 2010 (smooth rank surrogate) on T12.3 effort",
-                                           "bursts":  0,
-                                           "since_progress":  0,
+                                           "bursts":  4,
+                                           "since_progress":  1,
                                            "status":  "active"
                                        },
                      "F:fde-sft":  {
@@ -235,13 +272,28 @@
                                          "bursts":  0,
                                          "since_progress":  0,
                                          "status":  "active"
-                                     }
+                                     },
+                     "R:count-statistical":  {
+                                                 "paper":  "verification-conditioned learning (Sec. 12) with a tabular q; T6.4",
+                                                 "bursts":  2,
+                                                 "since_progress":  0,
+                                                 "status":  "active"
+                                             },
+                     "R:hybrid-count-llm":  {
+                                                "paper":  "D12.1 q as product of experts: count log-odds + lam log q_LLM",
+                                                "bursts":  0,
+                                                "since_progress":  0,
+                                                "status":  "active"
+                                            }
                  },
     "tabu":  [
-
+                 "R: T6.4-masked training (C2: ahead early, -0.033 at equal compute)",
+                 "R: option-order augmentation at fixed compute (C3 -0.106; +sym -0.075)",
+                 "R: symmetrised inference on a non-equivariant proposer (B013 -0.049)",
+                 "R: approx-rank surrogate w=1,tau=1 (C4 -0.035)"
              ],
     "bursts":  {
-                   "count":  19,
+                   "count":  48,
                    "last":  "B006f3",
                    "chain":  [
 
@@ -250,11 +302,13 @@
                },
     "select_budget":  {
                           "total":  8,
-                          "used":  1
+                          "used":  3
                       },
     "fresh":  {
                   "used":  [
-
+                               "R:fresh:0 (C1)",
+                               "T:t-fresh:0 (C1)",
+                               "R:fresh:1 (K1)"
                            ]
               }
 }

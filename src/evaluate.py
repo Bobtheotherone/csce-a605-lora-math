@@ -30,16 +30,35 @@ def combine(t: dict, s: np.ndarray, hybrid: dict | None) -> np.ndarray:
     return out
 
 
-def repair_scores(model, tok, tasks: list, pcfg: dict | None = None, hybrid: dict | None = None) -> list:
-    built = [repair_prompt(t, pcfg) for t in tasks]
-    raw = lm.score_all(model, tok, [b[0] for b in built], N_LET)
+def _canonical(tasks, built, raw):
     out = []
     for t, (_, order), r in zip(tasks, built, raw):
         s = np.full(len(t["candidates"]), np.nan, dtype=np.float64)
         for k, j in enumerate(order):
             s[j] = r[k]
-        out.append(combine(t, s, hybrid))
+        out.append(s)
     return out
+
+
+def repair_scores(model, tok, tasks: list, pcfg: dict | None = None, hybrid: dict | None = None) -> list:
+    """sym_k > 1 (in pcfg): Monte-Carlo symmetrisation over option orders (paper T12.5): the canonical order plus
+    sym_k - 1 seeded permutations; per-permutation log-softmax over the task's candidates, averaged."""
+    pc = dict(pcfg or {})
+    k = int(pc.pop("sym_k", 0) or 0)
+    if k <= 1:
+        built = [repair_prompt(t, pc) for t in tasks]
+        raw = lm.score_all(model, tok, [b[0] for b in built], N_LET)
+        return [combine(t, s, hybrid) for t, s in zip(tasks, _canonical(tasks, built, raw))]
+    acc = None
+    for i in range(k):
+        pci = dict(pc)
+        if i > 0:
+            pci.update(shuffle=True, shuffle_seed=1000 + i)
+        built = [repair_prompt(t, pci) for t in tasks]
+        raw = lm.score_all(model, tok, [b[0] for b in built], N_LET)
+        cur = [metric.softmax_logq(s) for s in _canonical(tasks, built, raw)]
+        acc = cur if acc is None else [a + c for a, c in zip(acc, cur)]
+    return [combine(t, a / k, hybrid) for t, a in zip(tasks, acc)]
 
 
 def fde_probs(model, tok, recs: list, pcfg: dict | None = None) -> list:
@@ -53,19 +72,54 @@ def fde_probs(model, tok, recs: list, pcfg: dict | None = None) -> list:
     return out
 
 
+_COUNT_CACHE = {}
+
+
+def count_model(cfg: dict):
+    """the count proposer fitted on FREE search folds only (cfg['fit_folds'], default A+B)."""
+    from protected.data import load_repair
+    from .countmodel import CountModel
+    key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("alpha", 0.5), bool(cfg.get("label_shuffle")))
+    if key not in _COUNT_CACHE:
+        tr = [t for f in key[0] for t in load_repair("search", f)]
+        if key[2]:                       # NEGATIVE CONTROL: fit on fixed random candidate sets of the same size
+            from .train import train_labels
+            tr = [dict(t, valid=train_labels(t, {"label_shuffle": True})) for t in tr]
+        _COUNT_CACHE[key] = CountModel(key[1]).fit(tr)
+    return _COUNT_CACHE[key]
+
+
+def count_scores(cfg: dict, tasks: list) -> list:
+    cm = count_model(cfg)
+    return [cm.score(t) + 1e-6 * _hash_noise(t, cfg.get("seed", 0)) for t in tasks]
+
+
+def spec_repair_scores(model, tok, tasks: list, spec: dict) -> list:
+    """LLM scores (+ optional count-model mixture: count log-odds + lam * log q_LLM) + optional T6.4 hybrid."""
+    out = repair_scores(model, tok, tasks, spec.get("prompt"), None)
+    if spec.get("count_mix"):
+        cs = count_scores(spec["count_mix"], tasks)
+        lam = spec["count_mix"].get("lam", 1.0)
+        out = [c + lam * metric.softmax_logq(s) for c, s in zip(cs, out)]
+    return [combine(t, s, spec.get("hybrid")) for t, s in zip(tasks, out)]
+
+
 def score_for_gate(spec: dict, public_tasks: list, kind: str) -> list:
     """candidate-side scorer used by the protected gate and confirmation (public fields only)."""
     import torch
     if spec.get("type", "lm") == "lm":
-        model, tok = lm.load(spec.get("model", "Qwen3-0.6B"), spec.get("adapter"), merge=spec.get("merge", True))
+        model, tok = lm.load(spec.get("model", "Qwen3-0.6B"), spec.get("adapter"), merge=spec.get("merge", True),
+                             base_adapter=spec.get("base_adapter"))
         if kind == "repair":
-            out = repair_scores(model, tok, public_tasks, spec.get("prompt"), spec.get("hybrid"))
+            out = spec_repair_scores(model, tok, public_tasks, spec)
         else:
             out = fde_probs(model, tok, public_tasks, spec.get("fde_prompt"))
         del model
         torch.cuda.empty_cache()
     elif spec["type"] == "t64_random":
         out = [t64_prior(t) + 1e-6 * _hash_noise(t, spec.get("seed", 0)) for t in public_tasks]
+    elif spec["type"] == "count":
+        out = [combine(t, s, spec.get("hybrid")) for t, s in zip(public_tasks, count_scores(spec, public_tasks))]
     else:
         raise ValueError(spec["type"])
     return [np.asarray(s, dtype=np.float64) for s in out]

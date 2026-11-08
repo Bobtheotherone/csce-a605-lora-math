@@ -1,0 +1,27 @@
+{
+ "id": "B017",
+ "family": "R:prompt-aug",
+ "parent": "B016",
+ "hypothesis": "Option-order augmentation (random permutation per example per step; paper T12.5 equivariance) regularises the proposer and multiplies the effective data; at equal compute it beats C1 (C1 hybrid: seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468) and makes symmetrised inference useful. Segment 4.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 45,
+  "shuffle_aug": true
+ },
+ "track": "R",
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ }
+}

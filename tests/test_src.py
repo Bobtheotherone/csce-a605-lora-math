@@ -44,6 +44,23 @@ def test_hybrid_off_is_identity(tasks):
     assert np.array_equal(E.combine(tasks[0], s, {}), s)
 
 
+def test_train_switches_off(tasks):
+    from src.train import DEFAULTS, train_labels
+    for t in tasks:
+        assert train_labels(t, dict(DEFAULTS)) == t["valid"]
+        fake = train_labels(t, {**DEFAULTS, "label_shuffle": True})
+        assert len(fake) == len(t["valid"]) and fake == train_labels(t, {**DEFAULTS, "label_shuffle": True})
+    for k in ["label_shuffle", "t64_mask", "shuffle_aug", "base_adapter", "retention_probe", "nullspace"]:
+        assert not DEFAULTS[k]
+    assert DEFAULTS["cf_weight"] == 0 and DEFAULTS["ret_weight"] == 0 and DEFAULTS.get("ar_weight", 0) == 0
+
+
+def test_t64_prior_matches_theorem(tasks):
+    for t in tasks:
+        pr = E.t64_prior(t)
+        assert all(pr[j] == 1 for j in t["valid"])          # every certified repair survives T6.4 pruning
+
+
 def test_fde_prompt_public_only():
     r = load_fde("search", "B")[0]
     assert fde_prompt(r) == fde_prompt(public_view(r))

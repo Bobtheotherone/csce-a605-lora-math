@@ -1,0 +1,27 @@
+{
+ "id": "B009",
+ "family": "R:t64-hybrid",
+ "hypothesis": "T6.4-masked training: the training softmax runs over T6.4 survivors only, matching hybrid inference; capacity goes to ranking survivors, so the same compute should beat C1 at equal steps (C1 reference with hybrid: seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468). Segment 1 (79 steps).",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 45,
+  "t64_mask": true
+ },
+ "track": "R",
+ "parent": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ }
+}

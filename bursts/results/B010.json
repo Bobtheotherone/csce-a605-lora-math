@@ -1,0 +1,95 @@
+{
+ "id": "B010",
+ "track": "R",
+ "family": "R:t64-hybrid",
+ "hypothesis": "T6.4-masked training: the training softmax runs over T6.4 survivors only, matching hybrid inference; capacity goes to ranking survivors, so the same compute should beat C1 at equal steps (C1 reference with hybrid: seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468). Segment 2 (84 steps).",
+ "parent": "B009",
+ "started": "2026-11-08 00:43:48",
+ "train": {
+  "setup_s": 5.45,
+  "global_step_start": 79,
+  "steps_done": 84,
+  "train_s": 26.8,
+  "hit_time_cap": false,
+  "loss_first10": 1.28794,
+  "loss_last10": 1.11264,
+  "global_step_end": 163,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 84,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": true,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B009\\adapter",
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.5518505491343795,
+   "p@1": 0.5300656897422941,
+   "p@3": 0.8175846387064174,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.9890043731780517,
+    "mean_ce_validset": 1.4015884632369136
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.41358115112226945,
+    "FUN4": 0.6033781170122277,
+    "GRAPH5": 0.5383537473601515,
+    "REL3": 0.6177240117323353
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.38095238095238093,
+    "PairAcc": 0.44047619047619047,
+    "BothCorrect": 0.09523809523809523,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.08343103904741868,
+    "frac_pos": 0.0005,
+    "q10": -0.11030016449295645,
+    "q90": -0.05579528076446161,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 19.48,
+ "total_s": 55.52,
+ "compute_s": 46.28,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.08343103904741868,
+  "frac_pos": 0.0005,
+  "pass": false
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "B009",
+ "track": "R",
+ "family": "R:t64-hybrid",
+ "hypothesis": "T6.4-masked training: the training softmax runs over T6.4 survivors only, matching hybrid inference; capacity goes to ranking survivors, so the same compute should beat C1 at equal steps (C1 reference with hybrid: seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468). Segment 1 (79 steps).",
+ "parent": null,
+ "started": "2026-11-08 00:42:22",
+ "train": {
+  "setup_s": 3.34,
+  "global_step_start": 0,
+  "steps_done": 79,
+  "train_s": 31.32,
+  "hit_time_cap": false,
+  "loss_first10": 2.06004,
+  "loss_last10": 1.55485,
+  "global_step_end": 79,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": true,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.7354248269311183,
+   "p@1": 0.4552804446690248,
+   "p@3": 0.6958059626073775,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.0624297173563269,
+    "mean_ce_validset": 1.5856665330147215
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.5420402103024932,
+    "FUN4": 0.7657498049962839,
+    "GRAPH5": 0.7893132504075494,
+    "REL3": 0.7909286194227259
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.40476190476190477,
+    "PairAcc": 0.36904761904761907,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.26700531684415757,
+    "frac_pos": 0.0,
+    "q10": -0.3006994244803893,
+    "q90": -0.23331945437949,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 42.16,
+ "total_s": 83.08,
+ "compute_s": 73.48,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.26700531684415757,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

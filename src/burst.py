@@ -42,7 +42,7 @@ def eval_set(name: str, cap: int | None = None):
 
 def score_items(model, tok, items, kind, spec):
     if kind == "repair":
-        s = E.repair_scores(model, tok, items, spec.get("prompt"), spec.get("hybrid"))
+        s = E.spec_repair_scores(model, tok, items, spec)
         m, loss = E.repair_metrics(items, s)
     else:
         s = E.fde_probs(model, tok, items, spec.get("fde_prompt"))
@@ -60,7 +60,8 @@ def incumbent_losses(track_state: dict, set_name: str, items, kind, cap):
         d = json.loads(cp.read_text())
         return np.array([d[t["id"]] for t in items]), inc["id"]
     if spec.get("type", "lm") == "lm":
-        model, tok = lm.load(spec.get("model", "Qwen3-0.6B"), spec.get("adapter"), merge=spec.get("merge", True))
+        model, tok = lm.load(spec.get("model", "Qwen3-0.6B"), spec.get("adapter"), merge=spec.get("merge", True),
+                             base_adapter=spec.get("base_adapter"))
         _, loss = score_items(model, tok, items, kind, spec)
         del model
         torch.cuda.empty_cache()
@@ -101,12 +102,17 @@ def run(spec_path: str) -> dict:
     t_eval = time.time()
     scorer_spec = {"id": bid, "type": "lm", "model": spec.get("model", "Qwen3-0.6B"), "adapter": adapter,
                    "merge": spec.get("merge", True),
+                   "base_adapter": (spec.get("train") or {}).get("base_adapter") or spec.get("base_adapter"),
                    "prompt": spec.get("prompt"), "hybrid": spec.get("hybrid"), "fde_prompt": spec.get("fde_prompt"),
                    "trained_on": (spec.get("train") or {}).get("fold", "A") if spec.get("train") is not None else None}
+    if spec.get("count_mix"):
+        scorer_spec["count_mix"] = spec["count_mix"]
     if spec.get("type") and spec["type"] != "lm":
-        scorer_spec = {"id": bid, **{k: v for k, v in spec.items() if k in ("type", "seed")}}
+        scorer_spec = {"id": bid, **{k: v for k, v in spec.items()
+                                     if k in ("type", "seed", "alpha", "fit_folds", "hybrid")}}
     if model is None and scorer_spec.get("type", "lm") == "lm":
-        model, tok = lm.load(scorer_spec["model"], adapter, merge=scorer_spec["merge"])
+        model, tok = lm.load(scorer_spec["model"], adapter, merge=scorer_spec["merge"],
+                             base_adapter=scorer_spec.get("base_adapter"))
     res["eval"] = {}
     track_state = st["tracks"][spec["track"]]
     for set_name in spec.get("eval", {}).get("sets", ["R:B"]):

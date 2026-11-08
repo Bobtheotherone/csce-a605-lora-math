@@ -1,0 +1,21 @@
+{
+ "id": "K001",
+ "family": "R:count-statistical",
+ "type": "count",
+ "alpha": 0.5,
+ "fit_folds": [
+  "A"
+ ],
+ "train": null,
+ "hypothesis": "NEW (non-neural, verification-conditioned): smoothed log-odds of certification over literal co-occurrence keys (family, axiom, premise literal, Q, H) learned from certified labels, + T6.4 pruning, beats the LoRA proposer C1 in-family (S003: 0.165 vs 0.468 on R:B). Fit fold A, eval fold B.",
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ },
+ "track": "R",
+ "parent": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "id": "B028",
+ "track": "R",
+ "family": "R:hybrid-count-llm",
+ "hypothesis": "Product of experts (D12.1 with q = count expert x LLM expert): count log-odds (fit fold A) + lam * log q_LLM (C1 fold-A adapter) + T6.4. In-family the count expert dominates (K1 0.165 on R:B) and the LLM adds independent evidence; on WORD8 the count expert is silent, so transfer equals the LLM's (C1 T 1.119). lam = 0.3.",
+ "parent": null,
+ "started": "2026-11-08 01:07:08",
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.16731717210937708,
+   "p@1": 0.831733198585144,
+   "p@3": 0.9610914603335018,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.9162070381331375,
+    "mean_ce_validset": 0.9875210127901197
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.11244322599482531,
+    "FUN4": 0.08933613434019101,
+    "GRAPH5": 0.179939555597483,
+    "REL3": 0.21807397509192483
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.7380952380952381,
+    "PairAcc": 0.6785714285714286,
+    "BothCorrect": 0.40476190476190477,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K1",
+    "gain": -0.0023230874172153254,
+    "frac_pos": 0.1465,
+    "q10": -0.0051299145504689015,
+    "q90": 0.0005282432291913807,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  },
+  "T": {
+   "n": 1006,
+   "MLR": 1.1189710879337809,
+   "p@1": 0.17395626242544732,
+   "p@3": 0.5129224652087475,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.020063918677238,
+    "mean_ce_validset": 1.8280808904853987
+   },
+   "MLR_by_family": {
+    "WORD8": 1.1189710879337809
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 0.6875,
+    "PairAcc": 0.03125,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": 0.0,
+    "frac_pos": 0.0,
+    "q10": 0.0,
+    "q90": 0.0,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  }
+ },
+ "eval_s": 50.71,
+ "total_s": 50.72,
+ "compute_s": 50.71,
+ "peak_mem_gb": 8.03,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.0023230874172153254,
+  "frac_pos": 0.1465,
+  "pass": false
+ }
+}

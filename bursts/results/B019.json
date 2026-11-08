@@ -1,0 +1,97 @@
+{
+ "id": "B019",
+ "track": "R",
+ "family": "R:approx-rank",
+ "hypothesis": "Literature-derived (Qin, Liu & Li 2010, Inf. Retrieval 13:375): adding a smooth surrogate of ln(rank of the first certified repair) over T6.4 survivors (weight 1, tau 1) to the valid-set-mass loss optimises the evaluated effort directly; at equal compute it beats C1 (hybrid seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468). Segment 1.",
+ "parent": null,
+ "started": "2026-11-08 00:58:51",
+ "train": {
+  "setup_s": 5.23,
+  "global_step_start": 0,
+  "steps_done": 79,
+  "train_s": 25.57,
+  "hit_time_cap": false,
+  "loss_first10": 4.007,
+  "loss_last10": 2.91592,
+  "global_step_end": 79,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "model": "Qwen3-0.6B",
+  "ar_weight": 1.0,
+  "ar_tau": 1.0
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.7005884216674413,
+   "p@1": 0.4537645275391612,
+   "p@3": 0.7296614451743305,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.294244601895054,
+    "mean_ce_validset": 1.8683371145202605
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.6013443534877128,
+    "FUN4": 0.7592197644723504,
+    "GRAPH5": 0.7297783395908831,
+    "REL3": 0.7115100375191501
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.40476190476190477,
+    "PairAcc": 0.38095238095238093,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.23216891158048053,
+    "frac_pos": 0.0,
+    "q10": -0.26277979718125016,
+    "q90": -0.20047351722226606,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 19.58,
+ "total_s": 54.11,
+ "compute_s": 45.15,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.23216891158048053,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "id": "K001x",
+ "type": "count",
+ "alpha": 0.5,
+ "fit_folds": [
+  "B"
+ ],
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

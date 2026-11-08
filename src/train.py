@@ -31,6 +31,7 @@ DEFAULTS = dict(
     targets=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     loss="validset",          # validset | first | uniform
     label_shuffle=False,      # NEGATIVE CONTROL: train on a fixed random candidate set of the same size
+    t64_mask=False,           # softmax over T6.4 survivors only during training (matches hybrid inference)
     shuffle_aug=False,        # random option permutation per example per step
     prompt=None, fde_prompt=None,
     seed=0, time_cap_s=38.0,
@@ -40,8 +41,33 @@ DEFAULTS = dict(
     ret_weight=0.0, ret_source=None, ret_n=64,   # ell_ret: KL to frozen on ret_n prompts of ret_source
     nullspace=None,           # {"source": "repair"|"fde", "n_old": 4, "tol": 1e-4}: exact-retention projection
     init_adapter=None,        # chain continuation
+    base_adapter=None,        # merged into the base first: theta_0 of a continual-learning step
+    retention_probe=None,     # {"source": "repair"|"fde", "n": 16}: exact before/after logits on old prompts
     model="Qwen3-0.6B",
 )
+
+
+def _probe_logits(model, tok, prompts):
+    """one prompt per forward (identical shapes before/after training, so differences are the adapter's)."""
+    ids = lm.encode(tok, prompts)
+    with torch.no_grad():
+        return torch.cat([lm.option_logits(model, tok, ids, N_LET, [i]) for i in range(len(ids))], 0)
+
+
+def _retention_stats(ref, new, n_old):
+    d = (new - ref).abs()
+    per = d.max(1).values
+    top2 = ref.topk(2, dim=1).values
+    margin = top2[:, 0] - top2[:, 1]
+    out = {}
+    for name, sl in (("in_Xold", slice(0, n_old)), ("held_out", slice(n_old, len(ref)))):
+        if sl.stop - sl.start <= 0:
+            continue
+        out[name] = {"n": sl.stop - sl.start, "max_abs_dlogit": float(per[sl].max()),
+                     "mean_max_abs_dlogit": float(per[sl].mean()),
+                     "argmax_same": float((ref[sl].argmax(1) == new[sl].argmax(1)).float().mean()),
+                     "T11.9_margin_certified": float((margin[sl] > 2 * per[sl]).float().mean())}
+    return out
 
 
 def _training_data(c):
@@ -150,6 +176,17 @@ def repair_loss(model, tok, tasks, c, rng):
     prompts, vd, orders = _repair_rows(tasks, c, rng)
     ids = lm.encode(tok, prompts)
     logits = lm.option_logits(model, tok, ids, N_LET, list(range(len(ids))))
+    if c.get("t64_mask"):
+        # train the softmax over T6.4 survivors only (candidates true at the countermodel are provably not
+        # repairs and are pruned at inference by the hybrid scorer), so capacity goes to ranking survivors
+        from .evaluate import t64_prior
+        M = torch.zeros_like(logits)
+        for b, t in enumerate(tasks):
+            pr = t64_prior(t)
+            for k, j in enumerate(orders[b]):
+                if pr[j] == 0:
+                    M[b, k] = float("-inf")
+        logits = logits + M
     lq = _logq(logits, [len(t["candidates"]) for t in tasks])
     terms = []
     for b, v in enumerate(vd):
@@ -162,6 +199,25 @@ def repair_loss(model, tok, tasks, c, rng):
         else:
             raise ValueError(c["loss"])
     loss = torch.stack(terms).mean()
+    if c.get("ar_weight", 0) > 0:
+        # smooth-rank surrogate of ln(rank of the first certified repair) (Qin, Liu & Li 2010, "A general
+        # approximation framework for direct optimization of IR measures"): soft max over V, sigmoid indicator for
+        # each invalid candidate; by default only T6.4 survivors count (the others are pruned at inference)
+        from .evaluate import t64_prior
+        tau = c.get("ar_tau", 1.0)
+        ar_terms = []
+        for b, v in enumerate(vd):
+            K = len(tasks[b]["candidates"])
+            pr = t64_prior(tasks[b])
+            vs = set(v)
+            inval = [k for k in range(K) if k not in vs and (pr[orders[b][k]] == 1 or not c.get("ar_survivors_only", True))]
+            if not inval:
+                continue
+            s = logits[b, :K]
+            m = tau * torch.logsumexp(s[v] / tau, 0)
+            ar_terms.append(torch.log1p(torch.sigmoid((s[inval] - m) / tau).sum()))
+        if ar_terms:
+            loss = loss + c["ar_weight"] * torch.stack(ar_terms).mean()
     cf = None
     if c["cf_weight"] > 0:
         pos = {t["id"]: b for b, t in enumerate(tasks)}
@@ -204,7 +260,7 @@ def train(cfg: dict, out_dir: str, log=print) -> dict:
     np.random.seed(c["seed"] + offset)
     torch.manual_seed(c["seed"] + offset)
     rng = random.Random(c["seed"] * 1000003 + offset)
-    model, tok = lm.load(c["model"])
+    model, tok = lm.load(c["model"], base_adapter=c.get("base_adapter"))
     if c["init_adapter"]:
         model = PeftModel.from_pretrained(model, c["init_adapter"], is_trainable=True)
     else:
@@ -225,6 +281,13 @@ def train(cfg: dict, out_dir: str, log=print) -> dict:
             ids = lm.encode(tok, [p for p, _ in ret_items])
             frozen = torch.cat([lm.option_logits(model, tok, ids, N_LET, [i]) for i in range(len(ids))], 0)
         ret = (ids, frozen, [n for _, n in ret_items])
+    probe = None
+    if c.get("retention_probe"):
+        rp = c["retention_probe"]
+        items, _ = _old_prompts(rp.get("source", "repair"), rp.get("n", 16), c["fold"])
+        probe = [p for p, _ in items]
+        model.eval()
+        ref_logits = _probe_logits(model, tok, probe)
     model.train()
     R, F = _training_data(c)
     params = [p for p in model.parameters() if p.requires_grad]
@@ -299,6 +362,9 @@ def train(cfg: dict, out_dir: str, log=print) -> dict:
     if ns is not None:
         ns.fold_into_weights()
     model.eval()
+    if probe is not None:
+        n_old = c["nullspace"]["n_old"] if c["nullspace"] else 0
+        info["retention"] = _retention_stats(ref_logits, _probe_logits(model, tok, probe), n_old)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(out / "adapter"))

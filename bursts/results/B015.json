@@ -1,0 +1,95 @@
+{
+ "id": "B015",
+ "track": "R",
+ "family": "R:prompt-aug",
+ "hypothesis": "Option-order augmentation (random permutation per example per step; paper T12.5 equivariance) regularises the proposer and multiplies the effective data; at equal compute it beats C1 (C1 hybrid: seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468) and makes symmetrised inference useful. Segment 2.",
+ "parent": "B014",
+ "started": "2026-11-08 00:50:30",
+ "train": {
+  "setup_s": 5.46,
+  "global_step_start": 79,
+  "steps_done": 84,
+  "train_s": 26.8,
+  "hit_time_cap": false,
+  "loss_first10": 2.1120799999999997,
+  "loss_last10": 2.10242,
+  "global_step_end": 163,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 84,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": true,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B014\\adapter",
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.6821441223095177,
+   "p@1": 0.4477008590197069,
+   "p@3": 0.7448206164729662,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.0052682500626817,
+    "mean_ce_validset": 1.4007234389739962
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.4679905522622694,
+    "FUN4": 0.4065905011318304,
+    "GRAPH5": 0.9669439882664022,
+    "REL3": 0.6990535920604624
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.42857142857142855,
+    "PairAcc": 0.25,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.21372461222255698,
+    "frac_pos": 0.0,
+    "q10": -0.24405355054003075,
+    "q90": -0.18413884894582014,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 17.75,
+ "total_s": 54.1,
+ "compute_s": 44.55,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.21372461222255698,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

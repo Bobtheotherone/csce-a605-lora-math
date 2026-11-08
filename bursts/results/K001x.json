@@ -1,0 +1,53 @@
+{
+ "id": "K001x",
+ "track": "R",
+ "family": "R:count-statistical",
+ "hypothesis": "NEW (non-neural, verification-conditioned): smoothed log-odds of certification over literal co-occurrence keys (family, axiom, premise literal, Q, H) learned from certified labels, + T6.4 pruning, beats the LoRA proposer C1 in-family (S003: 0.165 vs 0.468 on R:B). Cross-fit mirror: fit fold B, eval fold A.",
+ "parent": null,
+ "started": "2026-11-08 01:03:56",
+ "eval": {
+  "R:A": {
+   "n": 2073,
+   "MLR": 0.15735420785082282,
+   "p@1": 0.8393632416787264,
+   "p@3": 0.9671972986010613,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.8532403886894567,
+    "mean_ce_validset": 0.9033608267202966
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.09124332309167535,
+    "FUN4": 0.12896511341566955,
+    "GRAPH5": 0.13263409996920378,
+    "REL3": 0.22635598124545975
+   },
+   "counterfactual": {
+    "n_pairs": 24,
+    "Sens": 0.625,
+    "PairAcc": 0.5833333333333334,
+    "BothCorrect": 0.3333333333333333,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": 0.30782314288108786,
+    "frac_pos": 1.0,
+    "q10": 0.27677024866941774,
+    "q90": 0.33945871809147243,
+    "n_items": 2073,
+    "n_clusters": 212
+   }
+  }
+ },
+ "eval_s": 0.91,
+ "total_s": 0.91,
+ "compute_s": 0.91,
+ "peak_mem_gb": 0.0,
+ "burst_bar": {
+  "set": "R:A",
+  "gain": 0.30782314288108786,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

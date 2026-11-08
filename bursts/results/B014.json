@@ -1,0 +1,95 @@
+{
+ "id": "B014",
+ "track": "R",
+ "family": "R:prompt-aug",
+ "hypothesis": "Option-order augmentation (random permutation per example per step; paper T12.5 equivariance) regularises the proposer and multiplies the effective data; at equal compute it beats C1 (C1 hybrid: seg1 0.743, seg2 0.596, seg3 0.502, seg4 0.468) and makes symmetrised inference useful. Segment 1.",
+ "parent": null,
+ "started": "2026-11-08 00:49:33",
+ "train": {
+  "setup_s": 3.06,
+  "global_step_start": 0,
+  "steps_done": 79,
+  "train_s": 26.77,
+  "hit_time_cap": false,
+  "loss_first10": 2.84606,
+  "loss_last10": 2.2622600000000004,
+  "global_step_end": 79,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": true,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.8128383082396935,
+   "p@1": 0.370389085396665,
+   "p@3": 0.6872157655381506,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.1174949304723025,
+    "mean_ce_validset": 1.6010996863082914
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.6314985337700958,
+    "FUN4": 0.7450982214644886,
+    "GRAPH5": 1.0113482633673032,
+    "REL3": 0.7947109981528531
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.47619047619047616,
+    "PairAcc": 0.27380952380952384,
+    "BothCorrect": 0.047619047619047616,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.34441879815273274,
+    "frac_pos": 0.0,
+    "q10": -0.37913834300248095,
+    "q90": -0.3096666377633529,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 19.32,
+ "total_s": 53.6,
+ "compute_s": 46.09,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.34441879815273274,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}
