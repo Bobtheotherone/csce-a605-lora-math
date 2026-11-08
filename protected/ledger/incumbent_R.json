@@ -1,12 +1,11 @@
 {
- "id": "K001f",
- "type": "count",
- "alpha": 0.5,
+ "id": "K006f",
+ "type": "stack",
+ "key_set": "v2",
+ "reg": 0.001,
+ "k": 5,
  "fit_folds": [
   "A",
   "B"
- ],
- "hybrid": {
-  "t64_beta": 100.0
- }
+ ]
 }

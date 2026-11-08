@@ -1,0 +1,94 @@
+{
+ "id": "B032x6",
+ "track": "T",
+ "family": "T:longer-training",
+ "hypothesis": "x-mirror of B032 (fold B), segment 7/7",
+ "parent": "B032x5",
+ "started": "2026-11-08 02:07:17",
+ "train": {
+  "setup_s": 3.02,
+  "global_step_start": 553,
+  "steps_done": 100,
+  "train_s": 31.13,
+  "hit_time_cap": false,
+  "loss_first10": 1.48228,
+  "loss_last10": 0.97359,
+  "global_step_end": 653,
+  "peak_mem_gb": 10.06
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "B",
+  "steps": 100,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 60,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B032x5\\adapter",
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "T": {
+   "n": 1006,
+   "MLR": 1.0219560690591065,
+   "p@1": 0.2624254473161034,
+   "p@3": 0.5556660039761432,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.6092769590916496,
+    "mean_ce_validset": 2.4851166917089604
+   },
+   "MLR_by_family": {
+    "WORD8": 1.0219560690591065
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 0.5,
+    "PairAcc": 0.15625,
+    "BothCorrect": 0.0625,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": 0.09701501887467429,
+    "frac_pos": 0.999,
+    "q10": 0.05355574665702211,
+    "q90": 0.1409612870482291,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  }
+ },
+ "eval_s": 8.56,
+ "total_s": 43.29,
+ "compute_s": 39.69,
+ "peak_mem_gb": 10.06,
+ "burst_bar": {
+  "set": "T",
+  "gain": 0.09701501887467429,
+  "frac_pos": 0.999,
+  "pass": true
+ }
+}

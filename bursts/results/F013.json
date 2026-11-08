@@ -1,0 +1,100 @@
+{
+ "id": "F013",
+ "track": "F",
+ "family": "F:consolidation",
+ "hypothesis": "Consolidation (paper D12.6, gates C2 retention-LCB / C3 improvement-LCB / C4 exact-retention projection): theta_1 = theta_0 (C1 fold-A repair proposer) + FDE adapter. With the null-space adapter the repair effort on held-out clusters (R:B, + T6.4) is unchanged while FDE improves; with the plain adapter repair effort degrades (forgetting). Null-space adapter (F010, 8 protected prompts, o/down only).",
+ "parent": null,
+ "started": "2026-11-08 02:16:19",
+ "eval": {
+  "R:B": {
+   "n": 600,
+   "MLR": 0.45340806239910836,
+   "p@1": 0.5716666666666667,
+   "p@3": 0.8783333333333333,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.972737974324726,
+    "mean_ce_validset": 1.2702251687671802
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.3356263332446083,
+    "FUN4": 0.33480038012582125,
+    "GRAPH5": 0.5423148732517338,
+    "REL3": 0.49967310402721926
+   },
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 1.0,
+    "PairAcc": 0.5,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2",
+    "gain": -0.3468573912850231,
+    "frac_pos": 0.0,
+    "q10": -0.3807362409557737,
+    "q90": -0.31272529086329737,
+    "n_items": 600,
+    "n_clusters": 181
+   }
+  },
+  "F:B": {
+   "n": 1000,
+   "err": 0.508,
+   "acc": 0.492,
+   "nll": 1.0574956133426372,
+   "acc_by_slice": {
+    "entail": 0.6424581005586592,
+    "entail_d0": 0.8333333333333334,
+    "entail_d1": 0.5920000000000001,
+    "entail_d2": 0.6618705035971223,
+    "entail_d3": 0.6704545454545454,
+    "entail_nonclassical": 0.9038461538461539,
+    "entail_plain": 0.6156156156156156,
+    "eval": 0.4080996884735203,
+    "eval_classical_input": 0.7159090909090908,
+    "eval_d1": 0.44303797468354433,
+    "eval_d2": 0.39834024896265563,
+    "eval_d3": 0.43181818181818177,
+    "eval_d4": 0.3513513513513513,
+    "explosion": 1.0
+   },
+   "n_by_slice": {
+    "entail": 358,
+    "entail_d0": 6,
+    "entail_d1": 125,
+    "entail_d2": 139,
+    "entail_d3": 88,
+    "entail_nonclassical": 52,
+    "entail_plain": 333,
+    "eval": 642,
+    "eval_classical_input": 88,
+    "eval_d1": 158,
+    "eval_d2": 241,
+    "eval_d3": 132,
+    "eval_d4": 111,
+    "explosion": 25
+   },
+   "vs_incumbent": {
+    "incumbent": "F1",
+    "gain": -0.395,
+    "frac_pos": 0.0,
+    "q10": -0.42,
+    "q90": -0.371,
+    "n_items": 1000,
+    "n_clusters": 1000
+   }
+  }
+ },
+ "eval_s": 21.51,
+ "total_s": 21.52,
+ "compute_s": 21.51,
+ "peak_mem_gb": 8.53,
+ "burst_bar": {
+  "set": "F:B",
+  "gain": -0.395,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

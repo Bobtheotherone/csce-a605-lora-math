@@ -237,3 +237,62 @@ prompts: max 0.032, mean-max **0.013**, argmax 100%, T11.9 certified **100%**. F
 | plain LoRA | — | 0.881 | 32.8% | 0.602 |
 | null-space, 2 prompts | 2.3e-4 | 0.084 | 95.2% | 0.589 |
 | null-space, 8 prompts, o/down only | 1.1e-3 | 0.013 | 100% | 0.501 |
+
+**01:57 B029 (T:scale, eval-only).** Zero-shot Qwen3-1.7B + T6.4 on WORD8: 1.276 (P0-level; C1 1.119) — the larger
+model's untrained prior carries no repair knowledge; transfer comes only from verification-conditioned training.
+
+**01:58–02:01 Chain B030–B033 (T:longer-training: C1 continued on fold A, +100 steps per segment, optimizer
+state restored).** WORD8 t-search MLR at 463/563/663/763 steps: 1.149, 1.047, **0.876**, 0.981 (C1 at 363:
+1.119). R:B (LLM + T6.4) at 763 steps: 0.359 (C1 0.468). Transfer improves with longer in-family training but
+non-monotonically (seg 8 worse than seg 7): the selection of 663 steps is made on t-search (free split) and is
+optimistic → cross-fit B032 launched (02:04, 14 bursts).
+
+**02:02–02:03 Chain B034–B035 (R:rl-verifier, NEW: paper D12.8 RL objective).** REINFORCE with kernel reward on
+k = 4 sampled T6.4 survivors per task, leave-one-out baseline; the learner never sees V. After 163 steps
+MLR 1.178 (P0 1.171; supervised ℓ_V at 163 steps 0.596); sampled-certified rate 0.247 → 0.284 (5,216 kernel
+calls). **Negative result:** at equal steps, verdicts on 4 samples/task carry far less learning signal than the
+full certificate set — the exhaustive model check (≈21 kernel calls/task, once, offline) is what makes ℓ_V
+efficient. Family R:rl-verifier: 1 chain without progress.
+
+**02:05–02:07 S007/S008 + K005 (R:count-statistical, NEW key set v2 = the checked countermodel's full property
+profile, public and shared across premise clusters).** Count model v1 reproduces K1 bit-for-bit (0.165);
+v2 keys alone 0.143 (+0.022, sub-bar). **Stacked linear proposer (ℓ_V objective, 5-fold OOF features) with v2
+keys = K005: fold B 0.111 (+0.054 vs K1, P>0 1.00, q10 +0.043); fold A 0.090 (+0.067, q10 +0.055)** → burst bar
+and cross-fit PASS. K006/K006x reproduce it through the gate scorer interface (public fields only).
+**02:08 SELECT QUERY 5/8, track R, K006f (fit A+B) → PASS** (3 left). (First attempt crashed before scoring —
+the feature builder read `valid` of public tasks, i.e. the label guard worked; no query was consumed; fixed.)
+**02:10 FRESH CONFIRMATION R set 2 (600 tasks, 63 clusters):** K2 **0.033 / p@1 0.958**; K1 (previous, as
+control) 0.064 / 0.923 → gain 0.031 (Pr[K1 better] 0.00, q10 −0.043); negative control (K2 fitted on shuffled
+labels) 1.229 = P0 1.229. **K2 CONFIRMED** (just above the 0.03 bar). The verified proposer's first guess is a
+certified repair 96% of the time on unseen clusters; effort vs P0 ≈ e^1.196 ≈ 3.3× lower.
+
+**02:13 S009 (S:scaling-law, CPU).** Nested cluster subsets of fold A (5–100% of 212 clusters), eval fold B:
+
+| certified training tasks | 129 | 230 | 390 | 607 | 1022 | 1431 | 2073 |
+|---|---|---|---|---|---|---|---|
+| K1 MLR | 0.719 | 0.668 | 0.488 | 0.399 | 0.255 | 0.198 | 0.165 |
+| K2 MLR | 0.881 | 0.715 | 0.404 | 0.344 | 0.191 | 0.144 | 0.111 |
+
+Effort falls monotonically with certified data, roughly log-linearly (≈ −0.2 nats per e-fold for K1), with no
+saturation up to 2073 tasks; K2's stacking overfits below ~400 tasks and wins above. The power law
+a + b·n^(−c) does NOT validate (negative asymptote; leave-last-point-out errors 0.056 / 0.051) → no law claimed;
+only the empirical curve. Implication: more certified data per family would keep cutting kernel effort.
+
+**02:04–02:12 Cross-fit of B032 (T:longer-training, 663 steps, 7 segments).** Mirror on fold B → WORD8 1.022
+(+0.097 vs C1, q10 +0.054); fold A original +0.243 (q10 +0.194) → screen PASS. N1s4–N1s6: negative control
+extended to 663 steps.
+**02:14 SELECT QUERY 6/8, track T, B032f6 (663 steps on A+B) → FAIL** (2 left). The transfer gain selected on
+t-search (non-monotone curve over segments 5–8) does not clear the bar on t-select clusters. T incumbent stays C1.
+Family T:longer-training: since_progress 1.
+
+**02:15–02:16 F011–F013 (F:consolidation, paper D12.6; eval-only, bf16, θ₁ = θ₀ + FDE adapter; repair scored
+with T6.4 on 600 held-out fold-B tasks; θ₀ = C1 fold-A: MLR 0.4544).**
+
+| θ₁ adapter | repair MLR | change vs θ₀ (q10, q90) | gate C2 (retention LCB ≥ −0.01) | FDE acc (θ₀ ≈ 0.34) |
+|---|---|---|---|---|
+| F009 null-space, 2 prompts | 0.4486 | +0.006 (+0.002, +0.010) | pass | 0.584 |
+| F010 null-space, 8 prompts, o/down | 0.4534 | +0.001 (−0.003, +0.005) | pass | 0.492 |
+| F008 plain | 0.4800 | **−0.026** (−0.037, −0.015) | **fail** | 0.603 |
+
+Consolidation with the C4 exact-retention projection keeps the old skill (no measurable effort change on unseen
+clusters) while adding the new one; without it the old skill measurably degrades.

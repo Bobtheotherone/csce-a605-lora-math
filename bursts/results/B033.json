@@ -1,0 +1,127 @@
+{
+ "id": "B033",
+ "track": "T",
+ "family": "T:longer-training",
+ "hypothesis": "Transfer keeps improving with more in-family training: continuing the C1 chain (fold A, same recipe) beyond 363 steps lowers WORD8 t-search MLR below C1's 1.119 by >= 0.05 (C2: transfer is the LLM's unique value). Segment 8 (+100 steps).",
+ "parent": "B032",
+ "started": "2026-11-08 02:00:33",
+ "train": {
+  "setup_s": 5.55,
+  "global_step_start": 653,
+  "steps_done": 100,
+  "train_s": 31.38,
+  "hit_time_cap": false,
+  "loss_first10": 0.9509200000000002,
+  "loss_last10": 0.64316,
+  "global_step_end": 753,
+  "peak_mem_gb": 9.92
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 40,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B032\\adapter",
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "T": {
+   "n": 1006,
+   "MLR": 0.9808755763348143,
+   "p@1": 0.2554671968190855,
+   "p@3": 0.6083499005964215,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.2400791330976777,
+    "mean_ce_validset": 2.071633849317238
+   },
+   "MLR_by_family": {
+    "WORD8": 0.9808755763348143
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 0.875,
+    "PairAcc": 0.0625,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": 0.13809551159896669,
+    "frac_pos": 1.0,
+    "q10": 0.09101260182403709,
+    "q90": 0.18545474355839833,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  },
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.35877933026459624,
+   "p@1": 0.6720565942395149,
+   "p@3": 0.8933804951995957,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.8293649957418937,
+    "mean_ce_validset": 1.0891366755431384
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.26308280027978725,
+    "FUN4": 0.22146096565901854,
+    "GRAPH5": 0.4407380976685959,
+    "REL3": 0.4044895702721306
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.8095238095238095,
+    "PairAcc": 0.6309523809523809,
+    "BothCorrect": 0.40476190476190477,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K1",
+    "gain": -0.19378524557243448,
+    "frac_pos": 0.0,
+    "q10": -0.21365377372136418,
+    "q90": -0.17449818939533274,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 26.1,
+ "total_s": 67.46,
+ "compute_s": 57.48,
+ "peak_mem_gb": 9.92,
+ "burst_bar": {
+  "set": "T",
+  "gain": 0.13809551159896669,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "B029",
+ "track": "T",
+ "family": "T:scale",
+ "hypothesis": "Scale: zero-shot Qwen3-1.7B + T6.4 transfers better to WORD8 than zero-shot 0.6B (0.6B zero-shot + T6.4 is P0-level); if its zero-shot prior is already informative, LoRA on 1.7B is the route to better transfer (T incumbent C1: 1.119 on t-search).",
+ "parent": null,
+ "started": "2026-11-08 01:56:59",
+ "eval": {
+  "T": {
+   "n": 1006,
+   "MLR": 1.275866622999878,
+   "p@1": 0.19483101391650098,
+   "p@3": 0.4105367793240557,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 2.185376591771983,
+    "mean_ce_validset": 3.359051972605829
+   },
+   "MLR_by_family": {
+    "WORD8": 1.275866622999878
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 0.9375,
+    "PairAcc": 0.03125,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.1568955350660973,
+    "frac_pos": 0.003,
+    "q10": -0.2204890134257882,
+    "q90": -0.0910652749796879,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  }
+ },
+ "eval_s": 31.58,
+ "total_s": 31.59,
+ "compute_s": 31.58,
+ "peak_mem_gb": 11.55,
+ "burst_bar": {
+  "set": "T",
+  "gain": -0.1568955350660973,
+  "frac_pos": 0.003,
+  "pass": false
+ }
+}

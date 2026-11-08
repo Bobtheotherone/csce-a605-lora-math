@@ -79,14 +79,35 @@ def count_model(cfg: dict):
     """the count proposer fitted on FREE search folds only (cfg['fit_folds'], default A+B)."""
     from protected.data import load_repair
     from .countmodel import CountModel
-    key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("alpha", 0.5), bool(cfg.get("label_shuffle")))
+    key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("alpha", 0.5), bool(cfg.get("label_shuffle")),
+           cfg.get("key_set", "v1"))
     if key not in _COUNT_CACHE:
         tr = [t for f in key[0] for t in load_repair("search", f)]
         if key[2]:                       # NEGATIVE CONTROL: fit on fixed random candidate sets of the same size
             from .train import train_labels
             tr = [dict(t, valid=train_labels(t, {"label_shuffle": True})) for t in tr]
-        _COUNT_CACHE[key] = CountModel(key[1]).fit(tr)
+        _COUNT_CACHE[key] = CountModel(key[1], key_set=key[3]).fit(tr)
     return _COUNT_CACHE[key]
+
+
+_STACK_CACHE = {}
+
+
+def stack_scores(cfg: dict, tasks: list) -> list:
+    """K2: stacked linear proposer over count-evidence features (ell_V objective), fitted on FREE folds only."""
+    from protected.data import load_repair
+    from . import scorer_gp, stack
+    key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("key_set", "v2"), cfg.get("reg", 1e-3), cfg.get("k", 5),
+           bool(cfg.get("label_shuffle")))
+    scorer_gp.KEYSET["v"] = key[1]
+    fit = [t for f in key[0] for t in load_repair("search", f)]
+    if key[4]:                           # NEGATIVE CONTROL: counts AND weights fitted on shuffled labels
+        from .train import train_labels
+        fit = [dict(t, valid=train_labels(t, {"label_shuffle": True})) for t in fit]
+    if key not in _STACK_CACHE:
+        _STACK_CACHE[key] = stack.fit_full(fit, key[2], key[3])
+    out = stack.scores_for(fit, _STACK_CACHE[key], tasks)
+    return [s + 1e-6 * _hash_noise(t, cfg.get("seed", 0)) for t, s in zip(tasks, out)]
 
 
 def count_scores(cfg: dict, tasks: list) -> list:
@@ -120,6 +141,8 @@ def score_for_gate(spec: dict, public_tasks: list, kind: str) -> list:
         out = [t64_prior(t) + 1e-6 * _hash_noise(t, spec.get("seed", 0)) for t in public_tasks]
     elif spec["type"] == "count":
         out = [combine(t, s, spec.get("hybrid")) for t, s in zip(public_tasks, count_scores(spec, public_tasks))]
+    elif spec["type"] == "stack":
+        out = stack_scores(spec, public_tasks)
     else:
         raise ValueError(spec["type"])
     return [np.asarray(s, dtype=np.float64) for s in out]

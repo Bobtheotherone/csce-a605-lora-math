@@ -1,0 +1,24 @@
+{
+ "id": "K006x",
+ "family": "R:count-statistical",
+ "type": "stack",
+ "key_set": "v2",
+ "reg": 0.001,
+ "k": 5,
+ "train": null,
+ "fit_folds": [
+  "B"
+ ],
+ "eval": {
+  "sets": [
+   "R:A"
+  ],
+  "primary": "R:A"
+ },
+ "hypothesis": "K2 = stacked linear proposer (ell_V objective, out-of-fold features) over count evidence incl. the checked countermodel's property profile (key set v2); via the burst/gate scorer interface (K005 reproduction). Mirror: fit fold B, eval fold A.",
+ "track": "R",
+ "parent": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

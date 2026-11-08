@@ -1,0 +1,15 @@
+{
+ "id": "F011",
+ "type": "lm",
+ "model": "Qwen3-0.6B",
+ "adapter": "runs/F009/adapter",
+ "merge": false,
+ "dtype": "bf16",
+ "base_adapter": "runs/B006/adapter",
+ "prompt": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "fde_prompt": null,
+ "trained_on": null
+}

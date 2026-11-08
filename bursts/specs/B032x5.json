@@ -1,0 +1,26 @@
+{
+ "id": "B032x5",
+ "track": "T",
+ "family": "T:longer-training",
+ "parent": "B032x4",
+ "hypothesis": "x-mirror of B032 (fold B), segment 6/7",
+ "train": {
+  "data": "R",
+  "fold": "B",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60
+ },
+ "eval": {
+  "sets": [],
+  "n": {},
+  "primary": "T"
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

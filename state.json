@@ -41,46 +41,43 @@
                    "R":  {
                              "primary_set":  "R:B",
                              "incumbent":  {
-                                               "id":  "K1",
-                                               "recipe":  "count log-odds over certified literal co-occurrence keys (alpha 0.5) + T6.4 hybrid",
+                                               "id":  "K2",
+                                               "recipe":  "stacked linear proposer: softmax over T6.4 survivors of w.x, x = [L_g, N_g, L_g*N_g] over 9 count-evidence key groups (incl. countermodel profile), trained with ell_V on 5-fold out-of-fold features",
                                                "per_fold":  {
                                                                 "A":  {
-                                                                          "id":  "K001x",
-                                                                          "type":  "count",
-                                                                          "alpha":  0.5,
+                                                                          "id":  "K006x",
+                                                                          "type":  "stack",
+                                                                          "key_set":  "v2",
+                                                                          "reg":  0.001,
+                                                                          "k":  5,
                                                                           "fit_folds":  [
                                                                                             "B"
-                                                                                        ],
-                                                                          "hybrid":  {
-                                                                                         "t64_beta":  100
-                                                                                     }
+                                                                                        ]
                                                                       },
                                                                 "B":  {
-                                                                          "id":  "K001",
-                                                                          "type":  "count",
-                                                                          "alpha":  0.5,
+                                                                          "id":  "K006",
+                                                                          "type":  "stack",
+                                                                          "key_set":  "v2",
+                                                                          "reg":  0.001,
+                                                                          "k":  5,
                                                                           "fit_folds":  [
                                                                                             "A"
-                                                                                        ],
-                                                                          "hybrid":  {
-                                                                                         "t64_beta":  100
-                                                                                     }
+                                                                                        ]
                                                                       }
                                                             },
                                                "spec":  {
-                                                            "id":  "K001f",
-                                                            "type":  "count",
-                                                            "alpha":  0.5,
+                                                            "id":  "K006f",
+                                                            "type":  "stack",
+                                                            "key_set":  "v2",
+                                                            "reg":  0.001,
+                                                            "k":  5,
                                                             "fit_folds":  [
                                                                               "A",
                                                                               "B"
-                                                                          ],
-                                                            "hybrid":  {
-                                                                           "t64_beta":  100.0
-                                                                       }
+                                                                          ]
                                                         },
-                                               "select":  "PASS 01:04",
-                                               "fresh":  "CONFIRMED set 1 01:05 (vs C1 -0.349; shuffled-label control = P0 level)"
+                                               "select":  "PASS 02:08",
+                                               "fresh":  "CONFIRMED set 2 02:10 (0.033 vs K1 0.064; shuffled-label control = P0)"
                                            },
                              "burst_bar":  {
                                                "gain":  0.05,
@@ -97,7 +94,8 @@
                              "history":  [
                                              "P0 -\u003e C1 (B006f3) select PASS 2026-11-08 00:34",
                                              "C1 fresh set 0 confirmed 00:40 (vs P0 -0.643; controls Z0H, N1 fail)",
-                                             "C1 -\u003e K1 (count model) select PASS 01:04; fresh set 1 confirmed 01:05"
+                                             "C1 -\u003e K1 (count model) select PASS 01:04; fresh set 1 confirmed 01:05",
+                                             "K1 -\u003e K2 (stacked count-evidence proposer) select PASS 02:08; fresh set 2 confirmed 02:10"
                                          ]
                          },
                    "T":  {
@@ -162,7 +160,8 @@
                                                 "frac_pos":  0.90
                                             },
                              "history":  [
-                                             "P0 -\u003e C1 (B006f3) select PASS 00:39; fresh set 0 confirmed"
+                                             "P0 -\u003e C1 (B006f3) select PASS 00:39; fresh set 0 confirmed",
+                                             "B032f6 (663-step LoRA) select FAIL 02:14 -\u003e T stays C1"
                                          ]
                          },
                    "F":  {
@@ -292,7 +291,7 @@
                                    },
                      "F:fde-nullspace":  {
                                              "paper":  "T11.7 exact retention, T11.9 margin certificate",
-                                             "bursts":  0,
+                                             "bursts":  6,
                                              "since_progress":  0,
                                              "status":  "active"
                                          },
@@ -319,7 +318,37 @@
                                                 "bursts":  0,
                                                 "since_progress":  0,
                                                 "status":  "active"
-                                            }
+                                            },
+                     "T:longer-training":  {
+                                               "paper":  "C2 transfer",
+                                               "bursts":  4,
+                                               "since_progress":  1,
+                                               "status":  "gate FAIL 02:14"
+                                           },
+                     "R:rl-verifier":  {
+                                           "paper":  "D12.8 RL objective (REINFORCE, kernel reward)",
+                                           "bursts":  2,
+                                           "since_progress":  1,
+                                           "status":  "active"
+                                       },
+                     "T:scale":  {
+                                     "paper":  "C2 / model scale",
+                                     "bursts":  1,
+                                     "since_progress":  1,
+                                     "status":  "active"
+                                 },
+                     "F:consolidation":  {
+                                             "paper":  "D12.6 consolidation gates C2/C3/C4",
+                                             "bursts":  3,
+                                             "since_progress":  0,
+                                             "status":  "done (positive)"
+                                         },
+                     "S:scaling-law":  {
+                                           "paper":  "data scaling of verification-conditioned learning",
+                                           "bursts":  1,
+                                           "since_progress":  0,
+                                           "status":  "done (curve; no law validated)"
+                                       }
                  },
     "tabu":  [
                  "R: T6.4-masked training (C2: ahead early, -0.033 at equal compute)",
@@ -330,7 +359,7 @@
                  "R: stacked linear count proposer K002-K004 (+0.032..0.047, sub-bar 0.05)"
              ],
     "bursts":  {
-                   "count":  70,
+                   "count":  120,
                    "last":  "B006f3",
                    "chain":  [
 
@@ -339,14 +368,15 @@
                },
     "select_budget":  {
                           "total":  8,
-                          "used":  4
+                          "used":  6
                       },
     "fresh":  {
                   "used":  [
                                "R:fresh:0 (C1)",
                                "T:t-fresh:0 (C1)",
                                "R:fresh:1 (K1)",
-                               "F:fresh:0 (F1)"
+                               "F:fresh:0 (F1)",
+                               "R:fresh:2 (K2)"
                            ]
               }
 }

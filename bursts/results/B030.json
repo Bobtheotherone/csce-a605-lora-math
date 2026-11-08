@@ -1,0 +1,94 @@
+{
+ "id": "B030",
+ "track": "T",
+ "family": "T:longer-training",
+ "hypothesis": "Transfer keeps improving with more in-family training: continuing the C1 chain (fold A, same recipe) beyond 363 steps lowers WORD8 t-search MLR below C1's 1.119 by >= 0.05 (C2: transfer is the LLM's unique value). Segment 5 (+100 steps).",
+ "parent": "B006",
+ "started": "2026-11-08 01:57:40",
+ "train": {
+  "setup_s": 5.32,
+  "global_step_start": 363,
+  "steps_done": 90,
+  "train_s": 40.03,
+  "hit_time_cap": true,
+  "loss_first10": 1.24652,
+  "loss_last10": 1.2376,
+  "global_step_end": 453,
+  "peak_mem_gb": 9.96
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 40,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B006\\adapter",
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "T": {
+   "n": 1006,
+   "MLR": 1.1485512191700313,
+   "p@1": 0.16898608349900596,
+   "p@3": 0.5099403578528827,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.4234362574133124,
+    "mean_ce_validset": 2.4210261492294554
+   },
+   "MLR_by_family": {
+    "WORD8": 1.1485512191700313
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 1.0,
+    "PairAcc": 0.0625,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "C1",
+    "gain": -0.029580131236250518,
+    "frac_pos": 0.115,
+    "q10": -0.06112332813734725,
+    "q90": 0.0028001547953560345,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  }
+ },
+ "eval_s": 12.96,
+ "total_s": 62.16,
+ "compute_s": 52.99,
+ "peak_mem_gb": 9.96,
+ "burst_bar": {
+  "set": "T",
+  "gain": -0.029580131236250518,
+  "frac_pos": 0.115,
+  "pass": false
+ }
+}

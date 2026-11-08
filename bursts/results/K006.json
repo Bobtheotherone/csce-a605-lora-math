@@ -1,0 +1,53 @@
+{
+ "id": "K006",
+ "track": "R",
+ "family": "R:count-statistical",
+ "hypothesis": "K2 = stacked linear proposer (ell_V objective, out-of-fold features) over count evidence incl. the checked countermodel's property profile (key set v2); via the burst/gate scorer interface (K005 reproduction). Fit fold A, eval fold B.",
+ "parent": null,
+ "started": "2026-11-08 02:07:24",
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.11098924576214834,
+   "p@1": 0.887822132390096,
+   "p@3": 0.9727134916624558,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.4566736668626388,
+    "mean_ce_validset": 0.35025092449724265
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.08937044079914025,
+    "FUN4": 0.028175733664096713,
+    "GRAPH5": 0.1337699189703014,
+    "REL3": 0.13802029042517852
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.7857142857142857,
+    "PairAcc": 0.75,
+    "BothCorrect": 0.5238095238095238,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K1",
+    "gain": 0.054004838930013406,
+    "frac_pos": 1.0,
+    "q10": 0.04340344403843503,
+    "q90": 0.06490952658680645,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 5.52,
+ "total_s": 5.53,
+ "compute_s": 5.52,
+ "peak_mem_gb": 0.0,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": 0.054004838930013406,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

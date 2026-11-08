@@ -24,14 +24,18 @@ from .evaluate import t64_prior
 
 LAB = Path(__file__).resolve().parents[1]
 GROUPS = ["FQH", "FQH0", "FH", "FPQH", "FPQH0", "FPH", "FPPQH"]
+GROUPS_V2 = GROUPS + ["CMQH", "CMH"]
 KMAX = 22
+KEYSET = {"v": "v1"}
 
 
 def features(fit_tasks, eval_tasks, alpha=0.5):
-    cm = CountModel(alpha).fit(fit_tasks)
+    ks = KEYSET["v"]
+    groups = GROUPS_V2 if ks == "v2" else GROUPS
+    cm = CountModel(alpha, key_set=ks).fit(fit_tasks)
     N = len(eval_tasks)
-    X = {f"L_{g}": np.zeros((N, KMAX)) for g in GROUPS}
-    X.update({f"N_{g}": np.zeros((N, KMAX)) for g in GROUPS})
+    X = {f"L_{g}": np.zeros((N, KMAX)) for g in groups}
+    X.update({f"N_{g}": np.zeros((N, KMAX)) for g in groups})
     V = np.zeros((N, KMAX), bool)
     P = np.zeros((N, KMAX), bool)
     Sv = np.zeros((N, KMAX), bool)
@@ -40,11 +44,11 @@ def features(fit_tasks, eval_tasks, alpha=0.5):
         for j, H in enumerate(t["candidates"]):
             P[i, j] = True
             Sv[i, j] = pr[j] == 1
-            for k in keys(t, H):
+            for k in keys(t, H, ks):
                 neg, pos = cm.n.get(k, (0, 0))
                 X["L_" + k[0]][i, j] += math.log((pos + alpha) / (neg + alpha))
                 X["N_" + k[0]][i, j] += math.log1p(pos + neg)
-        V[i, t["valid"]] = True
+        V[i, t.get("valid", [])] = True          # labels absent for public (gate) tasks: V unused there
     return X, V, P, Sv
 
 

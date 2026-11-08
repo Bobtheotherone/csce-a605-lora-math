@@ -1,0 +1,25 @@
+{
+ "id": "B032f6",
+ "track": "T",
+ "family": "T:longer-training",
+ "parent": "B032f5",
+ "hypothesis": "f-mirror of B032 (fold AB), segment 7/7",
+ "train": {
+  "data": "R",
+  "fold": "AB",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60
+ },
+ "eval": {
+  "sets": [],
+  "n": {}
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

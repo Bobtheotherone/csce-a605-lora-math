@@ -1,0 +1,27 @@
+{
+ "id": "B033",
+ "track": "T",
+ "family": "T:longer-training",
+ "parent": "B032",
+ "hypothesis": "Transfer keeps improving with more in-family training: continuing the C1 chain (fold A, same recipe) beyond 363 steps lowers WORD8 t-search MLR below C1's 1.119 by >= 0.05 (C2: transfer is the LLM's unique value). Segment 8 (+100 steps).",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 40
+ },
+ "eval": {
+  "sets": [
+   "T",
+   "R:B"
+  ]
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

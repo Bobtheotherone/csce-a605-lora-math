@@ -1,0 +1,15 @@
+{
+ "id": "B032f6",
+ "type": "lm",
+ "model": "Qwen3-0.6B",
+ "adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B032f6\\adapter",
+ "merge": true,
+ "dtype": "bf16",
+ "base_adapter": null,
+ "prompt": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "fde_prompt": null,
+ "trained_on": "AB"
+}

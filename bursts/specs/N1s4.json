@@ -1,0 +1,25 @@
+{
+ "id": "N1s4",
+ "track": "R",
+ "family": "R:negative-control",
+ "parent": "N1s3",
+ "train": {
+  "data": "R",
+  "fold": "AB",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60,
+  "label_shuffle": true
+ },
+ "eval": {
+  "sets": []
+ },
+ "hypothesis": "Negative control N1 extended to 663 steps (same 7-segment schedule as the T candidate B032 recipe), folds A+B, certified sets replaced by fixed random sets of equal size; must not transfer to WORD8. Segment 5.",
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

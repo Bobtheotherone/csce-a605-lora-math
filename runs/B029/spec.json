@@ -1,0 +1,15 @@
+{
+ "id": "B029",
+ "type": "lm",
+ "model": "Qwen3-1.7B",
+ "adapter": null,
+ "merge": true,
+ "dtype": "bf16",
+ "base_adapter": null,
+ "prompt": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "fde_prompt": null,
+ "trained_on": null
+}

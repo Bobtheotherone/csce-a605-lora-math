@@ -1,0 +1,24 @@
+{
+ "id": "F013",
+ "track": "F",
+ "family": "F:consolidation",
+ "train": null,
+ "base_adapter": "runs/B006/adapter",
+ "adapter": "runs/F010/adapter",
+ "merge": false,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B",
+   "F:B"
+  ],
+  "n": {
+   "R:B": 600,
+   "F:B": 1000
+  }
+ },
+ "hypothesis": "Consolidation (paper D12.6, gates C2 retention-LCB / C3 improvement-LCB / C4 exact-retention projection): theta_1 = theta_0 (C1 fold-A repair proposer) + FDE adapter. With the null-space adapter the repair effort on held-out clusters (R:B, + T6.4) is unchanged while FDE improves; with the plain adapter repair effort degrades (forgetting). Null-space adapter (F010, 8 protected prompts, o/down only).",
+ "parent": null
+}

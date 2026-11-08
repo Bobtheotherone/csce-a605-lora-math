@@ -32,8 +32,8 @@ PER_FAMILY = {"on": False}
 
 
 def design(X, tasks=None):
-    cols = [X[f"L_{g}"] for g in GROUPS] + [X[f"N_{g}"] for g in GROUPS] + \
-           [X[f"L_{g}"] * X[f"N_{g}"] for g in GROUPS]
+    gs = [k[2:] for k in X if k.startswith("L_")]
+    cols = [X[f"L_{g}"] for g in gs] + [X[f"N_{g}"] for g in gs] + [X[f"L_{g}"] * X[f"N_{g}"] for g in gs]
     Z = np.stack(cols, axis=-1)                          # [N, KMAX, D]
     if PER_FAMILY["on"] and tasks is not None:           # family-specific copies of every feature
         fam = np.array([FAMS.index(t["family"]) if t["family"] in FAMS else -1 for t in tasks])
@@ -92,6 +92,25 @@ def score(Z, w, mu, sd):
     return ((Z - mu) / sd) @ w
 
 
+def fit_full(fit_tasks, reg=1e-3, k=5):
+    """weights trained on out-of-fold features of fit_tasks (all of them)."""
+    Z, V, P, Sv = oof_features(fit_tasks, k)
+    w, mu, sd, _ = fit_w(Z, V, P, Sv, reg)
+    return w, mu, sd
+
+
+def scores_for(fit_tasks, model, tasks):
+    """per-task score vectors (canonical candidate order) for arbitrary public tasks; T6.4 non-survivors -> -1e9."""
+    w, mu, sd = model
+    X, _, P, Sv = features(fit_tasks, tasks)
+    s = score(design(X, tasks), w, mu, sd)
+    out = []
+    for i, t in enumerate(tasks):
+        K = len(t["candidates"])
+        out.append(np.where(Sv[i, :K], s[i, :K], -1e9))
+    return out
+
+
 def direction(fit, ev, reg, k):
     Ztr, Vtr, Ptr, Str = oof_features(fit, k)
     w, mu, sd, f = fit_w(Ztr, Vtr, Ptr, Str, reg)
@@ -116,7 +135,9 @@ def run(bid, reg=1e-3, k=5):
 
 
 if __name__ == "__main__":
-    PER_FAMILY["on"] = len(sys.argv) > 4 and sys.argv[4] == "fam"
+    from .scorer_gp import KEYSET
+    PER_FAMILY["on"] = len(sys.argv) > 4 and "fam" in sys.argv[4].split(",")
+    KEYSET["v"] = "v2" if len(sys.argv) > 4 and "v2" in sys.argv[4].split(",") else "v1"
     o = run(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1e-3, int(sys.argv[3]) if len(sys.argv) > 3 else 5)
     for d in ("fitA_evalB", "fitB_evalA"):
         r = o[d]
