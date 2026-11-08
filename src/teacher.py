@@ -21,9 +21,10 @@ from . import scorer_gp, stack
 LAB = Path(__file__).resolve().parents[1]
 
 
-def build(folds: str, k: int = 5) -> dict:
+def build(folds: str, k: int = 5, source: str = "p1") -> dict:
+    from .evaluate import fit_tasks
     scorer_gp.KEYSET["v"] = "v2"
-    tasks = [t for f in (["A", "B"] if folds == "AB" else [folds]) for t in load_repair("search", f)]
+    tasks = fit_tasks({"fit_folds": ["A", "B"] if folds == "AB" else [folds], "fit_source": source})
     part = {t["id"]: int(hashlib.sha256(("teach|" + t["cluster"]).encode()).hexdigest(), 16) % k for t in tasks}
     out = {}
     for p in range(k):
@@ -40,7 +41,8 @@ def build(folds: str, k: int = 5) -> dict:
 if __name__ == "__main__":
     t0 = time.time()
     f = sys.argv[1]
-    d = build(f)
-    p = LAB / "cache" / f"teacher_{f}.json"
+    src = sys.argv[2] if len(sys.argv) > 2 else "p1"
+    d = build(f, source=src)
+    p = LAB / "cache" / (f"teacher_{f}.json" if src == "p1" else f"teacher_{src}_{f}.json")
     p.write_text(json.dumps(d))
     print(f"teacher {f}: {len(d)} tasks -> {p.name} in {time.time() - t0:.1f}s")

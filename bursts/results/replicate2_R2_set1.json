@@ -1,0 +1,73 @@
+﻿{
+ "time": "2026-11-08 04:07:54",
+ "track": "R2",
+ "set": 1,
+ "mode": "replicate",
+ "n_items": 640,
+ "n_clusters": 54,
+ "purpose": "Independent replication of K2p2 in-family vs P0",
+ "arms": {
+  "incumbent": {
+   "MLR": 0.07101541617385257,
+   "p@1": 0.925
+  },
+  "baseline": {
+   "MLR": 1.171452602859572,
+   "p@1": 0.184375,
+   "vs_incumbent": {
+    "gain": -1.1004371866857192,
+    "frac_pos": 0.0,
+    "q10": -1.1555638932741403,
+    "q90": -1.046363230599107,
+    "n_items": 640,
+    "n_clusters": 54
+   }
+  },
+  "control:K1p2": {
+   "MLR": 0.11149523709507578,
+   "p@1": 0.8890625,
+   "vs_incumbent": {
+    "gain": -0.04047982092122322,
+    "frac_pos": 0.0,
+    "q10": -0.054746388300474715,
+    "q90": -0.025115828000972697,
+    "n_items": 640,
+    "n_clusters": 54
+   }
+  },
+  "negative:K201n": {
+   "MLR": 1.171452602859572,
+   "p@1": 0.184375,
+   "vs_incumbent": {
+    "gain": -1.1004371866857192,
+    "frac_pos": 0.0,
+    "q10": -1.1555638932741403,
+    "q90": -1.046363230599107,
+    "n_items": 640,
+    "n_clusters": 54
+   }
+  }
+ },
+ "primary": {
+  "comparison": "incumbent vs baseline",
+  "gain": 1.1004371866857192,
+  "frac_pos": 1.0,
+  "q10": 1.046363230599107,
+  "q90": 1.1555638932741406,
+  "n_items": 640,
+  "n_clusters": 54,
+  "passes": true
+ },
+ "negatives_vs_baseline": {
+  "negative:K201n": {
+   "gain": 0.0,
+   "frac_pos": 0.0,
+   "q10": 0.0,
+   "q90": 0.0,
+   "n_items": 640,
+   "n_clusters": 54,
+   "passes": false
+  }
+ },
+ "verdict": "REPLICATED"
+}

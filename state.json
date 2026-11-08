@@ -292,7 +292,8 @@
                                                  "frac_pos":  0.9
                                              },
                               "history":  [
-                                              "P0 -\u003e K2p2 (K201f): gate2 PASS 03:41, confirm2 CONFIRMED fresh 0"
+                                              "P0 -\u003e K2p2 (K201f): gate2 PASS 03:41, confirm2 CONFIRMED fresh 0",
+                                              "K2p2 REPLICATED fresh 1 (0.071 vs 1.172); K3-style memory predicted sub-bar at gate size (not submitted)"
                                           ]
                           },
                    "T2":  {
@@ -362,7 +363,8 @@
                                                  "frac_pos":  0.9
                                              },
                               "history":  [
-                                              "P0 -\u003e D1 (B039f3): gate2 PASS 03:41, confirm2 CONFIRMED t-fresh 0; D1 \u003e zero-shot LLM by 0.113 (Pr 0.99) post hoc"
+                                              "P0 -\u003e D1 (B039f3): gate2 PASS 03:41, confirm2 CONFIRMED t-fresh 0; D1 \u003e zero-shot LLM by 0.113 (Pr 0.99) post hoc",
+                                              "D2c4 (8-family distilled LoRA) cross-fit FAIL 04:05 (matched fold-B -0.114); D1 REPLICATED t-fresh 1 (+0.249; vs untrained LLM +0.148 pre-registered)"
                                           ]
                           }
                },
@@ -493,7 +495,13 @@
                                          "bursts":  5,
                                          "since_progress":  1,
                                          "status":  "select FAIL 03:10; value shrinks with data"
-                                     }
+                                     },
+                     "T2:family-diversity":  {
+                                                 "paper":  "C2: more training families -\u003e better transfer",
+                                                 "bursts":  24,
+                                                 "since_progress":  1,
+                                                 "status":  "cross-fit FAIL 04:05: not supported"
+                                             }
                  },
     "tabu":  [
                  "R: T6.4-masked training (C2: ahead early, -0.033 at equal compute)",
@@ -553,8 +561,10 @@
                                          "used":  2
                                      },
                    "fresh_used":  [
-                                      "fresh:0 (K2p2)",
-                                      "t-fresh:0 (D1)"
+                                      "fresh:0 (K2p2 confirm)",
+                                      "t-fresh:0 (D1 confirm)",
+                                      "t-fresh:1 (D1 replicate)",
+                                      "fresh:1 (K2p2 replicate)"
                                   ],
                    "burst_budget":  150,
                    "bars":  "same as phase 1, pre-registered: burst 0.05/0.80, cross-fit 0.04/0.85, select 0.03/0.90"

@@ -1,0 +1,31 @@
+{
+ "id": "D2c4x0",
+ "track": "T2",
+ "family": "T2:family-diversity",
+ "parent": null,
+ "hypothesis": "x-mirror of D2c4 (fold B), segment 1/8",
+ "train": {
+  "data": "R",
+  "fold": "B",
+  "steps": 79,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60,
+  "source": "p12",
+  "distill": {
+   "path": "cache/teacher_p12_A.json",
+   "weight": 1.0
+  }
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [],
+  "n": {},
+  "primary": "T2"
+ }
+}

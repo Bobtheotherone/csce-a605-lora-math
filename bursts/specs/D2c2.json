@@ -1,0 +1,29 @@
+{
+ "id": "D2c2",
+ "track": "T2",
+ "family": "T2:family-diversity",
+ "parent": "D2c1",
+ "hypothesis": "Matched pair at 2x compute (763 steps, fold A): is the 8-family deficit at fixed compute (D204 T2 1.187 vs D1 fold-A 1.059) an under-training effect? Both recipes continued by 4 x 100 steps; T2 scored at the end only. Arm D2c (p12), segment 2/4.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 45,
+  "source": "p12",
+  "distill": {
+   "path": "cache/teacher_p12_A.json",
+   "weight": 1.0
+  }
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": []
+ }
+}

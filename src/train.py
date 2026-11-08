@@ -233,7 +233,8 @@ def repair_loss(model, tok, tasks, c, rng):
         import re
         dcfg = c["distill"]
         # the out-of-fold teacher must match the training fold(s): teacher_<fold>.json
-        path = re.sub(r"teacher_(A|B|AB)\.json", f"teacher_{c['fold']}.json", dcfg["path"])
+        path = re.sub(r"teacher_((?:p1|p2|p12)_)?(A|B|AB)\.json",
+                      lambda m: f"teacher_{m.group(1) or ''}{c['fold']}.json", dcfg["path"])
         if path not in _TEACHERS:
             _TEACHERS[path] = json.loads(Path(path).read_text())
         T = _TEACHERS[path]

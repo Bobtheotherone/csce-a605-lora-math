@@ -1,0 +1,85 @@
+﻿{
+ "time": "2026-11-08 04:07:29",
+ "track": "T2",
+ "set": 1,
+ "mode": "replicate",
+ "n_items": 682,
+ "n_clusters": 54,
+ "purpose": "Independent replication of D1 transfer to held-out TERN5/PART16 vs P0 (primary); PRE-REGISTERED secondary endpoint: D1 vs zero-shot LLM + T6.4 (Z0H), from stored per-item losses",
+ "arms": {
+  "incumbent": {
+   "MLR": 0.9577461019024649,
+   "p@1": 0.29472140762463345
+  },
+  "baseline": {
+   "MLR": 1.206846495933827,
+   "p@1": 0.20087976539589442,
+   "vs_incumbent": {
+    "gain": -0.2491003940313622,
+    "frac_pos": 0.0,
+    "q10": -0.32256092471788855,
+    "q90": -0.17066441967532708,
+    "n_items": 682,
+    "n_clusters": 54
+   }
+  },
+  "control:Z0H": {
+   "MLR": 1.105221314301209,
+   "p@1": 0.19648093841642228,
+   "vs_incumbent": {
+    "gain": -0.1474752123987441,
+    "frac_pos": 0.0065,
+    "q10": -0.21578328568949728,
+    "q90": -0.07141453431439569,
+    "n_items": 682,
+    "n_clusters": 54
+   }
+  },
+  "control:B006f3": {
+   "MLR": 1.1073408508812355,
+   "p@1": 0.21407624633431085,
+   "vs_incumbent": {
+    "gain": -0.1495947489787708,
+    "frac_pos": 0.001,
+    "q10": -0.20575316782635336,
+    "q90": -0.09218910069177627,
+    "n_items": 682,
+    "n_clusters": 54
+   }
+  },
+  "negative:N1s3": {
+   "MLR": 1.3940354122054004,
+   "p@1": 0.13343108504398826,
+   "vs_incumbent": {
+    "gain": -0.43628931030293566,
+    "frac_pos": 0.0,
+    "q10": -0.5171198619523372,
+    "q90": -0.3527184011390282,
+    "n_items": 682,
+    "n_clusters": 54
+   }
+  }
+ },
+ "primary": {
+  "comparison": "incumbent vs baseline",
+  "gain": 0.2491003940313622,
+  "frac_pos": 1.0,
+  "q10": 0.1706644196753271,
+  "q90": 0.3225609247178886,
+  "n_items": 682,
+  "n_clusters": 54,
+  "passes": true
+ },
+ "negatives_vs_baseline": {
+  "negative:N1s3": {
+   "gain": -0.1871889162715735,
+   "frac_pos": 0.0,
+   "q10": -0.24543714233511194,
+   "q90": -0.13183966020897436,
+   "n_items": 682,
+   "n_clusters": 54,
+   "passes": false
+  }
+ },
+ "verdict": "REPLICATED"
+}

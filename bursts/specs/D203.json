@@ -1,0 +1,29 @@
+{
+ "id": "D203",
+ "track": "T2",
+ "family": "T2:family-diversity",
+ "parent": "D202",
+ "hypothesis": "C2 / family diversity at fixed compute: the D1 recipe (ell_V + out-of-fold K2-teacher distillation, 363 steps, fold A) trained on 8 families (phase-1 + phase-2 in-family search) transfers better to the held-out families TERN5/PART16 than the same recipe on the 4 phase-1 families (D1 fold-A adapter: T2 1.059). Segment 3.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 45,
+  "source": "p12",
+  "distill": {
+   "path": "cache/teacher_p12_A.json",
+   "weight": 1.0
+  }
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": []
+ }
+}

@@ -1,2 +1,4 @@
 {"time": "2026-11-08 03:41:50", "pool": "fresh", "set_id": 0, "purpose": "Confirm K2 fitted on phase-2 in-family search vs incumbent P0; control K1-p2; negative: K2-p2 on shuffled labels", "candidate": "K201f"}
 {"time": "2026-11-08 03:42:12", "pool": "t-fresh", "set_id": 0, "purpose": "Confirm D1 transfer to held-out TERN5/PART16 vs incumbent P0; controls C1, zero-shot+T6.4; negative: shuffled-label LoRA N1 (363 steps)", "candidate": "B039f3"}
+{"time": "2026-11-08 04:06:48", "pool": "t-fresh", "set_id": 1, "purpose": "Independent replication of D1 transfer to held-out TERN5/PART16 vs P0 (primary); PRE-REGISTERED secondary endpoint: D1 vs zero-shot LLM + T6.4 (Z0H), from stored per-item losses", "candidate": "B039f3"}
+{"time": "2026-11-08 04:07:31", "pool": "fresh", "set_id": 1, "purpose": "Independent replication of K2p2 in-family vs P0", "candidate": "K201f"}

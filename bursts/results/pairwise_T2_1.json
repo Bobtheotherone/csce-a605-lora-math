@@ -1,0 +1,54 @@
+{
+ "incumbent better than control:Z0H": {
+  "all": {
+   "gain": 0.1475,
+   "frac_pos": 0.9925,
+   "q10": 0.0747,
+   "q90": 0.2223,
+   "n_items": 682,
+   "n_clusters": 54
+  },
+  "PART16": {
+   "gain": 0.1669,
+   "frac_pos": 0.962,
+   "q10": 0.0489,
+   "q90": 0.2814,
+   "n_items": 375,
+   "n_clusters": 24
+  },
+  "TERN5": {
+   "gain": 0.1237,
+   "frac_pos": 0.991,
+   "q10": 0.0516,
+   "q90": 0.1933,
+   "n_items": 307,
+   "n_clusters": 30
+  }
+ },
+ "incumbent better than control:B006f3": {
+  "all": {
+   "gain": 0.1496,
+   "frac_pos": 0.9995,
+   "q10": 0.0931,
+   "q90": 0.2098,
+   "n_items": 682,
+   "n_clusters": 54
+  },
+  "PART16": {
+   "gain": 0.2176,
+   "frac_pos": 1.0,
+   "q10": 0.1451,
+   "q90": 0.2871,
+   "n_items": 375,
+   "n_clusters": 24
+  },
+  "TERN5": {
+   "gain": 0.0666,
+   "frac_pos": 0.8275,
+   "q10": -0.023,
+   "q90": 0.155,
+   "n_items": 307,
+   "n_clusters": 30
+  }
+ }
+}

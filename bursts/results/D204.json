@@ -1,0 +1,133 @@
+{
+ "id": "D204",
+ "track": "T2",
+ "family": "T2:family-diversity",
+ "hypothesis": "C2 / family diversity at fixed compute: the D1 recipe (ell_V + out-of-fold K2-teacher distillation, 363 steps, fold A) trained on 8 families (phase-1 + phase-2 in-family search) transfers better to the held-out families TERN5/PART16 than the same recipe on the 4 phase-1 families (D1 fold-A adapter: T2 1.059). Segment 4.",
+ "parent": "D203",
+ "started": "2026-11-08 03:48:28",
+ "train": {
+  "setup_s": 2.71,
+  "global_step_start": 263,
+  "steps_done": 100,
+  "train_s": 38.97,
+  "hit_time_cap": false,
+  "loss_first10": 3.9602199999999996,
+  "loss_last10": 3.8812800000000003,
+  "global_step_end": 363,
+  "peak_mem_gb": 12.26
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "distill": {
+   "path": "cache/teacher_p12_A.json",
+   "weight": 1.0
+  },
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\D203\\adapter",
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B",
+  "source": "p12"
+ },
+ "eval": {
+  "T2": {
+   "n": 3523,
+   "MLR": 1.187033623469585,
+   "p@1": 0.19585580471189326,
+   "p@3": 0.47005393130854384,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.2352580394384136,
+    "mean_ce_validset": 2.196299901307252
+   },
+   "MLR_by_family": {
+    "PART16": 1.1113230640365797,
+    "TERN5": 1.3046044414876512
+   },
+   "counterfactual": {
+    "n_pairs": 68,
+    "Sens": 0.5588235294117647,
+    "PairAcc": 0.16176470588235295,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "D1",
+    "gain": -0.12843466516413862,
+    "frac_pos": 0.0,
+    "q10": -0.15592681705117756,
+    "q90": -0.09868582882071786,
+    "n_items": 3523,
+    "n_clusters": 264
+   }
+  },
+  "R2:B": {
+   "n": 2971,
+   "MLR": 0.5933570626687703,
+   "p@1": 0.5085829686974083,
+   "p@3": 0.7882867721305957,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.9319964557668843,
+    "mean_ce_validset": 1.3523937241989856
+   },
+   "MLR_by_family": {
+    "BOOL3": 0.7149057626484766,
+    "MAT2F3": 0.6169694355982459,
+    "PERM5": 0.45232143397206853,
+    "SET12": 0.5399548500392622
+   },
+   "counterfactual": {
+    "n_pairs": 36,
+    "Sens": 0.6111111111111112,
+    "PairAcc": 0.4166666666666667,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2p2",
+    "gain": -0.4759399590405392,
+    "frac_pos": 0.0,
+    "q10": -0.5032635050741214,
+    "q90": -0.4479602408274758,
+    "n_items": 2971,
+    "n_clusters": 236
+   }
+  }
+ },
+ "eval_s": 64.3,
+ "total_s": 109.85,
+ "compute_s": 103.27,
+ "peak_mem_gb": 12.26,
+ "burst_bar": {
+  "set": "T2",
+  "gain": -0.12843466516413862,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

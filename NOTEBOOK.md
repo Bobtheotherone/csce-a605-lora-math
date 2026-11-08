@@ -426,3 +426,50 @@ D1 vs untrained LLM: **+0.113** (Pr 0.989, q10 +0.050); far family PART16 **+0.1
 when it is distilled from the certified statistical teacher (D1), most on the far family; plain ℓ_V fine-tuning
 (C1) adds nothing over the base model's priors on these families; on the near (word) family the base model's
 priors already carry most of the gain.
+
+**03:45–03:57 C2 / family diversity (T2; search split; D1 recipe = ℓ_V + out-of-fold K2-teacher distillation).**
+Teachers rebuilt out-of-fold over phase-1 + phase-2 in-family search (`src.teacher <fold> p12`, 4938/4950 tasks).
+
+| arm (fold A) | steps | T2 t-search MLR |
+|---|---|---|
+| D1: 4 phase-1 families (T201) | 363 | 1.059 |
+| D2: 8 families (D204) | 363 | 1.187 (−0.128: diversity hurts at fixed compute) |
+| D1 continued (D1c4) | 763 | 1.021 |
+| **D2 continued (D2c4)** | 763 | **0.970** (vs incumbent fold-A D1 +0.089, P>0 1.00 → burst bar PASS) |
+
+Matched at 763 steps, 8 vs 4 families: **+0.052** (Pr 0.99, q10 +0.024) — far family PART16 **+0.102** (Pr 1.00),
+near TERN5 −0.027 (Pr 0.20). Longer training matters most for the diverse model (D204 → D2c4: +0.217).
+Reading: family diversity improves transfer to a *far* family once training is long enough; at fixed short
+compute it hurts; the near (word) family is dominated by the base model's priors. (D204 / D1c4 / D2c4 compute
+103 / 67 / 67 s: T2 + R2:B evaluation of unmerged-size sets — overrun; noted.)
+Cross-fit of D2c4 launched 03:58 (8-segment mirror on fold B + 8-segment A+B adapter).
+
+**04:00 R2 countermodel memory (CPU, search split).** K2p2 fit A → R2:B 0.117; + memory 0.044 (+0.073, q10 +0.064);
+per family BOOL3 0.127→0.059, MAT2F3 0.134→0.042, PERM5 0.053→0.027, SET12 0.142→0.045 (small universes → stored
+countermodels cover more of the realised profiles than in phase 1). **Pre-gate power check** (the proxy that
+predicted phase 1's K3 FAIL): fit A + half of B (4403 tasks) → +0.042 (q10 +0.031); trend 2865 → 4403 tasks
+extrapolates to ≈ +0.025 at the gate's ≈5700-task fit, below the 0.03 select bar. **Decision: not submitted**
+(predicted FAIL; select budget preserved). Finding stands as a search-split result: memory is worth +0.07 at
+2.9k tasks on these families and shrinks with data, as in phase 1.
+
+**04:05 Cross-fit of D2c4 (8-family distilled LoRA) → FAIL.** Mirror (same 8-segment recipe on fold B) WORD-free
+held-out T2 1.055: as run +0.004 vs D1 (P>0 0.57) → screen fail; **matched** comparison (vs D1 trained on fold B,
+0.942): **−0.114** (Pr 0.00). The fold-A diversity advantage does not replicate on fold B. Also: D1's own transfer
+differs by 0.12 between its two training folds (1.059 vs 0.942) — single-fold transfer comparisons are unreliable;
+the cross-fit is essential on this track. **C2 family-diversity conclusion: not supported** (fold-A +0.052 matched
+at 763 steps; fold-B −0.114). No select query spent.
+**Erratum 2026-11-08 04:06 (src, not protected).** For eval sets without a fold (T, T2) the burst runner compared
+every candidate with the incumbent version trained on fold A, also for mirrors trained on fold B. Fixed: the matched
+version (same training fold as the candidate) is used and cached separately. Phase-1 T decisions unaffected (C1's
+fold versions scored 1.119 vs 1.129 on WORD8); phase-2 D2c4 fails under either comparison.
+
+**04:08–04:10 Phase-2 REPLICATIONS (confirm2 --replicate; independent fresh sets).**
+T2 t-fresh set 1 (682 tasks, 54 clusters): D1 **0.958** vs P0 1.207 → +0.249 (q10 +0.171) → **REPLICATED**;
+zero-shot LLM + T6.4 1.105; C1 1.107; shuffled-label N1 1.394. **Pre-registered secondary endpoint (declared in the
+confirm2 purpose before scoring): D1 vs untrained LLM +0.148 (Pr 0.99, q10 +0.075)**; PART16 +0.167 (Pr 0.96),
+TERN5 +0.124 (Pr 0.99). D1 vs C1 +0.150 (Pr 1.00). Together with set 0 (+0.113 post hoc): the distilled,
+verification-conditioned LLM transfers to unseen families beyond the base model's priors — C2 supported with
+54–59 clusters per fresh set (phase 1: 13–23).
+R2 fresh set 1 (640 tasks, 54 clusters): K2p2 **0.071** vs P0 1.172 → +1.100 → **REPLICATED**; K1p2 0.111;
+shuffled-label control = P0.
+Phase-2 budgets: select 2/8 used; fresh: R2 sets 0–1 used (2 left), T2 sets 0–1 used (none left).

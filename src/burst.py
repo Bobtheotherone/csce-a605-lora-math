@@ -58,12 +58,20 @@ def score_items(model, tok, items, kind, spec):
     return m, loss
 
 
-def incumbent_losses(track_state: dict, set_name: str, items, kind, cap):
-    """per-item losses of the incumbent on a free eval set (cached by incumbent id + set + cap)."""
+def incumbent_losses(track_state: dict, set_name: str, items, kind, cap, train_fold=None):
+    """per-item losses of the incumbent on a free eval set (cached by incumbent id + set + fold + cap).
+    per_fold[X] is the incumbent version for EVALUATION fold X (i.e. trained on the other fold).  For sets without a
+    fold (transfer sets T, T2) the matched version is the one trained on the candidate's own training fold
+    (erratum 2026-11-08 04:06: before, fold-less sets always used the fold-A-trained version)."""
     inc = track_state["incumbent"]
-    fold = set_name.split(":")[1] if ":" in set_name and set_name.split(":")[1] in ("A", "B") else "B"
+    explicit = ":" in set_name and set_name.split(":")[1] in ("A", "B")
+    if explicit:
+        fold = set_name.split(":")[1]
+    else:
+        fold = "A" if train_fold == "B" else "B"
     spec = inc["per_fold"].get(fold, inc["per_fold"]["B"]) if "per_fold" in inc else inc["spec"]
-    cp = LAB / "cache" / "inc" / f"{inc['id']}__{set_name.replace(':', '')}__{cap}.json"
+    tag = "" if (explicit or fold == "B") else "@A"
+    cp = LAB / "cache" / "inc" / f"{inc['id']}__{set_name.replace(':', '')}{tag}__{cap}.json"
     if cp.exists():
         d = json.loads(cp.read_text())
         return np.array([d[t["id"]] for t in items]), inc["id"]
@@ -139,7 +147,8 @@ def run(spec_path: str) -> dict:
                                   "T2" if set_name.startswith("T2") else ("T" if set_name == "T" else "R")]
         if model is not None:
             pass
-        base, inc_id = incumbent_losses(tr_for_set, set_name, items, kind, cap)
+        base, inc_id = incumbent_losses(tr_for_set, set_name, items, kind, cap,
+                                        train_fold=(spec.get("train") or {}).get("fold"))
         clusters = [t.get("cluster", t["id"]) for t in items]
         m["vs_incumbent"] = {"incumbent": inc_id, **metric.cluster_paired_bootstrap(base, loss, clusters, 2000, 0)}
         res["eval"][set_name] = m

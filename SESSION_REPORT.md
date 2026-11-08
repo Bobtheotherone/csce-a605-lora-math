@@ -126,6 +126,47 @@ The cost is overall MLR at equal steps.
   - Its insight, weighting premise evidence by its support, led to K2.
 - **Data-scaling curve.** Effort falls about log-linearly with certified data (K1: 0.72 → 0.165 from 129 → 2,073 tasks), with no saturation. A fitted power law failed validation, so no law is claimed.
 
+## 2b. Phase 2: new benchmark, fixed ladder, well-powered transfer (set up 03:20–03:40)
+
+**Why a phase 2.** All 8 phase-1 select queries were spent, and the phase-1 transfer evidence rested on 13–23 clusters per fresh set.
+
+**What changed.**
+- **New protected layer.** It has its own hash manifest, and the phase-1 files are untouched.
+- **Six new exhaustive families, 21,917 exact tasks, fresh splits.**
+  - In-family: BOOL3, SET12, MAT2F3, PERM5.
+  - Held out for transfer: TERN5 (near: word vocabulary) and PART16 (far: integer partitions).
+- **Fixed acceptance ladder.** `gate2` only records a PENDING candidate. `confirm2` compares it with the unchanged incumbent and promotes it only if CONFIRMED. It stores per-item fresh losses and has an independent-replication mode.
+
+**Results under the fixed ladder:**
+
+| track | candidate | fresh MLR vs P0 | notes |
+|---|---|---|---|
+| R2 in-family | K2 refitted on phase-2 data | **0.082** vs 1.177 (726 tasks, 59 clusters) | shuffled-label control = P0; CONFIRMED and promoted. **Replicated** on set 1: 0.071 vs 1.172 |
+| T2 held-out families | D1 (phase-1 LoRA + K2-teacher distillation; never saw any phase-2 family) | **0.976** vs 1.247 (799 tasks, 59 clusters) | shuffled-label control 1.462; CONFIRMED and promoted. **Replicated** on set 1: 0.958 vs 1.207 (+0.249) |
+
+**Transfer analysis** (post hoc on the burned set, from stored per-item losses):
+- D1 beats the *untrained* LLM by **+0.113** (Pr 0.99).
+- On the far family the gain is +0.158 (Pr 0.99); on the near family it is +0.026 (n.s.).
+- D1 beats plain ℓ_V fine-tuning (C1) by +0.147.
+- C1 is no better than the untrained LLM on these families.
+
+**Replication with a pre-registered endpoint.** On the independent fresh set 1, the comparison with the untrained LLM was declared before scoring:
+- D1 vs the untrained LLM: **+0.148** (Pr 0.99, q10 +0.075).
+- Far family: +0.167. Near family: +0.124.
+
+So verification-conditioned training adds transferable skill beyond the base model's priors when the LLM is distilled from the certified statistical teacher. Phase-1 transfer was fragile; **C2 is supported here**, with 54–59 clusters per fresh set against 13–23 in phase 1.
+
+**Family diversity (C2), search split, matched compute:**
+- At 363 steps, training on 8 families instead of 4 *hurts* transfer: 1.187 vs 1.059.
+- At 763 steps it *helps*: 0.970 vs 1.021, +0.052 (Pr 0.99). The far family gains +0.102 (Pr 1.00); the near family changes by −0.027.
+- **The cross-fit refuted it.** Trained on fold B, the 8-family recipe is *worse* than D1 trained on fold B: 1.055 vs 0.942, −0.114. **Family diversity is not supported.** No select query was spent.
+- D1's own transfer differs by 0.12 between its two training folds, so single-fold transfer comparisons are unreliable.
+- That check also exposed a runner bug: transfer mirrors were being compared with the wrong fold's incumbent. It is fixed and logged as an erratum; no phase-1 decision changes.
+
+**Countermodel memory on R2.** It helps more on these small universes: +0.073 at 2.9k training tasks. A pre-gate power check predicted about +0.025 at the gate's data size, below the bar, so it was not submitted.
+
+**Phase-2 budget.** Select queries: 2 of 8 used. Fresh sets: R2 sets 0–1 used (2 left); T2 sets 0–1 used (none left).
+
 ## 3. Negative and neutral results (logged, tabu)
 - **T6.4-masked training:** ahead early, −0.033 at equal compute.
 - **Option-order augmentation:** −0.106. T12.5 symmetrisation helps only an equivariantly trained proposer (+0.03) and hurts otherwise (−0.05).
