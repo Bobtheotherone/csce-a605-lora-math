@@ -1,0 +1,59 @@
+{
+ "n_laws": 1500,
+ "theta": 0.5,
+ "sources": [
+  "BAND",
+  "CSG",
+  "MON",
+  "QG",
+  "SG",
+  "base"
+ ],
+ "label_counts": {
+  "B": 709,
+  "T": 514,
+  "F": 253,
+  "N": 24
+ },
+ "by_label": {
+  "T": {
+   "n": 514,
+   "frac_valid": 0.40077821011673154,
+   "n_certified": 5
+  },
+  "F": {
+   "n": 253,
+   "frac_valid": 0.7114624505928854,
+   "n_certified": 12
+  },
+  "B": {
+   "n": 709,
+   "frac_valid": 0.4682651622002821,
+   "n_certified": 16
+  },
+  "N": {
+   "n": 24,
+   "frac_valid": 0.9166666666666666,
+   "n_certified": 0
+  }
+ },
+ "ledger_fde": {
+  "accepted": 33,
+  "accepted_invalid": 0,
+  "rule": "certified set = checker certificates only"
+ },
+ "classical_any_support": {
+  "accepted": 1223,
+  "accepted_invalid": 685,
+  "accepted_with_contradictory_evidence": 709
+ },
+ "classical_majority": {
+  "accepted": 834,
+  "accepted_invalid": 525
+ },
+ "verification_order_mean_score": {
+  "valid_in_first_10pct": 0.10666666666666667,
+  "valid_overall": 0.49333333333333335
+ },
+ "standardize": true
+}

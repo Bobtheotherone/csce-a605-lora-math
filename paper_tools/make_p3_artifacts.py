@@ -341,23 +341,45 @@ def comparisons():
 
 
 def ledger():
-    for f in sorted(AN.glob("ledger_*.json")):
+    files = [(f, "absolute", "") for f in [AN / "ledger_B1-0.6B.json"] if f.exists()] + \
+            [(f, "standardised", "Z") for f in [AN / "ledger_B1-0.6B_z.json"] if f.exists()]
+    if not files:
+        return
+    lines = [r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule",
+             r"evidence rule & & \textsf{T} & \textsf{F} & \textsf{B} & \textsf{N} & total\\", r"\midrule"]
+    for f, name, z in files:
         j = jload(f)
-        lines = [r"\begin{tabular}{@{}lrrr@{}}", r"\toprule", r"FDE label & laws & fraction valid & certified\\", r"\midrule"]
-        for lab in "TFBN":
-            v = j["by_label"][lab]
-            fv = "--" if v["frac_valid"] is None else f"{v['frac_valid']:.2f}"
-            lines.append(f"\\textsf{{{lab}}} & {v['n']} & {fv} & {v['n_certified']}\\\\")
-        lines += [r"\midrule", r"acceptance rule & accepted & accepted invalid & \\", r"\midrule",
-                  f"ledger (certificate only) & {j['ledger_fde']['accepted']} & 0 & \\\\",
-                  f"classical any-support & {j['classical_any_support']['accepted']} & {j['classical_any_support']['accepted_invalid']} & \\\\",
-                  f"classical majority & {j['classical_majority']['accepted']} & {j['classical_majority']['accepted_invalid']} & \\\\",
-                  r"\bottomrule", r"\end{tabular}"]
-        write("tab_p3_ledger.tex", "\n".join(lines) + "\n")
-        SOURCES["tab_p3_ledger.tex"] = str(f.relative_to(LAB))
-        mac("pThreeLedgerLaws", fmt(j["n_laws"]), f"{f.name} n_laws")
-        mac("pThreeLedgerB", fmt(j["by_label"]["B"]["n"]), f"{f.name} by_label.B.n")
-        mac("pThreeLedgerAnyInvalid", fmt(j["classical_any_support"]["accepted_invalid"]), f"{f.name} any-support invalid")
+        bl = j["by_label"]
+        lines.append(f"{name} ($\\theta={j['theta']}$) & laws & " + " & ".join(str(bl[x]["n"]) for x in "TFBN") +
+                     f" & {j['n_laws']}\\\\")
+        lines.append(" & fraction valid & " + " & ".join("--" if bl[x]["frac_valid"] is None else f"{bl[x]['frac_valid']:.2f}"
+                                                          for x in "TFBN") + " & " + f"{j['verification_order_mean_score']['valid_overall']:.2f}\\\\")
+        lines.append(" & certified & " + " & ".join(str(bl[x]["n_certified"]) for x in "TFBN") +
+                     f" & {j['ledger_fde']['accepted']}\\\\")
+        lines.append(r"\midrule")
+        a, m = j["classical_any_support"], j["classical_majority"]
+        mac(f"pThreeLedger{z}Laws", fmt(j["n_laws"]), f"{f.name} n_laws")
+        for x in "TFBN":
+            mac(f"pThreeLedger{z}{x}", fmt(bl[x]["n"]), f"{f.name} by_label.{x}.n")
+            if bl[x]["frac_valid"] is not None:
+                mac(f"pThreeLedger{z}{x}Valid", fmt(bl[x]["frac_valid"], 2), f"{f.name} by_label.{x}.frac_valid")
+        mac(f"pThreeLedger{z}Accepted", fmt(j["ledger_fde"]["accepted"]), f"{f.name} ledger_fde.accepted")
+        mac(f"pThreeLedger{z}AnyAcc", fmt(a["accepted"]), f"{f.name} classical_any_support.accepted")
+        mac(f"pThreeLedger{z}AnyInvalid", fmt(a["accepted_invalid"]), f"{f.name} classical_any_support.accepted_invalid")
+        mac(f"pThreeLedger{z}MajAcc", fmt(m["accepted"]), f"{f.name} classical_majority.accepted")
+        mac(f"pThreeLedger{z}MajInvalid", fmt(m["accepted_invalid"]), f"{f.name} classical_majority.accepted_invalid")
+        mac(f"pThreeLedger{z}TopValid", fmt(j["verification_order_mean_score"]["valid_in_first_10pct"], 2),
+            f"{f.name} verification_order_mean_score.valid_in_first_10pct")
+        mac(f"pThreeLedger{z}AllValid", fmt(j["verification_order_mean_score"]["valid_overall"], 2),
+            f"{f.name} verification_order_mean_score.valid_overall")
+        lines.append(f" & \\multicolumn{{6}}{{l}}{{accepted (invalid): certificate-only ledger {j['ledger_fde']['accepted']} (0);"
+                     f" any-support {a['accepted']} ({a['accepted_invalid']}); majority {m['accepted']} "
+                     f"({m['accepted_invalid']})}}\\\\")
+        lines.append(r"\midrule")
+    lines[-1] = r"\bottomrule"
+    lines.append(r"\end{tabular}")
+    write("tab_p3_ledger.tex", "\n".join(lines) + "\n")
+    SOURCES["tab_p3_ledger.tex"] = "runs3/analysis/ledger_B1-0.6B.json, ledger_B1-0.6B_z.json"
 
 
 def gate_and_decisions():

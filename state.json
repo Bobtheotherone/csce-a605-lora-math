@@ -675,6 +675,112 @@
                 "seconds": 668.8,
                 "out": "runs3\\C-tot-0.6B\\burst-0756",
                 "burst": 3
+            },
+            {
+                "time": "2026-11-08 08:31",
+                "spec": "C-shuf-0.6B",
+                "direction": "control: shuffled certified labels",
+                "hypothesis": "the bank's yield depends on correct certified targets",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.966,
+                "Y": 0,
+                "Y_iv": 12,
+                "Y_iv_by_class": {
+                    "LOOP": 12
+                },
+                "Y_iv_found_by_class": {
+                    "LOOP": 12
+                },
+                "status_counts": {
+                    "certified": 12,
+                    "invalid": 388,
+                    "trivial": 14,
+                    "not_novel": 93,
+                    "reducible": 21
+                },
+                "ruleset_gain": 9.902304103179167e-05,
+                "ruleset_tasks_changed": 1,
+                "seconds": 695.0,
+                "out": "runs3\\C-shuf-0.6B\\burst-0831",
+                "burst": 4
+            },
+            {
+                "time": "2026-11-08 08:43",
+                "spec": "B1-0.6B",
+                "direction": "adapter bank D11.1",
+                "hypothesis": "a routed bank trained on certified training-class laws yields more (i)-(iv) laws than controls",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.945,
+                "Y": 0,
+                "Y_iv": 0,
+                "Y_iv_by_class": {},
+                "Y_iv_found_by_class": {},
+                "status_counts": {
+                    "not_novel": 136,
+                    "invalid": 530,
+                    "reducible": 30,
+                    "trivial": 9
+                },
+                "ruleset_gain": 0.0,
+                "ruleset_tasks_changed": 0,
+                "seconds": 661.7,
+                "out": "runs3\\B1-0.6B\\burst-0843",
+                "burst": 5
+            },
+            {
+                "time": "2026-11-08 08:54",
+                "spec": "B1-dual",
+                "direction": "transport T7.4 (opposite operation)",
+                "hypothesis": "spending half the slots on duals of the bank's own proposals raises (i)-(iv) yield per slot",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.948,
+                "Y": 0,
+                "Y_iv": 0,
+                "Y_iv_by_class": {},
+                "Y_iv_found_by_class": {},
+                "status_counts": {
+                    "not_novel": 134,
+                    "invalid": 538,
+                    "trivial": 14,
+                    "reducible": 21
+                },
+                "ruleset_gain": 0.0,
+                "ruleset_tasks_changed": 0,
+                "seconds": 680.8,
+                "out": "runs3\\B1-dual\\burst-0854",
+                "burst": 6
+            },
+            {
+                "time": "2026-11-08 09:08",
+                "spec": "B1-uniform",
+                "direction": "adapter bank D11.1: routing ablation",
+                "hypothesis": "the bank with an equal mixture of all adapters (no routing) recovers the single-LoRA yield, so routing to the nearest training class causes the zero yield",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.833,
+                "Y": 0,
+                "Y_iv": 30,
+                "Y_iv_by_class": {
+                    "LOOP": 30
+                },
+                "Y_iv_found_by_class": {
+                    "LOOP": 30
+                },
+                "status_counts": {
+                    "invalid": 655,
+                    "certified": 30,
+                    "not_novel": 97,
+                    "trivial": 13,
+                    "reducible": 27
+                },
+                "ruleset_gain": 9.902304103179167e-05,
+                "ruleset_tasks_changed": 1,
+                "seconds": 1325.5,
+                "out": "runs3\\B1-uniform\\burst-0908",
+                "burst": 7
             }
         ],
         "resource_note": "GPU observed power-capped (P5, ~33 W, memory clock 810 MHz, SW power cap active) from 06:15; system settings not modified; compute planned around ~3.9 s/LoRA step and ~0.8 s/decode step (128 sequences) on Qwen3-0.6B.",

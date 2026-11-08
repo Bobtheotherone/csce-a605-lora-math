@@ -362,7 +362,11 @@ def _llm(spec, tasks, k):
         if router is None:
             texts = _generate(model, tok, prompts, n, spec)
         else:
-            routes = route(router, prompt_features(model, tok, prompts), int(spec["bank"].get("top", 2)))
+            if spec["bank"].get("route") == "uniform":           # ablation: no routing, equal mixture of all adapters
+                names = sorted(spec["bank"]["adapters"])
+                routes = [tuple((a, 1.0 / len(names)) for a in names)] * len(prompts)
+            else:
+                routes = route(router, prompt_features(model, tok, prompts), int(spec["bank"].get("top", 2)))
             rtag = [":" + "+".join(f"{a}{int(round(10 * w))}" for a, w in r) for r in routes]
             texts = [None] * len(prompts)
             groups = {}

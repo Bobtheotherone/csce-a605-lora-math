@@ -1,0 +1,148 @@
+﻿08:43:38 chain b start
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3b.ps1:6 char:1
++ & $py -m tools.burst3 runs3\B1-0.6B\spec.json --direction "adapter ba ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:  10%|▉         | 30/311 [00:00<00:01, 279.43it/s]
+Loading weights:  19%|█▊        | 58/311 [00:00<00:01, 178.42it/s]
+Loading weights:  25%|██▌       | 78/311 [00:00<00:01, 163.33it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 690.28it/s]
+{
+ "time": "2026-11-08 08:43",
+ "spec": "B1-0.6B",
+ "direction": "adapter bank D11.1",
+ "hypothesis": "a routed bank trained on certified training-class laws yields more (i)-(iv) laws than controls",
+ "work_tasks": 224,
+ "proposals": 3584,
+ "parse_rate": 0.945,
+ "Y": 0,
+ "Y_iv": 0,
+ "Y_iv_by_class": {},
+ "Y_iv_found_by_class": {},
+ "status_counts": {
+  "not_novel": 136,
+  "invalid": 530,
+  "reducible": 30,
+  "trivial": 9
+ },
+ "ruleset_gain": 0.0,
+ "ruleset_tasks_changed": 0,
+ "seconds": 661.7,
+ "out": "runs3\\B1-0.6B\\burst-0843",
+ "burst": 5
+}
+08:54:41 B1 burst done
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3b.ps1:8 char:1
++ & $py -m tools.burst3 specs3\B1-dual.json --direction "transport T7.4 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 10/311 [00:00<00:03, 93.74it/s]
+Loading weights:   9%|▉         | 29/311 [00:00<00:01, 148.55it/s]
+Loading weights:  14%|█▍        | 44/311 [00:00<00:02, 129.36it/s]
+Loading weights:  19%|█▊        | 58/311 [00:00<00:02, 126.09it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 674.86it/s]
+{
+ "time": "2026-11-08 08:54",
+ "spec": "B1-dual",
+ "direction": "transport T7.4 (opposite operation)",
+ "hypothesis": "spending half the slots on duals of the bank's own proposals raises (i)-(iv) yield per slot",
+ "work_tasks": 224,
+ "proposals": 3584,
+ "parse_rate": 0.948,
+ "Y": 0,
+ "Y_iv": 0,
+ "Y_iv_by_class": {},
+ "Y_iv_found_by_class": {},
+ "status_counts": {
+  "not_novel": 134,
+  "invalid": 538,
+  "trivial": 14,
+  "reducible": 21
+ },
+ "ruleset_gain": 0.0,
+ "ruleset_tasks_changed": 0,
+ "seconds": 680.8,
+ "out": "runs3\\B1-dual\\burst-0854",
+ "burst": 6
+}
+09:06:04 B1-dual burst done
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3b.ps1:10 char:1
++ & $py -m src.ledger3 runs3\B1-0.6B\spec.json runs3\C-stat\search-full ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 10/311 [00:00<00:03, 80.74it/s]
+Loading weights:   7%|▋         | 22/311 [00:00<00:02, 100.15it/s]
+Loading weights:  11%|█         | 33/311 [00:00<00:04, 67.05it/s] 
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 674.54it/s]
+{
+ "n_laws": 1500,
+ "theta": 1.0,
+ "sources": [
+  "BAND",
+  "CSG",
+  "MON",
+  "QG",
+  "SG",
+  "base"
+ ],
+ "label_counts": {
+  "T": 1500
+ },
+ "by_label": {
+  "T": {
+   "n": 1500,
+   "frac_valid": 0.49333333333333335,
+   "n_certified": 33
+  },
+  "F": {
+   "n": 0,
+   "frac_valid": null,
+   "n_certified": 0
+  },
+  "B": {
+   "n": 0,
+   "frac_valid": null,
+   "n_certified": 0
+  },
+  "N": {
+   "n": 0,
+   "frac_valid": null,
+   "n_certified": 0
+  }
+ },
+ "ledger_fde": {
+  "accepted": 33,
+  "accepted_invalid": 0,
+  "rule": "certified set = checker certificates only"
+ },
+ "classical_any_support": {
+  "accepted": 1500,
+  "accepted_invalid": 760,
+  "accepted_with_contradictory_evidence": 0
+ },
+ "classical_majority": {
+  "accepted": 1500,
+  "accepted_invalid": 760
+ },
+ "verification_order_mean_score": {
+  "valid_in_first_10pct": 0.1,
+  "valid_overall": 0.49333333333333335
+ }
+}
+09:08:36 ledger done
+09:08:36 chain b end

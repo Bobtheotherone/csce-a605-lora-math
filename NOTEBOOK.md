@@ -641,3 +641,48 @@ implications, each relevant to a handful of tasks; only rule SETS can capture it
 offline build `tectonic -X compile -C`: 132 pages, 0 errors, 0 undefined references, 0 overfull boxes; numbers-vs-JSON
 verifier 15/15. No PDF rasterizer is available offline (no poppler/Ghostscript/MuPDF; installs forbidden): visual
 check via PNG previews of every figure plus log-based layout checks.
+
+**08:07–08:43 Burst 4 — C-shuf (bank trained on targets shuffled across all examples): Y = 0, Y_iv = 12 (all LOOP),
+parse 0.966, 695 s.** Same Y_iv as C-act and C-tot. Reading (descriptive, search split): the fine-tuned LLMs' yield of
+certified laws does not depend on the task→target association — it is explained by having learned the marginal
+distribution of corpus-like law shapes (implications with an "element-pinning" antecedent such as x = y*x, which in a
+loop force the identity). Training on certified artifacts teaches the FORMAT and the law distribution, not
+task-conditional discovery. **Surprise** (`tools/surprise3.py`, 200,000 C-stat samples per class pool): 46 directly
+found laws so far; of the 13 found by LLM systems, 1 was never produced by the statistical generator.
+chain3 finished 08:43; chain3b (B1 rerun, B1-dual, ledger) started.
+
+**08:43–08:55 Burst 5 — B1, the pre-registered full system (routed bank D11.1): Y = 0, Y_iv = 0**, parse 0.945, 662 s.
+The matched single LoRAs (C-act r16, C-tot r40) and even the label-shuffled bank give Y_iv = 12. Diagnosis from the
+provenance route tags: LOOP prompts route to the QG adapter (τ = 500, effectively top-1), which reproduces QG-type laws
+(cancellation consequences) — valid in loops but NOT novel, because KB_LOOP contains the QG corpus and the cancellation
+facts (CertNovel correctly discounts knowledge of the containing class); the class-generic models instead carry BAND/CSG
+corpus shapes (element-pinning antecedents) into LOOP, where they become identity-element laws that are novel to the
+system. So, on the search split, the bank is WORSE than both T11.3 matched controls (descriptive). Hypothesis for the
+next burst (routing ablation, inserted before the gate in chain c): the same bank with an equal mixture of all five
+adapters (no routing) recovers the single-LoRA yield. Gate candidate unchanged (the pre-registered full system B1);
+the gate's outcome is independent of the choice (Y = 0 for every system).
+
+**08:58 Correction to the B1 diagnosis (checked in provenance + certified records):** LOOP prompts route to the QG
+adapter in 1,016 of 1,024 proposals; B1 produced NO LOOP record at all — the QG adapter emits the small QG-corpus laws
+(cancellation implications with <= 2 operations), which are POOL3 laws and are excluded by (i) before any check (not
+"valid but not novel" as written above). AFF/QND prompts route to mixtures (BAND+SG, MON+SG, QG+BAND): 319 AFF and 211
+QND records invalid, 136 QND not novel, 30 reducible, 9 trivial. Mechanism unchanged in substance: routing to the
+nearest training class reproduces that class's (small) knowledge instead of carrying shapes across classes.
+**09:06 Burst 6 — B1-dual (8 slots bank + 8 slots opposite-operation duals of the same proposals): Y_iv = 0** (follows
+from B1 = 0), 681 s. Transport cannot create yield from a proposer whose own laws are all excluded.
+**09:08–09:31 Burst 7 — B1-uniform (routing ablation: the same five adapters mixed with equal weights, no routing):
+Y = 0, Y_iv = 30 (all LOOP)**, parse 0.833, 1,326 s (slowed by a concurrent ledger job; over the burst cap, logged).
+Hypothesis CONFIRMED: routing to the nearest training class caused B1's zero yield. Against the T11.3 matched controls
+(same data, same total steps): uniform bank 30 vs C-tot (r40 = the bank's total rank) 12 vs C-act (r16) 12 — on this
+search subset a uniform mixture of class experts beats a single adapter of equal total rank (descriptive; the
+comparison with intervals is in compare_final). Still Y = 0: no law meets (v).
+**09:12–09:25 Paraconsistent evidence ledger (D5.4–T5.6; `src/ledger3.py`).** Sources: base model + the five B1
+adapters, yes/no logit difference on 1,500 held-out-class laws (C-stat full-search records + a random invalid sample).
+Absolute evidence (θ = 1): every source supports every law → 1,500 × T (49% valid). Standardised per source (θ = 0.5):
+T 514 / F 253 / B 709 / N 24 — massively contradictory — and anti-informative (valid: F 0.71 > B 0.47 > T 0.40).
+Certificate-only ledger: accepts exactly the 33 certified laws, 0 invalid, under both rules; classical any-support
+would accept 1,223 (685 invalid), majority 834 (525 invalid). Soundness-by-certificate observed on real contradictory
+model evidence.
+Decision: after chain c, a SECOND formal gate query with the refined full system B1-uniform (best search-split
+configuration), so the ladder is exercised on both the pre-registered and the refined full system; Y = 0 makes FAIL
+the expected outcome for both.

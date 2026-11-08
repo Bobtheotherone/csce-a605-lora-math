@@ -1,0 +1,57 @@
+﻿09:08:37 chain c start; gate candidate runs3\B1-0.6B\spec.json
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3c.ps1:8 char:1
++ & $py -m tools.burst3 specs3\B1-uniform.json --direction "adapter ban ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 7/311 [00:00<00:04, 61.02it/s]
+Loading weights:   5%|▍         | 14/311 [00:00<00:05, 55.11it/s]
+Loading weights:   6%|▋         | 20/311 [00:00<00:06, 42.86it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 618.29it/s]
+{
+ "time": "2026-11-08 09:08",
+ "spec": "B1-uniform",
+ "direction": "adapter bank D11.1: routing ablation",
+ "hypothesis": "the bank with an equal mixture of all adapters (no routing) recovers the single-LoRA yield, so routing to the nearest training class causes the zero yield",
+ "work_tasks": 224,
+ "proposals": 3584,
+ "parse_rate": 0.833,
+ "Y": 0,
+ "Y_iv": 30,
+ "Y_iv_by_class": {
+  "LOOP": 30
+ },
+ "Y_iv_found_by_class": {
+  "LOOP": 30
+ },
+ "status_counts": {
+  "invalid": 655,
+  "certified": 30,
+  "not_novel": 97,
+  "trivial": 13,
+  "reducible": 27
+ },
+ "ruleset_gain": 9.902304103179167e-05,
+ "ruleset_tasks_changed": 1,
+ "seconds": 1325.5,
+ "out": "runs3\\B1-uniform\\burst-0908",
+ "burst": 7
+}
+09:30:43 B1-uniform burst done
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3c.ps1:10 char:1
++ & $py -m protected.phase3.gate3 --candidate $Candidate --reason $Reas ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 13/311 [00:00<00:02, 122.53it/s]
+Loading weights:   8%|▊         | 26/311 [00:00<00:02, 105.95it/s]
+Loading weights:  12%|█▏        | 37/311 [00:00<00:03, 88.77it/s] 
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 708.19it/s]

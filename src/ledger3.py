@@ -56,6 +56,8 @@ def main(argv=None):
     ap.add_argument("run_dir")
     ap.add_argument("--theta", type=float, default=1.0)
     ap.add_argument("--max-laws", type=int, default=1500)
+    ap.add_argument("--standardize", action="store_true",
+                    help="evidence relative to each source's median and spread (z-scores) instead of absolute logits")
     a = ap.parse_args(argv)
     spec = json.loads(Path(a.bank_spec).read_text(encoding="utf-8-sig"))
     recs = {}
@@ -76,6 +78,10 @@ def main(argv=None):
         model.set_adapter(name)
         sources[name] = yes_no_scores(model, tok, prompts)
     S = np.stack([sources[n] for n in sorted(sources)], 1)
+    np.savez_compressed(LAB / "runs3" / "analysis" / f"ledger_scores_{spec['id']}.npz", S=S, keys=np.array(take),
+                        sources=np.array(sorted(sources)))
+    if a.standardize:                                        # per-source evidence relative to the source's own scale
+        S = (S - np.median(S, 0, keepdims=True)) / (S.std(0, keepdims=True) + 1e-9)
     sup, ref = S > a.theta, S < -a.theta
     label = np.where(sup.any(1) & ~ref.any(1), "T", np.where(ref.any(1) & ~sup.any(1), "F",
                      np.where(sup.any(1) & ref.any(1), "B", "N")))
@@ -97,7 +103,8 @@ def main(argv=None):
     order = np.argsort(-S.mean(1))
     res["verification_order_mean_score"] = {"valid_in_first_10pct": float(truth_valid[order[:max(1, len(order) // 10)]].mean()),
                                            "valid_overall": float(truth_valid.mean())}
-    out = LAB / "runs3" / "analysis" / f"ledger_{spec['id']}.json"
+    res["standardize"] = bool(a.standardize)
+    out = LAB / "runs3" / "analysis" / f"ledger_{spec['id']}{'_z' if a.standardize else ''}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))

@@ -22,7 +22,8 @@ def burst_dir(sysdir):
 def main():
     pairs = []
     order = [("C-base", "C-base-0.6B"), ("C-act", "C-act-0.6B"), ("C-tot", "C-tot-0.6B"), ("C-shuf", "C-shuf-0.6B"),
-             ("B1", "B1-0.6B"), ("B1-dual", "B1-dual"), ("RL1", "RL1-0.6B"), ("S-1.7B", "S-1.7B-r16")]
+             ("B1", "B1-0.6B"), ("B1-uniform", "B1-uniform"), ("B1-dual", "B1-dual"), ("RL1", "RL1-0.6B"),
+             ("S-1.7B", "S-1.7B-r16")]
     for name, sysdir in order:
         d = burst_dir(sysdir)
         if d is not None:
