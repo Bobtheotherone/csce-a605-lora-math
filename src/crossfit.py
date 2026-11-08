@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .burst import LAB, STATE, run, summary
 
-SETS = {"R": ("R:B", "R:A"), "F": ("F:B", "F:A"), "T": ("T", "T")}
+SETS = {"R": ("R:B", "R:A"), "F": ("F:B", "F:A"), "T": ("T", "T"), "R2": ("R2:B", "R2:A"), "T2": ("T2", "T2")}
 
 
 def chain_of(bid: str) -> list:

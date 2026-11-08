@@ -75,7 +75,12 @@ def _training_data(c):
     folds = ["A", "B"] if c["fold"] == "AB" else [c["fold"]]
     R, F = [], []
     if c["data"] in ("R", "RF"):
-        R = [t for f in folds for t in load_repair("search", f)]
+        src = c.get("source", "p1")       # p1 | p2 | p12 (phase-2 in-family search); never held-out-family pools
+        if src in ("p1", "p12"):
+            R += [t for f in folds for t in load_repair("search", f)]
+        if src in ("p2", "p12"):
+            from protected.data2 import load_repair2
+            R += [t for f in folds for t in load_repair2("search", f)]
     if c["data"] in ("F", "RF"):
         F = [r for f in folds for r in load_fde("search", f)]
         if c["fde_max_depth"] is not None:

@@ -26,8 +26,9 @@ LAB = Path(__file__).resolve().parents[1]
 
 def axiom_props():
     """axiom name -> the property whose truth coincides with the axiom on every structure (checked exhaustively)."""
+    from protected.families2 import build_families2
     out = {}
-    for name, fam in build_families().items():
+    for name, fam in {**build_families(), **build_families2()}.items():
         T = fam.truth_table()
         for ax in fam.axioms:
             m = fam.axiom_mask(ax)

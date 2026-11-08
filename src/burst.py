@@ -27,7 +27,15 @@ STATE = LAB / "state.json"
 
 def eval_set(name: str, cap: int | None = None):
     """'R:A' / 'R:B' repair search folds, 'T' transfer search, 'F:A' / 'F:B' FDE search folds."""
-    if name.startswith("R:"):
+    if name.startswith("R2:"):
+        from protected.data2 import load_repair2
+        items, kind = load_repair2("search", name[3:]), "repair"
+    elif name.startswith("T2"):
+        from protected.data2 import load_repair2
+        items, kind = load_repair2("t-search"), "repair"            # held-out families: evaluation only
+        if ":" in name:
+            items = [t for t in items if t["family"] == name.split(":")[1]]
+    elif name.startswith("R:"):
         items, kind = load_repair("search", name[2:]), "repair"
     elif name == "T":
         items, kind = load_repair("t-search"), "repair"
@@ -53,7 +61,7 @@ def score_items(model, tok, items, kind, spec):
 def incumbent_losses(track_state: dict, set_name: str, items, kind, cap):
     """per-item losses of the incumbent on a free eval set (cached by incumbent id + set + cap)."""
     inc = track_state["incumbent"]
-    fold = set_name.split(":")[1] if ":" in set_name else "B"
+    fold = set_name.split(":")[1] if ":" in set_name and set_name.split(":")[1] in ("A", "B") else "B"
     spec = inc["per_fold"].get(fold, inc["per_fold"]["B"]) if "per_fold" in inc else inc["spec"]
     cp = LAB / "cache" / "inc" / f"{inc['id']}__{set_name.replace(':', '')}__{cap}.json"
     if cp.exists():
@@ -111,7 +119,7 @@ def run(spec_path: str) -> dict:
     if spec.get("type") and spec["type"] != "lm":
         scorer_spec = {"id": bid, **{k: v for k, v in spec.items()
                                      if k in ("type", "seed", "alpha", "fit_folds", "hybrid", "key_set", "reg", "k",
-                                              "memory")}}
+                                              "memory", "fit_source")}}
     if model is None and scorer_spec.get("type", "lm") == "lm":
         model, tok = lm.load(scorer_spec["model"], adapter, merge=scorer_spec["merge"],
                              base_adapter=scorer_spec.get("base_adapter"))
@@ -127,7 +135,8 @@ def run(spec_path: str) -> dict:
             m, loss = (E.repair_metrics(items, s) if kind == "repair" else E.fde_metrics(items, s))
         (rdir / f"loss_{set_name.replace(':', '')}.json").write_text(
             json.dumps({t["id"]: float(x) for t, x in zip(items, loss)}))
-        tr_for_set = st["tracks"]["F" if kind == "fde" else ("T" if set_name == "T" else "R")]
+        tr_for_set = st["tracks"]["F" if kind == "fde" else "R2" if set_name.startswith("R2") else
+                                  "T2" if set_name.startswith("T2") else ("T" if set_name == "T" else "R")]
         if model is not None:
             pass
         base, inc_id = incumbent_losses(tr_for_set, set_name, items, kind, cap)

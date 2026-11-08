@@ -1,0 +1,10 @@
+{
+ "budget_total": 8,
+ "tracks": {
+  "R2": {"pool": "select", "fresh_pool": "fresh", "bar": 0.03, "metric": "mean ln(rank of first certified repair) on the phase-2 in-family families"},
+  "T2": {"pool": "t-select", "fresh_pool": "t-fresh", "bar": 0.03, "metric": "same metric on the held-out families TERN5 (near) and PART16 (far)"}
+ },
+ "frac_pos": 0.90,
+ "n_boot": 2000,
+ "seed": 7
+}

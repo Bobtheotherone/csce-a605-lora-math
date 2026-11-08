@@ -77,12 +77,11 @@ _COUNT_CACHE = {}
 
 def count_model(cfg: dict):
     """the count proposer fitted on FREE search folds only (cfg['fit_folds'], default A+B)."""
-    from protected.data import load_repair
     from .countmodel import CountModel
     key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("alpha", 0.5), bool(cfg.get("label_shuffle")),
-           cfg.get("key_set", "v1"))
+           cfg.get("key_set", "v1"), cfg.get("fit_source", "p1"))
     if key not in _COUNT_CACHE:
-        tr = [t for f in key[0] for t in load_repair("search", f)]
+        tr = fit_tasks(cfg)
         if key[2]:                       # NEGATIVE CONTROL: fit on fixed random candidate sets of the same size
             from .train import train_labels
             tr = [dict(t, valid=train_labels(t, {"label_shuffle": True})) for t in tr]
@@ -93,15 +92,29 @@ def count_model(cfg: dict):
 _STACK_CACHE = {}
 
 
+def fit_tasks(cfg: dict) -> list:
+    """FREE training data: phase-1 search ('p1', default), phase-2 in-family search ('p2') or both ('p12').
+    Held-out-family pools (t-search) are never training data."""
+    from protected.data import load_repair
+    folds = cfg.get("fit_folds", ["A", "B"])
+    src = cfg.get("fit_source", "p1")
+    out = []
+    if src in ("p1", "p12"):
+        out += [t for f in folds for t in load_repair("search", f)]
+    if src in ("p2", "p12"):
+        from protected.data2 import load_repair2
+        out += [t for f in folds for t in load_repair2("search", f)]
+    return out
+
+
 def stack_scores(cfg: dict, tasks: list) -> list:
     """K2: stacked linear proposer over count-evidence features (ell_V objective), fitted on FREE folds only."""
-    from protected.data import load_repair
     from . import scorer_gp, stack
     key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("key_set", "v2"), cfg.get("reg", 1e-3), cfg.get("k", 5),
-           bool(cfg.get("label_shuffle")), bool(cfg.get("memory")))
+           bool(cfg.get("label_shuffle")), bool(cfg.get("memory")), cfg.get("fit_source", "p1"))
     scorer_gp.KEYSET["v"] = key[1]
     scorer_gp.MEMORY["on"] = key[5]          # countermodel memory (fit tasks' countermodels + the task's own)
-    fit = [t for f in key[0] for t in load_repair("search", f)]
+    fit = fit_tasks(cfg)
     if key[4]:                           # NEGATIVE CONTROL: counts AND weights fitted on shuffled labels
         from .train import train_labels
         fit = [dict(t, valid=train_labels(t, {"label_shuffle": True})) for t in fit]

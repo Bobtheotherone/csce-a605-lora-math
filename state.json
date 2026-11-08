@@ -235,7 +235,59 @@
                              "history":  [
 
                                          ]
-                         }
+                         },
+                   "R2":  {
+                              "primary_set":  "R2:B",
+                              "incumbent":  {
+                                                "id":  "P0",
+                                                "spec":  {
+                                                             "id":  "P0",
+                                                             "type":  "t64_random",
+                                                             "seed":  0
+                                                         }
+                                            },
+                              "burst_bar":  {
+                                                "gain":  0.05,
+                                                "frac_pos":  0.8
+                                            },
+                              "crossfit_bar":  {
+                                                   "gain":  0.04,
+                                                   "frac_pos":  0.85
+                                               },
+                              "select_bar":  {
+                                                 "gain":  0.03,
+                                                 "frac_pos":  0.9
+                                             },
+                              "history":  [
+
+                                          ]
+                          },
+                   "T2":  {
+                              "primary_set":  "T2",
+                              "incumbent":  {
+                                                "id":  "P0",
+                                                "spec":  {
+                                                             "id":  "P0",
+                                                             "type":  "t64_random",
+                                                             "seed":  0
+                                                         }
+                                            },
+                              "burst_bar":  {
+                                                "gain":  0.05,
+                                                "frac_pos":  0.8
+                                            },
+                              "crossfit_bar":  {
+                                                   "gain":  0.04,
+                                                   "frac_pos":  0.85
+                                               },
+                              "select_bar":  {
+                                                 "gain":  0.03,
+                                                 "frac_pos":  0.9
+                                             },
+                              "history":  [
+
+                                          ]
+                          }
                },
     "baselines_R_B":  {
                           "random":  1.766,
@@ -400,5 +452,33 @@
                                "F:fresh:1 (F1 replication)",
                                "T:t-fresh:2 (C1 replication: not replicated)"
                            ]
-              }
+              },
+    "phase2":  {
+                   "started":  "2026-11-08 03:28",
+                   "goal":  "Rigorous, well-powered test of (R2) verification-conditioned learning on six NEW exhaustive families and (T2) transfer to two held-out families (TERN5 near, PART16 far), with the acceptance-ladder bug fixed.",
+                   "families":  {
+                                    "in_family":  [
+                                                      "BOOL3",
+                                                      "SET12",
+                                                      "MAT2F3",
+                                                      "PERM5"
+                                                  ],
+                                    "held_out":  [
+                                                     "TERN5 (near: word vocabulary)",
+                                                     "PART16 (far)"
+                                                 ]
+                                },
+                   "tasks":  "21,917 exact tasks; pools by cluster hash with salt md-lab-v2: search 40% (folds A/B), select 20%, sealed 20%, fresh 20% (4 in-family sets, 2 larger transfer sets)",
+                   "training_sources":  "phase-1 search (p1) and phase-2 in-family search (p2); held-out-family pools are evaluation-only",
+                   "protocol_fix":  "protected.gate2: select PASS -\u003e PENDING only; protected.confirm2 promotes on CONFIRMED vs the unchanged incumbent; per-item fresh losses stored; --replicate mode",
+                   "select_budget":  {
+                                         "total":  8,
+                                         "used":  0
+                                     },
+                   "fresh_used":  [
+
+                                  ],
+                   "burst_budget":  150,
+                   "bars":  "same as phase 1, pre-registered: burst 0.05/0.80, cross-fit 0.04/0.85, select 0.03/0.90"
+               }
 }
