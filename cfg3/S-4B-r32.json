@@ -1,0 +1,1 @@
+{"id": "S-4B-r32", "system": "single", "model": "Qwen3-4B", "r": 32, "steps": 400, "batch": 16, "kinds": ["observe", "imply"], "teacher_k": 4}

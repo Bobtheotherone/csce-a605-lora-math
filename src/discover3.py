@@ -269,7 +269,11 @@ _MODEL_CACHE = {}
 def _load_llm(spec):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    key = json.dumps({k: spec.get(k) for k in ("model", "adapter", "bank")}, sort_keys=True)
+    key = json.dumps({k: spec.get(k) for k in ("model", "adapter", "bank", "precision")}, sort_keys=True)
+    # precision "fp16acc" (phase 4): fp16 weights + fp16 GEMM accumulation (fastest measured mode on this GeForce GPU,
+    # whose fp32-accumulate tensor rate is halved); default bf16 (phases 1-3 specs unchanged).
+    fp16acc = spec.get("precision") == "fp16acc"
+    torch.backends.cuda.matmul.allow_fp16_accumulation = fp16acc
     if key in _MODEL_CACHE:
         return _MODEL_CACHE[key]
     _MODEL_CACHE.clear()
@@ -277,7 +281,7 @@ def _load_llm(spec):
     path = Path(r"C:\Users\dimen\mdtools\models") / spec["model"]
     tok = AutoTokenizer.from_pretrained(path)
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).to("cuda")
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float16 if fp16acc else torch.bfloat16).to("cuda")
     router = None
     if spec.get("adapter"):
         from peft import PeftModel

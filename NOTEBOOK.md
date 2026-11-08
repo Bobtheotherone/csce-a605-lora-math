@@ -747,3 +747,36 @@ accuracy vs an fp32 reference on 64 real prompts: top-1 agreement bf16 0.983, fp
 0.997; no non-finite logits. Full-rate FP32 accumulation ("workstation performance") is a product/firmware feature of
 professional SKUs; no driver patch or firmware flash was attempted (prohibited system modification; untrusted
 executables; brick risk). Versus last night's capped run the clean prefill measurement is 8.6 s → 0.66 s (13x, bf16).
+## Phase 4 — one useful serendipitous discovery by the LoRA proposer (PHASE4_PLAN.md)
+
+**12:45–13:10 Set-up.** User (12:45): "push harshly for trying to get the LLM to make at least 1 useful, serendipitous
+discovery ... vet it for legitimateness and novelty ... strongest model ... scale the experiment". Pre-registration
+PHASE4_PLAN.md written 12:50, before any phase-4 data. 12:48 chain4a: gpu_preflight OK, then Qwen3-4B LoRA adapters
+S-4B-r32 and B-4B on the phase-3 SFT data (training classes only). 12:49–12:59 target pools, first build
+(LOOP 519/196/186/178, AFF 36/18/12/17 for T-search/T-select/T1/T2; quotas 600/300/300/300 and 200/100/100/100).
+KB sizes (free, training-side): LOOP 6 laws (cancellation), AFF 3 (mediality + 2 facts), QND 11.
+Pre-freeze refinements (before any (v4) evaluation; bars, quotas, engine bounds unchanged):
+(r1) ~13:00 draw budget per worker raised (LOOP 0.6M -> 1.2M, AFF 1.5M -> 6M): quotas were unmet. Rebuild 13:00:50–
+13:09:49 (539 s): LOOP 600/298/273/276, AFF 79/35/25/35 (AFF-valid random laws are very rare; no further raise).
+Clock erratum: the comment in targets4.py says "13:05"; the edit was ~13:00. The first-build cache was deleted unread.
+(r2) ~13:00 engine4: unbound variables now range over ground terms sorted smallest-first in diagonal order (_diag), at
+most FREE_CAP = 64 completions; the lexicographic product starved all but the first variable. Design change, made
+before the pilot.
+(r3) test_protected4: the class-soundness test now also uses substitution instances of KB rules and one-swap
+perturbations (random laws are almost never valid in LOOP, so the first version derived nothing; engine unchanged).
+(r4) run4: summary field reserved_parsed counted all parsed proposals; fixed.
+**13:05 GPU power cap is back** (nvidia-smi: P5, enforced limit 33 W of 175 W, "SW power cap" active; on AC, battery
+100 %, power plan Balanced, G-Helper running). Not changed by the agent; the user is told in chat. Training continues at
+reduced speed.
+**13:10 Pilot (PHASE4_PLAN §6) started:** tools/pilot4.py — (v4) of the 73 phase-3 search-split laws on T-search.
+**13:10–13:13 Pilot result (runs4/analysis/pilot4.json; free data; sets no threshold).** (v4) of the 73 phase-3
+search-split (i)–(iv) laws on T-search, m = 73 (alpha/m = 6.8e-4), D = 64·|W-search_K|/n_K + 2.
+LOOP: N = 600, KB = 6, E(KB) alone derives 89/600; 68 LOOP laws, **10 useful** — attainable for some laws, not for all.
+Best: x = x*y -> (x*y)*z = x*(y*z) newly explains 121/600 (LCB 0.152); x = x*y -> z*(z*y) = z*z 94/600 (LCB 0.113);
+eight laws with antecedent x = y*x explain 27–31/600 (LCB 0.0225–0.0273); 13 laws explain 20–23 (not useful).
+AFF: N = 79, KB = 3, E(KB) derives 25/79; 5 laws, 0 useful (best x*x = x*y -> z*x = z*y 9/79, LCB 0.031, but
+D = 64·744/5 + 2 = 9525 gives horizon 3.1e5 > 10,000: AFF's slots per certified law are the binding cost).
+Engine timing: baseline 0.5 s per 600 targets (12 processes), 0.2–12.5 s per lemma. Of the 10 useful laws 5 are in the
+reserved half (found in phase 3 by B1-uniform, C-act, C-tot, S-1.7B and C-stat); the textbook local-identity laws
+(x = x*y -> y*z = z, ...) are all POOL3 task laws, hence excluded from (i).
+Tests: protected/phase4/test_protected4.py 15/15 (without the manifest test); phase-3 hygiene and MANIFEST3 still pass.

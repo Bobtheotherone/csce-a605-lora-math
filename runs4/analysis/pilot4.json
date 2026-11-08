@@ -1,0 +1,1129 @@
+{
+ "m": 73,
+ "alpha_each": 0.0006849315068493151,
+ "classes": {
+  "LOOP": {
+   "n_targets": 600,
+   "kb_size": 6,
+   "baseline_derived": 89,
+   "baseline_seconds": 0.5,
+   "eval_seconds": 13.4,
+   "n_laws": 68,
+   "cost_D": 62.23529411764706,
+   "n_useful": 10,
+   "laws": {
+    "(x*x)*x = x -> x = x*(x*x)": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "(x*x)*x = x -> x = x*(x*x)"
+     ],
+     "useful": false,
+     "seconds": 0.27
+    },
+    "(x*x)*x = x*x -> (x*y)*x = y": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.24
+    },
+    "(x*x)*y = x*y -> (x*z)*x = z": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.34
+    },
+    "(x*x)*y = x*y -> x*(y*y) = y*(y*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.24
+    },
+    "(x*y)*x = x -> x = x*(x*y)": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "(x*x)*x = x -> x = x*(x*x)"
+     ],
+     "useful": false,
+     "seconds": 0.23
+    },
+    "(x*y)*x = x*x -> x = y*x": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "(x*y)*x = x*x -> y*(y*x) = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.26
+    },
+    "(x*y)*x = x*y -> (x*x)*(x*y) = y*x": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.19
+    },
+    "(x*y)*y = x*y -> x = y*(x*y)": {
+     "n_targets": 600,
+     "explained": 2,
+     "rate": 0.0033333333333333335,
+     "lcb": 6.251046193488341e-05,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 995598.0517705502,
+     "examples": [
+      "x = x*y -> x = y*((x*y)*y)",
+      "(x*y)*y = x*y -> (y*x)*z = x*z"
+     ],
+     "useful": false,
+     "seconds": 0.25
+    },
+    "(x*y)*y = x*y -> x = y*(y*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.22
+    },
+    "(x*y)*y = y*y -> x*(y*(x*x)) = x*y": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.21
+    },
+    "(x*y)*z = x*y -> y = z*y": {
+     "n_targets": 600,
+     "explained": 4,
+     "rate": 0.006666666666666667,
+     "lcb": 0.0006458393309366295,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 96363.43148595523,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "(x*y)*x = x*y -> ((y*x)*x)*x = y",
+      "((x*y)*y)*z = (x*y)*z -> y = y*y",
+      "(x*x)*y = x*x -> (y*x)*z = x*z"
+     ],
+     "useful": false,
+     "seconds": 0.3
+    },
+    "x = x*(x*x) -> (x*x)*x = x": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = x*(x*x) -> (x*x)*x = x"
+     ],
+     "useful": false,
+     "seconds": 0.27
+    },
+    "x = x*(x*y) -> (x*y)*x = x": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = x*(x*x) -> (x*x)*x = x"
+     ],
+     "useful": false,
+     "seconds": 0.21
+    },
+    "x = x*(x*y) -> y = y*(x*y)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.19
+    },
+    "x = x*(y*(y*x)) -> (y*(y*x))*x = x": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.25
+    },
+    "x = x*(y*y) -> (y*y)*x = x": {
+     "n_targets": 600,
+     "explained": 2,
+     "rate": 0.0033333333333333335,
+     "lcb": 6.251046193488341e-05,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 995598.0517705502,
+     "examples": [
+      "x = x*(x*x) -> (x*x)*x = x",
+      "(x*(y*y))*z = x*z -> (y*y)*x = x"
+     ],
+     "useful": false,
+     "seconds": 0.23
+    },
+    "x = x*(y*z) -> (y*z)*x = x": {
+     "n_targets": 600,
+     "explained": 3,
+     "rate": 0.005,
+     "lcb": 0.0002787181584257252,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 223291.1356374076,
+     "examples": [
+      "x = x*(x*x) -> (x*x)*x = x",
+      "(x*(y*y))*z = x*z -> (y*y)*x = x",
+      "x*(y*(x*z)) = x*y -> (x*z)*y = y"
+     ],
+     "useful": false,
+     "seconds": 0.3
+    },
+    "x = x*x -> (x*x)*y = y": {
+     "n_targets": 600,
+     "explained": 13,
+     "rate": 0.021666666666666667,
+     "lcb": 0.00741304299557201,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 8395.3774657481,
+     "examples": [
+      "x = x*x -> (x*x)*y = y",
+      "x = x*x -> y*(x*(x*z)) = y*z",
+      "x = x*x -> (y*z)*(x*z) = (y*z)*z",
+      "x = x*x -> x*(y*x) = y*x",
+      "(x*x)*y = x*y -> (x*x)*z = z"
+     ],
+     "useful": false,
+     "seconds": 0.82
+    },
+    "x = x*x -> y = y*(x*x)": {
+     "n_targets": 600,
+     "explained": 22,
+     "rate": 0.03666666666666667,
+     "lcb": 0.016793959623150796,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 3705.814204284171,
+     "examples": [
+      "x = x*x -> (y*z)*x = y*z",
+      "x = x*x -> (y*x)*y = y*y",
+      "x = x*x -> (x*(y*x))*x = (x*x)*y",
+      "x*(x*x) = x*x -> y = y*(x*x)",
+      "(x*x)*y = x*y -> y = y*(x*x)"
+     ],
+     "useful": false,
+     "seconds": 0.66
+    },
+    "x = x*y -> (x*x)*y = x*(x*y)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.61
+    },
+    "x = x*y -> (x*y)*x = x*(y*x)": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.59
+    },
+    "x = x*y -> (x*y)*y = x*(y*y)": {
+     "n_targets": 600,
+     "explained": 23,
+     "rate": 0.03833333333333333,
+     "lcb": 0.017917775614811778,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 3473.3828269509127,
+     "examples": [
+      "(x*y)*z = x*z -> y = y*y",
+      "x*(x*y) = x*x -> x = x*(y*y)",
+      "x = x*y -> z*(y*y) = z*y",
+      "x = x*y -> (y*y)*z = y*z",
+      "(x*y)*z = x*y -> x*(z*z) = x*z"
+     ],
+     "useful": false,
+     "seconds": 0.91
+    },
+    "x = x*y -> (x*y)*y = y*x": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.56
+    },
+    "x = x*y -> (x*y)*z = x*(y*z)": {
+     "n_targets": 600,
+     "explained": 121,
+     "rate": 0.20166666666666666,
+     "lcb": 0.15220824520965703,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 408.8825413624732,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*((x*y)*z) = x*(x*y) -> w = z*w",
+      "x = x*x -> (x*x)*y = y",
+      "(x*y)*z = x*z -> y = y*y"
+     ],
+     "useful": true,
+     "seconds": 9.26
+    },
+    "x = x*y -> (x*z)*y = x*z": {
+     "n_targets": 600,
+     "explained": 2,
+     "rate": 0.0033333333333333335,
+     "lcb": 6.251046193488341e-05,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 995598.0517705502,
+     "examples": [
+      "x = x*y -> (x*(x*z))*y = x*(x*z)",
+      "(x*y)*y = x*y -> (x*z)*y = x*z"
+     ],
+     "useful": false,
+     "seconds": 12.46
+    },
+    "x = x*y -> (y*x)*y = x": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.49
+    },
+    "x = x*y -> (y*x)*y = x*y": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.4
+    },
+    "x = x*y -> (y*x)*y = y*x": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = x*y -> ((y*x)*y)*y = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.52
+    },
+    "x = x*y -> (y*y)*x = x": {
+     "n_targets": 600,
+     "explained": 3,
+     "rate": 0.005,
+     "lcb": 0.0002787181584257252,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 223291.1356374076,
+     "examples": [
+      "x = x*y -> (x*y)*y = (y*y)*(x*y)",
+      "x = x*y -> z*((y*y)*x) = z*(x*y)",
+      "x*(y*z) = x*y -> (z*z)*y = y"
+     ],
+     "useful": false,
+     "seconds": 0.45
+    },
+    "x = x*y -> (y*y)*z = z": {
+     "n_targets": 600,
+     "explained": 23,
+     "rate": 0.03833333333333333,
+     "lcb": 0.017917775614811778,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 3473.3828269509127,
+     "examples": [
+      "x = x*x -> (x*x)*y = y",
+      "x = x*x -> y*(x*(x*z)) = y*z",
+      "x = x*y -> (x*y)*y = (y*y)*(x*y)",
+      "x = x*x -> (y*z)*(x*z) = (y*z)*z",
+      "x = x*x -> x*(y*x) = y*x"
+     ],
+     "useful": false,
+     "seconds": 1.79
+    },
+    "x = x*y -> x = x*(y*y)": {
+     "n_targets": 600,
+     "explained": 23,
+     "rate": 0.03833333333333333,
+     "lcb": 0.017917775614811778,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 3473.3828269509127,
+     "examples": [
+      "(x*y)*z = x*z -> y = y*y",
+      "x*(x*y) = x*x -> x = x*(y*y)",
+      "x = x*y -> z*(y*y) = z*y",
+      "x = x*y -> (y*y)*z = y*z",
+      "(x*y)*z = x*y -> x*(z*z) = x*z"
+     ],
+     "useful": false,
+     "seconds": 0.47
+    },
+    "x = x*y -> x = y*((x*y)*y)": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.68
+    },
+    "x = x*y -> x = y*((y*x)*y)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.43
+    },
+    "x = x*y -> x = y*((y*y)*x)": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = x*y -> x = y*((y*y)*x)"
+     ],
+     "useful": false,
+     "seconds": 0.58
+    },
+    "x = x*y -> x = y*(x*y)": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.4
+    },
+    "x = x*y -> x = y*(y*(x*y))": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.53
+    },
+    "x = x*y -> x = y*(y*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.42
+    },
+    "x = x*y -> x*(y*y) = x*y": {
+     "n_targets": 600,
+     "explained": 23,
+     "rate": 0.03833333333333333,
+     "lcb": 0.017917775614811778,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 3473.3828269509127,
+     "examples": [
+      "(x*y)*z = x*z -> y = y*y",
+      "x*(x*y) = x*x -> x = x*(y*y)",
+      "x = x*y -> z*(y*y) = z*y",
+      "x = x*y -> (y*y)*z = y*z",
+      "(x*y)*z = x*y -> x*(z*z) = x*z"
+     ],
+     "useful": false,
+     "seconds": 0.48
+    },
+    "x = x*y -> x*y = y*x": {
+     "n_targets": 600,
+     "explained": 20,
+     "rate": 0.03333333333333333,
+     "lcb": 0.014586994887081973,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 4266.491803103442,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "x = x*y -> x*y = y*x",
+      "x*(x*y) = x*x -> x = y*x",
+      "x = x*y -> (y*x)*(y*z) = x*(y*z)",
+      "x = x*y -> x*y = y*(x*y)"
+     ],
+     "useful": false,
+     "seconds": 0.38
+    },
+    "x = x*y -> z*(z*y) = z*z": {
+     "n_targets": 600,
+     "explained": 94,
+     "rate": 0.15666666666666668,
+     "lcb": 0.1126433914470453,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 552.4984050831287,
+     "examples": [
+      "(x*y)*x = x*y -> y = y*x",
+      "(x*y)*z = x*z -> y = y*y",
+      "x = x*y -> (z*y)*x = z*x",
+      "x = x*x -> (y*z)*x = y*z",
+      "x = x*y -> y*(z*y) = y*z"
+     ],
+     "useful": true,
+     "seconds": 5.9
+    },
+    "x = y*x -> (x*x)*y = y*(x*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.44
+    },
+    "x = y*x -> (x*y)*(x*y) = y*(x*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.52
+    },
+    "x = y*x -> (x*y)*y = x": {
+     "n_targets": 600,
+     "explained": 2,
+     "rate": 0.0033333333333333335,
+     "lcb": 6.251046193488341e-05,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 995598.0517705502,
+     "examples": [
+      "x*(y*z) = x*z -> (z*y)*y = z",
+      "x = y*x -> ((y*x)*y)*y = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.49
+    },
+    "x = y*x -> (x*y)*y = x*(y*y)": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = y*x -> ((y*x)*y)*y = x*(y*y)"
+     ],
+     "useful": false,
+     "seconds": 0.58
+    },
+    "x = y*x -> (x*y)*y = x*y": {
+     "n_targets": 600,
+     "explained": 31,
+     "rate": 0.051666666666666666,
+     "lcb": 0.027303468653666608,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2279.3914907690464,
+     "examples": [
+      "x = y*x -> y*(x*y) = y*x",
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> (x*y)*y = (y*x)*y",
+      "x = y*x -> (y*x)*y = y*x",
+      "x = y*x -> x*y = y*x"
+     ],
+     "useful": true,
+     "seconds": 0.56
+    },
+    "x = y*x -> (x*y)*y = y*(y*x)": {
+     "n_targets": 600,
+     "explained": 2,
+     "rate": 0.0033333333333333335,
+     "lcb": 6.251046193488341e-05,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 995598.0517705502,
+     "examples": [
+      "x*(y*z) = x*z -> (z*y)*y = z",
+      "x = y*x -> ((y*x)*y)*y = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.65
+    },
+    "x = y*x -> (x*y)*z = x*z": {
+     "n_targets": 600,
+     "explained": 31,
+     "rate": 0.051666666666666666,
+     "lcb": 0.027303468653666608,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2279.3914907690464,
+     "examples": [
+      "x = y*x -> y*(x*y) = y*x",
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> (x*y)*y = (y*x)*y",
+      "x = y*x -> (y*x)*y = y*x",
+      "x = y*x -> x*y = y*x"
+     ],
+     "useful": true,
+     "seconds": 4.21
+    },
+    "x = y*x -> (y*x)*(y*y) = x": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = y*x -> y*(x*(y*y)) = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.46
+    },
+    "x = y*x -> (y*x)*y = x": {
+     "n_targets": 600,
+     "explained": 31,
+     "rate": 0.051666666666666666,
+     "lcb": 0.027303468653666608,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2279.3914907690464,
+     "examples": [
+      "x = y*x -> y*(x*y) = y*x",
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> (x*y)*y = (y*x)*y",
+      "x = y*x -> (y*x)*y = y*x",
+      "x = y*x -> x*y = y*x"
+     ],
+     "useful": true,
+     "seconds": 0.45
+    },
+    "x = y*x -> (y*y)*x = x": {
+     "n_targets": 600,
+     "explained": 27,
+     "rate": 0.045,
+     "lcb": 0.022530652057090227,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2762.2500209913846,
+     "examples": [
+      "x*(y*x) = x*x -> y = y*y",
+      "x*(y*z) = y*z -> x = x*(x*x)",
+      "x*(y*y) = y*y -> x = x*x",
+      "(x*y)*y = y*y -> x = x*x",
+      "x = y*x -> (y*y)*y = y*y"
+     ],
+     "useful": true,
+     "seconds": 0.48
+    },
+    "x = y*x -> (y*y)*x = y*x": {
+     "n_targets": 600,
+     "explained": 27,
+     "rate": 0.045,
+     "lcb": 0.022530652057090227,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2762.2500209913846,
+     "examples": [
+      "x*(y*x) = x*x -> y = y*y",
+      "x*(y*z) = y*z -> x = x*(x*x)",
+      "x*(y*y) = y*y -> x = x*x",
+      "(x*y)*y = y*y -> x = x*x",
+      "x = y*x -> (y*y)*y = y*y"
+     ],
+     "useful": true,
+     "seconds": 0.65
+    },
+    "x = y*x -> x = x*(y*(y*y))": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = y*x -> x = x*(y*(y*y))"
+     ],
+     "useful": false,
+     "seconds": 0.52
+    },
+    "x = y*x -> x = x*(y*y)": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = y*x -> y*(x*(y*y)) = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.47
+    },
+    "x = y*x -> x = y*(x*(y*y))": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "x = y*x -> y*(x*(y*y)) = y*x"
+     ],
+     "useful": false,
+     "seconds": 0.55
+    },
+    "x = y*x -> x = y*(x*y)": {
+     "n_targets": 600,
+     "explained": 31,
+     "rate": 0.051666666666666666,
+     "lcb": 0.027303468653666608,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2279.3914907690464,
+     "examples": [
+      "x = y*x -> y*(x*y) = y*x",
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> (x*y)*y = (y*x)*y",
+      "x = y*x -> (y*x)*y = y*x",
+      "x = y*x -> x*y = y*x"
+     ],
+     "useful": true,
+     "seconds": 0.46
+    },
+    "x = y*x -> x*(x*y) = x*x": {
+     "n_targets": 600,
+     "explained": 31,
+     "rate": 0.051666666666666666,
+     "lcb": 0.027303468653666608,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2279.3914907690464,
+     "examples": [
+      "x = y*x -> y*(x*y) = y*x",
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> (x*y)*y = (y*x)*y",
+      "x = y*x -> (y*x)*y = y*x",
+      "x = y*x -> x*y = y*x"
+     ],
+     "useful": true,
+     "seconds": 0.49
+    },
+    "x = y*x -> x*(y*x) = y*(x*x)": {
+     "n_targets": 600,
+     "explained": 1,
+     "rate": 0.0016666666666666668,
+     "lcb": 1.1419429806436937e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 54499476.04438716,
+     "examples": [
+      "(x*x)*y = y -> (x*x)*(y*y) = y*y"
+     ],
+     "useful": false,
+     "seconds": 0.59
+    },
+    "x = y*x -> x*y = y*x": {
+     "n_targets": 600,
+     "explained": 31,
+     "rate": 0.051666666666666666,
+     "lcb": 0.027303468653666608,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 2279.3914907690464,
+     "examples": [
+      "x = y*x -> y*(x*y) = y*x",
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> (x*y)*y = (y*x)*y",
+      "x = y*x -> (y*x)*y = y*x",
+      "x = y*x -> x*y = y*x"
+     ],
+     "useful": true,
+     "seconds": 0.32
+    },
+    "x*(x*y) = x*x -> (y*x)*x = x*(y*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.28
+    },
+    "x*(x*y) = x*y -> (x*x)*x = x*(x*x)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.29
+    },
+    "x*(x*y) = x*y -> x*(y*x) = x*y": {
+     "n_targets": 600,
+     "explained": 6,
+     "rate": 0.01,
+     "lcb": 0.0017190195607754521,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 36203.94760928295,
+     "examples": [
+      "x = y*x -> (x*y)*x = (y*(y*x))*x",
+      "x = y*x -> y*(y*(x*y)) = y*(y*x)",
+      "x = y*x -> (y*(y*x))*y = x",
+      "x*(x*y) = x*y -> x*y = y*x",
+      "x*(x*y) = x*y -> x*(y*x) = x*y"
+     ],
+     "useful": false,
+     "seconds": 0.24
+    },
+    "x*(y*x) = x*y -> (x*y)*x = x*y": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.27
+    },
+    "x*(y*y) = x*y -> (x*y)*y = x*y": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.27
+    },
+    "x*(y*y) = x*y -> x = x*(y*y)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.23
+    },
+    "x*(y*y) = x*y -> x = x*y": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.24
+    },
+    "x*(y*y) = x*y -> x*y = y*(x*y)": {
+     "n_targets": 600,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.25
+    },
+    "x*(y*y) = y*y -> y = y*x": {
+     "n_targets": 600,
+     "explained": 3,
+     "rate": 0.005,
+     "lcb": 0.0002787181584257252,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 223291.1356374076,
+     "examples": [
+      "x*(y*y) = y*y -> y = y*x",
+      "x*(y*y) = y*y -> (y*x)*z = y*z",
+      "x*(y*y) = y*y -> (y*x)*x = y"
+     ],
+     "useful": false,
+     "seconds": 0.22
+    },
+    "x*(y*z) = x*y -> z = z*z": {
+     "n_targets": 600,
+     "explained": 7,
+     "rate": 0.011666666666666667,
+     "lcb": 0.002381375702993719,
+     "alpha": 0.0006849315068493151,
+     "cost": 62.23529411764706,
+     "breakeven_horizon": 26134.176996686696,
+     "examples": [
+      "x*(x*y) = x*x -> x = x*(y*y)",
+      "(x*y)*(y*x) = (x*y)*y -> x = x*x",
+      "x = x*y -> (x*(y*y))*x = x*(x*y)",
+      "x*(y*z) = x*y -> y*(z*z) = y*z",
+      "x*(y*x) = x*y -> (x*x)*z = x*z"
+     ],
+     "useful": false,
+     "seconds": 0.24
+    }
+   }
+  },
+  "AFF": {
+   "n_targets": 79,
+   "kb_size": 3,
+   "baseline_derived": 25,
+   "baseline_seconds": 0.5,
+   "eval_seconds": 0.3,
+   "n_laws": 5,
+   "cost_D": 9525.2,
+   "n_useful": 0,
+   "laws": {
+    "x*((x*x)*y) = y*((x*x)*y) -> x*x = y*x": {
+     "n_targets": 79,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 9525.2,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.0
+    },
+    "x*(x*y) = y*(x*y) -> x*z = y*z": {
+     "n_targets": 79,
+     "explained": 2,
+     "rate": 0.02531645569620253,
+     "lcb": 0.0004772994294764792,
+     "alpha": 0.0006849315068493151,
+     "cost": 9525.2,
+     "breakeven_horizon": 19956445.39204167,
+     "examples": [
+      "x*(x*y) = y*(x*y) -> x*x = y*x",
+      "x*(x*y) = y*(x*y) -> x*z = y*z"
+     ],
+     "useful": false,
+     "seconds": 0.01
+    },
+    "x*x = x*y -> y*x = y*y": {
+     "n_targets": 79,
+     "explained": 1,
+     "rate": 0.012658227848101266,
+     "lcb": 8.67295200487997e-06,
+     "alpha": 0.0006849315068493151,
+     "cost": 9525.2,
+     "breakeven_horizon": 1098265042.2417305,
+     "examples": [
+      "x*x = x*y -> (y*x)*z = (y*y)*z"
+     ],
+     "useful": false,
+     "seconds": 0.01
+    },
+    "x*x = x*y -> z*x = z*y": {
+     "n_targets": 79,
+     "explained": 9,
+     "rate": 0.11392405063291139,
+     "lcb": 0.03050338172526469,
+     "alpha": 0.0006849315068493151,
+     "cost": 9525.2,
+     "breakeven_horizon": 312267.01635217946,
+     "examples": [
+      "x*x = x*y -> z*x = z*y",
+      "x*x = x*y -> z*(w*x) = z*(w*y)",
+      "x*x = x*y -> (z*w)*x = (z*w)*y",
+      "x*x = x*y -> (x*x)*x = (x*y)*y",
+      "x*x = x*y -> (z*x)*x = (z*y)*y"
+     ],
+     "useful": false,
+     "seconds": 0.02
+    },
+    "x*x = y*x -> x*y = y*y": {
+     "n_targets": 79,
+     "explained": 0,
+     "rate": 0.0,
+     "lcb": 0.0,
+     "alpha": 0.0006849315068493151,
+     "cost": 9525.2,
+     "breakeven_horizon": Infinity,
+     "examples": [],
+     "useful": false,
+     "seconds": 0.0
+    }
+   }
+  }
+ },
+ "records_by_class": {
+  "AFF": 5,
+  "LOOP": 68
+ }
+}
