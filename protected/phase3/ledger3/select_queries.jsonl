@@ -1,1 +1,2 @@
 {"time": "2026-11-08 10:28:47", "candidate": "B1-0.6B", "candidate_sha": "d62f5bd0d85f9f63", "incumbent": "C-base-0.6B", "result": "FAIL", "reason": "full system = pre-registered D11.1 bank B1 (Qwen3-0.6B, 5x r8, router); formal gate query of the ladder"}
+{"time": "2026-11-08 12:15:10", "candidate": "B1-uniform", "candidate_sha": "4b2d9e4c7a216487", "incumbent": "C-base-0.6B", "result": "FAIL", "reason": "refined full system: the same D11.1 bank with an equal mixture of all adapters (routing ablation, best LLM system on the search split); second formal gate query"}

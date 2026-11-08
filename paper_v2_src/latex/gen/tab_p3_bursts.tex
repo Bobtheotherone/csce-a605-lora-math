@@ -1,0 +1,15 @@
+\begin{tabular}{@{}rllrrrrrr@{}}
+\toprule
+\# & system & direction & tasks & parse & $Y_{\mathrm{iv}}$ & $Y$ & rule-set gain & s\\
+\midrule
+1 & C-base-0.6B & control: untrained LLM & 224 & 0.17 & 0 & 0 & 0.0000 & 1022\\
+2 & C-act-0.6B & T11.3 matched control (active rank 16) & 224 & 0.91 & 12 & 0 & 0.0001 & 659\\
+3 & C-tot-0.6B & T11.3 matched control (total rank 40) & 224 & 0.92 & 12 & 0 & 0.0000 & 668\\
+4 & C-shuf-0.6B & control: shuffled certified labels & 224 & 0.97 & 12 & 0 & 0.0001 & 695\\
+5 & B1-0.6B & adapter bank D11.1 & 224 & 0.94 & 0 & 0 & 0.0000 & 661\\
+6 & B1-dual & transport T7.4 (opposite operation) & 224 & 0.95 & 0 & 0 & 0.0000 & 680\\
+7 & B1-uniform & adapter bank D11.1: routing ablation & 224 & 0.83 & 30 & 0 & 0.0001 & 1325\\
+8 & S-1.7B-r16 & model size (Qwen3-1.7B) & 224 & 0.90 & 20 & 0 & 0.0000 & 823\\
+9 & RL1-0.6B & RL from verifier rewards (training classes) & 224 & 1.00 & 3 & 0 & 0.0000 & 488\\
+\bottomrule
+\end{tabular}

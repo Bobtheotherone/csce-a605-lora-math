@@ -5,8 +5,8 @@
    "image_certified": 5
   },
   "LOOP": {
-   "transported": 29,
-   "image_certified": 29
+   "transported": 68,
+   "image_certified": 68
   }
  },
  "rows": [
@@ -42,6 +42,36 @@
   },
   {
    "class": "LOOP",
+   "law": "(x*x)*x = x -> x = x*(x*x)",
+   "dual": "x = x*(x*x) -> (x*x)*x = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "(x*x)*x = x*x -> (x*y)*x = y",
+   "dual": "x*(x*x) = x*x -> x*(y*x) = y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "(x*x)*y = x*y -> (x*z)*x = z",
+   "dual": "x*(y*y) = x*y -> y*(z*y) = z",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "(x*x)*y = x*y -> x*(y*y) = y*(y*x)",
+   "dual": "x*(y*y) = x*y -> (x*x)*y = (y*x)*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "(x*y)*x = x -> x = x*(x*y)",
+   "dual": "x = x*(y*x) -> (y*x)*x = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "(x*y)*x = x*x -> x = y*x",
    "dual": "x*(y*x) = x*x -> x = x*y",
    "status": "certified"
@@ -50,6 +80,12 @@
    "class": "LOOP",
    "law": "(x*y)*x = x*y -> (x*x)*(x*y) = y*x",
    "dual": "x*(y*x) = y*x -> (y*x)*(x*x) = x*y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "(x*y)*y = x*y -> x = y*(x*y)",
+   "dual": "x*(x*y) = x*y -> (x*y)*x = y",
    "status": "certified"
   },
   {
@@ -78,6 +114,12 @@
   },
   {
    "class": "LOOP",
+   "law": "x = x*(x*y) -> (x*y)*x = x",
+   "dual": "(x*y)*y = y -> y = y*(x*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = x*(x*y) -> y = y*(x*y)",
    "dual": "(x*y)*y = y -> (x*y)*x = x",
    "status": "certified"
@@ -96,6 +138,12 @@
   },
   {
    "class": "LOOP",
+   "law": "x = x*(y*z) -> (y*z)*x = x",
+   "dual": "(x*y)*z = z -> z = z*(x*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = x*x -> (x*x)*y = y",
    "dual": "x = x*x -> y = y*(x*x)",
    "status": "certified"
@@ -104,6 +152,12 @@
    "class": "LOOP",
    "law": "x = x*x -> y = y*(x*x)",
    "dual": "x = x*x -> (x*x)*y = y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> (x*x)*y = x*(x*y)",
+   "dual": "x = y*x -> (y*x)*x = y*(x*x)",
    "status": "certified"
   },
   {
@@ -126,6 +180,42 @@
   },
   {
    "class": "LOOP",
+   "law": "x = x*y -> (x*y)*z = x*(y*z)",
+   "dual": "x = y*x -> (z*y)*x = z*(y*x)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> (x*z)*y = x*z",
+   "dual": "x = y*x -> y*(z*x) = z*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> (y*x)*y = x",
+   "dual": "x = y*x -> x = y*(x*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> (y*x)*y = x*y",
+   "dual": "x = y*x -> y*(x*y) = y*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> (y*x)*y = y*x",
+   "dual": "x = y*x -> x*y = y*(x*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> (y*y)*x = x",
+   "dual": "x = y*x -> x = x*(y*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = x*y -> (y*y)*z = z",
    "dual": "x = y*x -> z = z*(y*y)",
    "status": "certified"
@@ -134,6 +224,18 @@
    "class": "LOOP",
    "law": "x = x*y -> x = x*(y*y)",
    "dual": "x = y*x -> (y*y)*x = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> x = y*((x*y)*y)",
+   "dual": "x = y*x -> (y*(y*x))*y = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> x = y*((y*x)*y)",
+   "dual": "x = y*x -> (y*(x*y))*y = x",
    "status": "certified"
   },
   {
@@ -156,14 +258,56 @@
   },
   {
    "class": "LOOP",
+   "law": "x = x*y -> x = y*(y*x)",
+   "dual": "x = y*x -> (x*y)*y = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> x*(y*y) = x*y",
+   "dual": "x = y*x -> (y*y)*x = y*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> x*y = y*x",
+   "dual": "x = y*x -> x*y = y*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = x*y -> z*(z*y) = z*z",
+   "dual": "x = y*x -> (y*z)*z = z*z",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = y*x -> (x*x)*y = y*(x*x)",
    "dual": "x = x*y -> (x*x)*y = y*(x*x)",
    "status": "certified"
   },
   {
    "class": "LOOP",
+   "law": "x = y*x -> (x*y)*(x*y) = y*(x*x)",
+   "dual": "x = x*y -> (x*x)*y = (y*x)*(y*x)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = y*x -> (x*y)*y = x",
    "dual": "x = x*y -> x = y*(y*x)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = y*x -> (x*y)*y = x*(y*y)",
+   "dual": "x = x*y -> (y*y)*x = y*(y*x)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = y*x -> (x*y)*y = x*y",
+   "dual": "x = x*y -> y*(y*x) = y*x",
    "status": "certified"
   },
   {
@@ -180,8 +324,26 @@
   },
   {
    "class": "LOOP",
+   "law": "x = y*x -> (y*x)*(y*y) = x",
+   "dual": "x = x*y -> (y*y)*(x*y) = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = y*x -> (y*x)*y = x",
+   "dual": "x = x*y -> x = y*(x*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = y*x -> (y*y)*x = x",
    "dual": "x = x*y -> x = x*(y*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = y*x -> (y*y)*x = y*x",
+   "dual": "x = x*y -> x*(y*y) = x*y",
    "status": "certified"
   },
   {
@@ -192,14 +354,86 @@
   },
   {
    "class": "LOOP",
+   "law": "x = y*x -> x = x*(y*y)",
+   "dual": "x = x*y -> (y*y)*x = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = y*x -> x = y*(x*(y*y))",
+   "dual": "x = x*y -> ((y*y)*x)*y = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x = y*x -> x = y*(x*y)",
+   "dual": "x = x*y -> (y*x)*y = x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = y*x -> x*(x*y) = x*x",
    "dual": "x = x*y -> (y*x)*x = x*x",
    "status": "certified"
   },
   {
    "class": "LOOP",
+   "law": "x = y*x -> x*(y*x) = y*(x*x)",
+   "dual": "x = x*y -> (x*x)*y = (x*y)*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
    "law": "x = y*x -> x*y = y*x",
    "dual": "x = x*y -> x*y = y*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(x*y) = x*x -> (y*x)*x = x*(y*x)",
+   "dual": "(x*y)*y = y*y -> (y*x)*y = y*(y*x)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(x*y) = x*y -> (x*x)*x = x*(x*x)",
+   "dual": "(x*y)*y = x*y -> (y*y)*y = y*(y*y)",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(x*y) = x*y -> x*(y*x) = x*y",
+   "dual": "(x*y)*y = x*y -> (y*x)*y = x*y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(y*x) = x*y -> (x*y)*x = x*y",
+   "dual": "(x*y)*x = y*x -> x*(y*x) = y*x",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(y*y) = x*y -> (x*y)*y = x*y",
+   "dual": "(x*x)*y = x*y -> x*(x*y) = x*y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(y*y) = x*y -> x = x*(y*y)",
+   "dual": "(x*x)*y = x*y -> (x*x)*y = y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(y*y) = x*y -> x = x*y",
+   "dual": "(x*x)*y = x*y -> x*y = y",
+   "status": "certified"
+  },
+  {
+   "class": "LOOP",
+   "law": "x*(y*y) = x*y -> x*y = y*(x*y)",
+   "dual": "(x*x)*y = x*y -> (x*y)*x = x*y",
    "status": "certified"
   },
   {

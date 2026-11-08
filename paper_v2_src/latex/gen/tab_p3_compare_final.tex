@@ -1,0 +1,39 @@
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+system & $Y_{\mathrm{iv}}$ & by class & 95\% CI\\
+\midrule
+C-base & 0 & -- & [0, 0]\\
+C-act & 12 & LOOP 12 & [6, 12]\\
+C-tot & 12 & LOOP 12 & [6, 12]\\
+C-shuf & 12 & LOOP 12 & [5, 12]\\
+B1 & 0 & -- & [0, 0]\\
+B1-uniform & 30 & LOOP 30 & [12, 29]\\
+B1-dual & 0 & -- & [0, 0]\\
+RL1 & 3 & LOOP 3 & [2, 3]\\
+S-1.7B & 20 & LOOP 20 & [11, 20]\\
+C-stat & 29 & AFF 1, LOOP 28 & [10, 26]\\
+C-rand & 1 & LOOP 1 & [0, 1]\\
+C-brute & 0 & -- & [0, 0]\\
+S-obstr & 0 & -- & [0, 0]\\
+\midrule
+paired difference & mean & 95\% CI & Pr$[>0]$\\
+\midrule
+C-base - C-act & -9.3 & [-12.0, -6.0] & 0.00\\
+C-act - C-shuf & 0.4 & [-3.0, 4.0] & 0.49\\
+C-act - B1 & 9.3 & [6.0, 12.0] & 1.00\\
+C-act - B1-uniform & -12.4 & [-17.0, -5.0] & 0.00\\
+C-act - RL1 & 6.4 & [3.0, 9.0] & 1.00\\
+C-act - S-1.7B & -6.5 & [-9.0, -4.0] & 0.00\\
+C-act - C-stat & -9.8 & [-16.0, -3.0] & 0.00\\
+C-tot - B1 & 9.4 & [6.0, 12.0] & 1.00\\
+C-tot - B1-uniform & -12.3 & [-18.0, -6.0] & 0.00\\
+C-shuf - B1-uniform & -12.8 & [-19.0, -5.0] & 0.00\\
+B1-uniform - RL1 & 18.8 & [9.0, 26.0] & 1.00\\
+B1-uniform - S-1.7B & 5.8 & [-1.0, 11.0] & 0.91\\
+B1-uniform - C-stat & 2.6 & [-2.0, 7.0] & 0.84\\
+B1-uniform - C-rand & 21.1 & [12.0, 28.0] & 1.00\\
+B1-uniform - C-brute & 21.7 & [12.0, 29.0] & 1.00\\
+RL1 - C-stat & -16.2 & [-23.0, -8.0] & 0.00\\
+S-1.7B - C-stat & -3.3 & [-9.0, 3.0] & 0.11\\
+\bottomrule
+\end{tabular}

@@ -2,231 +2,512 @@
  "LOOP||(x*y)*z = x*y -> y = z*y": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -30.34,
+  "llm_logp_per_token": -2.167
  },
  "LOOP||(x*y)*y = x*y -> x = y*(y*x)": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -32.6,
+  "llm_logp_per_token": -2.038
  },
  "LOOP||x = y*x -> x*(x*y) = x*x": {
   "stat_count": 31,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.81
+  "stat_surprise_log10": 3.81,
+  "llm_logp_total": -24.23,
+  "llm_logp_per_token": -1.731
  },
  "LOOP||x = y*x -> (x*y)*y = x": {
   "stat_count": 112,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.25
+  "stat_surprise_log10": 3.25,
+  "llm_logp_total": -30.36,
+  "llm_logp_per_token": -2.335
  },
  "LOOP||x = x*y -> x = x*(y*y)": {
   "stat_count": 210,
   "stat_samples": 200000,
-  "stat_surprise_log10": 2.98
+  "stat_surprise_log10": 2.98,
+  "llm_logp_total": -24.82,
+  "llm_logp_per_token": -2.069
  },
  "LOOP||x = x*y -> x = y*((y*y)*x)": {
   "stat_count": 21,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.98
+  "stat_surprise_log10": 3.98,
+  "llm_logp_total": -32.61,
+  "llm_logp_per_token": -2.329
  },
  "LOOP||x = y*x -> x*y = y*x": {
   "stat_count": 106,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.28
+  "stat_surprise_log10": 3.28,
+  "llm_logp_total": -20.88,
+  "llm_logp_per_token": -1.898
  },
  "LOOP||x = x*y -> (x*y)*x = x*(y*x)": {
   "stat_count": 3,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.82
+  "stat_surprise_log10": 4.82,
+  "llm_logp_total": -27.8,
+  "llm_logp_per_token": -1.737
  },
  "LOOP||x = y*x -> (x*y)*y = y*(y*x)": {
   "stat_count": 1,
   "stat_samples": 200000,
-  "stat_surprise_log10": 5.3
+  "stat_surprise_log10": 5.3,
+  "llm_logp_total": -29.91,
+  "llm_logp_per_token": -1.869
  },
  "LOOP||x = x*y -> (y*y)*z = z": {
   "stat_count": 2,
   "stat_samples": 200000,
-  "stat_surprise_log10": 5.0
+  "stat_surprise_log10": 5.0,
+  "llm_logp_total": -34.55,
+  "llm_logp_per_token": -2.658
  },
  "LOOP||x = y*x -> (x*y)*z = x*z": {
   "stat_count": 15,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.12
+  "stat_surprise_log10": 4.12,
+  "llm_logp_total": -27.15,
+  "llm_logp_per_token": -1.939
  },
  "LOOP||x = x*x -> (x*x)*y = y": {
   "stat_count": 44,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.66
+  "stat_surprise_log10": 3.66,
+  "llm_logp_total": -27.36,
+  "llm_logp_per_token": -2.105
  },
  "LOOP||x = y*x -> x = x*(y*(y*y))": {
   "stat_count": 26,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.89
+  "stat_surprise_log10": 3.89,
+  "llm_logp_total": -39.5,
+  "llm_logp_per_token": -2.822
  },
  "LOOP||x = x*x -> y = y*(x*x)": {
   "stat_count": 38,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.72
+  "stat_surprise_log10": 3.72,
+  "llm_logp_total": -29.11,
+  "llm_logp_per_token": -2.426
  },
  "LOOP||(x*y)*x = x*y -> (x*x)*(x*y) = y*x": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -34.53,
+  "llm_logp_per_token": -1.726
  },
  "LOOP||(x*y)*y = y*y -> x*(y*(x*x)) = x*y": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -46.25,
+  "llm_logp_per_token": -2.313
  },
  "LOOP||x = x*y -> x = y*(x*y)": {
   "stat_count": 115,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.24
+  "stat_surprise_log10": 3.24,
+  "llm_logp_total": -25.17,
+  "llm_logp_per_token": -2.098
  },
  "LOOP||x = x*(y*(y*x)) -> (y*(y*x))*x = x": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -40.91,
+  "llm_logp_per_token": -2.046
  },
  "LOOP||x = x*(x*x) -> (x*x)*x = x": {
   "stat_count": 3,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.82
+  "stat_surprise_log10": 4.82,
+  "llm_logp_total": -25.12,
+  "llm_logp_per_token": -1.57
  },
  "LOOP||x = y*x -> (x*x)*y = y*(x*x)": {
   "stat_count": 4,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.7
+  "stat_surprise_log10": 4.7,
+  "llm_logp_total": -31.58,
+  "llm_logp_per_token": -1.974
  },
  "LOOP||x = x*y -> x = y*(y*(x*y))": {
   "stat_count": 26,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.89
+  "stat_surprise_log10": 3.89,
+  "llm_logp_total": -36.75,
+  "llm_logp_per_token": -2.625
  },
  "LOOP||x = x*(y*y) -> (y*y)*x = x": {
   "stat_count": 26,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.89
+  "stat_surprise_log10": 3.89,
+  "llm_logp_total": -35.81,
+  "llm_logp_per_token": -2.238
  },
  "LOOP||x = x*(x*y) -> y = y*(x*y)": {
   "stat_count": 8,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.4
+  "stat_surprise_log10": 4.4,
+  "llm_logp_total": -29.29,
+  "llm_logp_per_token": -1.953
  },
  "LOOP||x = x*y -> (x*y)*y = y*x": {
   "stat_count": 37,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.73
+  "stat_surprise_log10": 3.73,
+  "llm_logp_total": -26.35,
+  "llm_logp_per_token": -1.882
  },
  "LOOP||x = x*y -> (x*y)*y = x*(y*y)": {
   "stat_count": 4,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.7
+  "stat_surprise_log10": 4.7,
+  "llm_logp_total": -31.29,
+  "llm_logp_per_token": -1.956
  },
  "LOOP||(x*y)*x = x*x -> x = y*x": {
   "stat_count": 8,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.4
+  "stat_surprise_log10": 4.4,
+  "llm_logp_total": -27.37,
+  "llm_logp_per_token": -1.955
  },
  "LOOP||x*(y*y) = y*y -> y = y*x": {
   "stat_count": 4,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.7
+  "stat_surprise_log10": 4.7,
+  "llm_logp_total": -30.78,
+  "llm_logp_per_token": -2.198
  },
  "LOOP||x = y*x -> (y*y)*x = x": {
   "stat_count": 139,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.16
+  "stat_surprise_log10": 3.16,
+  "llm_logp_total": -28.23,
+  "llm_logp_per_token": -2.172
  },
  "LOOP||x*(y*z) = x*y -> z = z*z": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -33.85,
+  "llm_logp_per_token": -2.418
  },
  "AFF||x*x = y*x -> x*y = y*y": {
   "stat_count": 14,
   "stat_samples": 199392,
-  "stat_surprise_log10": 4.15
+  "stat_surprise_log10": 4.15,
+  "llm_logp_total": -22.7,
+  "llm_logp_per_token": -1.891
  },
  "AFF||x*((x*x)*y) = y*((x*x)*y) -> x*x = y*x": {
   "stat_count": 0,
   "stat_samples": 199392,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -41.28,
+  "llm_logp_per_token": -1.876
  },
  "AFF||x*(x*y) = y*(x*y) -> x*z = y*z": {
   "stat_count": 0,
   "stat_samples": 199392,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -32.56,
+  "llm_logp_per_token": -1.809
  },
  "AFF||x*x = x*y -> z*x = z*y": {
   "stat_count": 2,
   "stat_samples": 199392,
-  "stat_surprise_log10": 5.0
+  "stat_surprise_log10": 5.0,
+  "llm_logp_total": -20.8,
+  "llm_logp_per_token": -1.734
  },
  "AFF||x*x = x*y -> y*x = y*y": {
   "stat_count": 8,
   "stat_samples": 199392,
-  "stat_surprise_log10": 4.4
+  "stat_surprise_log10": 4.4,
+  "llm_logp_total": -24.35,
+  "llm_logp_per_token": -2.029
  },
  "LOOP||x = y*x -> x = x*(y*y)": {
   "stat_count": 198,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.0
- },
- "LOOP||(x*y)*x = x -> x = x*(x*y)": {
-  "stat_count": 13,
-  "stat_samples": 200000,
-  "stat_surprise_log10": 4.19
+  "stat_surprise_log10": 3.0,
+  "llm_logp_total": -31.43,
+  "llm_logp_per_token": -2.619
  },
  "LOOP||x = y*x -> x = y*(x*y)": {
   "stat_count": 96,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.32
+  "stat_surprise_log10": 3.32,
+  "llm_logp_total": -26.28,
+  "llm_logp_per_token": -2.19
  },
- "LOOP||x = y*x -> (y*x)*y = x": {
-  "stat_count": 73,
+ "LOOP||x = y*x -> (x*y)*y = x*(y*y)": {
+  "stat_count": 1,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.44
+  "stat_surprise_log10": 5.3,
+  "llm_logp_total": -34.31,
+  "llm_logp_per_token": -2.145
  },
- "LOOP||x = x*y -> x*(y*y) = x*y": {
-  "stat_count": 8,
-  "stat_samples": 200000,
-  "stat_surprise_log10": 4.4
- },
- "LOOP||(x*x)*x = x -> x = x*(x*x)": {
-  "stat_count": 2,
-  "stat_samples": 200000,
-  "stat_surprise_log10": 5.0
- },
- "LOOP||x = x*y -> x*y = y*x": {
-  "stat_count": 104,
-  "stat_samples": 200000,
-  "stat_surprise_log10": 3.28
- },
- "LOOP||x = y*x -> (x*y)*(x*y) = y*(x*x)": {
+ "LOOP||x*(y*y) = x*y -> (x*y)*y = x*y": {
   "stat_count": 0,
   "stat_samples": 200000,
-  "stat_surprise_log10": ">5.3"
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -32.0,
+  "llm_logp_per_token": -1.778
  },
  "LOOP||x = x*y -> (x*x)*y = x*(x*y)": {
   "stat_count": 3,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.82
+  "stat_surprise_log10": 4.82,
+  "llm_logp_total": -29.97,
+  "llm_logp_per_token": -1.873
+ },
+ "LOOP||x = x*(y*z) -> (y*z)*x = x": {
+  "stat_count": 2,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.0,
+  "llm_logp_total": -28.94,
+  "llm_logp_per_token": -1.809
+ },
+ "LOOP||x = x*y -> x*(y*y) = x*y": {
+  "stat_count": 8,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.4,
+  "llm_logp_total": -30.42,
+  "llm_logp_per_token": -2.173
+ },
+ "LOOP||x*(y*y) = x*y -> x = x*(y*y)": {
+  "stat_count": 2,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.0,
+  "llm_logp_total": -30.53,
+  "llm_logp_per_token": -1.908
+ },
+ "LOOP||x = y*x -> (y*x)*y = x": {
+  "stat_count": 73,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.44,
+  "llm_logp_total": -28.15,
+  "llm_logp_per_token": -2.165
+ },
+ "LOOP||x = y*x -> (y*x)*(y*y) = x": {
+  "stat_count": 9,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.35,
+  "llm_logp_total": -32.65,
+  "llm_logp_per_token": -2.176
+ },
+ "LOOP||x*(y*x) = x*y -> (x*y)*x = x*y": {
+  "stat_count": 1,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.3,
+  "llm_logp_total": -30.3,
+  "llm_logp_per_token": -1.683
+ },
+ "LOOP||x*(x*y) = x*x -> (y*x)*x = x*(y*x)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -33.78,
+  "llm_logp_per_token": -1.689
+ },
+ "LOOP||x*(x*y) = x*y -> (x*x)*x = x*(x*x)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -31.38,
+  "llm_logp_per_token": -1.569
+ },
+ "LOOP||x = y*x -> (y*y)*x = y*x": {
+  "stat_count": 7,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.46,
+  "llm_logp_total": -35.13,
+  "llm_logp_per_token": -2.509
+ },
+ "LOOP||x*(y*y) = x*y -> x*y = y*(x*y)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -33.18,
+  "llm_logp_per_token": -1.952
+ },
+ "LOOP||x = x*(x*y) -> (x*y)*x = x": {
+  "stat_count": 25,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.9,
+  "llm_logp_total": -23.01,
+  "llm_logp_per_token": -1.438
+ },
+ "LOOP||x = x*y -> (y*x)*y = x*y": {
+  "stat_count": 6,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.52,
+  "llm_logp_total": -27.66,
+  "llm_logp_per_token": -1.975
+ },
+ "LOOP||x = y*x -> (x*y)*y = x*y": {
+  "stat_count": 11,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.26,
+  "llm_logp_total": -21.55,
+  "llm_logp_per_token": -1.539
+ },
+ "LOOP||(x*y)*x = x -> x = x*(x*y)": {
+  "stat_count": 13,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.19,
+  "llm_logp_total": -25.47,
+  "llm_logp_per_token": -1.698
+ },
+ "LOOP||x = x*y -> (y*x)*y = x": {
+  "stat_count": 84,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.38,
+  "llm_logp_total": -25.74,
+  "llm_logp_per_token": -1.98
+ },
+ "LOOP||x = x*y -> (x*y)*z = x*(y*z)": {
+  "stat_count": 4,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.7,
+  "llm_logp_total": -28.19,
+  "llm_logp_per_token": -1.762
+ },
+ "LOOP||x*(y*y) = x*y -> x = x*y": {
+  "stat_count": 8,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.4,
+  "llm_logp_total": -26.51,
+  "llm_logp_per_token": -1.894
+ },
+ "LOOP||x*(x*y) = x*y -> x*(y*x) = x*y": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -25.15,
+  "llm_logp_per_token": -1.397
+ },
+ "LOOP||x = x*y -> x*y = y*x": {
+  "stat_count": 104,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.28,
+  "llm_logp_total": -17.46,
+  "llm_logp_per_token": -1.587
+ },
+ "LOOP||(x*x)*x = x -> x = x*(x*x)": {
+  "stat_count": 2,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.0,
+  "llm_logp_total": -28.67,
+  "llm_logp_per_token": -1.911
+ },
+ "LOOP||x = x*y -> (y*x)*y = y*x": {
+  "stat_count": 8,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.4,
+  "llm_logp_total": -26.53,
+  "llm_logp_per_token": -1.895
+ },
+ "LOOP||x = x*y -> (y*y)*x = x": {
+  "stat_count": 181,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.04,
+  "llm_logp_total": -27.74,
+  "llm_logp_per_token": -2.134
+ },
+ "LOOP||x = y*x -> (x*y)*(x*y) = y*(x*x)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -34.17,
+  "llm_logp_per_token": -1.899
  },
  "LOOP||x = y*x -> x*(y*x) = y*(x*x)": {
   "stat_count": 1,
   "stat_samples": 200000,
-  "stat_surprise_log10": 5.3
+  "stat_surprise_log10": 5.3,
+  "llm_logp_total": -27.65,
+  "llm_logp_per_token": -1.728
  },
  "LOOP||x = x*y -> x = y*((y*x)*y)": {
   "stat_count": 13,
   "stat_samples": 200000,
-  "stat_surprise_log10": 4.19
+  "stat_surprise_log10": 4.19,
+  "llm_logp_total": -31.86,
+  "llm_logp_per_token": -2.276
  },
  "LOOP||x = y*x -> x = y*(x*(y*y))": {
   "stat_count": 31,
   "stat_samples": 200000,
-  "stat_surprise_log10": 3.81
+  "stat_surprise_log10": 3.81,
+  "llm_logp_total": -29.92,
+  "llm_logp_per_token": -2.137
+ },
+ "LOOP||x = x*y -> x = y*(y*x)": {
+  "stat_count": 100,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.3,
+  "llm_logp_total": -27.0,
+  "llm_logp_per_token": -2.25
+ },
+ "LOOP||x = x*y -> x = y*((x*y)*y)": {
+  "stat_count": 24,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.92,
+  "llm_logp_total": -27.68,
+  "llm_logp_per_token": -1.977
+ },
+ "LOOP||x = x*y -> (x*z)*y = x*z": {
+  "stat_count": 1,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.3,
+  "llm_logp_total": -23.61,
+  "llm_logp_per_token": -1.686
+ },
+ "LOOP||(x*x)*y = x*y -> x*(y*y) = y*(y*x)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -35.97,
+  "llm_logp_per_token": -1.798
+ },
+ "LOOP||(x*x)*y = x*y -> (x*z)*x = z": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -23.26,
+  "llm_logp_per_token": -1.368
+ },
+ "LOOP||(x*y)*y = x*y -> x = y*(x*y)": {
+  "stat_count": 3,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.82,
+  "llm_logp_total": -20.28,
+  "llm_logp_per_token": -1.268
+ },
+ "LOOP||(x*x)*x = x*x -> (x*y)*x = y": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3",
+  "llm_logp_total": -27.67,
+  "llm_logp_per_token": -1.628
+ },
+ "LOOP||x = x*y -> z*(z*y) = z*z": {
+  "stat_count": 2,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.0,
+  "llm_logp_total": -35.58,
+  "llm_logp_per_token": -2.541
  }
 }

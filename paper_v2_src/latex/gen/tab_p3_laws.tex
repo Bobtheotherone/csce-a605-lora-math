@@ -1,0 +1,81 @@
+\begin{longtable}{@{}rp{0.31\linewidth}lp{0.14\linewidth}p{0.10\linewidth}ll@{}}
+\caption{Every certified (i)--(iv) law found on the free search split of phase~3 (new to this system; none claimed new to mathematics). $K$: class (* = cross-domain re-certification); corpus: training classes whose frozen corpus already contains the law; Lean: lifted by the frozen / corrected portfolio (Appendix~\ref{app:lean3}); dual: status of the opposite-operation image.}\label{tab:p3laws}\\
+\toprule
+\# & law $\lambda$ & $K$ & found by & corpus & Lean (frozen / ext.) & dual\\
+\midrule
+\endhead
+1 & $x{\cdot}x = x{\cdot}y \;\Rightarrow\; y{\cdot}x = y{\cdot}y$ & AFF & C-stat & -- & no / yes & certified\\
+2 & $x{\cdot}x = x{\cdot}y \;\Rightarrow\; z{\cdot}x = z{\cdot}y$ & AFF & C-stat & -- & yes / yes & certified\\
+3 & $x{\cdot}x = y{\cdot}x \;\Rightarrow\; x{\cdot}y = y{\cdot}y$ & AFF & C-stat & -- & yes / yes & certified\\
+4 & $x{\cdot}(x{\cdot}y) = y{\cdot}(x{\cdot}y) \;\Rightarrow\; x{\cdot}z = y{\cdot}z$ & AFF & C-stat & -- & yes / yes & certified\\
+5 & $x{\cdot}((x{\cdot}x){\cdot}y) = y{\cdot}((x{\cdot}x){\cdot}y) \;\Rightarrow\; x{\cdot}x = y{\cdot}x$ & AFF & C-stat & -- & no / yes & certified\\
+6 & $x = x{\cdot}y \;\Rightarrow\; x{\cdot}y = y{\cdot}x$ & LOOP & B1-uniform, C-act, C-tot, S-1.7B-r16 & -- & no / yes & certified\\
+7 & $x = y{\cdot}x \;\Rightarrow\; x{\cdot}y = y{\cdot}x$ & LOOP & B1-uniform, C-act, C-shuf, C-stat & -- & no / yes & certified\\
+8 & $x = x{\cdot}x \;\Rightarrow\; (x{\cdot}x){\cdot}y = y$ & LOOP & C-stat & -- & no / yes & certified\\
+9 & $x = x{\cdot}x \;\Rightarrow\; y = y{\cdot}(x{\cdot}x)$ & LOOP & C-stat & -- & no / yes & certified\\
+10 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}x){\cdot}y = x$ & LOOP & B1-uniform, C-shuf, S-1.7B-r16 & CSG & no / yes & certified\\
+11 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}y){\cdot}x = x$ & LOOP & C-shuf, S-1.7B-r16 & CSG & no / yes & certified\\
+12 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}y){\cdot}z = z$ & LOOP & C-stat & -- & no / yes & certified\\
+13 & $x = x{\cdot}y \;\Rightarrow\; x = x{\cdot}(y{\cdot}y)$ & LOOP & B1-uniform, C-act, C-shuf, C-stat, C-tot, RL1, S-1.7B-r16 & BAND, CSG, MON, SG & no / yes & certified\\
+14 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(x{\cdot}y)$ & LOOP & B1-uniform, C-act, C-shuf, C-stat, C-tot, S-1.7B-r16 & CSG & no / yes & certified\\
+15 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(y{\cdot}x)$ & LOOP & S-1.7B-r16 & CSG & no / yes & certified\\
+16 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = x$ & LOOP & B1-uniform, C-act, C-shuf, C-stat, C-tot, S-1.7B-r16 & CSG & no / yes & certified\\
+17 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}x){\cdot}y = x$ & LOOP & B1-uniform, C-act, C-shuf, S-1.7B-r16 & CSG & no / yes & certified\\
+18 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}y){\cdot}x = x$ & LOOP & B1-uniform, C-act, C-shuf, C-stat, C-tot, RL1, S-1.7B-r16 & BAND, CSG, MON, SG & no / yes & certified\\
+19 & $x = y{\cdot}x \;\Rightarrow\; x = x{\cdot}(y{\cdot}y)$ & LOOP & B1-uniform, C-act, C-shuf, C-tot, S-1.7B-r16 & CSG & no / yes & certified\\
+20 & $x = y{\cdot}x \;\Rightarrow\; x = y{\cdot}(x{\cdot}y)$ & LOOP & B1-uniform, C-act, C-tot, S-1.7B-r16 & CSG & no / yes & certified\\
+21 & $(x{\cdot}y){\cdot}x = x{\cdot}x \;\Rightarrow\; x = y{\cdot}x$ & LOOP & C-stat & -- & no / yes & certified\\
+22 & $(x{\cdot}y){\cdot}z = x{\cdot}y \;\Rightarrow\; y = z{\cdot}y$ & LOOP & C-rand & -- & no / yes & certified\\
+23 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}y = y{\cdot}x$ & LOOP & C-stat & -- & no / yes & certified\\
+24 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}z){\cdot}y = x{\cdot}z$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+25 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}x){\cdot}y = x{\cdot}y$ & LOOP & B1-uniform & -- & no / yes & certified\\
+26 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}x){\cdot}y = y{\cdot}x$ & LOOP & C-shuf & -- & no / yes & certified\\
+27 & $x = x{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}y) = x{\cdot}y$ & LOOP & B1-uniform, C-act, S-1.7B-r16 & -- & no / yes & certified\\
+28 & $x = x{\cdot}y \;\Rightarrow\; z{\cdot}(z{\cdot}y) = z{\cdot}z$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+29 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}y$ & LOOP & B1-uniform & -- & no / yes & certified\\
+30 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}z = x{\cdot}z$ & LOOP & C-stat & -- & no / yes & certified\\
+31 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}y){\cdot}x = y{\cdot}x$ & LOOP & B1-uniform, C-shuf & -- & no / yes & certified\\
+32 & $x = y{\cdot}x \;\Rightarrow\; x{\cdot}(x{\cdot}y) = x{\cdot}x$ & LOOP & C-stat & -- & no / yes & certified\\
+33 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; x = x{\cdot}y$ & LOOP & B1-uniform & -- & no / yes & certified\\
+34 & $x{\cdot}(y{\cdot}y) = y{\cdot}y \;\Rightarrow\; y = y{\cdot}x$ & LOOP & C-stat & -- & no / yes & certified\\
+35 & $x{\cdot}(y{\cdot}z) = x{\cdot}y \;\Rightarrow\; z = z{\cdot}z$ & LOOP & C-stat & -- & no / yes & certified\\
+36 & $(x{\cdot}x){\cdot}x = x \;\Rightarrow\; x = x{\cdot}(x{\cdot}x)$ & LOOP & C-act, RL1 & -- & no / yes & certified\\
+37 & $(x{\cdot}y){\cdot}x = x \;\Rightarrow\; x = x{\cdot}(x{\cdot}y)$ & LOOP & B1-uniform, C-act & -- & no / yes & certified\\
+38 & $x = x{\cdot}(x{\cdot}x) \;\Rightarrow\; (x{\cdot}x){\cdot}x = x$ & LOOP & B1-uniform, C-stat & -- & no / yes & certified\\
+39 & $x = x{\cdot}(x{\cdot}y) \;\Rightarrow\; (x{\cdot}y){\cdot}x = x$ & LOOP & B1-uniform & -- & no / yes & certified\\
+40 & $x = x{\cdot}(x{\cdot}y) \;\Rightarrow\; y = y{\cdot}(x{\cdot}y)$ & LOOP & C-stat & -- & no / yes & certified\\
+41 & $x = x{\cdot}(y{\cdot}y) \;\Rightarrow\; (y{\cdot}y){\cdot}x = x$ & LOOP & C-stat & -- & no / yes & certified\\
+42 & $x = x{\cdot}(y{\cdot}z) \;\Rightarrow\; (y{\cdot}z){\cdot}x = x$ & LOOP & B1-uniform & -- & no / yes & certified\\
+43 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}((x{\cdot}y){\cdot}y)$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+44 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}((y{\cdot}x){\cdot}y)$ & LOOP & C-tot & -- & no / yes & certified\\
+45 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}((y{\cdot}y){\cdot}x)$ & LOOP & C-stat & -- & no / yes & certified\\
+46 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(y{\cdot}(x{\cdot}y))$ & LOOP & C-stat, S-1.7B-r16 & -- & no / yes & certified\\
+47 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}x){\cdot}(y{\cdot}y) = x$ & LOOP & B1-uniform & -- & no / yes & certified\\
+48 & $x = y{\cdot}x \;\Rightarrow\; x = x{\cdot}(y{\cdot}(y{\cdot}y))$ & LOOP & C-stat & -- & no / yes & certified\\
+49 & $x = y{\cdot}x \;\Rightarrow\; x = y{\cdot}(x{\cdot}(y{\cdot}y))$ & LOOP & C-tot & -- & no / yes & certified\\
+50 & $(x{\cdot}x){\cdot}x = x{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}x = y$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+51 & $(x{\cdot}x){\cdot}y = x{\cdot}y \;\Rightarrow\; (x{\cdot}z){\cdot}x = z$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+52 & $(x{\cdot}y){\cdot}y = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(x{\cdot}y)$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+53 & $(x{\cdot}y){\cdot}y = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(y{\cdot}x)$ & LOOP & C-stat & -- & no / yes & certified\\
+54 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}x){\cdot}y = x{\cdot}(x{\cdot}y)$ & LOOP & B1-uniform, C-shuf, C-tot & -- & no / yes & certified\\
+55 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}x = x{\cdot}(y{\cdot}x)$ & LOOP & C-stat & -- & no / yes & certified\\
+56 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}(y{\cdot}y)$ & LOOP & C-stat & -- & no / yes & certified\\
+57 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}z = x{\cdot}(y{\cdot}z)$ & LOOP & B1-uniform & -- & no / yes & certified\\
+58 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}x){\cdot}y = y{\cdot}(x{\cdot}x)$ & LOOP & C-stat & -- & no / yes & certified\\
+59 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}(y{\cdot}y)$ & LOOP & B1-uniform & -- & no / yes & certified\\
+60 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = y{\cdot}(y{\cdot}x)$ & LOOP & C-stat & -- & no / yes & certified\\
+61 & $x = y{\cdot}x \;\Rightarrow\; x{\cdot}(y{\cdot}x) = y{\cdot}(x{\cdot}x)$ & LOOP & C-tot & -- & no / yes & certified\\
+62 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; x = x{\cdot}(y{\cdot}y)$ & LOOP & B1-uniform & -- & no / yes & certified\\
+63 & $x{\cdot}(x{\cdot}y) = x{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}x) = x{\cdot}y$ & LOOP & B1-uniform & -- & no / yes & certified\\
+64 & $x{\cdot}(y{\cdot}x) = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}x = x{\cdot}y$ & LOOP & B1-uniform & -- & no / yes & certified\\
+65 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}y$ & LOOP & B1-uniform & -- & no / yes & certified\\
+66 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; x{\cdot}y = y{\cdot}(x{\cdot}y)$ & LOOP & B1-uniform & -- & no / yes & certified\\
+67 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}(x{\cdot}y) = y{\cdot}(x{\cdot}x)$ & LOOP & C-tot & -- & no / yes & certified\\
+68 & $(x{\cdot}x){\cdot}y = x{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}y) = y{\cdot}(y{\cdot}x)$ & LOOP & S-1.7B-r16 & -- & no / yes & certified\\
+69 & $(x{\cdot}y){\cdot}x = x{\cdot}y \;\Rightarrow\; (x{\cdot}x){\cdot}(x{\cdot}y) = y{\cdot}x$ & LOOP & C-stat & -- & no / yes & certified\\
+70 & $(x{\cdot}y){\cdot}y = y{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}(x{\cdot}x)) = x{\cdot}y$ & LOOP & C-stat & -- & no / yes & certified\\
+71 & $x = x{\cdot}(y{\cdot}(y{\cdot}x)) \;\Rightarrow\; (y{\cdot}(y{\cdot}x)){\cdot}x = x$ & LOOP & C-stat & -- & no / yes & certified\\
+72 & $x{\cdot}(x{\cdot}y) = x{\cdot}x \;\Rightarrow\; (y{\cdot}x){\cdot}x = x{\cdot}(y{\cdot}x)$ & LOOP & B1-uniform & -- & no / yes & certified\\
+73 & $x{\cdot}(x{\cdot}y) = x{\cdot}y \;\Rightarrow\; (x{\cdot}x){\cdot}x = x{\cdot}(x{\cdot}x)$ & LOOP & B1-uniform & -- & no / yes & certified\\
+\bottomrule
+\end{longtable}

@@ -1,0 +1,61 @@
+\begin{verbatim}
+-- frozen portfolio (protected/phase3/lean3.py), tried in order with `first`:
+--   default:
+--     | rfl
+--     | simp only [mul_assoc]
+--     | (simp only [mul_assoc] at *; assumption)
+--     | simp [mul_assoc, mul_comm, mul_left_comm] at *
+--     | grind
+--     | aesop
+--   BAND:
+--     | simp only [mul_assoc, hb]
+--     | (simp only [mul_assoc, hb] at *; assumption)
+--     | grind
+--     | aesop
+--   QND:
+--     | simp [Quandle.fix, Rack.self_distrib]
+--     | grind [Quandle.fix, Rack.self_distrib]
+--     | aesop
+--   AFF:
+--     | ring
+--     | linear_combination h
+--     | linear_combination a * h
+--     | linear_combination b * h
+--     | linear_combination (-1 : R) * h
+--     | linear_combination (a + b) * h
+--     | linear_combination (a - b) * h
+
+-- corrected portfolio (tools/lean_ext3.py), AFF:
+--     | ring1
+--     | linear_combination h
+--     | linear_combination a * h
+--     | linear_combination b * h
+--     | linear_combination (-1 : R) * h
+--     | linear_combination (a + b) * h
+--     | linear_combination (a - b) * h
+--     | linear_combination a * a * h
+--     | linear_combination b * b * h
+--     | linear_combination a * b * h
+
+-- corrected portfolio, LOOP / QG: lemmas derived inside each proof,
+--     | (simp_all [lemmas]; done)
+--     | (simp_all [lemmas]; grind)
+--     | (subst_vars; simp_all [lemmas]; done)
+--     | grind [lemmas]
+--     | (aesop; done)
+-- derived lemmas (LOOP; QG uses lc, rc only):
+  have lc : forall  a b c : M, a * b = a * c <-> b = c := fun a b c =>
+    <<fun h => (hl a (a * b)).unique rfl h.symm, fun h => congrArg (a * .) h>>
+  have rc : forall  a b c : M, b * a = c * a <-> b = c := fun a b c =>
+    <<fun h => (hr a (b * a)).unique rfl h.symm, fun h => congrArg (. * a) h>>
+  have hel : forall  a : M, e * a = a := fun a => (he a).1
+  have her : forall  a : M, a * e = a := fun a => (he a).2
+  have lx : forall  a b : M, a * b = a <-> b = e := fun a b =>
+    <<fun h => (lc a b e).1 (h.trans (her a).symm), fun h => by rw [h]; exact her a>>
+  have lx' : forall  a b : M, a = a * b <-> b = e := fun a b =>
+    <<fun h => (lx a b).1 h.symm, fun h => by rw [h]; exact (her a).symm>>
+  have rx : forall  a b : M, a * b = b <-> a = e := fun a b =>
+    <<fun h => (rc b a e).1 (h.trans (hel b).symm), fun h => by rw [h]; exact hel b>>
+  have rx' : forall  a b : M, b = a * b <-> a = e := fun a b =>
+    <<fun h => (rx a b).1 h.symm, fun h => by rw [h]; exact (hel b).symm>>
+\end{verbatim}

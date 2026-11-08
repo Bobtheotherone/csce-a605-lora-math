@@ -704,3 +704,25 @@ samples = 1,920 verifier-scored samples, ~10 min; reward 1 certified / 0.3 valid
 0 certified samples during training. NEGATIVE: with no novelty signal at this budget, the shaped reward for valid-but-
 known laws pulled the model toward known laws and cut the held-out yield from 12 (its SFT start) to 3 — the RL
 direction is retired. Gate query 2 (B1-uniform) started 11:22.
+**11:22–12:15 GATE QUERY 2: candidate = refined full system B1-uniform (same bank, equal mixture, the best
+LLM system on the search split), incumbent = C-base; W-select/U-select. Verdict: FAIL** (select budget remaining 6/8).
+**12:15–12:17 Finalisation (tools/finalize3.ps1):** final comparison of 13 systems on the burst subset
+(runs3/analysis/compare_final.json); transport of all 73 certified (i)–(iv) records: 73/73 images certified; Lean:
+frozen portfolio 3/73, corrected portfolio 73/73 (all certified laws hold in every loop / over every commutative
+ring); surprise (C-stat 200k draws + untrained-LLM log-likelihood); artifacts regenerated; SESSION_REPORT_PHASE3.md
+generated; numbers-vs-JSON 15/15; paper built.
+
+## PHASE 3 — DECISIONS (12:40)
+- decide3 (frozen): P1 INCONCLUSIVE, P2 INCONCLUSIVE, P3 INCONCLUSIVE — the ladder never reached fresh data (2 gate
+  queries, both FAIL; fresh pairs W1/U1, W2/U2 unused, available for future work; sealed pools untouched).
+- Under the pre-registered rule "an infeasible bar is reported as failed": **P1, P2, P3 FAILED.** No discovery meeting
+  (i)–(v) in any run of any system; power analysis (06:30, 06:50, 08:20) shows (v) unattainable in this benchmark:
+  pointwise rules cannot express the structure-level implications that menus contain, and even structure-level rules
+  each matter on ≤ 6 clusters, none useful at D = 2.
+- Descriptive (search split, [M*]): fine-tuned LLMs produce certified novel-to-system laws (0 → 12), labels do not
+  matter (shuffled 12), routing destroys yield (routed bank 0) and a uniform mixture maximises it (30 > matched C-tot 12),
+  the statistical recombiner is as good (29), 1.7B > 0.6B (20 vs 12), RL with sparse novelty reward hurts (3).
+- Certificate-only paraconsistent ledger sound under contradictory evidence (709 B labels; 0 invalid accepted vs 685 for
+  any-support). Transport 73/73. Lean 73/73 (corrected portfolio).
+- Paper v2: ../paper_v2/mathematical_discovery_v2.pdf (136 pages, offline build, 0 errors / 0 undefined references /
+  0 overfull boxes; SHA-256 A7E7EAA7…BA03); original PDF and latex/ untouched (SHA-256 2E7357A4…6936 unchanged).

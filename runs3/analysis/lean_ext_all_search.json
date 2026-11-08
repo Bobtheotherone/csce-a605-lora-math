@@ -1,0 +1,582 @@
+{
+ "AFF||x*((x*x)*y) = y*((x*x)*y) -> x*x = y*x": {
+  "name": "e_47ee3749d7aa",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "AFF||x*(x*y) = y*(x*y) -> x*z = y*z": {
+  "name": "e_e8f530578be6",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "AFF||x*x = x*y -> y*x = y*y": {
+  "name": "e_4fedf5322128",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "AFF||x*x = x*y -> z*x = z*y": {
+  "name": "e_a0a359194223",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "AFF||x*x = y*x -> x*y = y*y": {
+  "name": "e_5188100346eb",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||(x*x)*x = x -> x = x*(x*x)": {
+  "name": "e_b4c4a886cebf",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||(x*x)*x = x*x -> (x*y)*x = y": {
+  "name": "e_5fddc92e6039",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||(x*x)*y = x*y -> (x*z)*x = z": {
+  "name": "e_bacfcbda3ff5",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||(x*x)*y = x*y -> x*(y*y) = y*(y*x)": {
+  "name": "e_6ca676153c01",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*x = x -> x = x*(x*y)": {
+  "name": "e_87116167327c",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*x = x*x -> x = y*x": {
+  "name": "e_e006059cb1d4",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*x = x*y -> (x*x)*(x*y) = y*x": {
+  "name": "e_ef4abfe24128",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*y = x*y -> x = y*(x*y)": {
+  "name": "e_401709bd560c",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*y = x*y -> x = y*(y*x)": {
+  "name": "e_77be29f203f4",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*y = y*y -> x*(y*(x*x)) = x*y": {
+  "name": "e_0a88697464f2",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||(x*y)*z = x*y -> y = z*y": {
+  "name": "e_956036713d49",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*(x*x) -> (x*x)*x = x": {
+  "name": "e_46ad694c9321",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*(x*y) -> (x*y)*x = x": {
+  "name": "e_21bc4e6fc3d1",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*(x*y) -> y = y*(x*y)": {
+  "name": "e_9b8b43d78e01",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*(y*(y*x)) -> (y*(y*x))*x = x": {
+  "name": "e_9e43f63b8930",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*(y*y) -> (y*y)*x = x": {
+  "name": "e_07a91c2be1b1",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*(y*z) -> (y*z)*x = x": {
+  "name": "e_199509e3e262",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*x -> (x*x)*y = y": {
+  "name": "e_5bbbf780568c",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*x -> y = y*(x*x)": {
+  "name": "e_40fcc63fbce4",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (x*x)*y = x*(x*y)": {
+  "name": "e_5a286e1063ba",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (x*y)*x = x*(y*x)": {
+  "name": "e_766f7ba35b26",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (x*y)*y = x*(y*y)": {
+  "name": "e_765f7ae6109e",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (x*y)*y = y*x": {
+  "name": "e_f4d56b9a2721",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (x*y)*z = x*(y*z)": {
+  "name": "e_b5c61717c90a",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (x*z)*y = x*z": {
+  "name": "e_67845775e980",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (y*x)*y = x": {
+  "name": "e_52bcd44756bb",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (y*x)*y = x*y": {
+  "name": "e_e89d6563ca98",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (y*x)*y = y*x": {
+  "name": "e_ddc661c7df6b",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (y*y)*x = x": {
+  "name": "e_2678019a9d3c",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> (y*y)*z = z": {
+  "name": "e_5adc8571c877",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = x*(y*y)": {
+  "name": "e_d7518f7f7c45",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = y*((x*y)*y)": {
+  "name": "e_4736e9a1c253",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = y*((y*x)*y)": {
+  "name": "e_23ddc5ec9e89",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = y*((y*y)*x)": {
+  "name": "e_a5357545605e",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = y*(x*y)": {
+  "name": "e_3c9332f4c982",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = y*(y*(x*y))": {
+  "name": "e_db5121af69c0",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x = y*(y*x)": {
+  "name": "e_99b378b5c1ba",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x*(y*y) = x*y": {
+  "name": "e_41b185696f14",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> x*y = y*x": {
+  "name": "e_85fe9a4b4462",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = x*y -> z*(z*y) = z*z": {
+  "name": "e_155bab33c56f",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*x)*y = y*(x*x)": {
+  "name": "e_4840eaec92ca",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*y)*(x*y) = y*(x*x)": {
+  "name": "e_805d61fcd103",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*y)*y = x": {
+  "name": "e_3a6a885dfb21",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*y)*y = x*(y*y)": {
+  "name": "e_0ac77a42555a",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*y)*y = x*y": {
+  "name": "e_9b2ee1ff011a",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*y)*y = y*(y*x)": {
+  "name": "e_324f9b5b6b04",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (x*y)*z = x*z": {
+  "name": "e_0928f7c46599",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (y*x)*(y*y) = x": {
+  "name": "e_78243285a61b",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (y*x)*y = x": {
+  "name": "e_6b4d7ef7249d",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (y*y)*x = x": {
+  "name": "e_3edd8d4dd97b",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> (y*y)*x = y*x": {
+  "name": "e_a8e31f61190e",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x = x*(y*(y*y))": {
+  "name": "e_0c522aed950d",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x = x*(y*y)": {
+  "name": "e_cce47ed779ee",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x = y*(x*(y*y))": {
+  "name": "e_380bde183148",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x = y*(x*y)": {
+  "name": "e_307bb29fc7b2",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x*(x*y) = x*x": {
+  "name": "e_d730cff98f83",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x*(y*x) = y*(x*x)": {
+  "name": "e_a3aa4554862d",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x = y*x -> x*y = y*x": {
+  "name": "e_7ff21accf58b",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x*(x*y) = x*x -> (y*x)*x = x*(y*x)": {
+  "name": "e_e398de6b2abc",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x*(x*y) = x*y -> (x*x)*x = x*(x*x)": {
+  "name": "e_a3fe06918322",
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "LOOP||x*(x*y) = x*y -> x*(y*x) = x*y": {
+  "name": "e_0fb97eac5b10",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*x) = x*y -> (x*y)*x = x*y": {
+  "name": "e_c73a05ca023d",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*y) = x*y -> (x*y)*y = x*y": {
+  "name": "e_1f19b8b896bb",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*y) = x*y -> x = x*(y*y)": {
+  "name": "e_0f605e38c222",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*y) = x*y -> x = x*y": {
+  "name": "e_faa5277c5679",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*y) = x*y -> x*y = y*(x*y)": {
+  "name": "e_48c42c8e70b1",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*y) = y*y -> y = y*x": {
+  "name": "e_906b1431e1b0",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "LOOP||x*(y*z) = x*y -> z = z*z": {
+  "name": "e_773c54f4fc20",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ]
+ },
+ "_meta": {
+  "seconds": 19.5,
+  "returncode": 0,
+  "file": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs3\\analysis\\lean_ext_all_search\\Ext3.lean"
+ }
+}

@@ -7,7 +7,7 @@ Plan and pre-registration: `PHASE3_PLAN.md` (frozen part hashed in `protected/ph
 - **P1**: decide3 verdict `INCONCLUSIVE` (fresh pair 1 not run)
 - **P2**: decide3 verdict `INCONCLUSIVE`
 - **P3**: decide3 verdict `INCONCLUSIVE` (fresh pair 1 not run)
-- Gate queries spent: 0 (0 PASS). Fresh pairs used: 0 of 2.
+- Gate queries spent: 2 (0 PASS). Fresh pairs used: 0 of 2.
 - Reading (pre-registered rule: an infeasible bar is reported as failed): no system produced a discovery meeting (i)–(v) on any split; the power analysis below shows (v) is unattainable in this benchmark; P1, P2 and P3 are reported as **failed**. Serendipitous discovery in the pre-registered sense is not demonstrated.
 
 ## Power analysis of criterion (v) (free U-search; `tools/power3_usearch.py`, `tools/power3_identities.py`)
@@ -21,6 +21,13 @@ Plan and pre-registration: `PHASE3_PLAN.md` (frozen part hashed in `protected/ph
 |---|---|---|---|---|---|---|---|---|
 | 1 | C-base-0.6B | control: untrained LLM | 0 | 0 | {} | 0.17 | 0.0 | 1022 |
 | 2 | C-act-0.6B | T11.3 matched control (active rank 16) | 0 | 12 | {'LOOP': 12} | 0.91 | 9.902304103179167e-05 | 659 |
+| 3 | C-tot-0.6B | T11.3 matched control (total rank 40) | 0 | 12 | {'LOOP': 12} | 0.92 | 0.0 | 668 |
+| 4 | C-shuf-0.6B | control: shuffled certified labels | 0 | 12 | {'LOOP': 12} | 0.97 | 9.902304103179167e-05 | 695 |
+| 5 | B1-0.6B | adapter bank D11.1 | 0 | 0 | {} | 0.94 | 0.0 | 661 |
+| 6 | B1-dual | transport T7.4 (opposite operation) | 0 | 0 | {} | 0.95 | 0.0 | 680 |
+| 7 | B1-uniform | adapter bank D11.1: routing ablation | 0 | 30 | {'LOOP': 30} | 0.83 | 9.902304103179167e-05 | 1325 |
+| 8 | S-1.7B-r16 | model size (Qwen3-1.7B) | 0 | 20 | {'LOOP': 20} | 0.90 | 0.0 | 823 |
+| 9 | RL1-0.6B | RL from verifier rewards (training classes) | 0 | 3 | {'LOOP': 3} | 1.00 | 0.0 | 488 |
 
 ## Symbolic systems and controls
 | split | system | proposals | Y_iv | not novel | Y | s |
@@ -34,6 +41,103 @@ Plan and pre-registration: `PHASE3_PLAN.md` (frozen part hashed in `protected/ph
 | burst subset | C-stat | 3584 | 29 | 344 | 0 | 16.1 |
 | burst subset | S-obstr | 3584 | 0 | 69 | 0 | 5.9 |
 
+## Paired comparisons of Y_iv (descriptive; `tools/compare3.py`)
+- compare_final.json: C-base 0 (CI [0.0, 0.0]); C-act 12 (CI [6.0, 12.0]); C-tot 12 (CI [6.0, 12.0]); C-shuf 12 (CI [5.0, 12.0]); B1 0 (CI [0.0, 0.0]); B1-uniform 30 (CI [12.0, 29.0]); B1-dual 0 (CI [0.0, 0.0]); RL1 3 (CI [2.0, 3.0]); S-1.7B 20 (CI [11.0, 20.0]); C-stat 29 (CI [10.0, 26.0]); C-rand 1 (CI [0.0, 1.0]); C-brute 0 (CI [0.0, 0.0]); S-obstr 0 (CI [0.0, 0.0])
+  - C-base - C-act: mean -9.33, 95% [-12.0, -6.0], Pr>0 0.00
+  - C-base - C-tot: mean -9.38, 95% [-12.0, -6.0], Pr>0 0.00
+  - C-base - C-shuf: mean -8.95, 95% [-12.0, -5.0], Pr>0 0.00
+  - C-base - B1: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - C-base - B1-uniform: mean -21.70, 95% [-29.0, -12.0], Pr>0 0.00
+  - C-base - B1-dual: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - C-base - RL1: mean -2.95, 95% [-3.0, -2.0], Pr>0 0.00
+  - C-base - S-1.7B: mean -15.87, 95% [-20.0, -11.0], Pr>0 0.00
+  - C-base - C-stat: mean -19.15, 95% [-26.0, -10.0], Pr>0 0.00
+  - C-base - C-rand: mean -0.64, 95% [-1.0, 0.0], Pr>0 0.00
+  - C-base - C-brute: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - C-base - S-obstr: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - C-act - C-tot: mean -0.05, 95% [-3.0, 2.0], Pr>0 0.38
+  - C-act - C-shuf: mean 0.38, 95% [-3.0, 4.0], Pr>0 0.49
+  - C-act - B1: mean 9.33, 95% [6.0, 12.0], Pr>0 1.00
+  - C-act - B1-uniform: mean -12.37, 95% [-17.0, -5.0], Pr>0 0.00
+  - C-act - B1-dual: mean 9.33, 95% [6.0, 12.0], Pr>0 1.00
+  - C-act - RL1: mean 6.38, 95% [3.0, 9.0], Pr>0 1.00
+  - C-act - S-1.7B: mean -6.54, 95% [-9.0, -4.0], Pr>0 0.00
+  - C-act - C-stat: mean -9.82, 95% [-16.0, -3.0], Pr>0 0.00
+  - C-act - C-rand: mean 8.68, 95% [6.0, 11.0], Pr>0 1.00
+  - C-act - C-brute: mean 9.33, 95% [6.0, 12.0], Pr>0 1.00
+  - C-act - S-obstr: mean 9.33, 95% [6.0, 12.0], Pr>0 1.00
+  - C-tot - C-shuf: mean 0.43, 95% [-3.0, 3.0], Pr>0 0.50
+  - C-tot - B1: mean 9.38, 95% [6.0, 12.0], Pr>0 1.00
+  - C-tot - B1-uniform: mean -12.33, 95% [-18.0, -6.0], Pr>0 0.00
+  - C-tot - B1-dual: mean 9.38, 95% [6.0, 12.0], Pr>0 1.00
+  - C-tot - RL1: mean 6.43, 95% [3.0, 9.0], Pr>0 1.00
+  - C-tot - S-1.7B: mean -6.49, 95% [-10.0, -3.0], Pr>0 0.00
+  - C-tot - C-stat: mean -9.77, 95% [-16.0, -3.0], Pr>0 0.00
+  - C-tot - C-rand: mean 8.73, 95% [6.0, 11.0], Pr>0 1.00
+  - C-tot - C-brute: mean 9.38, 95% [6.0, 12.0], Pr>0 1.00
+  - C-tot - S-obstr: mean 9.38, 95% [6.0, 12.0], Pr>0 1.00
+  - C-shuf - B1: mean 8.95, 95% [5.0, 12.0], Pr>0 1.00
+  - C-shuf - B1-uniform: mean -12.76, 95% [-19.0, -5.0], Pr>0 0.00
+  - C-shuf - B1-dual: mean 8.95, 95% [5.0, 12.0], Pr>0 1.00
+  - C-shuf - RL1: mean 6.00, 95% [2.0, 9.0], Pr>0 1.00
+  - C-shuf - S-1.7B: mean -6.92, 95% [-11.0, -2.0], Pr>0 0.00
+  - C-shuf - C-stat: mean -10.20, 95% [-16.0, -4.0], Pr>0 0.00
+  - C-shuf - C-rand: mean 8.30, 95% [4.0, 12.0], Pr>0 1.00
+  - C-shuf - C-brute: mean 8.95, 95% [5.0, 12.0], Pr>0 1.00
+  - C-shuf - S-obstr: mean 8.95, 95% [5.0, 12.0], Pr>0 1.00
+  - B1 - B1-uniform: mean -21.70, 95% [-29.0, -12.0], Pr>0 0.00
+  - B1 - B1-dual: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - B1 - RL1: mean -2.95, 95% [-3.0, -2.0], Pr>0 0.00
+  - B1 - S-1.7B: mean -15.87, 95% [-20.0, -11.0], Pr>0 0.00
+  - B1 - C-stat: mean -19.15, 95% [-26.0, -10.0], Pr>0 0.00
+  - B1 - C-rand: mean -0.64, 95% [-1.0, 0.0], Pr>0 0.00
+  - B1 - C-brute: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - B1 - S-obstr: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - B1-uniform - B1-dual: mean 21.70, 95% [12.0, 29.0], Pr>0 1.00
+  - B1-uniform - RL1: mean 18.76, 95% [9.0, 26.0], Pr>0 1.00
+  - B1-uniform - S-1.7B: mean 5.83, 95% [-1.0, 11.0], Pr>0 0.91
+  - B1-uniform - C-stat: mean 2.55, 95% [-2.0, 7.0], Pr>0 0.84
+  - B1-uniform - C-rand: mean 21.06, 95% [12.0, 28.0], Pr>0 1.00
+  - B1-uniform - C-brute: mean 21.70, 95% [12.0, 29.0], Pr>0 1.00
+  - B1-uniform - S-obstr: mean 21.70, 95% [12.0, 29.0], Pr>0 1.00
+  - B1-dual - RL1: mean -2.95, 95% [-3.0, -2.0], Pr>0 0.00
+  - B1-dual - S-1.7B: mean -15.87, 95% [-20.0, -11.0], Pr>0 0.00
+  - B1-dual - C-stat: mean -19.15, 95% [-26.0, -10.0], Pr>0 0.00
+  - B1-dual - C-rand: mean -0.64, 95% [-1.0, 0.0], Pr>0 0.00
+  - B1-dual - C-brute: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - B1-dual - S-obstr: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - RL1 - S-1.7B: mean -12.92, 95% [-17.0, -8.0], Pr>0 0.00
+  - RL1 - C-stat: mean -16.20, 95% [-23.0, -8.0], Pr>0 0.00
+  - RL1 - C-rand: mean 2.30, 95% [1.0, 3.0], Pr>0 1.00
+  - RL1 - C-brute: mean 2.95, 95% [2.0, 3.0], Pr>0 1.00
+  - RL1 - S-obstr: mean 2.95, 95% [2.0, 3.0], Pr>0 1.00
+  - S-1.7B - C-stat: mean -3.28, 95% [-9.0, 3.0], Pr>0 0.11
+  - S-1.7B - C-rand: mean 15.23, 95% [11.0, 19.0], Pr>0 1.00
+  - S-1.7B - C-brute: mean 15.87, 95% [11.0, 20.0], Pr>0 1.00
+  - S-1.7B - S-obstr: mean 15.87, 95% [11.0, 20.0], Pr>0 1.00
+  - C-stat - C-rand: mean 18.51, 95% [10.0, 26.0], Pr>0 1.00
+  - C-stat - C-brute: mean 19.15, 95% [10.0, 26.0], Pr>0 1.00
+  - C-stat - S-obstr: mean 19.15, 95% [10.0, 26.0], Pr>0 1.00
+  - C-rand - C-brute: mean 0.64, 95% [0.0, 1.0], Pr>0 0.64
+  - C-rand - S-obstr: mean 0.64, 95% [0.0, 1.0], Pr>0 0.64
+  - C-brute - S-obstr: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+- compare_interim.json: C-base 0 (CI [0.0, 0.0]); C-act 12 (CI [6.0, 12.0]); C-tot 12 (CI [6.0, 12.0]); C-stat 29 (CI [10.0, 26.0]); C-rand 1 (CI [0.0, 1.0]); C-brute 0 (CI [0.0, 0.0])
+  - C-base - C-act: mean -9.33, 95% [-12.0, -6.0], Pr>0 0.00
+  - C-base - C-tot: mean -9.38, 95% [-12.0, -6.0], Pr>0 0.00
+  - C-base - C-stat: mean -19.15, 95% [-26.0, -10.0], Pr>0 0.00
+  - C-base - C-rand: mean -0.64, 95% [-1.0, 0.0], Pr>0 0.00
+  - C-base - C-brute: mean 0.00, 95% [0.0, 0.0], Pr>0 0.00
+  - C-act - C-tot: mean -0.05, 95% [-3.0, 2.0], Pr>0 0.38
+  - C-act - C-stat: mean -9.82, 95% [-16.0, -3.0], Pr>0 0.00
+  - C-act - C-rand: mean 8.68, 95% [6.0, 11.0], Pr>0 1.00
+  - C-act - C-brute: mean 9.33, 95% [6.0, 12.0], Pr>0 1.00
+  - C-tot - C-stat: mean -9.77, 95% [-16.0, -3.0], Pr>0 0.00
+  - C-tot - C-rand: mean 8.73, 95% [6.0, 11.0], Pr>0 1.00
+  - C-tot - C-brute: mean 9.38, 95% [6.0, 12.0], Pr>0 1.00
+  - C-stat - C-rand: mean 18.51, 95% [10.0, 26.0], Pr>0 1.00
+  - C-stat - C-brute: mean 19.15, 95% [10.0, 26.0], Pr>0 1.00
+  - C-rand - C-brute: mean 0.64, 95% [0.0, 1.0], Pr>0 0.64
+
 ## Every certified (i)–(iv) law found (new to this system; none claimed new to mathematics)
 | class | law | found by | in other training corpora | Lean frozen / corrected | op-dual |
 |---|---|---|---|---|---|
@@ -42,44 +146,80 @@ Plan and pre-registration: `PHASE3_PLAN.md` (frozen part hashed in `protected/ph
 | AFF | `x*x = y*x -> x*y = y*y` | C-stat | — | True / True | certified |
 | AFF | `x*(x*y) = y*(x*y) -> x*z = y*z` | C-stat | — | True / True | certified |
 | AFF | `x*((x*x)*y) = y*((x*x)*y) -> x*x = y*x` | C-stat | — | False / True | certified |
-| LOOP | `x = x*y -> x*y = y*x` | C-act-0.6B | — | — / — | — |
-| LOOP | `x = y*x -> x*y = y*x` | C-act-0.6B, C-stat | — | False / True | certified |
+| LOOP | `x = x*y -> x*y = y*x` | B1-uniform, C-act-0.6B, C-tot-0.6B, S-1.7B-r16 | — | — / True | certified |
+| LOOP | `x = y*x -> x*y = y*x` | B1-uniform, C-act-0.6B, C-shuf-0.6B, C-stat | — | False / True | certified |
 | LOOP | `x = x*x -> (x*x)*y = y` | C-stat | — | False / True | certified |
 | LOOP | `x = x*x -> y = y*(x*x)` | C-stat | — | False / True | certified |
+| LOOP | `x = x*y -> (y*x)*y = x` | B1-uniform, C-shuf-0.6B, S-1.7B-r16 | CSG | — / True | certified |
+| LOOP | `x = x*y -> (y*y)*x = x` | C-shuf-0.6B, S-1.7B-r16 | CSG | — / True | certified |
 | LOOP | `x = x*y -> (y*y)*z = z` | C-stat | — | False / True | certified |
-| LOOP | `x = x*y -> x = x*(y*y)` | C-act-0.6B, C-stat | BAND, CSG, MON, SG | False / True | certified |
-| LOOP | `x = x*y -> x = y*(x*y)` | C-act-0.6B, C-stat | CSG | False / True | certified |
-| LOOP | `x = y*x -> (x*y)*y = x` | C-act-0.6B, C-stat | CSG | False / True | certified |
-| LOOP | `x = y*x -> (y*x)*y = x` | C-act-0.6B | CSG | — / — | — |
-| LOOP | `x = y*x -> (y*y)*x = x` | C-act-0.6B, C-stat | BAND, CSG, MON, SG | False / True | certified |
-| LOOP | `x = y*x -> x = x*(y*y)` | C-act-0.6B | CSG | — / — | — |
-| LOOP | `x = y*x -> x = y*(x*y)` | C-act-0.6B | CSG | — / — | — |
+| LOOP | `x = x*y -> x = x*(y*y)` | B1-uniform, C-act-0.6B, C-shuf-0.6B, C-stat, C-tot-0.6B, RL1-0.6B, S-1.7B-r16 | BAND, CSG, MON, SG | False / True | certified |
+| LOOP | `x = x*y -> x = y*(x*y)` | B1-uniform, C-act-0.6B, C-shuf-0.6B, C-stat, C-tot-0.6B, S-1.7B-r16 | CSG | False / True | certified |
+| LOOP | `x = x*y -> x = y*(y*x)` | S-1.7B-r16 | CSG | — / True | certified |
+| LOOP | `x = y*x -> (x*y)*y = x` | B1-uniform, C-act-0.6B, C-shuf-0.6B, C-stat, C-tot-0.6B, S-1.7B-r16 | CSG | False / True | certified |
+| LOOP | `x = y*x -> (y*x)*y = x` | B1-uniform, C-act-0.6B, C-shuf-0.6B, S-1.7B-r16 | CSG | — / True | certified |
+| LOOP | `x = y*x -> (y*y)*x = x` | B1-uniform, C-act-0.6B, C-shuf-0.6B, C-stat, C-tot-0.6B, RL1-0.6B, S-1.7B-r16 | BAND, CSG, MON, SG | False / True | certified |
+| LOOP | `x = y*x -> x = x*(y*y)` | B1-uniform, C-act-0.6B, C-shuf-0.6B, C-tot-0.6B, S-1.7B-r16 | CSG | — / True | certified |
+| LOOP | `x = y*x -> x = y*(x*y)` | B1-uniform, C-act-0.6B, C-tot-0.6B, S-1.7B-r16 | CSG | — / True | certified |
 | LOOP | `(x*y)*x = x*x -> x = y*x` | C-stat | — | False / True | certified |
 | LOOP | `(x*y)*z = x*y -> y = z*y` | C-rand | — | False / True | certified |
 | LOOP | `x = x*y -> (x*y)*y = y*x` | C-stat | — | False / True | certified |
-| LOOP | `x = x*y -> x*(y*y) = x*y` | C-act-0.6B | — | — / — | — |
+| LOOP | `x = x*y -> (x*z)*y = x*z` | S-1.7B-r16 | — | — / True | certified |
+| LOOP | `x = x*y -> (y*x)*y = x*y` | B1-uniform | — | — / True | certified |
+| LOOP | `x = x*y -> (y*x)*y = y*x` | C-shuf-0.6B | — | — / True | certified |
+| LOOP | `x = x*y -> x*(y*y) = x*y` | B1-uniform, C-act-0.6B, S-1.7B-r16 | — | — / True | certified |
+| LOOP | `x = x*y -> z*(z*y) = z*z` | S-1.7B-r16 | — | — / True | certified |
+| LOOP | `x = y*x -> (x*y)*y = x*y` | B1-uniform | — | — / True | certified |
 | LOOP | `x = y*x -> (x*y)*z = x*z` | C-stat | — | False / True | certified |
+| LOOP | `x = y*x -> (y*y)*x = y*x` | B1-uniform, C-shuf-0.6B | — | — / True | certified |
 | LOOP | `x = y*x -> x*(x*y) = x*x` | C-stat | — | False / True | certified |
+| LOOP | `x*(y*y) = x*y -> x = x*y` | B1-uniform | — | — / True | certified |
 | LOOP | `x*(y*y) = y*y -> y = y*x` | C-stat | — | False / True | certified |
 | LOOP | `x*(y*z) = x*y -> z = z*z` | C-stat | — | False / True | certified |
-| LOOP | `(x*x)*x = x -> x = x*(x*x)` | C-act-0.6B | — | — / — | — |
-| LOOP | `(x*y)*x = x -> x = x*(x*y)` | C-act-0.6B | — | — / — | — |
-| LOOP | `x = x*(x*x) -> (x*x)*x = x` | C-stat | — | False / True | certified |
+| LOOP | `(x*x)*x = x -> x = x*(x*x)` | C-act-0.6B, RL1-0.6B | — | — / True | certified |
+| LOOP | `(x*y)*x = x -> x = x*(x*y)` | B1-uniform, C-act-0.6B | — | — / True | certified |
+| LOOP | `x = x*(x*x) -> (x*x)*x = x` | B1-uniform, C-stat | — | False / True | certified |
+| LOOP | `x = x*(x*y) -> (x*y)*x = x` | B1-uniform | — | — / True | certified |
 | LOOP | `x = x*(x*y) -> y = y*(x*y)` | C-stat | — | False / True | certified |
 | LOOP | `x = x*(y*y) -> (y*y)*x = x` | C-stat | — | False / True | certified |
+| LOOP | `x = x*(y*z) -> (y*z)*x = x` | B1-uniform | — | — / True | certified |
+| LOOP | `x = x*y -> x = y*((x*y)*y)` | S-1.7B-r16 | — | — / True | certified |
+| LOOP | `x = x*y -> x = y*((y*x)*y)` | C-tot-0.6B | — | — / True | certified |
 | LOOP | `x = x*y -> x = y*((y*y)*x)` | C-stat | — | False / True | certified |
-| LOOP | `x = x*y -> x = y*(y*(x*y))` | C-stat | — | False / True | certified |
+| LOOP | `x = x*y -> x = y*(y*(x*y))` | C-stat, S-1.7B-r16 | — | False / True | certified |
+| LOOP | `x = y*x -> (y*x)*(y*y) = x` | B1-uniform | — | — / True | certified |
 | LOOP | `x = y*x -> x = x*(y*(y*y))` | C-stat | — | False / True | certified |
+| LOOP | `x = y*x -> x = y*(x*(y*y))` | C-tot-0.6B | — | — / True | certified |
+| LOOP | `(x*x)*x = x*x -> (x*y)*x = y` | S-1.7B-r16 | — | — / True | certified |
+| LOOP | `(x*x)*y = x*y -> (x*z)*x = z` | S-1.7B-r16 | — | — / True | certified |
+| LOOP | `(x*y)*y = x*y -> x = y*(x*y)` | S-1.7B-r16 | — | — / True | certified |
 | LOOP | `(x*y)*y = x*y -> x = y*(y*x)` | C-stat | — | False / True | certified |
+| LOOP | `x = x*y -> (x*x)*y = x*(x*y)` | B1-uniform, C-shuf-0.6B, C-tot-0.6B | — | — / True | certified |
 | LOOP | `x = x*y -> (x*y)*x = x*(y*x)` | C-stat | — | False / True | certified |
 | LOOP | `x = x*y -> (x*y)*y = x*(y*y)` | C-stat | — | False / True | certified |
+| LOOP | `x = x*y -> (x*y)*z = x*(y*z)` | B1-uniform | — | — / True | certified |
 | LOOP | `x = y*x -> (x*x)*y = y*(x*x)` | C-stat | — | False / True | certified |
+| LOOP | `x = y*x -> (x*y)*y = x*(y*y)` | B1-uniform | — | — / True | certified |
 | LOOP | `x = y*x -> (x*y)*y = y*(y*x)` | C-stat | — | False / True | certified |
+| LOOP | `x = y*x -> x*(y*x) = y*(x*x)` | C-tot-0.6B | — | — / True | certified |
+| LOOP | `x*(y*y) = x*y -> x = x*(y*y)` | B1-uniform | — | — / True | certified |
+| LOOP | `x*(x*y) = x*y -> x*(y*x) = x*y` | B1-uniform | — | — / True | certified |
+| LOOP | `x*(y*x) = x*y -> (x*y)*x = x*y` | B1-uniform | — | — / True | certified |
+| LOOP | `x*(y*y) = x*y -> (x*y)*y = x*y` | B1-uniform | — | — / True | certified |
+| LOOP | `x*(y*y) = x*y -> x*y = y*(x*y)` | B1-uniform | — | — / True | certified |
+| LOOP | `x = y*x -> (x*y)*(x*y) = y*(x*x)` | C-tot-0.6B | — | — / True | certified |
+| LOOP | `(x*x)*y = x*y -> x*(y*y) = y*(y*x)` | S-1.7B-r16 | — | — / True | certified |
 | LOOP | `(x*y)*x = x*y -> (x*x)*(x*y) = y*x` | C-stat | — | False / True | certified |
 | LOOP | `(x*y)*y = y*y -> x*(y*(x*x)) = x*y` | C-stat | — | False / True | certified |
 | LOOP | `x = x*(y*(y*x)) -> (y*(y*x))*x = x` | C-stat | — | False / True | certified |
+| LOOP | `x*(x*y) = x*x -> (y*x)*x = x*(y*x)` | B1-uniform | — | — / True | certified |
+| LOOP | `x*(x*y) = x*y -> (x*x)*x = x*(x*x)` | B1-uniform | — | — / True | certified |
 
-Totals: 41 laws; by class {'LOOP': 36, 'AFF': 5}; Lean (frozen portfolio) 3, (corrected portfolio) 34; opposite-operation transport: 34 of 34 images certified.
+Totals: 73 laws; by class {'LOOP': 68, 'AFF': 5}; Lean (frozen portfolio) 3, (corrected portfolio) 73; opposite-operation transport: 73 of 73 images certified.
+
+## Paraconsistent evidence ledger (D5.4–T5.6; `src/ledger3.py`)
+- ledger_B1-0.6B.json: 1500 laws, labels {'T': 1500}; by label (frac valid): T 0.49333333333333335, F None, B None, N None; ledger accepts 33 (0 invalid); classical any-support accepts 1500 (760 invalid); majority 1500 (760 invalid).
+- ledger_B1-0.6B_z.json: 1500 laws, labels {'B': 709, 'T': 514, 'F': 253, 'N': 24}; by label (frac valid): T 0.40077821011673154, F 0.7114624505928854, B 0.4682651622002821, N 0.9166666666666666; ledger accepts 33 (0 invalid); classical any-support accepts 1223 (685 invalid); majority 834 (525 invalid).
 
 ## Negative results (equal prominence)
 - No discovery meeting (i)–(v) in any run of any system; (v) unattainable by construction (power analysis).

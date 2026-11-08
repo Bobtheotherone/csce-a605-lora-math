@@ -106,3 +106,14 @@ Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
 Loading weights:   5%|▌         | 16/311 [00:00<00:02, 137.26it/s]
 Loading weights:  10%|▉         | 30/311 [00:00<00:04, 69.63it/s] 
 Loading weights: 100%|██████████| 311/311 [00:00<00:00, 775.62it/s]
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 9/311 [00:00<00:04, 67.99it/s]
+Loading weights:   7%|▋         | 23/311 [00:00<00:02, 97.68it/s]
+Loading weights:  13%|█▎        | 41/311 [00:00<00:02, 127.92it/s]
+Loading weights:  19%|█▊        | 58/311 [00:00<00:02, 121.21it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 563.23it/s]
+FAIL
+phase-3 select budget remaining: 6/8
+12:15:11 gate 2 done
+12:17:16 chain d end

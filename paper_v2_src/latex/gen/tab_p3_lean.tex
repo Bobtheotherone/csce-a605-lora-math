@@ -1,0 +1,80 @@
+\begin{longtable}{@{}rp{0.46\linewidth}llll@{}}
+\toprule
+\# & law & class & declaration & frozen & corrected\\
+\midrule
+\endhead
+1 & $x{\cdot}x = x{\cdot}y \;\Rightarrow\; y{\cdot}x = y{\cdot}y$ & AFF & e\_4fedf5322128 & no & lifted\\
+2 & $x{\cdot}x = x{\cdot}y \;\Rightarrow\; z{\cdot}x = z{\cdot}y$ & AFF & e\_a0a359194223 & lifted & lifted\\
+3 & $x{\cdot}x = y{\cdot}x \;\Rightarrow\; x{\cdot}y = y{\cdot}y$ & AFF & e\_5188100346eb & lifted & lifted\\
+4 & $x{\cdot}(x{\cdot}y) = y{\cdot}(x{\cdot}y) \;\Rightarrow\; x{\cdot}z = y{\cdot}z$ & AFF & e\_e8f530578be6 & lifted & lifted\\
+5 & $x{\cdot}((x{\cdot}x){\cdot}y) = y{\cdot}((x{\cdot}x){\cdot}y) \;\Rightarrow\; x{\cdot}x = y{\cdot}x$ & AFF & e\_47ee3749d7aa & no & lifted\\
+6 & $x = x{\cdot}y \;\Rightarrow\; x{\cdot}y = y{\cdot}x$ & LOOP & e\_85fe9a4b4462 & no & lifted\\
+7 & $x = y{\cdot}x \;\Rightarrow\; x{\cdot}y = y{\cdot}x$ & LOOP & e\_7ff21accf58b & no & lifted\\
+8 & $x = x{\cdot}x \;\Rightarrow\; (x{\cdot}x){\cdot}y = y$ & LOOP & e\_5bbbf780568c & no & lifted\\
+9 & $x = x{\cdot}x \;\Rightarrow\; y = y{\cdot}(x{\cdot}x)$ & LOOP & e\_40fcc63fbce4 & no & lifted\\
+10 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}x){\cdot}y = x$ & LOOP & e\_52bcd44756bb & no & lifted\\
+11 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}y){\cdot}x = x$ & LOOP & e\_2678019a9d3c & no & lifted\\
+12 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}y){\cdot}z = z$ & LOOP & e\_5adc8571c877 & no & lifted\\
+13 & $x = x{\cdot}y \;\Rightarrow\; x = x{\cdot}(y{\cdot}y)$ & LOOP & e\_d7518f7f7c45 & no & lifted\\
+14 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(x{\cdot}y)$ & LOOP & e\_3c9332f4c982 & no & lifted\\
+15 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(y{\cdot}x)$ & LOOP & e\_99b378b5c1ba & no & lifted\\
+16 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = x$ & LOOP & e\_3a6a885dfb21 & no & lifted\\
+17 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}x){\cdot}y = x$ & LOOP & e\_6b4d7ef7249d & no & lifted\\
+18 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}y){\cdot}x = x$ & LOOP & e\_3edd8d4dd97b & no & lifted\\
+19 & $x = y{\cdot}x \;\Rightarrow\; x = x{\cdot}(y{\cdot}y)$ & LOOP & e\_cce47ed779ee & no & lifted\\
+20 & $x = y{\cdot}x \;\Rightarrow\; x = y{\cdot}(x{\cdot}y)$ & LOOP & e\_307bb29fc7b2 & no & lifted\\
+21 & $(x{\cdot}y){\cdot}x = x{\cdot}x \;\Rightarrow\; x = y{\cdot}x$ & LOOP & e\_e006059cb1d4 & no & lifted\\
+22 & $(x{\cdot}y){\cdot}z = x{\cdot}y \;\Rightarrow\; y = z{\cdot}y$ & LOOP & e\_956036713d49 & no & lifted\\
+23 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}y = y{\cdot}x$ & LOOP & e\_f4d56b9a2721 & no & lifted\\
+24 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}z){\cdot}y = x{\cdot}z$ & LOOP & e\_67845775e980 & no & lifted\\
+25 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}x){\cdot}y = x{\cdot}y$ & LOOP & e\_e89d6563ca98 & no & lifted\\
+26 & $x = x{\cdot}y \;\Rightarrow\; (y{\cdot}x){\cdot}y = y{\cdot}x$ & LOOP & e\_ddc661c7df6b & no & lifted\\
+27 & $x = x{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}y) = x{\cdot}y$ & LOOP & e\_41b185696f14 & no & lifted\\
+28 & $x = x{\cdot}y \;\Rightarrow\; z{\cdot}(z{\cdot}y) = z{\cdot}z$ & LOOP & e\_155bab33c56f & no & lifted\\
+29 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}y$ & LOOP & e\_9b2ee1ff011a & no & lifted\\
+30 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}z = x{\cdot}z$ & LOOP & e\_0928f7c46599 & no & lifted\\
+31 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}y){\cdot}x = y{\cdot}x$ & LOOP & e\_a8e31f61190e & no & lifted\\
+32 & $x = y{\cdot}x \;\Rightarrow\; x{\cdot}(x{\cdot}y) = x{\cdot}x$ & LOOP & e\_d730cff98f83 & no & lifted\\
+33 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; x = x{\cdot}y$ & LOOP & e\_faa5277c5679 & no & lifted\\
+34 & $x{\cdot}(y{\cdot}y) = y{\cdot}y \;\Rightarrow\; y = y{\cdot}x$ & LOOP & e\_906b1431e1b0 & no & lifted\\
+35 & $x{\cdot}(y{\cdot}z) = x{\cdot}y \;\Rightarrow\; z = z{\cdot}z$ & LOOP & e\_773c54f4fc20 & no & lifted\\
+36 & $(x{\cdot}x){\cdot}x = x \;\Rightarrow\; x = x{\cdot}(x{\cdot}x)$ & LOOP & e\_b4c4a886cebf & no & lifted\\
+37 & $(x{\cdot}y){\cdot}x = x \;\Rightarrow\; x = x{\cdot}(x{\cdot}y)$ & LOOP & e\_87116167327c & no & lifted\\
+38 & $x = x{\cdot}(x{\cdot}x) \;\Rightarrow\; (x{\cdot}x){\cdot}x = x$ & LOOP & e\_46ad694c9321 & no & lifted\\
+39 & $x = x{\cdot}(x{\cdot}y) \;\Rightarrow\; (x{\cdot}y){\cdot}x = x$ & LOOP & e\_21bc4e6fc3d1 & no & lifted\\
+40 & $x = x{\cdot}(x{\cdot}y) \;\Rightarrow\; y = y{\cdot}(x{\cdot}y)$ & LOOP & e\_9b8b43d78e01 & no & lifted\\
+41 & $x = x{\cdot}(y{\cdot}y) \;\Rightarrow\; (y{\cdot}y){\cdot}x = x$ & LOOP & e\_07a91c2be1b1 & no & lifted\\
+42 & $x = x{\cdot}(y{\cdot}z) \;\Rightarrow\; (y{\cdot}z){\cdot}x = x$ & LOOP & e\_199509e3e262 & no & lifted\\
+43 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}((x{\cdot}y){\cdot}y)$ & LOOP & e\_4736e9a1c253 & no & lifted\\
+44 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}((y{\cdot}x){\cdot}y)$ & LOOP & e\_23ddc5ec9e89 & no & lifted\\
+45 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}((y{\cdot}y){\cdot}x)$ & LOOP & e\_a5357545605e & no & lifted\\
+46 & $x = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(y{\cdot}(x{\cdot}y))$ & LOOP & e\_db5121af69c0 & no & lifted\\
+47 & $x = y{\cdot}x \;\Rightarrow\; (y{\cdot}x){\cdot}(y{\cdot}y) = x$ & LOOP & e\_78243285a61b & no & lifted\\
+48 & $x = y{\cdot}x \;\Rightarrow\; x = x{\cdot}(y{\cdot}(y{\cdot}y))$ & LOOP & e\_0c522aed950d & no & lifted\\
+49 & $x = y{\cdot}x \;\Rightarrow\; x = y{\cdot}(x{\cdot}(y{\cdot}y))$ & LOOP & e\_380bde183148 & no & lifted\\
+50 & $(x{\cdot}x){\cdot}x = x{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}x = y$ & LOOP & e\_5fddc92e6039 & no & lifted\\
+51 & $(x{\cdot}x){\cdot}y = x{\cdot}y \;\Rightarrow\; (x{\cdot}z){\cdot}x = z$ & LOOP & e\_bacfcbda3ff5 & no & lifted\\
+52 & $(x{\cdot}y){\cdot}y = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(x{\cdot}y)$ & LOOP & e\_401709bd560c & no & lifted\\
+53 & $(x{\cdot}y){\cdot}y = x{\cdot}y \;\Rightarrow\; x = y{\cdot}(y{\cdot}x)$ & LOOP & e\_77be29f203f4 & no & lifted\\
+54 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}x){\cdot}y = x{\cdot}(x{\cdot}y)$ & LOOP & e\_5a286e1063ba & no & lifted\\
+55 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}x = x{\cdot}(y{\cdot}x)$ & LOOP & e\_766f7ba35b26 & no & lifted\\
+56 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}(y{\cdot}y)$ & LOOP & e\_765f7ae6109e & no & lifted\\
+57 & $x = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}z = x{\cdot}(y{\cdot}z)$ & LOOP & e\_b5c61717c90a & no & lifted\\
+58 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}x){\cdot}y = y{\cdot}(x{\cdot}x)$ & LOOP & e\_4840eaec92ca & no & lifted\\
+59 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}(y{\cdot}y)$ & LOOP & e\_0ac77a42555a & no & lifted\\
+60 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}y = y{\cdot}(y{\cdot}x)$ & LOOP & e\_324f9b5b6b04 & no & lifted\\
+61 & $x = y{\cdot}x \;\Rightarrow\; x{\cdot}(y{\cdot}x) = y{\cdot}(x{\cdot}x)$ & LOOP & e\_a3aa4554862d & no & lifted\\
+62 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; x = x{\cdot}(y{\cdot}y)$ & LOOP & e\_0f605e38c222 & no & lifted\\
+63 & $x{\cdot}(x{\cdot}y) = x{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}x) = x{\cdot}y$ & LOOP & e\_0fb97eac5b10 & no & lifted\\
+64 & $x{\cdot}(y{\cdot}x) = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}x = x{\cdot}y$ & LOOP & e\_c73a05ca023d & no & lifted\\
+65 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; (x{\cdot}y){\cdot}y = x{\cdot}y$ & LOOP & e\_1f19b8b896bb & no & lifted\\
+66 & $x{\cdot}(y{\cdot}y) = x{\cdot}y \;\Rightarrow\; x{\cdot}y = y{\cdot}(x{\cdot}y)$ & LOOP & e\_48c42c8e70b1 & no & lifted\\
+67 & $x = y{\cdot}x \;\Rightarrow\; (x{\cdot}y){\cdot}(x{\cdot}y) = y{\cdot}(x{\cdot}x)$ & LOOP & e\_805d61fcd103 & no & lifted\\
+68 & $(x{\cdot}x){\cdot}y = x{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}y) = y{\cdot}(y{\cdot}x)$ & LOOP & e\_6ca676153c01 & no & lifted\\
+69 & $(x{\cdot}y){\cdot}x = x{\cdot}y \;\Rightarrow\; (x{\cdot}x){\cdot}(x{\cdot}y) = y{\cdot}x$ & LOOP & e\_ef4abfe24128 & no & lifted\\
+70 & $(x{\cdot}y){\cdot}y = y{\cdot}y \;\Rightarrow\; x{\cdot}(y{\cdot}(x{\cdot}x)) = x{\cdot}y$ & LOOP & e\_0a88697464f2 & no & lifted\\
+71 & $x = x{\cdot}(y{\cdot}(y{\cdot}x)) \;\Rightarrow\; (y{\cdot}(y{\cdot}x)){\cdot}x = x$ & LOOP & e\_9e43f63b8930 & no & lifted\\
+72 & $x{\cdot}(x{\cdot}y) = x{\cdot}x \;\Rightarrow\; (y{\cdot}x){\cdot}x = x{\cdot}(y{\cdot}x)$ & LOOP & e\_e398de6b2abc & no & lifted\\
+73 & $x{\cdot}(x{\cdot}y) = x{\cdot}y \;\Rightarrow\; (x{\cdot}x){\cdot}x = x{\cdot}(x{\cdot}x)$ & LOOP & e\_a3fe06918322 & no & lifted\\
+\bottomrule
+\end{longtable}

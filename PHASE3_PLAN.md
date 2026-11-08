@@ -162,11 +162,13 @@ check; final numbers-vs-JSON and theorem/Lean-name pass.
       nontriviality, novelty, fact list); Lean harness; tasks + splits; utility rule engine + metric; gate3/confirm3;
       decide3; lift3; sealed exporter; tests (19 pass); MANIFEST3 frozen 06:40
 - [x] corpus + held-out task generation (by frozen code; sealed clusters skipped)
-- [ ] generative proposer, adapter bank + router, matched LoRAs, controls
-- [ ] search-split experiments → gate3 → confirm3 (W1/U1) → replication (W2/U2) → P1–P3 decisions
-- [ ] Lean lifting of discoveries (Tier A)
-- [ ] SESSION_REPORT_PHASE3.md
-- [ ] paper v2 build + checks — plan and status in `paper_v2/PAPER_V2_PLAN.md` (re-read after compaction)
+- [x] generative proposer, adapter bank + router, matched LoRAs, controls (src/discover3.py, train3.py, rl3.py)
+- [x] search-split experiments (9 bursts) → gate3 ×2 (both FAIL) → confirm3 not reachable (no PENDING) → P1–P3:
+      decide3 INCONCLUSIVE, reported FAILED (infeasible bar, power analysis); fresh pairs unused
+- [x] Lean lifting: no discovery to lift (P2); all 73 certified (i)–(iv) laws lifted with the corrected portfolio (descriptive)
+- [x] SESSION_REPORT_PHASE3.md (tools/report3.py)
+- [x] paper v2 build + checks — 136 pages, 0 errors/undefined/overfull; `paper_v2/PAPER_V2_PLAN.md`
+- PHASE 3 COMPLETE 2026-11-08 12:40.
 - notes: GPU power-capped (P5, ~33 W) since ≥ 06:03 — LLM bursts ≈ 17 min on the 224-task subset; chains in
   tools/chain3.ps1, tools/chain3b.ps1 (logs runs3/chain*.log; chain.log is UTF-16); burst records in
   state.json["phase3"]["bursts"]; power analysis: criterion (v) unattainable (NOTEBOOK 06:30, 06:50).

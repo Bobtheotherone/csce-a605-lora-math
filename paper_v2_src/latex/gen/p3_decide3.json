@@ -1,0 +1,20 @@
+{
+ "P1": {
+  "verdict": "INCONCLUSIVE",
+  "reason": "fresh pair 1 not run"
+ },
+ "P2": {
+  "n_discoveries": 0,
+  "n_tier_a": 0,
+  "n_cross_domain": 0,
+  "discoveries": [],
+  "tier_a": [],
+  "cross_domain": [],
+  "lean_record": false,
+  "verdict": "INCONCLUSIVE"
+ },
+ "P3": {
+  "verdict": "INCONCLUSIVE",
+  "reason": "fresh pair 1 not run"
+ }
+}
