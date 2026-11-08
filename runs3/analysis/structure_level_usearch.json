@@ -1,0 +1,54 @@
+{
+ "AFF": {
+  "tasks": 840,
+  "clusters": 105,
+  "violator_pairs": 3993,
+  "pairs_changing_a_rank": 1556,
+  "max_clusters_helped_by_one_pair": 6,
+  "clusters_helped_histogram": {
+   "0": 2437,
+   "1": 1298,
+   "2": 215,
+   "3": 34,
+   "4": 5,
+   "5": 2,
+   "6": 2
+  },
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "bootstrap": 20000
+ },
+ "QND": {
+  "tasks": 176,
+  "clusters": 22,
+  "violator_pairs": 1621,
+  "pairs_changing_a_rank": 558,
+  "max_clusters_helped_by_one_pair": 4,
+  "clusters_helped_histogram": {
+   "0": 1063,
+   "1": 488,
+   "2": 65,
+   "3": 4,
+   "4": 1
+  },
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "bootstrap": 20000
+ },
+ "LOOP": {
+  "tasks": 48,
+  "clusters": 6,
+  "violator_pairs": 411,
+  "pairs_changing_a_rank": 165,
+  "max_clusters_helped_by_one_pair": 3,
+  "clusters_helped_histogram": {
+   "0": 246,
+   "1": 136,
+   "2": 25,
+   "3": 4
+  },
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "bootstrap": 20000
+ }
+}

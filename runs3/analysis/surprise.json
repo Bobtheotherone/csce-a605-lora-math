@@ -1,0 +1,232 @@
+{
+ "LOOP||(x*y)*z = x*y -> y = z*y": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "LOOP||(x*y)*y = x*y -> x = y*(y*x)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "LOOP||x = y*x -> x*(x*y) = x*x": {
+  "stat_count": 31,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.81
+ },
+ "LOOP||x = y*x -> (x*y)*y = x": {
+  "stat_count": 112,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.25
+ },
+ "LOOP||x = x*y -> x = x*(y*y)": {
+  "stat_count": 210,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 2.98
+ },
+ "LOOP||x = x*y -> x = y*((y*y)*x)": {
+  "stat_count": 21,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.98
+ },
+ "LOOP||x = y*x -> x*y = y*x": {
+  "stat_count": 106,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.28
+ },
+ "LOOP||x = x*y -> (x*y)*x = x*(y*x)": {
+  "stat_count": 3,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.82
+ },
+ "LOOP||x = y*x -> (x*y)*y = y*(y*x)": {
+  "stat_count": 1,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.3
+ },
+ "LOOP||x = x*y -> (y*y)*z = z": {
+  "stat_count": 2,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.0
+ },
+ "LOOP||x = y*x -> (x*y)*z = x*z": {
+  "stat_count": 15,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.12
+ },
+ "LOOP||x = x*x -> (x*x)*y = y": {
+  "stat_count": 44,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.66
+ },
+ "LOOP||x = y*x -> x = x*(y*(y*y))": {
+  "stat_count": 26,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.89
+ },
+ "LOOP||x = x*x -> y = y*(x*x)": {
+  "stat_count": 38,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.72
+ },
+ "LOOP||(x*y)*x = x*y -> (x*x)*(x*y) = y*x": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "LOOP||(x*y)*y = y*y -> x*(y*(x*x)) = x*y": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "LOOP||x = x*y -> x = y*(x*y)": {
+  "stat_count": 115,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.24
+ },
+ "LOOP||x = x*(y*(y*x)) -> (y*(y*x))*x = x": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "LOOP||x = x*(x*x) -> (x*x)*x = x": {
+  "stat_count": 3,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.82
+ },
+ "LOOP||x = y*x -> (x*x)*y = y*(x*x)": {
+  "stat_count": 4,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.7
+ },
+ "LOOP||x = x*y -> x = y*(y*(x*y))": {
+  "stat_count": 26,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.89
+ },
+ "LOOP||x = x*(y*y) -> (y*y)*x = x": {
+  "stat_count": 26,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.89
+ },
+ "LOOP||x = x*(x*y) -> y = y*(x*y)": {
+  "stat_count": 8,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.4
+ },
+ "LOOP||x = x*y -> (x*y)*y = y*x": {
+  "stat_count": 37,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.73
+ },
+ "LOOP||x = x*y -> (x*y)*y = x*(y*y)": {
+  "stat_count": 4,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.7
+ },
+ "LOOP||(x*y)*x = x*x -> x = y*x": {
+  "stat_count": 8,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.4
+ },
+ "LOOP||x*(y*y) = y*y -> y = y*x": {
+  "stat_count": 4,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.7
+ },
+ "LOOP||x = y*x -> (y*y)*x = x": {
+  "stat_count": 139,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.16
+ },
+ "LOOP||x*(y*z) = x*y -> z = z*z": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "AFF||x*x = y*x -> x*y = y*y": {
+  "stat_count": 14,
+  "stat_samples": 199392,
+  "stat_surprise_log10": 4.15
+ },
+ "AFF||x*((x*x)*y) = y*((x*x)*y) -> x*x = y*x": {
+  "stat_count": 0,
+  "stat_samples": 199392,
+  "stat_surprise_log10": ">5.3"
+ },
+ "AFF||x*(x*y) = y*(x*y) -> x*z = y*z": {
+  "stat_count": 0,
+  "stat_samples": 199392,
+  "stat_surprise_log10": ">5.3"
+ },
+ "AFF||x*x = x*y -> z*x = z*y": {
+  "stat_count": 2,
+  "stat_samples": 199392,
+  "stat_surprise_log10": 5.0
+ },
+ "AFF||x*x = x*y -> y*x = y*y": {
+  "stat_count": 8,
+  "stat_samples": 199392,
+  "stat_surprise_log10": 4.4
+ },
+ "LOOP||x = y*x -> x = x*(y*y)": {
+  "stat_count": 198,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.0
+ },
+ "LOOP||(x*y)*x = x -> x = x*(x*y)": {
+  "stat_count": 13,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.19
+ },
+ "LOOP||x = y*x -> x = y*(x*y)": {
+  "stat_count": 96,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.32
+ },
+ "LOOP||x = y*x -> (y*x)*y = x": {
+  "stat_count": 73,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.44
+ },
+ "LOOP||x = x*y -> x*(y*y) = x*y": {
+  "stat_count": 8,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.4
+ },
+ "LOOP||(x*x)*x = x -> x = x*(x*x)": {
+  "stat_count": 2,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.0
+ },
+ "LOOP||x = x*y -> x*y = y*x": {
+  "stat_count": 104,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.28
+ },
+ "LOOP||x = y*x -> (x*y)*(x*y) = y*(x*x)": {
+  "stat_count": 0,
+  "stat_samples": 200000,
+  "stat_surprise_log10": ">5.3"
+ },
+ "LOOP||x = x*y -> (x*x)*y = x*(x*y)": {
+  "stat_count": 3,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.82
+ },
+ "LOOP||x = y*x -> x*(y*x) = y*(x*x)": {
+  "stat_count": 1,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 5.3
+ },
+ "LOOP||x = x*y -> x = y*((y*x)*y)": {
+  "stat_count": 13,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 4.19
+ },
+ "LOOP||x = y*x -> x = y*(x*(y*y))": {
+  "stat_count": 31,
+  "stat_samples": 200000,
+  "stat_surprise_log10": 3.81
+ }
+}

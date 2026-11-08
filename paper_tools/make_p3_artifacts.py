@@ -200,6 +200,19 @@ def power():
     if s:
         mac("pThreePowerSharedCandidates", fmt(sum(v["candidates"] for v in s.values())),
             "sum candidates power_single_usearch.json")
+    sl = jload(AN / "structure_level_usearch.json")
+    if sl:
+        mac("pThreeStructPairs", fmt(sum(v["violator_pairs"] for v in sl.values())), "structure_level_usearch.json")
+        mac("pThreeStructPairsMoving", fmt(sum(v["pairs_changing_a_rank"] for v in sl.values())),
+            "structure_level_usearch.json pairs_changing_a_rank")
+        mac("pThreeStructMaxClusters", fmt(max(v["max_clusters_helped_by_one_pair"] for v in sl.values())),
+            "structure_level_usearch.json max_clusters_helped_by_one_pair")
+        mac("pThreeStructAffClusters", fmt(sl["AFF"]["clusters"]), "structure_level_usearch.json AFF clusters")
+        mac("pThreeStructAffMax", fmt(sl["AFF"]["max_clusters_helped_by_one_pair"]), "structure_level_usearch.json")
+        mac("pThreeStructUseful", fmt(sum(v["useful_alpha05_D2"] for v in sl.values())),
+            "structure_level_usearch.json useful_alpha05_D2")
+        mac("pThreeStructOneCluster", fmt(sum(v["clusters_helped_histogram"].get("1", 0) for v in sl.values())),
+            "structure_level_usearch.json histogram['1']")
     from protected.phase3 import rules3 as R
     from protected.phase3.tasks3 import load_held3
     U = load_held3("U-search")
@@ -226,12 +239,15 @@ def laws():
             if r.get("status") == "certified":
                 e = recs.setdefault(k, {"systems": set(), "rec": r})
                 e["systems"].add(sysname)
-    lean_f = jload(AN / "lean_cstat_search.json") or {}
+    lean_f = {}
+    for f in AN.glob("lean_*.json"):
+        if not f.name.startswith("lean_ext_"):
+            lean_f.update({k: v for k, v in jload(f).items() if k != "_meta"})
     lean_e = {}
     for f in AN.glob("lean_ext_*.json"):
         lean_e.update({k: v for k, v in jload(f).items() if k != "_meta"})
     tr = {(r["class"], r["law"]): r["status"] for r in (jload(AN / "transport_op.json") or {}).get("rows", [])}
-    lines = [r"\begin{longtable}{@{}rp{0.42\linewidth}lllll@{}}",
+    lines = [r"\begin{longtable}{@{}rp{0.31\linewidth}lp{0.14\linewidth}p{0.10\linewidth}ll@{}}",
              r"\caption{Every certified (i)--(iv) law found on the free search split of phase~3 (new to this system; "
              r"none claimed new to mathematics). $K$: class (* = cross-domain re-certification); corpus: training classes "
              r"whose frozen corpus already contains the law; Lean: lifted by the frozen / corrected portfolio "
@@ -246,8 +262,8 @@ def laws():
         lf, le = lean_f.get(k, {}).get("lifted"), lean_e.get(k, {}).get("lifted")
         n_lifted_f += bool(lf)
         n_lifted_e += bool(le)
-        cc = ",".join(r.get("corpus_classes") or []) or "--"
-        found = ",".join(sorted(recs[k]["systems"]))
+        cc = ", ".join(r.get("corpus_classes") or []) or "--"
+        found = ", ".join(sorted(s_.replace("-0.6B", "") for s_ in recs[k]["systems"]))
         lines.append(f"{i} & {law_tex(s)} & {c}{'*' if r.get('cross_domain') else ''} & {esc(found)} & {cc} & "
                      f"{'yes' if lf else ('no' if lf is not None else '--')} / {'yes' if le else ('no' if le is not None else '--')} & "
                      f"{tr.get((c, s), '--')}\\\\")
@@ -299,6 +315,29 @@ def comparisons():
                 mac(base + "Hi", fmt(v["q975"], 0), f"{f.name} paired[{k}].q975")
             mac("pThreeCmpTasks", fmt(j["n_tasks"]), f"{f.name} n_tasks")
             mac("pThreeCmpClusters", fmt(j["n_clusters"]), f"{f.name} n_clusters")
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            plt.rcParams.update({"font.family": "serif", "font.size": 8})
+            names = list(j["systems"])
+            y = [j["systems"][s]["Y_iv"] for s in names]
+            lo = [j["systems"][s]["ci95"][0] for s in names]
+            hi = [j["systems"][s]["ci95"][1] for s in names]
+            known = [j["systems"][s]["in_other_corpus"] for s in names]
+            fig, ax = plt.subplots(figsize=(3.3, 2.3))
+            xs = np.arange(len(names))
+            ax.bar(xs, y, color="0.75", edgecolor="0.2", lw=0.6, label="certified (i)–(iv)")
+            ax.bar(xs, known, color="0.35", edgecolor="0.2", lw=0.6, label="of which in a training corpus")
+            ax.errorbar(xs, y, yerr=[np.array(y) - np.array(lo), np.array(hi) - np.array(y)], fmt="none",
+                        ecolor="k", elinewidth=0.7, capsize=2)
+            ax.set_xticks(xs, names, rotation=45, ha="right")
+            ax.set_ylabel(r"$Y_{\mathrm{iv}}$ on the burst subset")
+            ax.legend(fontsize=6, frameon=False)
+            fig.tight_layout()
+            fig.savefig(FIG / "p3_yields.pdf")
+            (GEN / "_preview").mkdir(exist_ok=True)
+            fig.savefig(GEN / "_preview" / "p3_yields.png", dpi=200)
+            plt.close(fig)
 
 
 def ledger():
@@ -473,10 +512,10 @@ def repro():
         for line in p.read_text().splitlines():
             h, f = line.split("  ", 1)
             rows.append((m.split("/")[-1], f, h[:16]))
-    lines = [r"\begin{longtable}{@{}lll@{}}", r"\toprule", r"manifest & protected file & SHA-256 (prefix)\\", r"\midrule",
-             r"\endhead"]
+    lines = [r"\begin{longtable}{@{}lp{0.50\linewidth}l@{}}", r"\toprule",
+             r"manifest & protected file & SHA-256 (prefix)\\", r"\midrule", r"\endhead"]
     for m, f, h in rows:
-        lines.append(f"{esc(m)} & \\texttt{{{esc(f)}}} & \\texttt{{{h}}}\\\\")
+        lines.append(f"{esc(m)} & \\nolinkurl{{{f}}} & \\texttt{{{h}}}\\\\")
     lines += [r"\bottomrule", r"\end{longtable}"]
     write("tab_manifests.tex", "\n".join(lines) + "\n")
     mac("nProtectedFiles", fmt(len(rows)), "lines of the three manifests")
@@ -501,8 +540,31 @@ def specs():
     mac("specMaxTokens", str(inc["max_new_tokens"]), "ledger3/incumbent_D3.json")
 
 
+def surprise():
+    s = jload(AN / "surprise.json")
+    if not s:
+        return
+    llm_sys = ("C-act", "C-tot", "C-shuf", "B1", "RL1", "S-1.7B", "C-base")
+    found = {}
+    for f in list((LAB / "runs3").glob("*/search-*/certified_*.json")) + list((LAB / "runs3").glob("*/burst-*/certified_*.json")):
+        for k, r in jload(f).items():
+            if r.get("status") == "certified" and not r.get("cross_domain"):
+                found.setdefault(k, set()).add(f.parent.parent.name)
+    llm = [k for k in s if any(x.startswith(llm_sys) for x in found.get(k, ()))]
+    mac("pThreeSurpriseLaws", fmt(len(s)), "runs3/analysis/surprise.json")
+    mac("pThreeSurpriseSamples", fmt(max(v["stat_samples"] for v in s.values())), "surprise.json stat_samples (max)")
+    mac("pThreeSurpriseNever", fmt(sum(1 for v in s.values() if v["stat_count"] == 0)), "surprise.json stat_count == 0")
+    mac("pThreeSurpriseLlmLaws", fmt(len(llm)), "laws found by an LLM system (surprise.json x certified files)")
+    mac("pThreeSurpriseLlmNever", fmt(sum(1 for k in llm if s[k]["stat_count"] == 0)),
+        "LLM-found laws never sampled by C-stat")
+    lp = [s[k]["llm_logp_per_token"] for k in s if "llm_logp_per_token" in s[k]]
+    if lp:
+        mac("pThreeSurpriseLlmLogp", fmt(float(np.median(lp)), 2), "median llm_logp_per_token (untrained model)")
+
+
 def main():
     environment()
+    surprise()
     gpu_and_timing()
     appendix_lean()
     repro()

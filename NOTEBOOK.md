@@ -629,3 +629,15 @@ Reading: fine-tuning on certified artifacts turns an unparseable proposer (parse
 certified LOOP laws, but the explicit statistical recombination of the same corpus finds more — the phase-1/2
 pattern (explicit statistical proposers ≥ LLM in family) recurs.
 RL smoke test (1 step) passed; RL config reduced to 30 steps (B = 4 prompts × G = 16) for the time budget.
+
+**08:20 Counterfactual design analysis: a structure-level rule language** (`tools/structure3.py`, free U-search,
+analysis only). Grant the engine EVERY structure-level implication (∀H ⇒ ∀Q) of the U-search menus as a certified rule
+(read off the exact truth tables): AFF 3,993 / QND 1,621 / LOOP 411 violator pairs; 1,556 / 558 / 165 of them move a
+rank, but each in at most 6 / 4 / 3 clusters (AFF has 105; most pairs help exactly one), and 0 pass the (v) test even
+with D = 2, α = 0.05 and no multiplicity correction (20,000 bootstrap resamples). So the closure of criterion (v) is not
+only semantic (pointwise vs structure-level) but statistical: the menus' headroom is spread over thousands of distinct
+implications, each relevant to a handful of tasks; only rule SETS can capture it. Paper v2 updated accordingly.
+**08:00–08:20 Paper v2:** all sections drafted (helper agent wrote sec16/sec17 from its 1,044 generated macros); full
+offline build `tectonic -X compile -C`: 132 pages, 0 errors, 0 undefined references, 0 overfull boxes; numbers-vs-JSON
+verifier 15/15. No PDF rasterizer is available offline (no poppler/Ghostscript/MuPDF; installs forbidden): visual
+check via PNG previews of every figure plus log-based layout checks.
