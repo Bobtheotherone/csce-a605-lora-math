@@ -595,7 +595,30 @@
             "used": []
         },
         "incumbent_D3": "C-base-0.6B (untrained Qwen3-0.6B, prompts p3v1)",
-        "bursts": [],
+        "bursts": [
+            {
+                "time": "2026-11-08 06:47",
+                "spec": "C-base-0.6B",
+                "direction": "control: untrained LLM",
+                "hypothesis": "reference yield of the untrained model with the same prompts",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.169,
+                "Y": 0,
+                "Y_iv": 0,
+                "Y_iv_by_class": {},
+                "Y_iv_found_by_class": {},
+                "status_counts": {
+                    "invalid": 72,
+                    "not_novel": 3
+                },
+                "ruleset_gain": 0.0,
+                "ruleset_tasks_changed": 0,
+                "seconds": 1022.3,
+                "out": "runs3\\C-base-0.6B\\burst-0647",
+                "burst": 1
+            }
+        ],
         "resource_note": "GPU observed power-capped (P5, ~33 W, memory clock 810 MHz, SW power cap active) from 06:15; system settings not modified; compute planned around ~3.9 s/LoRA step and ~0.8 s/decode step (128 sequences) on Qwen3-0.6B.",
         "status": "deep loop: building proposers (bank B1 training), control baselines on the free search split"
     }

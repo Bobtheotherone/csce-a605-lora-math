@@ -1,0 +1,44 @@
+{
+ "system": "C-stat",
+ "type": "stat",
+ "control": "stat",
+ "model": null,
+ "proposals": 3584,
+ "parsed": 3584,
+ "certified_i_iv": 29,
+ "discoveries": [],
+ "yield": 0,
+ "status_counts": {
+  "invalid": 2811,
+  "certified": 29,
+  "not_novel": 344,
+  "trivial": 12,
+  "reducible": 39
+ },
+ "ruleset_utility": {
+  "n_tasks": 1064,
+  "n_clusters": 133,
+  "gain": 9.902304103179167e-05,
+  "mlr_base": 1.2439803692317093,
+  "mlr_rules": 1.2438813461906775,
+  "kernel_checks_saved": 1.0,
+  "cost": 0.0,
+  "net_value": 1.0,
+  "tasks_changed": 1,
+  "clusters_changed": 1,
+  "alpha": 0.05,
+  "lcb": 0.0,
+  "ucb": 0.000297069123095375,
+  "value_lcb": 0.0,
+  "value_ucb": 3.0,
+  "n_boot": 2000,
+  "resolution_limited": false
+ },
+ "ruleset_size": {
+  "LOOP": 28,
+  "AFF": 1
+ },
+ "seconds": 16.1,
+ "n_work_tasks": 224,
+ "n_work_clusters": 28
+}

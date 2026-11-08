@@ -1,0 +1,41 @@
+{
+ "system": "C-rand",
+ "type": "random",
+ "control": "rand",
+ "model": null,
+ "proposals": 3584,
+ "parsed": 3584,
+ "certified_i_iv": 1,
+ "discoveries": [],
+ "yield": 0,
+ "status_counts": {
+  "invalid": 3485,
+  "certified": 1,
+  "not_novel": 11,
+  "reducible": 9
+ },
+ "ruleset_utility": {
+  "n_tasks": 1064,
+  "n_clusters": 133,
+  "gain": 0.0,
+  "mlr_base": 1.2439803692317093,
+  "mlr_rules": 1.2439803692317093,
+  "kernel_checks_saved": 0.0,
+  "cost": 0.0,
+  "net_value": 0.0,
+  "tasks_changed": 0,
+  "clusters_changed": 0,
+  "alpha": 0.05,
+  "lcb": 0.0,
+  "ucb": 0.0,
+  "value_lcb": -0.0,
+  "value_ucb": -0.0,
+  "n_boot": 0
+ },
+ "ruleset_size": {
+  "LOOP": 1
+ },
+ "seconds": 3.5,
+ "n_work_tasks": 224,
+ "n_work_clusters": 28
+}

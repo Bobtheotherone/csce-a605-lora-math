@@ -606,3 +606,14 @@ and every alignment in which H and Q differ at exactly one subterm, the bridging
 channel (6 certified of 29,953 targeted laws, no rank moved), **no law outside the pool can refute an R3 violation in
 one step on U-search**: criterion (v) is unattainable by construction in this benchmark. Per the rules the P1/P2/P3
 bars stay as frozen and are reported as failed; decide3 remains the formal record.
+
+**06:47–07:30 GPU chain (bursts on the fixed search subset: first 10 clusters per class in hash order = 224 work
+tasks × 16 slots; utility on all of U-search).**
+- B1 burst crashed at once (06:47:42): PEFT module names cannot contain "." (`mix_QG1.0`). Fixed in src/discover3.py:
+  top-1 routes use the adapter itself (exact), mixtures get dot-free names; route tags now recorded in provenance
+  (`llm:<id>:<kind>:QG10`, `…:MON5+SG5`). Smoke test: LOOP prompts route to the QG adapter, AFF/QND prompts to
+  mixtures (MON+SG, BAND+SG). B1 rerun queued (tools/chain3b.ps1).
+- **Burst 1 — C-base (untrained Qwen3-0.6B, p3v1 prompts): Y = 0, Y_iv = 0**; parse rate 0.169; checked 75 distinct
+  laws (72 invalid, 3 not novel); 1,022 s (over the 15-min burst cap: throttled GPU, logged deviation).
+- C-act (single LoRA r = 16, 300 steps, same SFT data) trained in 1,156 s; its burst is running; C-tot and C-shuf
+  follow. Symbolic references on the same subset (CPU): C-stat Y_iv 29, C-rand 1, C-brute 0, S-obstr 0; all Y = 0.

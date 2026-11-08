@@ -1,0 +1,25 @@
+{
+ "id": "B1-T12",
+ "type": "llm",
+ "model": "Qwen3-0.6B",
+ "prompt_version": "p3v1",
+ "kinds": [
+  "observe",
+  "imply"
+ ],
+ "temperature": 1.2,
+ "top_p": 0.95,
+ "max_new_tokens": 40,
+ "seed": 0,
+ "bank": {
+  "adapters": {
+   "SG": "runs3/B1-0.6B/bank/SG",
+   "CSG": "runs3/B1-0.6B/bank/CSG",
+   "MON": "runs3/B1-0.6B/bank/MON",
+   "BAND": "runs3/B1-0.6B/bank/BAND",
+   "QG": "runs3/B1-0.6B/bank/QG"
+  },
+  "router": "runs3/B1-0.6B/router.json",
+  "top": 2
+ }
+}

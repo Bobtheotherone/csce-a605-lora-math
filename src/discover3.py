@@ -358,27 +358,32 @@ def _llm(spec, tasks, k):
         by_n.setdefault(job[2], []).append(job)
     for n, js in by_n.items():
         prompts = [prompt(t, kind, spec.get("prompt_version", "p3v1")) for t, kind, _, _ in js]
+        rtag = [""] * len(prompts)
         if router is None:
             texts = _generate(model, tok, prompts, n, spec)
         else:
             routes = route(router, prompt_features(model, tok, prompts), int(spec["bank"].get("top", 2)))
+            rtag = [":" + "+".join(f"{a}{int(round(10 * w))}" for a, w in r) for r in routes]
             texts = [None] * len(prompts)
             groups = {}
             for i, r in enumerate(routes):
                 groups.setdefault(r, []).append(i)
             for r, idx in groups.items():
-                name = "mix_" + "_".join(f"{a}{w:.1f}" for a, w in r)
-                if name not in model.peft_config:
-                    model.add_weighted_adapter([a for a, _ in r], [w for _, w in r], adapter_name=name,
-                                               combination_type="cat")
-                model.set_adapter(name)
+                if len(r) == 1:                                 # top-1 route: the adapter itself (exact)
+                    model.set_adapter(r[0][0])
+                else:                                           # weighted combination (module names: no dots)
+                    name = "mix_" + "_".join(f"{a}{int(round(10 * w))}" for a, w in r)
+                    if name not in model.peft_config:
+                        model.add_weighted_adapter([a for a, _ in r], [w for _, w in r], adapter_name=name,
+                                                   combination_type="cat")
+                    model.set_adapter(name)
                 res = _generate(model, tok, [prompts[i] for i in idx], n, spec)
                 for i, x in zip(idx, res):
                     texts[i] = x
-        for (t, kind, _, off), outs in zip(js, texts):
+        for i, ((t, kind, _, off), outs) in enumerate(zip(js, texts)):
             for s, raw in enumerate(outs):
                 out.append({"task_id": t["id"], "slot": off + s, "kind": kind, "text": repair_text(raw) or raw[:200],
-                            "generator": f"llm:{spec['id']}:{kind}"})
+                            "generator": f"llm:{spec['id']}:{kind}{rtag[i]}"})
     return out
 
 
