@@ -473,3 +473,72 @@ verification-conditioned LLM transfers to unseen families beyond the base model'
 R2 fresh set 1 (640 tasks, 54 clusters): K2p2 **0.071** vs P0 1.172 → +1.100 → **REPLICATED**; K1p2 0.111;
 shuffled-label control = P0.
 Phase-2 budgets: select 2/8 used; fresh: R2 sets 0–1 used (2 left), T2 sets 0–1 used (none left).
+
+
+---------------------------------------------------------------------
+# PHASE 3 — SERENDIPITOUS DISCOVERY (pre-registered, falsifiable); then paper v2
+
+**04:20 Reload + plan.** Re-read blueprint, specification, PAPER_DIGEST, state.json, SESSION_REPORT, README, NOTEBOOK tail.
+`lab/PHASE3_PLAN.md` written (pre-freeze; memory pointer `phase3-plan.md`).
+**04:30–05:26 Setup.** Installs (allowed before the loop): z3-solver 5.3.3, matplotlib 3.11.2; Qwen3-4B downloaded
+(7.5 GB). Qwen3-8B not attempted (LoRA training would not fit the 22 GB VRAM cap — conservative choice). Keep-awake on.
+Protected layer `protected/phase3/`: algebra3 (exhaustive classes up to isomorphism; counts equal OEIS: SG 1,5,24,188,1915;
+CSG 1,3,12,58,325; MON 1,2,7,35,228; BAND 1,3,10,46,251; QG 1,1,5,35,1411; LOOP 1,1,1,2,6,109; QND 1,1,3,7,22,73;
+AFF n² tables for n = 2..12), laws3 (grammar G3, canonical form, exact evaluator), facts3.json (45 frozen facts),
+check3 ((ii)–(iv) with checked certificates; Z3 witnesses re-checked exactly), tasks3 (pool, truth tables, corpus,
+tasks, splits, guards), rules3 (D8.1 rule engine + utility), pipeline3, lean3, run3, gate3, confirm3, decide3, lift3,
+make_sealed3 (human only), test_protected3.
+Held-out task universe (non-sealed): AFF 3,176 tasks / 397 clusters, QND 808 / 101, LOOP 288 / 36.
+Fresh pair 1: W1 = 360 tasks (45 clusters), U1 = 376 tasks (47 clusters); pair 2: W2 392 (49), U2 312 (39).
+
+**Pre-freeze refinements (logged before ANY phase-3 evaluation data or system output; reasons):**
+(a) QND (quandles; Mathlib `Quandle`) added as a third held-out family: LOOP alone has only 36 non-sealed clusters
+    (order 7 is infeasible to enumerate).
+(b) Novelty KB_K = applicable corpus laws ∪ ALL frozen facts valid in K, jointly (stricter than the plan's
+    single-fact test (iv)(b)). Consequence, accepted: for QND the valid facts include the quandle axioms, so finite
+    KB models are quandles and no QND-valid law can be certified novel (conservative).
+(c) Criterion (i) excludes all of POOL3 (every task law of every split) — no sealed task is needed to check it.
+(d) Training corpus = laws of the mining slice M3 (EQ ≤ 4 ops ∪ IMP ≤ 3 ops; 9,669 laws) certified in each
+    training class (SG 8, CSG 45, MON 8, BAND 336, QG 4); the pool-only corpus was nearly empty (SG 0, MON 0).
+(e) Rule engine: 1 step (the plan allowed ≤ 2).
+(f) **ERRATUM (design review 05:35).** The first rules3 draft PROMOTED menu candidates H with H ⊢_rule Q. Those are
+    exactly the R3 violators (H alone gives Q ⇒ not a repair), so no rule could ever help and criterion (v) was
+    unattainable by construction. Replaced by sound REFUTATION: rule-refuted candidates move to the end; a certified
+    repair can never be refuted (asserted on every task; test_rules_sound_and_never_hurt).
+(g) (v) = T9.3 net value V = Σ_t (rank_P0 − rank_rule) − D on U_K (kernel checks), useful iff the one-sided
+    cluster-bootstrap LCB of V at α/m is > 0 (Bonferroni over the m (i)–(iv) records of the evaluation; bootstrap
+    resolution B ≥ 20/(α/m), capped at 400k). This is the joint, stricter form of the plan's "LCB > 0 and net
+    saving > 0".
+(h) **SEALED-DATA INCIDENT.** Pre-freeze builds (05:12–05:26) wrote every held-out task INCLUDING the sealed pool into
+    cache files (`cache/phase3/tasks3-*.json`). The files were deleted unread at 05:30; only per-pool COUNTS of sealed
+    tasks appeared in a build log (AFF 480, QND 168, LOOP 48). The generator now skips sealed clusters before any task
+    is built (non-sealed tasks byte-identical; asserted in `_all_tasks`); make_sealed3 (human only) is the sole caller
+    that materialises them.
+(i) Decision rules explicit (decide3): controls identified by spec role; the LLM controls must use the full
+    system's base model; P1 replication must be a `--replicate` run of the same system; full system = the pair-1
+    candidate.
+(j) Ladder incumbent D3 = C-base on Qwen3-0.6B, prompt version p3v1.
+**Tests:** 19/19 protected phase-3 tests pass (manifest test pending the freeze). The rule-soundness test caught a
+misuse (private `_derives` applied to an IMP menu item) — test fixed to the public function; engine unchanged.
+
+**Feasibility probe protocol (declared before running).** C-brute and C-rand on the FREE search split, to measure base
+rates ((i)–(iv) records, (v) passes) and pipeline timing. The probe may expose bugs or performance problems; it will
+NOT be used to change the (v) threshold, α, m, D or any P1–P3 bar.
+
+**06:05–06:35 Feasibility probe (FREE search split; 12 clusters per class = 256 work tasks × 16 slots; U-search 1,064
+tasks / 133 clusters).** `tools/run_search3.py`.
+| control | proposals | (i)–(iv) records | not novel | yield (i)–(v) | rule-set gain (nats) | time |
+|---|---|---|---|---|---|---|
+| C-brute | 4,096 | 0 | 104 | 0 | 0 | 6 s |
+| C-rand | 4,096 | 1 | 13 | 0 | 0 | — |
+| C-stat | 4,096 | 28 (all LOOP; 4 also in other classes' corpora) | 389 | 0 | 0.0001 (1 task) | 14 s |
+Oracle ceiling of ANY sound refutation rule set on U-search (all R3 violators refuted): 0.73 nats (AFF 0.63, QND 1.06,
+LOOP 1.35); menu items that imply Q: 10,571 over 1,064 tasks, only 1,687 of them with EQ H and EQ Q.
+**Refinement (k) (engine coverage, not a bar):** the EQ-only engine could reach at most 16% of the R3 violators,
+which is why C-stat's 28 certified laws refuted nothing; one-step derivations now cover every shape (EQ H: Q = e' or
+Q = (c → e'), weakening; IMP H: one step on the consequent or an EQ rewrite in the antecedent). A first version
+compared two None keys for 0-operation consequents (e.g. `x = z`) and was caught by test_rules_sound_and_never_hurt
+(derivation ⇒ semantic implication); fixed with an equation-level key. 19/19 tests pass. The probe numbers above did
+not move any threshold (α, m, D, P1–P3 bars unchanged).
+Reading: the base rates are low — exhaustive enumeration in size order meets IMP-3 laws first, none novel; recombined
+corpus material yields LOOP identity-element laws. A positive result needs laws that refute many R3 violators.
