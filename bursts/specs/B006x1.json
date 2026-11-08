@@ -1,0 +1,23 @@
+{
+ "id": "B006x1",
+ "track": "R",
+ "family": "R:lora-validset",
+ "hypothesis": "x-mirror of B006 (fold B), segment 2/4",
+ "parent": "B006x0",
+ "train": {
+  "data": "R",
+  "fold": "B",
+  "steps": 84,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60
+ },
+ "eval": {
+  "sets": [],
+  "n": {},
+  "primary": "R:A"
+ }
+}

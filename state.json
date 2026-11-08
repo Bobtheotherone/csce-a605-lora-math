@@ -1,66 +1,260 @@
 {
- "session": {
-  "id": "f5ce81ed-2ce6-42cd-abe2-11f701434e24",
-  "branch": "agent/f5ce81ed",
-  "created": "2026-11-08 00:16 (UTC-9)",
-  "loop_started": null,
-  "budget": {"max_bursts": 80, "max_wall_hours": 10, "select_queries": 8, "fresh_sets_per_pool": 4},
-  "python": "C:\\Users\\dimen\\mdtools\\venv-lab\\Scripts\\python.exe"
- },
- "project": {
-  "goal": "Make the paper's verification-conditioned adaptation (Sec. 12) real in an LLM: a LoRA proposer whose mass on certified repairs (Def. 6.3) cuts kernel search effort (T12.3), transfers to a held-out family (C2), is axiom-sensitive (T12.4/C3) and retains old behaviour exactly under activation-null-space adapters (T11.7/C4); paraconsistent FDE fine-tuning (Sec. 5); symbolic (GP) discovery of sharpened paper equations.",
-  "metric": "Track R primary: MLR = mean ln(rank of the first certified repair) under pessimistic tie-break (protected/metric.py), lower is better. Track T: same metric on the held-out family WORD8. Track F: FDE error rate. Track S: exactly verified bound validity + tightness.",
-  "incumbent": "R and T: P0 = paper T6.4 countermodel pruning + deterministic random tie-break (no learning). F: Z0 = zero-shot Qwen3-0.6B.",
-  "data_splits": "cluster-hashed (cluster = family + premise set, axiom excluded so counterfactual pairs never straddle splits): search 40% (folds A/B, free), select 20% (protected.gate only, budgeted), sealed 20% (human only; protected/make_sealed.py), fresh 20% (4 single-use sets via protected.confirm). Held-out family WORD8 uses the same split under a t- prefix. FDE split by item-id hash.",
-  "fresh_track": "protected.confirm burns one fresh set per confirmation and scores incumbent, candidate and negative controls (label-shuffled training; T6.4-only) together.",
-  "executables": ["python -m src.burst bursts/specs/<id>.json", "python -m src.crossfit <id> [--full]", "python -m protected.gate --track R --candidate runs/<id>/spec.json --reason ...", "python -m protected.confirm ...", "python -m pytest -q"],
-  "resource_limits": "RTX 5090 Laptop 24 GB; each burst <= 60 s compute (train <= 38 s + eval); chains <= 4 bursts; peak VRAM target <= 20 GB; CPU symbolic bursts <= 60 s.",
-  "protected_paths": ["lab/protected/** (generators, verifiers, metric, data guard, gate, confirm, gate_config.json, ledger/, test_protected.py)"],
-  "handoff_files": ["lab/SESSION_REPORT.md", "lab/NOTEBOOK.md", "lab/state.json", "lab/CANDIDATE.json", "lab/FALLBACK.json"]
- },
- "tracks": {
-  "R": {
-   "primary_set": "R:B",
-   "incumbent": {"id": "P0", "spec": {"id": "P0", "type": "t64_random", "seed": 0}},
-   "burst_bar": {"gain": 0.05, "frac_pos": 0.80},
-   "crossfit_bar": {"gain": 0.04, "frac_pos": 0.85},
-   "select_bar": {"gain": 0.03, "frac_pos": 0.90},
-   "history": []
-  },
-  "T": {
-   "primary_set": "T",
-   "incumbent": {"id": "P0", "spec": {"id": "P0", "type": "t64_random", "seed": 0}},
-   "burst_bar": {"gain": 0.05, "frac_pos": 0.80},
-   "crossfit_bar": {"gain": 0.04, "frac_pos": 0.85},
-   "select_bar": {"gain": 0.03, "frac_pos": 0.90},
-   "history": []
-  },
-  "F": {
-   "primary_set": "F:B",
-   "incumbent": {"id": "Z0", "spec": {"id": "Z0", "type": "lm", "model": "Qwen3-0.6B", "adapter": null}},
-   "burst_bar": {"gain": 0.02, "frac_pos": 0.80},
-   "crossfit_bar": {"gain": 0.015, "frac_pos": 0.85},
-   "select_bar": {"gain": 0.01, "frac_pos": 0.90},
-   "history": []
-  },
-  "S": {"incumbent": "paper T12.3(b): rank <= floor(1 / max_V q)", "history": []}
- },
- "baselines_R_B": {"random": 1.766, "Z0_zero_shot": 1.795, "Z0_cm_profile_prompt": 1.839, "P0_T64_random": 1.171, "Z0_plus_T64_hard_prune": 1.228},
- "families": {
-  "R:lora-validset": {"paper": "D12.8 ell_repair = -ln q(V); T12.3", "bursts": 0, "since_progress": 0, "status": "active"},
-  "R:loss-variant": {"paper": "D12.8 (first / uniform CE)", "bursts": 0, "since_progress": 0, "status": "active"},
-  "R:t64-hybrid": {"paper": "T6.4 countermodel pruning combined with learned q", "bursts": 0, "since_progress": 0, "status": "active"},
-  "R:prompt-aug": {"paper": "T12.5 equivariance (option-order shuffling)", "bursts": 0, "since_progress": 0, "status": "active"},
-  "R:cf-contrastive": {"paper": "D12.8 ell_cf; T12.4", "bursts": 0, "since_progress": 0, "status": "active"},
-  "R:capacity": {"paper": "T11.2 rank budget", "bursts": 0, "since_progress": 0, "status": "active"},
-  "R:approx-rank": {"paper": "literature: Qin, Liu & Li 2010 (smooth rank surrogate) on T12.3 effort", "bursts": 0, "since_progress": 0, "status": "active"},
-  "F:fde-sft": {"paper": "Sec. 5, T5.2", "bursts": 0, "since_progress": 0, "status": "active"},
-  "F:fde-nullspace": {"paper": "T11.7 exact retention, T11.9 margin certificate", "bursts": 0, "since_progress": 0, "status": "active"},
-  "S:effort-bound-gp": {"paper": "T12.3(b)", "bursts": 0, "since_progress": 0, "status": "active"},
-  "S:scorer-gp": {"paper": "D4.6 admissible features, T6.4", "bursts": 0, "since_progress": 0, "status": "active"}
- },
- "tabu": [],
- "bursts": {"count": 0, "last": null, "chain": [], "next_id": 1},
- "select_budget": {"total": 8, "used": 0},
- "fresh": {"used": []}
+    "session":  {
+                    "id":  "f5ce81ed-2ce6-42cd-abe2-11f701434e24",
+                    "branch":  "agent/f5ce81ed",
+                    "created":  "2026-11-08 00:16 (UTC-9)",
+                    "loop_started":  "2026-11-08 00:21",
+                    "budget":  {
+                                   "max_bursts":  80,
+                                   "max_wall_hours":  10,
+                                   "select_queries":  8,
+                                   "fresh_sets_per_pool":  4
+                               },
+                    "python":  "C:\\Users\\dimen\\mdtools\\venv-lab\\Scripts\\python.exe"
+                },
+    "project":  {
+                    "goal":  "Make the paper\u0027s verification-conditioned adaptation (Sec. 12) real in an LLM: a LoRA proposer whose mass on certified repairs (Def. 6.3) cuts kernel search effort (T12.3), transfers to a held-out family (C2), is axiom-sensitive (T12.4/C3) and retains old behaviour exactly under activation-null-space adapters (T11.7/C4); paraconsistent FDE fine-tuning (Sec. 5); symbolic (GP) discovery of sharpened paper equations.",
+                    "metric":  "Track R primary: MLR = mean ln(rank of the first certified repair) under pessimistic tie-break (protected/metric.py), lower is better. Track T: same metric on the held-out family WORD8. Track F: FDE error rate. Track S: exactly verified bound validity + tightness.",
+                    "incumbent":  "R and T: P0 = paper T6.4 countermodel pruning + deterministic random tie-break (no learning). F: Z0 = zero-shot Qwen3-0.6B.",
+                    "data_splits":  "cluster-hashed (cluster = family + premise set, axiom excluded so counterfactual pairs never straddle splits): search 40% (folds A/B, free), select 20% (protected.gate only, budgeted), sealed 20% (human only; protected/make_sealed.py), fresh 20% (4 single-use sets via protected.confirm). Held-out family WORD8 uses the same split under a t- prefix. FDE split by item-id hash.",
+                    "fresh_track":  "protected.confirm burns one fresh set per confirmation and scores incumbent, candidate and negative controls (label-shuffled training; T6.4-only) together.",
+                    "executables":  [
+                                        "python -m src.burst bursts/specs/\u003cid\u003e.json",
+                                        "python -m src.crossfit \u003cid\u003e [--full]",
+                                        "python -m protected.gate --track R --candidate runs/\u003cid\u003e/spec.json --reason ...",
+                                        "python -m protected.confirm ...",
+                                        "python -m pytest -q"
+                                    ],
+                    "resource_limits":  "RTX 5090 Laptop 24 GB; each burst \u003c= 60 s compute (train \u003c= 38 s + eval); chains \u003c= 4 bursts; peak VRAM target \u003c= 20 GB; CPU symbolic bursts \u003c= 60 s.",
+                    "protected_paths":  [
+                                            "lab/protected/** (generators, verifiers, metric, data guard, gate, confirm, gate_config.json, ledger/, test_protected.py)"
+                                        ],
+                    "handoff_files":  [
+                                          "lab/SESSION_REPORT.md",
+                                          "lab/NOTEBOOK.md",
+                                          "lab/state.json",
+                                          "lab/CANDIDATE.json",
+                                          "lab/FALLBACK.json"
+                                      ]
+                },
+    "tracks":  {
+                   "R":  {
+                             "primary_set":  "R:B",
+                             "incumbent":  {
+                                               "id":  "C1",
+                                               "recipe":  "chain B001,B003,B005,B006 (79/84/100/100 steps, lr 2e-4, r16, validset loss) + T6.4 hybrid beta 100",
+                                               "per_fold":  {
+                                                                "A":  {
+                                                                          "id":  "B006x3",
+                                                                          "type":  "lm",
+                                                                          "model":  "Qwen3-0.6B",
+                                                                          "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B006x3\\adapter",
+                                                                          "merge":  true,
+                                                                          "prompt":  null,
+                                                                          "hybrid":  {
+                                                                                         "t64_beta":  100
+                                                                                     },
+                                                                          "fde_prompt":  null,
+                                                                          "trained_on":  "B"
+                                                                      },
+                                                                "B":  {
+                                                                          "id":  "B006",
+                                                                          "type":  "lm",
+                                                                          "model":  "Qwen3-0.6B",
+                                                                          "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B006\\adapter",
+                                                                          "merge":  true,
+                                                                          "prompt":  null,
+                                                                          "hybrid":  {
+                                                                                         "t64_beta":  100
+                                                                                     },
+                                                                          "fde_prompt":  null,
+                                                                          "trained_on":  "A"
+                                                                      }
+                                                            },
+                                               "spec":  {
+                                                            "id":  "B006f3",
+                                                            "type":  "lm",
+                                                            "model":  "Qwen3-0.6B",
+                                                            "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B006f3\\adapter",
+                                                            "merge":  true,
+                                                            "prompt":  null,
+                                                            "hybrid":  {
+                                                                           "t64_beta":  100
+                                                                       },
+                                                            "fde_prompt":  null,
+                                                            "trained_on":  "AB"
+                                                        },
+                                               "select":  "PASS 00:34"
+                                           },
+                             "burst_bar":  {
+                                               "gain":  0.05,
+                                               "frac_pos":  0.80
+                                           },
+                             "crossfit_bar":  {
+                                                  "gain":  0.04,
+                                                  "frac_pos":  0.85
+                                              },
+                             "select_bar":  {
+                                                "gain":  0.03,
+                                                "frac_pos":  0.90
+                                            },
+                             "history":  [
+                                             "P0 -\u003e C1 (B006f3) select PASS 2026-11-08 00:34"
+                                         ]
+                         },
+                   "T":  {
+                             "primary_set":  "T",
+                             "incumbent":  {
+                                               "id":  "P0",
+                                               "spec":  {
+                                                            "id":  "P0",
+                                                            "type":  "t64_random",
+                                                            "seed":  0
+                                                        }
+                                           },
+                             "burst_bar":  {
+                                               "gain":  0.05,
+                                               "frac_pos":  0.80
+                                           },
+                             "crossfit_bar":  {
+                                                  "gain":  0.04,
+                                                  "frac_pos":  0.85
+                                              },
+                             "select_bar":  {
+                                                "gain":  0.03,
+                                                "frac_pos":  0.90
+                                            },
+                             "history":  [
+
+                                         ]
+                         },
+                   "F":  {
+                             "primary_set":  "F:B",
+                             "incumbent":  {
+                                               "id":  "Z0",
+                                               "spec":  {
+                                                            "id":  "Z0",
+                                                            "type":  "lm",
+                                                            "model":  "Qwen3-0.6B",
+                                                            "adapter":  null
+                                                        }
+                                           },
+                             "burst_bar":  {
+                                               "gain":  0.02,
+                                               "frac_pos":  0.80
+                                           },
+                             "crossfit_bar":  {
+                                                  "gain":  0.015,
+                                                  "frac_pos":  0.85
+                                              },
+                             "select_bar":  {
+                                                "gain":  0.01,
+                                                "frac_pos":  0.90
+                                            },
+                             "history":  [
+
+                                         ]
+                         },
+                   "S":  {
+                             "incumbent":  "paper T12.3(b): rank \u003c= floor(1 / max_V q)",
+                             "history":  [
+
+                                         ]
+                         }
+               },
+    "baselines_R_B":  {
+                          "random":  1.766,
+                          "Z0_zero_shot":  1.795,
+                          "Z0_cm_profile_prompt":  1.839,
+                          "P0_T64_random":  1.171,
+                          "Z0_plus_T64_hard_prune":  1.228
+                      },
+    "families":  {
+                     "R:lora-validset":  {
+                                             "paper":  "D12.8 ell_repair = -ln q(V); T12.3",
+                                             "bursts":  4,
+                                             "since_progress":  0,
+                                             "status":  "active"
+                                         },
+                     "R:loss-variant":  {
+                                            "paper":  "D12.8 (first / uniform CE)",
+                                            "bursts":  0,
+                                            "since_progress":  0,
+                                            "status":  "active"
+                                        },
+                     "R:t64-hybrid":  {
+                                          "paper":  "T6.4 countermodel pruning combined with learned q",
+                                          "bursts":  2,
+                                          "since_progress":  0,
+                                          "status":  "active"
+                                      },
+                     "R:prompt-aug":  {
+                                          "paper":  "T12.5 equivariance (option-order shuffling)",
+                                          "bursts":  0,
+                                          "since_progress":  0,
+                                          "status":  "active"
+                                      },
+                     "R:cf-contrastive":  {
+                                              "paper":  "D12.8 ell_cf; T12.4",
+                                              "bursts":  0,
+                                              "since_progress":  0,
+                                              "status":  "active"
+                                          },
+                     "R:capacity":  {
+                                        "paper":  "T11.2 rank budget",
+                                        "bursts":  0,
+                                        "since_progress":  0,
+                                        "status":  "active"
+                                    },
+                     "R:approx-rank":  {
+                                           "paper":  "literature: Qin, Liu \u0026 Li 2010 (smooth rank surrogate) on T12.3 effort",
+                                           "bursts":  0,
+                                           "since_progress":  0,
+                                           "status":  "active"
+                                       },
+                     "F:fde-sft":  {
+                                       "paper":  "Sec. 5, T5.2",
+                                       "bursts":  0,
+                                       "since_progress":  0,
+                                       "status":  "active"
+                                   },
+                     "F:fde-nullspace":  {
+                                             "paper":  "T11.7 exact retention, T11.9 margin certificate",
+                                             "bursts":  0,
+                                             "since_progress":  0,
+                                             "status":  "active"
+                                         },
+                     "S:effort-bound-gp":  {
+                                               "paper":  "T12.3(b)",
+                                               "bursts":  2,
+                                               "since_progress":  0,
+                                               "status":  "active"
+                                           },
+                     "S:scorer-gp":  {
+                                         "paper":  "D4.6 admissible features, T6.4",
+                                         "bursts":  0,
+                                         "since_progress":  0,
+                                         "status":  "active"
+                                     }
+                 },
+    "tabu":  [
+
+             ],
+    "bursts":  {
+                   "count":  19,
+                   "last":  "B006f3",
+                   "chain":  [
+
+                             ],
+                   "next_id":  1
+               },
+    "select_budget":  {
+                          "total":  8,
+                          "used":  1
+                      },
+    "fresh":  {
+                  "used":  [
+
+                           ]
+              }
 }

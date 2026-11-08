@@ -1,0 +1,1 @@
+{"candidate": "B006", "track": "T", "fold_A_to_T": {"run": "B007", "gain": 0.143}, "fold_B_to_T": {"run": "B008", "gain": 0.133}, "bar": {"gain": 0.04, "frac_pos": 0.85}, "pass": true, "gate_spec": "runs/B006f3/spec.json"}

@@ -156,17 +156,24 @@ def gp(X: dict, y: np.ndarray, mode="bound", lam=1e-3, pop=300, gens=200, seed=0
 def effort_features(score_list, valid_list):
     """features of the proposer distribution q = softmax(scores) relevant to the effort bound."""
     from protected.metric import first_valid_rank, softmax_logq
-    F = {"qV": [], "qmax_V": [], "qmax_all": [], "K": [], "nV": [], "H": []}
+    F = {"qV": [], "qmax_V": [], "qmax_all": [], "K": [], "nV": [], "H": [], "Iinv": [], "Iex": [], "maxinv": []}
     y = []
     for s, v in zip(score_list, valid_list):
         lq = softmax_logq(s)
         q = np.exp(lq)
-        F["qV"].append(q[list(v)].sum())
-        F["qmax_V"].append(q[list(v)].max())
+        inV = np.zeros(len(s), dtype=bool)
+        inV[list(v)] = True
+        a = int(np.argmax(s))
+        F["qV"].append(q[inV].sum())
+        F["qmax_V"].append(q[inV].max())
         F["qmax_all"].append(q.max())
         F["K"].append(len(s))
         F["nV"].append(len(v))
         F["H"].append(float(-(q * lq).sum()))
+        F["Iinv"].append(q[~inV].sum())                                   # invalid mass, summed directly (stable)
+        mi = (not inV[a]) and q[a] > q[inV].max()
+        F["maxinv"].append(float(mi))
+        F["Iex"].append(q[~inV].sum() - (q[a] if mi else 0.0) if not mi else np.delete(q, a)[~np.delete(inV, a)].sum())
         y.append(first_valid_rank(s, v))
     return {k: np.array(v, dtype=np.float64) for k, v in F.items()}, np.array(y, dtype=np.float64)
 

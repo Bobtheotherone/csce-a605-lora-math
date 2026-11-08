@@ -1,0 +1,9 @@
+{
+ "id": "B003",
+ "track": "R",
+ "family": "R:lora-validset",
+ "hypothesis": "Continuing B001 for another ~80 steps (chain segment 2, optimizer state restored) keeps lowering held-out MLR (B001 loss still falling: 2.73 -> 2.20).",
+ "parent": "B001",
+ "train": {"data": "R", "fold": "A", "steps": 100, "batch": 8, "lr": 2e-4, "r": 16, "alpha": 32, "loss": "validset", "time_cap_s": 38},
+ "eval": {"sets": ["R:B"]}
+}

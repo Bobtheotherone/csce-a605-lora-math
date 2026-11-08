@@ -1,0 +1,53 @@
+{
+ "id": "B002",
+ "track": "R",
+ "family": "R:t64-hybrid",
+ "hypothesis": "Hard T6.4 pruning on top of the B001 LoRA scores (beta=100) beats P0: the learned q orders the survivors better than random (B001 p@1 0.29 > P0 0.21).",
+ "parent": null,
+ "started": "2026-11-08 00:22:15",
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.7428370594862277,
+   "p@1": 0.4178878221323901,
+   "p@3": 0.718544719555331,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.0423159721495416,
+    "mean_ce_validset": 1.5594298037970358
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.5339312530299108,
+    "FUN4": 0.8359984370378868,
+    "GRAPH5": 0.8611659006933425,
+    "REL3": 0.7362850981293588
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.40476190476190477,
+    "PairAcc": 0.39285714285714285,
+    "BothCorrect": 0.07142857142857142,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": 0.42819989135927844,
+    "frac_pos": 1.0,
+    "q10": 0.3873736600357955,
+    "q90": 0.4694024866814398,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 26.06,
+ "total_s": 26.07,
+ "compute_s": 26.06,
+ "peak_mem_gb": 8.03,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": 0.42819989135927844,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

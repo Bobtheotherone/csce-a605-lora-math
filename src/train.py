@@ -30,6 +30,7 @@ DEFAULTS = dict(
     r=16, alpha=32, dropout=0.0,
     targets=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     loss="validset",          # validset | first | uniform
+    label_shuffle=False,      # NEGATIVE CONTROL: train on a fixed random candidate set of the same size
     shuffle_aug=False,        # random option permutation per example per step
     prompt=None, fde_prompt=None,
     seed=0, time_cap_s=38.0,
@@ -115,6 +116,15 @@ class NullSpace:
 
 
 # ------------------------------------------------------------------ losses
+def train_labels(t, c):
+    """certified repair set, or (negative control, label_shuffle=True) a fixed random set of the same size."""
+    if not c.get("label_shuffle"):
+        return t["valid"]
+    import hashlib
+    h = hashlib.sha256(("lab|" + t["id"]).encode()).hexdigest()
+    return sorted(random.Random(int(h, 16)).sample(range(len(t["candidates"])), len(t["valid"])))
+
+
 def _repair_rows(tasks, c, rng):
     prompts, valid_disp, orders = [], [], []
     for t in tasks:
@@ -124,7 +134,8 @@ def _repair_rows(tasks, c, rng):
         p, order = repair_prompt(t, pc)
         prompts.append(p)
         orders.append(order)
-        valid_disp.append([k for k, j in enumerate(order) if j in set(t["valid"])])
+        lab = set(train_labels(t, c))
+        valid_disp.append([k for k, j in enumerate(order) if j in lab])
     return prompts, valid_disp, orders
 
 

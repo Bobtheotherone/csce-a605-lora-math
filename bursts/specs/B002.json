@@ -1,0 +1,11 @@
+{
+ "id": "B002",
+ "track": "R",
+ "family": "R:t64-hybrid",
+ "hypothesis": "Hard T6.4 pruning on top of the B001 LoRA scores (beta=100) beats P0: the learned q orders the survivors better than random (B001 p@1 0.29 > P0 0.21).",
+ "parent": null,
+ "train": null,
+ "adapter": "runs/B001/adapter",
+ "hybrid": {"t64_beta": 100.0},
+ "eval": {"sets": ["R:B"]}
+}

@@ -1,0 +1,13 @@
+{
+ "id": "B007",
+ "type": "lm",
+ "model": "Qwen3-0.6B",
+ "adapter": "runs/B006/adapter",
+ "merge": true,
+ "prompt": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "fde_prompt": null,
+ "trained_on": null
+}

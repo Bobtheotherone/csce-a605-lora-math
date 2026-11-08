@@ -1,0 +1,96 @@
+{
+ "id": "S002",
+ "track": "S",
+ "family": "S:effort-bound-gp",
+ "hypothesis": "In log space and using only what training controls (valid-set mass q(V) = exp(-ell_V), |V|, K), the tightest valid bound on ln rank is log1p(min(K-|V|, |V| (1/q(V) - 1))) (my derivation); the GP should rediscover an equivalent form and the paper bound -ln max_V q should be strictly looser.",
+ "n_train": 20000,
+ "n_real": 0,
+ "best": "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+ "size": 12,
+ "gens": 442,
+ "top": [
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ],
+  [
+   "min(log1p((max(nV, (K * qV)) - K)), (0.9626 / qV))",
+   0.5507220501036855,
+   0.5447220501036855,
+   12
+  ]
+ ],
+ "paper_gap_train": 4.117254969126404,
+ "best_gap_train": 0.5447220501036855,
+ "fresh_violations": 3,
+ "fresh_best_gap": 0.536053167835205,
+ "fresh_paper_gap": 4.149295668595528,
+ "references_fresh": {
+  "paper_1/max_V_q": {
+   "violations": 0,
+   "mean_gap": 4.149295668595528,
+   "median_gap": 1.296415395732252
+  },
+  "sharp_full": {
+   "violations": 594,
+   "mean_gap": 0.2587913579405394,
+   "median_gap": 0.0
+  },
+  "sharp_loss": {
+   "violations": 0,
+   "mean_gap": 0.48247646784907455,
+   "median_gap": 0.2682639865946794
+  }
+ },
+ "time_s": 58.5
+}

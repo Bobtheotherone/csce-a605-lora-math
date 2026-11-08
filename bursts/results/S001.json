@@ -1,0 +1,79 @@
+{
+ "id": "S001",
+ "track": "S",
+ "family": "S:effort-bound-gp",
+ "hypothesis": "Within statistics of q (q(V), max_V q, K, |V|, entropy, max q), a GP seeded with the paper bound 1/max_V q finds a strictly tighter bound on the first-valid rank that stays valid on fresh adversarial samples.",
+ "n_train": 20000,
+ "n_real": 0,
+ "best": "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+ "size": 21,
+ "gens": 400,
+ "top": [
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ],
+  [
+   "min((K + (1 - max(nV, (K - (((1 + (qmax_V / K)) - qmax_all) / qmax_V))))), (1 / qmax_V))",
+   2.333395069380394,
+   2.3123950693803943,
+   21
+  ]
+ ],
+ "paper_gap_train": 2336485895.774519,
+ "best_gap_train": 2.3123950693803943,
+ "fresh_violations": 0,
+ "fresh_best_gap": 2.3437773231724974,
+ "fresh_paper_gap": 2906158581.223335,
+ "time_s": 33.2
+}

@@ -1,0 +1,17 @@
+﻿{
+    "id":  "B004",
+    "track":  "R",
+    "family":  "R:t64-hybrid",
+    "hypothesis":  "B003 adapter + hard T6.4 pruning: the hybrid gain persists after more training.",
+    "parent":  null,
+    "train":  null,
+    "hybrid":  {
+                   "t64_beta":  100
+               },
+    "eval":  {
+                 "sets":  [
+                              "R:B"
+                          ]
+             },
+    "adapter":  "runs/B003/adapter"
+}

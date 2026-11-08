@@ -1,0 +1,50 @@
+{
+ "id": "B008",
+ "track": "T",
+ "family": "T:transfer-eval",
+ "hypothesis": "T cross-fit 2/2: the C1 recipe trained on fold B transfers to WORD8.",
+ "parent": null,
+ "started": "2026-11-08 00:36:07",
+ "eval": {
+  "T": {
+   "n": 1006,
+   "MLR": 1.1285112305942893,
+   "p@1": 0.18986083499005965,
+   "p@3": 0.4840954274353877,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.017800560494928,
+    "mean_ce_validset": 1.913848490336372
+   },
+   "MLR_by_family": {
+    "WORD8": 1.1285112305942893
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 0.6875,
+    "PairAcc": 0.1875,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": 0.13296436565225533,
+    "frac_pos": 1.0,
+    "q10": 0.08841805816295739,
+    "q90": 0.17431896884617365,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  }
+ },
+ "eval_s": 18.24,
+ "total_s": 18.25,
+ "compute_s": 18.24,
+ "peak_mem_gb": 8.03,
+ "burst_bar": {
+  "set": "T",
+  "gain": 0.13296436565225533,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

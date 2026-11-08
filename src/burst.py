@@ -74,7 +74,7 @@ def incumbent_losses(track_state: dict, set_name: str, items, kind, cap):
 
 def run(spec_path: str) -> dict:
     t_start = time.time()
-    spec = json.loads(Path(spec_path).read_text())
+    spec = json.loads(Path(spec_path).read_text(encoding="utf-8-sig"))
     st = json.loads(STATE.read_text())
     bid = spec["id"]
     rdir = LAB / "runs" / bid

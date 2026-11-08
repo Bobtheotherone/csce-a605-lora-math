@@ -21,7 +21,7 @@ SETS = {"R": ("R:B", "R:A"), "F": ("F:B", "F:A"), "T": ("T", "T")}
 def chain_of(bid: str) -> list:
     out = []
     while bid:
-        sp = json.loads((LAB / "bursts" / "specs" / f"{bid}.json").read_text())
+        sp = json.loads((LAB / "bursts" / "specs" / f"{bid}.json").read_text(encoding="utf-8-sig"))
         out.append(sp)
         bid = sp.get("parent")
     return out[::-1]
@@ -36,6 +36,10 @@ def mirror(bid: str, fold: str, tag: str, eval_sets: list, primary: str | None) 
         ns["id"] = f"{bid}{tag}{k}"
         ns["parent"] = prev
         ns["train"]["fold"] = fold
+        rp = LAB / "bursts" / "results" / f"{sp['id']}.json"
+        if rp.exists():          # reproduce the recipe exactly: same number of steps per segment
+            ns["train"]["steps"] = json.loads(rp.read_text())["train"]["steps_done"]
+            ns["train"]["time_cap_s"] = 60
         last = k == len(chain) - 1
         ns["eval"] = {"sets": eval_sets if last else [], "n": sp.get("eval", {}).get("n", {})}
         if primary:
@@ -53,7 +57,7 @@ def main(argv):
     bid = argv[0]
     full = "--full" in argv
     st = json.loads(STATE.read_text())
-    sp = json.loads((LAB / "bursts" / "specs" / f"{bid}.json").read_text())
+    sp = json.loads((LAB / "bursts" / "specs" / f"{bid}.json").read_text(encoding="utf-8-sig"))
     track = sp["track"]
     s_main, s_mirror = SETS[track]
     bar = st["tracks"][track]["crossfit_bar"]

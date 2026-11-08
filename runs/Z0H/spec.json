@@ -1,0 +1,1 @@
+{"id": "Z0H", "type": "lm", "model": "Qwen3-0.6B", "adapter": null, "merge": true, "hybrid": {"t64_beta": 100.0}}

@@ -1,0 +1,26 @@
+﻿{
+    "id":  "B006",
+    "track":  "R",
+    "family":  "R:lora-validset",
+    "hypothesis":  "Chain segment 4 (B005 -\u003e +~80 steps), hybrid scoring: diminishing returns expected; tells whether 4 segments are worth the cross-fit cost.",
+    "parent":  "B005",
+    "train":  {
+                  "data":  "R",
+                  "fold":  "A",
+                  "steps":  100,
+                  "batch":  8,
+                  "lr":  0.0002,
+                  "r":  16,
+                  "alpha":  32,
+                  "loss":  "validset",
+                  "time_cap_s":  38
+              },
+    "hybrid":  {
+                   "t64_beta":  100
+               },
+    "eval":  {
+                 "sets":  [
+                              "R:B"
+                          ]
+             }
+}

@@ -1,0 +1,26 @@
+﻿{
+    "id":  "B005",
+    "track":  "R",
+    "family":  "R:lora-validset",
+    "hypothesis":  "Chain segment 3 (B003 -\u003e +~80 steps), scored with T6.4 hybrid: held-out MLR keeps falling.",
+    "parent":  "B003",
+    "train":  {
+                  "data":  "R",
+                  "fold":  "A",
+                  "steps":  100,
+                  "batch":  8,
+                  "lr":  0.0002,
+                  "r":  16,
+                  "alpha":  32,
+                  "loss":  "validset",
+                  "time_cap_s":  38
+              },
+    "hybrid":  {
+                   "t64_beta":  100
+               },
+    "eval":  {
+                 "sets":  [
+                              "R:B"
+                          ]
+             }
+}

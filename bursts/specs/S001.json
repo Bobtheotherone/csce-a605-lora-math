@@ -1,0 +1,12 @@
+{
+ "id": "S001",
+ "track": "S",
+ "family": "S:effort-bound-gp",
+ "hypothesis": "Within statistics of q (q(V), max_V q, K, |V|, entropy, max q), a GP seeded with the paper bound 1/max_V q finds a strictly tighter bound on the first-valid rank that stays valid on fresh adversarial samples.",
+ "target": "rank",
+ "features": ["qV", "qmax_V", "K", "nV", "H", "qmax_all"],
+ "n_adv": 20000,
+ "n_fresh": 50000,
+ "seed": 0,
+ "gp": {"pop": 400, "gens": 400, "time_cap": 50, "lam": 0.001, "max_size": 21}
+}

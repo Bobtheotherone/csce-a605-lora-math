@@ -1,0 +1,13 @@
+{
+ "id": "S002",
+ "track": "S",
+ "family": "S:effort-bound-gp",
+ "hypothesis": "In log space and using only what training controls (valid-set mass q(V) = exp(-ell_V), |V|, K), the tightest valid bound on ln rank is log1p(min(K-|V|, |V| (1/q(V) - 1))) (my derivation); the GP should rediscover an equivalent form and the paper bound -ln max_V q should be strictly looser.",
+ "target": "lnrank",
+ "features": ["qV", "nV", "K"],
+ "seed_paper": false,
+ "n_adv": 20000,
+ "n_fresh": 50000,
+ "seed": 1,
+ "gp": {"pop": 500, "gens": 600, "time_cap": 55, "lam": 0.0005, "max_size": 17}
+}

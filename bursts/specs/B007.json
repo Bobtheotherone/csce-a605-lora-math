@@ -1,0 +1,17 @@
+{
+ "id": "B007",
+ "track": "T",
+ "family": "T:transfer-eval",
+ "parent": null,
+ "train": null,
+ "adapter": "runs/B006/adapter",
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "T"
+  ]
+ },
+ "hypothesis": "T cross-fit 1/2: the C1 recipe trained on fold A transfers to WORD8 (beats P0 on t-search)."
+}

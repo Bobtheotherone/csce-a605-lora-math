@@ -1,0 +1,99 @@
+﻿{
+ "time": "2026-11-08 00:41:11",
+ "track": "T",
+ "set": 0,
+ "n_items": 188,
+ "n_clusters": 14,
+ "purpose": "Confirm C1 transfer to WORD8 (T select PASS 00:39) vs previous incumbent P0 (as control); negative controls Z0H, N1",
+ "arms": {
+  "incumbent": {
+   "mean_loss": 0.9954199014265254,
+   "p@1": 0.2765957446808511,
+   "p@3": 0.5851063829787234,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 0.8181818181818182,
+    "PairAcc": 0.09090909090909091,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "candidate": {
+   "mean_loss": 0.9954199014265254,
+   "p@1": 0.2765957446808511,
+   "p@3": 0.5851063829787234,
+   "vs_inc_gain": 0.0,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": 0.0,
+   "vs_inc_q90": 0.0,
+   "vs_inc_n_items": 188,
+   "vs_inc_n_clusters": 14,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 0.8181818181818182,
+    "PairAcc": 0.09090909090909091,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:P0": {
+   "mean_loss": 1.1673280674200464,
+   "p@1": 0.2127659574468085,
+   "p@3": 0.5212765957446809,
+   "vs_inc_gain": -0.17190816599352104,
+   "vs_inc_frac_pos": 0.059,
+   "vs_inc_q10": -0.3139972822930457,
+   "vs_inc_q90": -0.03249160848254632,
+   "vs_inc_n_items": 188,
+   "vs_inc_n_clusters": 14,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 1.0,
+    "PairAcc": 0.09090909090909091,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:Z0H": {
+   "mean_loss": 1.394273760528601,
+   "p@1": 0.05851063829787234,
+   "p@3": 0.42021276595744683,
+   "vs_inc_gain": -0.3988538591020756,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -0.5103855176004981,
+   "vs_inc_q90": -0.29106785558774145,
+   "vs_inc_n_items": 188,
+   "vs_inc_n_clusters": 14,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 0.8181818181818182,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:N1s3": {
+   "mean_loss": 1.2524210026939182,
+   "p@1": 0.18085106382978725,
+   "p@3": 0.4946808510638298,
+   "vs_inc_gain": -0.2570011012673926,
+   "vs_inc_frac_pos": 0.001,
+   "vs_inc_q10": -0.3898032160592884,
+   "vs_inc_q90": -0.1393187308677721,
+   "vs_inc_n_items": 188,
+   "vs_inc_n_clusters": 14,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 0.2727272727272727,
+    "PairAcc": 0.18181818181818182,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  }
+ },
+ "verdict": "NOT CONFIRMED"
+}

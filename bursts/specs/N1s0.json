@@ -1,0 +1,25 @@
+{
+ "id": "N1s0",
+ "track": "R",
+ "family": "R:negative-control",
+ "parent": null,
+ "train": {
+  "data": "R",
+  "fold": "AB",
+  "steps": 79,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60,
+  "label_shuffle": true
+ },
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": []
+ },
+ "hypothesis": "Negative control N1: the C1 recipe on folds A+B with certified labels replaced by fixed random candidate sets of the same size; must NOT beat P0 on fresh data (gains come from certified labels)."
+}
