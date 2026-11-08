@@ -781,6 +781,63 @@
                 "seconds": 1325.5,
                 "out": "runs3\\B1-uniform\\burst-0908",
                 "burst": 7
+            },
+            {
+                "time": "2026-11-08 10:50",
+                "spec": "S-1.7B-r16",
+                "direction": "model size (Qwen3-1.7B)",
+                "hypothesis": "a larger base with the same SFT recipe raises (i)-(iv) yield over the 0.6B single LoRA",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.9,
+                "Y": 0,
+                "Y_iv": 20,
+                "Y_iv_by_class": {
+                    "LOOP": 20
+                },
+                "Y_iv_found_by_class": {
+                    "LOOP": 20
+                },
+                "status_counts": {
+                    "certified": 20,
+                    "invalid": 1310,
+                    "trivial": 20,
+                    "not_novel": 215,
+                    "reducible": 3
+                },
+                "ruleset_gain": 0.0,
+                "ruleset_tasks_changed": 0,
+                "seconds": 823.3,
+                "out": "runs3\\S-1.7B-r16\\burst-1050",
+                "burst": 8
+            },
+            {
+                "time": "2026-11-08 11:14",
+                "spec": "RL1-0.6B",
+                "direction": "RL from verifier rewards (training classes)",
+                "hypothesis": "group-baseline REINFORCE on certified-law rewards raises held-out (i)-(iv) yield over its SFT start (C-act)",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.996,
+                "Y": 0,
+                "Y_iv": 3,
+                "Y_iv_by_class": {
+                    "LOOP": 3
+                },
+                "Y_iv_found_by_class": {
+                    "LOOP": 3
+                },
+                "status_counts": {
+                    "certified": 3,
+                    "invalid": 32,
+                    "not_novel": 20,
+                    "reducible": 1
+                },
+                "ruleset_gain": 0.0,
+                "ruleset_tasks_changed": 0,
+                "seconds": 488.2,
+                "out": "runs3\\RL1-0.6B\\burst-1114",
+                "burst": 9
             }
         ],
         "resource_note": "GPU observed power-capped (P5, ~33 W, memory clock 810 MHz, SW power cap active) from 06:15; system settings not modified; compute planned around ~3.9 s/LoRA step and ~0.8 s/decode step (128 sequences) on Qwen3-0.6B.",

@@ -1,0 +1,15 @@
+{
+ "id": "RL1-0.6B",
+ "type": "llm",
+ "model": "Qwen3-0.6B",
+ "prompt_version": "p3v1",
+ "kinds": [
+  "observe",
+  "imply"
+ ],
+ "temperature": 0.9,
+ "top_p": 0.95,
+ "max_new_tokens": 40,
+ "seed": 0,
+ "adapter": "runs3/RL1-0.6B/adapter"
+}

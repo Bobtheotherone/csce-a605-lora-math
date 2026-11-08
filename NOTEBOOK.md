@@ -694,3 +694,13 @@ remaining 7/8). No PENDING candidate, so confirm3 cannot run in confirm mode; fr
 sequences (~11 GB fp32). Fixed in src/rl3.py: LM head applied to generated positions only, micro-batches of 16 with
 gradient accumulation; smoke test passed (1 step, 29 s). RL rerun queued in tools/chain3d.ps1 after chain c, followed
 by GATE QUERY 2 (refined full system B1-uniform) and the finalisation pass (tools/finalize3.ps1).
+**10:30–11:04 Burst 8 — S-1.7B (Qwen3-1.7B, single LoRA r16, 150 steps, same SFT data; trained 1,207 s, loss
+1.16 → 0.31, peak 9.7 GB): Y = 0, Y_iv = 20 (all LOOP)**, parse 0.90, 823 s — more than the 0.6B single LoRAs (12)
+with half the steps (model-size direction; descriptive). chain c ended 11:04; chain d (RL rerun, gate 2, finalize)
+started.
+**11:04–11:23 Burst 9 — RL1 (group-baseline REINFORCE from C-act on TRAINING-class tasks; 30 steps × 4 prompts × 16
+samples = 1,920 verifier-scored samples, ~10 min; reward 1 certified / 0.3 valid-not-novel / 0.1 parsed-invalid or pool
+/ −0.1 unparsed): Y = 0, Y_iv = 3 (LOOP)**, parse 0.996, 488 s. Mean reward 0.12 (first 5 steps) → 0.20 (last 5);
+0 certified samples during training. NEGATIVE: with no novelty signal at this budget, the shaped reward for valid-but-
+known laws pulled the model toward known laws and cut the held-out yield from 12 (its SFT start) to 3 — the RL
+direction is retired. Gate query 2 (B1-uniform) started 11:22.

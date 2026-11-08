@@ -1,1 +1,108 @@
 ﻿10:35:24 waiting for chain3c
+11:04:06 chain d start
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3d.ps1:9 char:1
++ & $py -m src.rl3 cfg3\RL1-0.6B.json 2>&1 | Out-File -Append -Encoding ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   3%|▎         | 10/311 [00:00<00:03, 88.75it/s]
+Loading weights:   8%|▊         | 24/311 [00:00<00:02, 107.44it/s]
+Loading weights:  11%|█▏        | 35/311 [00:00<00:02, 103.15it/s]
+Loading weights:  16%|█▋        | 51/311 [00:00<00:02, 115.20it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 586.61it/s]
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e
+2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\src\rl3.py:91: UserWarning: Converting a tensor with 
+requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at 
+C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  loss_val += float(part)
+{"step": 0, "mean_reward": 0.1125, "certified": 0, "loss": -0.0734565407037735, "seconds": 26.8}
+{"step": 1, "mean_reward": 0.128125, "certified": 0, "loss": -0.05940428003668785, "seconds": 55.6}
+{"step": 2, "mean_reward": 0.08124999999999999, "certified": 0, "loss": -0.025237424299120903, "seconds": 76.6}
+{"step": 3, "mean_reward": 0.140625, "certified": 0, "loss": -0.07097101956605911, "seconds": 98.3}
+{"step": 4, "mean_reward": 0.146875, "certified": 0, "loss": -0.05405980348587036, "seconds": 124.8}
+{"step": 5, "mean_reward": 0.121875, "certified": 0, "loss": -0.05660971626639366, "seconds": 144.1}
+{"step": 6, "mean_reward": 0.1875, "certified": 0, "loss": -0.09787927567958832, "seconds": 168.4}
+{"step": 7, "mean_reward": 0.178125, "certified": 0, "loss": -0.016954291611909866, "seconds": 196.5}
+{"step": 8, "mean_reward": 0.234375, "certified": 0, "loss": -0.07949298620223999, "seconds": 221.5}
+{"step": 9, "mean_reward": 0.13125, "certified": 0, "loss": -0.023441391065716743, "seconds": 247.6}
+{"step": 10, "mean_reward": 0.24375, "certified": 0, "loss": -0.03434004634618759, "seconds": 270.2}
+{"step": 11, "mean_reward": 0.2, "certified": 0, "loss": 0.0, "seconds": 291.3}
+{"step": 12, "mean_reward": 0.190625, "certified": 0, "loss": -0.03618491813540459, "seconds": 309.3}
+{"step": 13, "mean_reward": 0.14687499999999998, "certified": 0, "loss": -0.015449518337845802, "seconds": 326.6}
+{"step": 14, "mean_reward": 0.240625, "certified": 0, "loss": -0.04966467618942261, "seconds": 345.9}
+{"step": 15, "mean_reward": 0.25, "certified": 0, "loss": 0.0, "seconds": 362.9}
+{"step": 16, "mean_reward": 0.25, "certified": 0, "loss": 0.0, "seconds": 383.1}
+{"step": 17, "mean_reward": 0.25, "certified": 0, "loss": 0.0, "seconds": 403.1}
+{"step": 18, "mean_reward": 0.20000000000000004, "certified": 0, "loss": 0.0, "seconds": 421.3}
+{"step": 19, "mean_reward": 0.20000000000000004, "certified": 0, "loss": 0.0, "seconds": 441.1}
+{"step": 20, "mean_reward": 0.246875, "certified": 0, "loss": -0.015102357603609562, "seconds": 457.9}
+{"step": 21, "mean_reward": 0.253125, "certified": 0, "loss": 0.007281033787876368, "seconds": 474.0}
+{"step": 22, "mean_reward": 0.25, "certified": 0, "loss": 0.0, "seconds": 494.1}
+{"step": 23, "mean_reward": 0.2875, "certified": 0, "loss": -0.004252954386174679, "seconds": 519.4}
+{"step": 24, "mean_reward": 0.2, "certified": 0, "loss": 0.0, "seconds": 533.0}
+{"step": 25, "mean_reward": 0.19999999999999998, "certified": 0, "loss": 0.0, "seconds": 549.9}
+{"step": 26, "mean_reward": 0.2625, "certified": 0, "loss": 0.01581486687064171, "seconds": 562.7}
+{"step": 27, "mean_reward": 0.15, "certified": 0, "loss": 0.0, "seconds": 578.5}
+{"step": 28, "mean_reward": 0.2, "certified": 0, "loss": 0.0, "seconds": 597.0}
+{"step": 29, "mean_reward": 0.20000000000000004, "certified": 0, "loss": 0.0, "seconds": 613.2}
+11:14:28 RL trained
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3d.ps1:12 char:3
++   & $py -m tools.burst3 runs3\RL1-0.6B\spec.json --direction "RL from ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 6/311 [00:00<00:05, 59.72it/s]
+Loading weights:   8%|▊         | 25/311 [00:00<00:02, 123.03it/s]
+Loading weights:  14%|█▍        | 44/311 [00:00<00:01, 139.60it/s]
+Loading weights:  19%|█▊        | 58/311 [00:00<00:02, 117.39it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 627.42it/s]
+{
+ "time": "2026-11-08 11:14",
+ "spec": "RL1-0.6B",
+ "direction": "RL from verifier rewards (training classes)",
+ "hypothesis": "group-baseline REINFORCE on certified-law rewards raises held-out (i)-(iv) yield over its SFT start (C-act)",
+ "work_tasks": 224,
+ "proposals": 3584,
+ "parse_rate": 0.996,
+ "Y": 0,
+ "Y_iv": 3,
+ "Y_iv_by_class": {
+  "LOOP": 3
+ },
+ "Y_iv_found_by_class": {
+  "LOOP": 3
+ },
+ "status_counts": {
+  "certified": 3,
+  "invalid": 32,
+  "not_novel": 20,
+  "reducible": 1
+ },
+ "ruleset_gain": 0.0,
+ "ruleset_tasks_changed": 0,
+ "seconds": 488.2,
+ "out": "runs3\\RL1-0.6B\\burst-1114",
+ "burst": 9
+}
+11:22:37 RL burst done
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3d.ps1:15 char:1
++ & $py -m protected.phase3.gate3 --candidate specs3\B1-uniform.json -- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   5%|▌         | 16/311 [00:00<00:02, 137.26it/s]
+Loading weights:  10%|▉         | 30/311 [00:00<00:04, 69.63it/s] 
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 775.62it/s]

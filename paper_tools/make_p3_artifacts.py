@@ -592,8 +592,31 @@ def surprise():
         mac("pThreeSurpriseLlmLogp", fmt(float(np.median(lp)), 2), "median llm_logp_per_token (untrained model)")
 
 
+def rl_and_size():
+    rl = jload(LAB / "runs3" / "RL1-0.6B" / "train_info.json")
+    if rl and rl.get("rl"):
+        h = rl["rl"]
+        k = max(1, min(5, len(h) // 2))
+        mac("pThreeRlSteps", fmt(len(h)), "runs3/RL1-0.6B/train_info.json rl")
+        mac("pThreeRlB", fmt(rl["cfg"]["B"]), "train_info.json cfg.B")
+        mac("pThreeRlG", fmt(rl["cfg"]["G"]), "train_info.json cfg.G")
+        mac("pThreeRlRewardFirst", fmt(float(np.mean([x["mean_reward"] for x in h[:k]])), 3), f"mean of first {k} steps")
+        mac("pThreeRlRewardLast", fmt(float(np.mean([x["mean_reward"] for x in h[-k:]])), 3), f"mean of last {k} steps")
+        mac("pThreeRlCertified", fmt(sum(x["certified"] for x in h)), "sum of certified samples over RL steps")
+        mac("pThreeRlSamples", fmt(len(h) * rl["cfg"]["B"] * rl["cfg"]["G"]), "steps x B x G")
+        mac("pThreeRlMinutes", fmt(h[-1]["seconds"] / 60, 0), "train_info.json last seconds / 60")
+    s17 = jload(LAB / "runs3" / "S-1.7B-r16" / "train_info.json")
+    if s17:
+        t = s17["train"]
+        mac("pThreeSizeSteps", fmt(t["steps"]), "runs3/S-1.7B-r16/train_info.json")
+        mac("pThreeSizeMinutes", fmt(t["seconds"] / 60, 0), "runs3/S-1.7B-r16/train_info.json seconds/60")
+        mac("pThreeSizeLossFirst", fmt(t["loss_first10"], 2), "train_info.json loss_first10")
+        mac("pThreeSizeLossLast", fmt(t["loss_last10"], 2), "train_info.json loss_last10")
+
+
 def main():
     environment()
+    rl_and_size()
     surprise()
     gpu_and_timing()
     appendix_lean()

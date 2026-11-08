@@ -201,3 +201,73 @@ with requires_grad=True to a scalar may lead to unexpected behavior.
 Consider using tensor.detach() first. (Triggered internally at 
 C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
   hist.append(float(out.loss))
+{"steps": 150, "r": 16, "n_examples": 3964, "seconds": 1206.6, "loss_first10": 1.1581204771995544, "loss_last10": 0.3055234581232071, "peak_vram_gb": 9.7}
+{
+ "n_examples": 3964,
+ "by_kind": {
+  "observe": 3849,
+  "imply": 115
+ },
+ "teacher": 387,
+ "train": {
+  "steps": 150,
+  "r": 16,
+  "n_examples": 3964,
+  "seconds": 1206.6,
+  "loss_first10": 1.1581204771995544,
+  "loss_last10": 0.3055234581232071,
+  "peak_vram_gb": 9.7
+ }
+}
+10:50:20 1.7B trained
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain3c.ps1:18 char:1
++ & $py -m tools.burst3 runs3\S-1.7B-r16\spec.json --direction "model s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 5/311 [00:00<00:09, 33.86it/s]
+Loading weights:   4%|▍         | 12/311 [00:00<00:06, 48.88it/s]
+Loading weights:   7%|▋         | 23/311 [00:00<00:05, 56.16it/s]
+Loading weights:   9%|▉         | 29/311 [00:00<00:04, 56.60it/s]
+Loading weights:  13%|█▎        | 40/311 [00:00<00:03, 69.56it/s]
+Loading weights:  15%|█▌        | 48/311 [00:00<00:04, 56.69it/s]
+Loading weights:  18%|█▊        | 55/311 [00:00<00:04, 55.63it/s]
+Loading weights:  20%|█▉        | 61/311 [00:01<00:04, 52.71it/s]
+Loading weights:  23%|██▎       | 70/311 [00:01<00:03, 61.20it/s]
+Loading weights:  25%|██▍       | 77/311 [00:01<00:04, 58.44it/s]
+Loading weights:  28%|██▊       | 88/311 [00:01<00:03, 68.17it/s]
+Loading weights: 100%|██████████| 311/311 [00:01<00:00, 200.80it/s]
+{
+ "time": "2026-11-08 10:50",
+ "spec": "S-1.7B-r16",
+ "direction": "model size (Qwen3-1.7B)",
+ "hypothesis": "a larger base with the same SFT recipe raises (i)-(iv) yield over the 0.6B single LoRA",
+ "work_tasks": 224,
+ "proposals": 3584,
+ "parse_rate": 0.9,
+ "Y": 0,
+ "Y_iv": 20,
+ "Y_iv_by_class": {
+  "LOOP": 20
+ },
+ "Y_iv_found_by_class": {
+  "LOOP": 20
+ },
+ "status_counts": {
+  "certified": 20,
+  "invalid": 1310,
+  "trivial": 20,
+  "not_novel": 215,
+  "reducible": 3
+ },
+ "ruleset_gain": 0.0,
+ "ruleset_tasks_changed": 0,
+ "seconds": 823.3,
+ "out": "runs3\\S-1.7B-r16\\burst-1050",
+ "burst": 8
+}
+11:04:05 chain c end
