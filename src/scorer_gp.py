@@ -27,12 +27,17 @@ GROUPS = ["FQH", "FQH0", "FH", "FPQH", "FPQH0", "FPH", "FPPQH"]
 GROUPS_V2 = GROUPS + ["CMQH", "CMH"]
 KMAX = 22
 KEYSET = {"v": "v1"}
+MEMORY = {"on": False}          # countermodel memory (src/cmmemory.py): survivors exclude memory-refuted literals
 
 
 def features(fit_tasks, eval_tasks, alpha=0.5):
     ks = KEYSET["v"]
     groups = GROUPS_V2 if ks == "v2" else GROUPS
     cm = CountModel(alpha, key_set=ks).fit(fit_tasks)
+    mem = None
+    if MEMORY["on"]:
+        from .cmmemory import Memory
+        mem = Memory().add(fit_tasks)
     N = len(eval_tasks)
     X = {f"L_{g}": np.zeros((N, KMAX)) for g in groups}
     X.update({f"N_{g}": np.zeros((N, KMAX)) for g in groups})
@@ -41,9 +46,10 @@ def features(fit_tasks, eval_tasks, alpha=0.5):
     Sv = np.zeros((N, KMAX), bool)
     for i, t in enumerate(eval_tasks):
         pr = t64_prior(t)
+        ref = mem.refuted(t) if mem is not None else None
         for j, H in enumerate(t["candidates"]):
             P[i, j] = True
-            Sv[i, j] = pr[j] == 1
+            Sv[i, j] = pr[j] == 1 and (ref is None or not ref[j])
             for k in keys(t, H, ks):
                 neg, pos = cm.n.get(k, (0, 0))
                 X["L_" + k[0]][i, j] += math.log((pos + alpha) / (neg + alpha))

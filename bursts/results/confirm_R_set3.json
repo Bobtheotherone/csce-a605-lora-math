@@ -1,0 +1,118 @@
+﻿{
+ "time": "2026-11-08 03:11:17",
+ "track": "R",
+ "set": 3,
+ "n_items": 520,
+ "n_clusters": 55,
+ "purpose": "Independent replication of K2 vs K1 (K2 cleared the bar by 0.001 on set 2); K1 as previous-incumbent control; K006n shuffled-label negative control; P0 reference; K010f (K3, select FAIL 03:10) as an EXPLORATORY arm that cannot change its verdict",
+ "arms": {
+  "incumbent": {
+   "mean_loss": 0.04224402212920773,
+   "p@1": 0.9538461538461539,
+   "p@3": 0.9923076923076923,
+   "counterfactual": {
+    "n_pairs": 4,
+    "Sens": 1.0,
+    "PairAcc": 0.875,
+    "BothCorrect": 0.75,
+    "T12.4_holds": true
+   }
+  },
+  "candidate": {
+   "mean_loss": 0.04224402212920773,
+   "p@1": 0.9538461538461539,
+   "p@3": 0.9923076923076923,
+   "vs_inc_gain": 0.0,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": 0.0,
+   "vs_inc_q90": 0.0,
+   "vs_inc_n_items": 520,
+   "vs_inc_n_clusters": 55,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 4,
+    "Sens": 1.0,
+    "PairAcc": 0.875,
+    "BothCorrect": 0.75,
+    "T12.4_holds": true
+   }
+  },
+  "control:K001f": {
+   "mean_loss": 0.0978864947821272,
+   "p@1": 0.8807692307692307,
+   "p@3": 0.9903846153846154,
+   "vs_inc_gain": -0.05564247265291947,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -0.0717576269782193,
+   "vs_inc_q90": -0.03864895863689928,
+   "vs_inc_n_items": 520,
+   "vs_inc_n_clusters": 55,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 4,
+    "Sens": 1.0,
+    "PairAcc": 0.75,
+    "BothCorrect": 0.75,
+    "T12.4_holds": true
+   }
+  },
+  "control:K006n": {
+   "mean_loss": 1.1976765440366095,
+   "p@1": 0.16538461538461538,
+   "p@3": 0.49230769230769234,
+   "vs_inc_gain": -1.1554325219074018,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -1.2071107197688526,
+   "vs_inc_q90": -1.1121293138011055,
+   "vs_inc_n_items": 520,
+   "vs_inc_n_clusters": 55,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 4,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:P0": {
+   "mean_loss": 1.1976765440366095,
+   "p@1": 0.16538461538461538,
+   "p@3": 0.49230769230769234,
+   "vs_inc_gain": -1.1554325219074018,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -1.2071107197688526,
+   "vs_inc_q90": -1.1121293138011055,
+   "vs_inc_n_items": 520,
+   "vs_inc_n_clusters": 55,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 4,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:K010f": {
+   "mean_loss": 0.03722308664334511,
+   "p@1": 0.9538461538461539,
+   "p@3": 0.9980769230769231,
+   "vs_inc_gain": 0.00502093548586262,
+   "vs_inc_frac_pos": 0.726,
+   "vs_inc_q10": -0.0067176254056607225,
+   "vs_inc_q90": 0.01663084975653341,
+   "vs_inc_n_items": 520,
+   "vs_inc_n_clusters": 55,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 4,
+    "Sens": 0.75,
+    "PairAcc": 0.875,
+    "BothCorrect": 0.75,
+    "T12.4_holds": true
+   }
+  }
+ },
+ "verdict": "NOT CONFIRMED"
+}

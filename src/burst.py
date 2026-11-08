@@ -110,7 +110,8 @@ def run(spec_path: str) -> dict:
         scorer_spec["count_mix"] = spec["count_mix"]
     if spec.get("type") and spec["type"] != "lm":
         scorer_spec = {"id": bid, **{k: v for k, v in spec.items()
-                                     if k in ("type", "seed", "alpha", "fit_folds", "hybrid", "key_set", "reg", "k")}}
+                                     if k in ("type", "seed", "alpha", "fit_folds", "hybrid", "key_set", "reg", "k",
+                                              "memory")}}
     if model is None and scorer_spec.get("type", "lm") == "lm":
         model, tok = lm.load(scorer_spec["model"], adapter, merge=scorer_spec["merge"],
                              base_adapter=scorer_spec.get("base_adapter"))

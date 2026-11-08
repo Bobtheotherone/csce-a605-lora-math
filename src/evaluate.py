@@ -98,8 +98,9 @@ def stack_scores(cfg: dict, tasks: list) -> list:
     from protected.data import load_repair
     from . import scorer_gp, stack
     key = (tuple(cfg.get("fit_folds", ["A", "B"])), cfg.get("key_set", "v2"), cfg.get("reg", 1e-3), cfg.get("k", 5),
-           bool(cfg.get("label_shuffle")))
+           bool(cfg.get("label_shuffle")), bool(cfg.get("memory")))
     scorer_gp.KEYSET["v"] = key[1]
+    scorer_gp.MEMORY["on"] = key[5]          # countermodel memory (fit tasks' countermodels + the task's own)
     fit = [t for f in key[0] for t in load_repair("search", f)]
     if key[4]:                           # NEGATIVE CONTROL: counts AND weights fitted on shuffled labels
         from .train import train_labels

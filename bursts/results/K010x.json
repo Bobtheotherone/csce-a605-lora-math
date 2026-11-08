@@ -1,0 +1,53 @@
+{
+ "id": "K010x",
+ "track": "R",
+ "family": "R:cm-memory",
+ "hypothesis": "K3 = K2 + countermodel memory (paper T6.4 with the checked-countermodel memory of T5.7): every stored countermodel profile of the fit corpus that satisfies the theory, P and NOT Q refutes the candidates it satisfies (sound: 0 certified repairs ever pruned); the stack is trained on the same memory-consistent survivor sets (out-of-fold memory). Inductive: memory = fit tasks' countermodels + the task's own. Mirror: fit fold B, eval fold A.",
+ "parent": null,
+ "started": "2026-11-08 03:09:59",
+ "eval": {
+  "R:A": {
+   "n": 2073,
+   "MLR": 0.04386625336988296,
+   "p@1": 0.9469368065605402,
+   "p@3": 0.9961408586589484,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.3674739907585355,
+    "mean_ce_validset": 0.17732950070608877
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.03948899865543918,
+    "FUN4": 0.03762764438628535,
+    "GRAPH5": 0.04489971236468686,
+    "REL3": 0.04850410107401627
+   },
+   "counterfactual": {
+    "n_pairs": 24,
+    "Sens": 0.8333333333333334,
+    "PairAcc": 0.8541666666666666,
+    "BothCorrect": 0.75,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2",
+    "gain": 0.04627360145805407,
+    "frac_pos": 1.0,
+    "q10": 0.036860549290367264,
+    "q90": 0.055721054777791296,
+    "n_items": 2073,
+    "n_clusters": 212
+   }
+  }
+ },
+ "eval_s": 3.76,
+ "total_s": 3.77,
+ "compute_s": 3.76,
+ "peak_mem_gb": 0.0,
+ "burst_bar": {
+  "set": "R:A",
+  "gain": 0.04627360145805407,
+  "frac_pos": 1.0,
+  "pass": false
+ }
+}

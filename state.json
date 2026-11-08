@@ -95,7 +95,8 @@
                                              "P0 -\u003e C1 (B006f3) select PASS 2026-11-08 00:34",
                                              "C1 fresh set 0 confirmed 00:40 (vs P0 -0.643; controls Z0H, N1 fail)",
                                              "C1 -\u003e K1 (count model) select PASS 01:04; fresh set 1 confirmed 01:05",
-                                             "K1 -\u003e K2 (stacked count-evidence proposer) select PASS 02:08; fresh set 2 confirmed 02:10"
+                                             "K1 -\u003e K2 (stacked count-evidence proposer) select PASS 02:08; fresh set 2 confirmed 02:10",
+                                             "K3 (K2 + countermodel memory) select FAIL 03:10; K2 replicated on fresh set 3 (gain 0.056 vs K1)"
                                          ]
                          },
                    "T":  {
@@ -162,7 +163,8 @@
                              "history":  [
                                              "P0 -\u003e C1 (B006f3) select PASS 00:39; fresh set 0 confirmed",
                                              "B032f6 (663-step LoRA) select FAIL 02:14 -\u003e T stays C1",
-                                             "B039f3 (distilled LLM) select FAIL 02:30 -\u003e T stays C1"
+                                             "B039f3 (distilled LLM) select FAIL 02:30 -\u003e T stays C1",
+                                             "C1 replicated on t-fresh set 1 (+0.300) but NOT on t-fresh set 2 (+0.013, Pr 0.42); pooled ~ +0.11 +- 0.05"
                                          ]
                          },
                    "F":  {
@@ -224,7 +226,8 @@
                                                 "frac_pos":  0.90
                                             },
                              "history":  [
-                                             "Z0 -\u003e F1 select PASS 01:20; fresh set 0 confirmed 01:25"
+                                             "Z0 -\u003e F1 select PASS 01:20; fresh set 0 confirmed 01:25",
+                                             "F1 replicated on fresh set 1 (err 0.122 vs 0.664)"
                                          ]
                          },
                    "S":  {
@@ -355,7 +358,13 @@
                                                "bursts":  4,
                                                "since_progress":  1,
                                                "status":  "T gate FAIL 02:30 (in-family +0.049 vs C1 at equal steps)"
-                                           }
+                                           },
+                     "R:cm-memory":  {
+                                         "paper":  "T6.4 + T5.7 checked-countermodel memory (sound pruning)",
+                                         "bursts":  5,
+                                         "since_progress":  1,
+                                         "status":  "select FAIL 03:10; value shrinks with data"
+                                     }
                  },
     "tabu":  [
                  "R: T6.4-masked training (C2: ahead early, -0.033 at equal compute)",
@@ -368,8 +377,8 @@
                  "T: longer LoRA (663 steps) and K2-distilled LoRA both fail the T gate"
              ],
     "bursts":  {
-                   "count":  140,
-                   "last":  "B043",
+                   "count":  148,
+                   "last":  "K010x",
                    "chain":  [
 
                              ],
@@ -377,7 +386,7 @@
                },
     "select_budget":  {
                           "total":  8,
-                          "used":  7
+                          "used":  8
                       },
     "fresh":  {
                   "used":  [
@@ -385,7 +394,11 @@
                                "T:t-fresh:0 (C1)",
                                "R:fresh:1 (K1)",
                                "F:fresh:0 (F1)",
-                               "R:fresh:2 (K2)"
+                               "R:fresh:2 (K2)",
+                               "T:t-fresh:1 (C1 replication)",
+                               "R:fresh:3 (K2 replication + exploratory K3)",
+                               "F:fresh:1 (F1 replication)",
+                               "T:t-fresh:2 (C1 replication: not replicated)"
                            ]
               }
 }

@@ -1,0 +1,14 @@
+{
+ "id": "K010x",
+ "type": "stack",
+ "key_set": "v2",
+ "reg": 0.001,
+ "k": 5,
+ "memory": true,
+ "fit_folds": [
+  "B"
+ ],
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

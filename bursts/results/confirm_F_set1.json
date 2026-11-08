@@ -1,0 +1,44 @@
+﻿{
+ "time": "2026-11-08 03:13:22",
+ "track": "F",
+ "set": 1,
+ "n_items": 2007,
+ "n_clusters": 2007,
+ "purpose": "Independent replication of F1 (paraconsistent fine-tune) vs zero-shot (as previous-incumbent control) and shuffled-label control N2",
+ "arms": {
+  "incumbent": {
+   "mean_loss": 0.12157448928749377
+  },
+  "candidate": {
+   "mean_loss": 0.12157448928749377,
+   "vs_inc_gain": 0.0,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": 0.0,
+   "vs_inc_q90": 0.0,
+   "vs_inc_n_items": 2007,
+   "vs_inc_n_clusters": 2007,
+   "passes_bar": false
+  },
+  "control:Z0": {
+   "mean_loss": 0.6641753861484804,
+   "vs_inc_gain": -0.5426008968609866,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -0.5610363726955655,
+   "vs_inc_q90": -0.5256601893373194,
+   "vs_inc_n_items": 2007,
+   "vs_inc_n_clusters": 2007,
+   "passes_bar": false
+  },
+  "control:N2s3": {
+   "mean_loss": 0.7349277528649726,
+   "vs_inc_gain": -0.6133532635774788,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -0.6283009466865969,
+   "vs_inc_q90": -0.5969108121574489,
+   "vs_inc_n_items": 2007,
+   "vs_inc_n_clusters": 2007,
+   "passes_bar": false
+  }
+ },
+ "verdict": "NOT CONFIRMED"
+}

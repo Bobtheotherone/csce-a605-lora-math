@@ -135,9 +135,10 @@ def run(bid, reg=1e-3, k=5):
 
 
 if __name__ == "__main__":
-    from .scorer_gp import KEYSET
+    from .scorer_gp import KEYSET, MEMORY
     PER_FAMILY["on"] = len(sys.argv) > 4 and "fam" in sys.argv[4].split(",")
     KEYSET["v"] = "v2" if len(sys.argv) > 4 and "v2" in sys.argv[4].split(",") else "v1"
+    MEMORY["on"] = len(sys.argv) > 4 and "mem" in sys.argv[4].split(",")
     o = run(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1e-3, int(sys.argv[3]) if len(sys.argv) > 3 else 5)
     for d in ("fitA_evalB", "fitB_evalA"):
         r = o[d]

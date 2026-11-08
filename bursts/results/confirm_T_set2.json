@@ -1,0 +1,99 @@
+﻿{
+ "time": "2026-11-08 03:13:53",
+ "track": "T",
+ "set": 2,
+ "n_items": 246,
+ "n_clusters": 23,
+ "purpose": "Second independent replication of C1 transfer to WORD8 (T evidence is the weakest; sets 0 and 1 had 14 and 13 clusters)",
+ "arms": {
+  "incumbent": {
+   "mean_loss": 1.2643048746217873,
+   "p@1": 0.13414634146341464,
+   "p@3": 0.44715447154471544,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "candidate": {
+   "mean_loss": 1.2643048746217873,
+   "p@1": 0.13414634146341464,
+   "p@3": 0.44715447154471544,
+   "vs_inc_gain": 0.0,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": 0.0,
+   "vs_inc_q90": 0.0,
+   "vs_inc_n_items": 246,
+   "vs_inc_n_clusters": 23,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:P0": {
+   "mean_loss": 1.2772628762301244,
+   "p@1": 0.14634146341463414,
+   "p@3": 0.4349593495934959,
+   "vs_inc_gain": -0.012958001608336999,
+   "vs_inc_frac_pos": 0.418,
+   "vs_inc_q10": -0.09966768690405599,
+   "vs_inc_q90": 0.08050456020109464,
+   "vs_inc_n_items": 246,
+   "vs_inc_n_clusters": 23,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 0.9090909090909091,
+    "PairAcc": 0.13636363636363635,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:Z0H": {
+   "mean_loss": 1.4029271090754238,
+   "p@1": 0.12601626016260162,
+   "p@3": 0.3983739837398374,
+   "vs_inc_gain": -0.1386222344536364,
+   "vs_inc_frac_pos": 0.042,
+   "vs_inc_q10": -0.23418483339880813,
+   "vs_inc_q90": -0.03723378686434045,
+   "vs_inc_n_items": 246,
+   "vs_inc_n_clusters": 23,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:N1s3": {
+   "mean_loss": 1.306043284836185,
+   "p@1": 0.1991869918699187,
+   "p@3": 0.4634146341463415,
+   "vs_inc_gain": -0.04173841021439732,
+   "vs_inc_frac_pos": 0.348,
+   "vs_inc_q10": -0.16682338539510685,
+   "vs_inc_q90": 0.07994566269098116,
+   "vs_inc_n_items": 246,
+   "vs_inc_n_clusters": 23,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 11,
+    "Sens": 0.5454545454545454,
+    "PairAcc": 0.2727272727272727,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  }
+ },
+ "verdict": "NOT CONFIRMED"
+}

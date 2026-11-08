@@ -80,6 +80,22 @@ def test_stack_scores_need_no_labels(tasks):
     assert all(np.array_equal(x, y) for x, y in zip(full, pub))
 
 
+def test_countermodel_memory_is_sound():
+    """T6.4 + T5.7: a stored realised countermodel never refutes a certified repair (checked on whole fold B)."""
+    from src.cmmemory import Memory
+    mem = Memory().add(load_repair("search", "A"))
+    for t in load_repair("search", "B"):
+        ref = mem.refuted(t)
+        assert not any(ref[j] for j in t["valid"]), t["id"]
+
+
+def test_memory_off_switch_is_k2(tasks):
+    cfg = {"type": "stack", "key_set": "v2", "reg": 1e-3, "k": 5, "fit_folds": ["A"]}
+    a = E.score_for_gate(cfg, tasks[:15], "repair")
+    b = E.score_for_gate({**cfg, "memory": False}, tasks[:15], "repair")
+    assert all(np.array_equal(x, y) for x, y in zip(a, b))
+
+
 def test_fde_prompt_public_only():
     r = load_fde("search", "B")[0]
     assert fde_prompt(r) == fde_prompt(public_view(r))

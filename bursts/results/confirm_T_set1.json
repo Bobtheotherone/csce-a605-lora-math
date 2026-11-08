@@ -1,0 +1,99 @@
+﻿{
+ "time": "2026-11-08 03:05:46",
+ "track": "T",
+ "set": 1,
+ "n_items": 128,
+ "n_clusters": 13,
+ "purpose": "Replication of C1 transfer to WORD8 (C2) on independent fresh clusters; P0 as previous-incumbent control (erratum 00:35); controls Z0H, N1",
+ "arms": {
+  "incumbent": {
+   "mean_loss": 1.0808685358252446,
+   "p@1": 0.171875,
+   "p@3": 0.6171875,
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 1.0,
+    "PairAcc": 0.5,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "candidate": {
+   "mean_loss": 1.0808685358252446,
+   "p@1": 0.171875,
+   "p@3": 0.6171875,
+   "vs_inc_gain": 0.0,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": 0.0,
+   "vs_inc_q90": 0.0,
+   "vs_inc_n_items": 128,
+   "vs_inc_n_clusters": 13,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 1.0,
+    "PairAcc": 0.5,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:P0": {
+   "mean_loss": 1.3810272683222196,
+   "p@1": 0.171875,
+   "p@3": 0.375,
+   "vs_inc_gain": -0.3001587324969751,
+   "vs_inc_frac_pos": 0.01,
+   "vs_inc_q10": -0.4261695199252379,
+   "vs_inc_q90": -0.1492121860546806,
+   "vs_inc_n_items": 128,
+   "vs_inc_n_clusters": 13,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:Z0H": {
+   "mean_loss": 1.2577941181111403,
+   "p@1": 0.203125,
+   "p@3": 0.3984375,
+   "vs_inc_gain": -0.17692558228589583,
+   "vs_inc_frac_pos": 0.0935,
+   "vs_inc_q10": -0.3170383030318707,
+   "vs_inc_q90": -0.008165850595565306,
+   "vs_inc_n_items": 128,
+   "vs_inc_n_clusters": 13,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 1.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  },
+  "control:N1s3": {
+   "mean_loss": 1.2894168611300283,
+   "p@1": 0.1875,
+   "p@3": 0.4609375,
+   "vs_inc_gain": -0.20854832530478384,
+   "vs_inc_frac_pos": 0.03,
+   "vs_inc_q10": -0.35583187749025014,
+   "vs_inc_q90": -0.07132564047349499,
+   "vs_inc_n_items": 128,
+   "vs_inc_n_clusters": 13,
+   "passes_bar": false,
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 0.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   }
+  }
+ },
+ "verdict": "NOT CONFIRMED"
+}

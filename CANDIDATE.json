@@ -2,11 +2,11 @@
  "note": "Best accepted candidate per track (select PASS + fresh confirmation with negative controls). Score with src.evaluate.score_for_gate(spec, public_tasks, kind) from lab/. Sealed test: protected/make_sealed.py (human only).",
  "R": {"id": "K2", "spec": "runs/K006f/spec.json", "kind": "repair",
        "what": "stacked linear proposer: softmax over T6.4 survivors of w.x; x = [log-odds, log-support, product] of 9 count-evidence key groups learned from certified labels (incl. the countermodel's property profile); w trained with ell_V = -ln q(V) on 5-fold out-of-fold features of search folds A+B",
-       "select": "PASS 2026-11-08 02:08", "fresh": "set 2: MLR 0.033, p@1 0.958 (K1 0.064; shuffled-label control 1.229 = P0)"},
+       "select": "PASS 2026-11-08 02:08", "fresh": "set 2: MLR 0.033, p@1 0.958 (K1 0.064; shuffled-label control 1.229 = P0); replicated on set 3: 0.042 vs K1 0.098"},
  "T": {"id": "C1", "spec": "runs/B006f3/spec.json", "kind": "repair",
        "what": "Qwen3-0.6B + LoRA r16 (all linear layers) trained 363 steps with ell_V on search folds A+B, + T6.4 hard pruning; never trained on WORD8",
-       "select": "PASS 2026-11-08 00:39", "fresh": "t-fresh set 0: MLR 0.995 (P0 1.167, Pr[P0 better] 0.06; only 14 clusters)"},
+       "select": "PASS 2026-11-08 00:39", "fresh": "t-fresh set 0: MLR 0.995 vs P0 1.167 (+0.172); set 1: +0.300; set 2: +0.013 (NOT replicated); pooled about +0.11 +- 0.05: positive but fragile"},
  "F": {"id": "F1", "spec": "runs/F007f3/spec.json", "kind": "fde",
        "what": "Qwen3-0.6B + LoRA r16 trained 320 steps (B=16) on Belnap-Dunn FDE items of depth <= 2 (search folds A+B)",
-       "select": "PASS 2026-11-08 01:20", "fresh": "FDE fresh set 0: error 0.123 (zero-shot 0.649; shuffled-label control 0.740)"}
+       "select": "PASS 2026-11-08 01:20", "fresh": "FDE fresh set 0: error 0.123 (zero-shot 0.649; shuffled-label control 0.740); replicated on set 1: 0.122 vs 0.664"}
 }

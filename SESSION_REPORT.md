@@ -1,8 +1,9 @@
 # SESSION REPORT — burst-loop research on the paper's learning mechanism
 
 Branch `agent/f5ce81ed` (local git repo in `lab/`; no remote is configured, so nothing was pushed).
-Session: 2026-11-08, loop 00:21 → 02:45 local time (UTC−9), on an RTX 5090 Laptop GPU with Qwen3-0.6B (+ a 1.7B probe).
-About 140 bursts. Select queries used: 7 of 8 (5 PASS, 2 FAIL; 1 kept in reserve). Fresh sets burned: R 0/1/2, T 0, F 0.
+Session: 2026-11-08, loop 00:21 → 02:45, continued 02:55 → 03:16 local time (UTC−9), on an RTX 5090 Laptop GPU with Qwen3-0.6B (+ a 1.7B probe).
+About 148 bursts. Select queries: **all 8 used** (5 PASS, 3 FAIL); no further acceptance is possible under this protocol.
+Fresh sets burned: R 0–3, T 0–2, F 0–1. The continuation went mainly to independent replications.
 The sealed pools were never generated or read. Full log: `NOTEBOOK.md`; state: `state.json`; paper anchors: `PAPER_DIGEST.md`.
 
 ## 1. What was built (before the loop)
@@ -32,7 +33,7 @@ The sealed pools were never generated or read. Full log: `NOTEBOOK.md`; state: `
 | zero-shot LLM + T6.4 | Qwen3-0.6B, no training | 1.214 | 0.209 |
 | **C1** | LoRA trained with ℓ_V = −ln q(V) (D12.8) + T6.4 | **0.550** (set 0), 0.455 (set 1) | 0.54–0.59 |
 | **K1** | log-odds of certification over literal co-occurrences (non-neural) + T6.4 | **0.106** (set 1), 0.064 (set 2) | 0.89–0.92 |
-| **K2** | linear proposer trained with ℓ_V on count evidence + countermodel profile | **0.033** (set 2) | **0.958** |
+| **K2** | linear proposer trained with ℓ_V on count evidence + countermodel profile | **0.033** (set 2), **0.042** (set 3, replication) | **0.95–0.96** |
 
 - **Negative controls.** The identical recipe on shuffled labels lands at P0 level every time:
   - LoRA: 1.167 vs P0 1.193 on set 0;
@@ -44,12 +45,26 @@ The sealed pools were never generated or read. Full log: `NOTEBOOK.md`; state: `
 - **Uncertainty.** Paired cluster bootstrap on the fresh sets, Pr[previous incumbent better]:
   - C1 vs P0: gain 0.643, q10 0.724, Pr 0.00;
   - K1 vs C1: gain 0.349, q10 0.411, Pr 0.00;
-  - K2 vs K1: gain 0.031, q10 0.043, Pr 0.00. This last one clears the 0.03 bar only narrowly.
+  - K2 vs K1: gain 0.031, q10 0.043, Pr 0.00. This cleared the 0.03 bar only narrowly, so it was **replicated on independent fresh set 3: gain 0.056, Pr 0.00**.
+- **Countermodel memory** (paper T6.4 generalised with the T5.7 memory of checked countermodels).
+  - Every stored countermodel profile that satisfies a task's theory, P and ¬Q refutes the candidates it satisfies.
+  - It is provably sound: 0 certified repairs were ever pruned. On its own it moves P0 from 1.17 to 0.85, with no learning.
+  - On top of K2 (as K3) it passed the burst bar and cross-fit (+0.056 / +0.046), but **FAILED the select gate**.
+  - The explanation was tested directly. The memory's gain over K2 shrinks with certified training data (+0.124 at 390 tasks, +0.022 at 3,056), and is ≈ +0.005 on fresh data.
+  - So memory pays off when certified data is scarce.
 
 **Track T: transfer to the never-trained family WORD8 (paper C2).**
-- **C1 is confirmed:** fresh MLR 0.995 vs P0 1.167, gain 0.172, Pr[P0 better] 0.06, q10 −0.314 for the P0 arm.
-  - Only 14 fresh clusters, so this is the weakest confirmation in the session.
-  - Shuffled-label and zero-shot controls are worse than P0.
+- **C1's transfer is confirmed but fragile.** Gain over P0 on three independent fresh sets:
+
+  | fresh set | clusters | gain | Pr[P0 better] |
+  |---|---|---|---|
+  | set 0 | 14 | +0.172 | 0.06 |
+  | set 1 (replication) | 13 | +0.300 | 0.01 |
+  | set 2 (largest set) | 23 | **+0.013** | 0.42: **not replicated** |
+
+  - Pooled (inverse-variance, from the bootstrap spreads): about **+0.11 ± 0.05**, with moderate heterogeneity between sets.
+  - The negative controls hover around P0 level with large variance.
+  - So transfer is probably positive but smaller than first estimated, and less cleanly attributable to certified labels than in-family.
 - **Count and stacked models cannot transfer** (no keys), and zero-shot Qwen3-1.7B is at P0 level (1.276).
 - **Two transfer recipes looked better on the free WORD8 split, passed both cross-fit directions, and then FAILED the select gate:**
   - longer LoRA training (663 steps): t-search 0.876–1.022;
@@ -75,6 +90,7 @@ The cost is overall MLR at equal steps.
 
 **Track F: paraconsistent fine-tuning (paper Sec. 5).**
 - **F1** is a LoRA trained only on FDE items of depth ≤ 2. Fresh error **0.123** (accuracy 0.877) vs zero-shot 0.649; the shuffled-label control gets 0.740.
+- **Replicated on fresh set 1:** error 0.122 vs 0.664.
 - Zero-shot, the model reasons classically: **0/45 explosion probes** ("P, ¬P ⊨ Q?" answered "yes") and **0/98 non-classical entailments** correct.
 - After fine-tuning both are **1.000**.
 - Depth-3/4 evaluation items, never trained on, reach 0.78/0.74 (chance 0.25): compositional generalisation of the four-valued truth tables.
@@ -103,6 +119,7 @@ The cost is overall MLR at equal steps.
 - **Numerical checks.**
   - 300k adversarial distributions: 0 violations.
   - Real proposer (K1): S1 is exact on 92% of tasks with mean log-gap 0.09, versus 0.87 for the paper bound (exact on 19%).
+  - Neural proposer (C1 LoRA): S1 is exact on 45–64% with mean log-gap 0.26–0.40, versus 0.96–1.09 for the paper bound (never exact).
 - **GP-discovered scoring equation.** The GP found a support-weighted evidence equation:
   - f = max(L_FQH + min(N_FPQH, log1p|L_FH|, 1.10), L_FH − 0.47) + L_FPQH·min(N_FH, N_FPH) − N_FH, held-out +0.053 vs K1.
   - The GP procedure itself failed the reverse cross-fit (+0.027), so it was not accepted.

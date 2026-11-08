@@ -1,0 +1,1 @@
+{"candidate": "K010", "track": "R", "fold_A_to_B": {"run": "K010", "gain": 0.0555, "frac_pos": 1.0, "q10": 0.0461}, "fold_B_to_A": {"run": "K010x", "gain": 0.0463, "frac_pos": 1.0, "q10": 0.0369}, "bar": {"gain": 0.04, "frac_pos": 0.85}, "pass": true, "gate_spec": "runs/K010f/spec.json"}

@@ -334,3 +334,52 @@ certificate set. ℓ_cf (half of each batch = disjoint-certified-set pairs): fol
 PairAcc 0.583, BothCorrect 0.381** vs C1 at equal steps 0.524 / 0.488 / 0.095 (T12.4 bound ½ + ½·Sens = 0.976
 holds); cost: MLR 0.951 vs 0.596 at equal steps. Direct demonstration of D12.8 ℓ_cf → T12.4 Sens → pair accuracy
 (C3: Sens > 0 under changed axioms).
+
+## Continuation (user: "Keep going"; 02:55)
+
+**02:55 Withdrawn request.** A relayed "serendipity engine" request from a side session was withdrawn by the user
+(it would lower rigor); the uncommitted draft `src/serendipity.py` was deleted; nothing else had changed.
+Remaining budget is used for rigor first: independent replications on unused fresh sets, then one R idea.
+
+**03:05 REPLICATION, T fresh set 1 (128 tasks, 13 clusters; incumbent C1 unchanged since the two later T gates
+failed).** C1 1.081 vs P0 1.381 → gain 0.300 (Pr[P0 better] 0.01; P0-arm q10 −0.426, q90 −0.149): **C1's transfer
+advantage replicates** (set 0: +0.172). Controls on this set: zero-shot+T6.4 1.258, shuffled-label N1 1.289 —
+both worse than C1 (Pr of beating C1 0.09 / 0.03) but 0.12 / 0.09 *better than P0* by mean (on set 0 they were
+0.23 / 0.09 worse than P0). Per-arm per-item losses are not stored by `protected.confirm` and the set is burned,
+so the control-vs-P0 bootstrap cannot be computed. Reading: with 13–14 clusters per T fresh set the controls sit at
+P0 level with large variance; C1 is consistently better than all three, but attributing the *transfer* gain
+specifically to certified labels is less clean than in-family (where shuffled-label controls equal P0 exactly).
+
+**03:06–03:08 K007/K008 (R:cm-memory, NEW, paper T6.4 generalised with the T5.7 memory of checked countermodels).**
+Every countermodel of the fit corpus is a realised structure; its property profile refutes any candidate H for a task
+whose theory, P and ¬Q it satisfies together with H (R1 fails) — sound, label-free, public inputs only. Memory:
+19–41 distinct profiles per family. **Unsound prunes: 0** (both directions); refutes 36–37% of invalid T6.4
+survivors. Fold B / fold A: P0 1.171 → 0.850 (no learning at all); K1 0.165 → 0.094; K2 0.111 → **0.062**
+(+0.0486, P>0 1.00, q10 +0.040) and 0.090 → 0.042 (+0.048). Online ledger memory (D14.1: fixed order, each task
+also uses earlier tasks' countermodels; no lookahead) adds little (K2 +0.0497) — profiles saturate. Both
+sub-bar (0.05) → fail; bar not lowered.
+**03:09–03:10 K009/K010/K010x (K3 = K2 trained on memory-consistent survivor sets, out-of-fold memory).** Fold B
+0.0555 (+0.0555 vs K2, P>0 1.00, q10 +0.046) → burst bar PASS; mirror fold A 0.0439 (+0.046, q10 +0.037) →
+cross-fit PASS. One principled variant only (to avoid bar-hunting on fold B).
+**03:10 SELECT QUERY 8/8, track R, K010f (fit A+B) → FAIL. Select budget exhausted.** R incumbent stays K2.
+
+**03:11 REPLICATION R fresh set 3 (520 tasks, 55 clusters).** K2 **0.042 / p@1 0.954**; K1 (as control) 0.098 →
+K2's gain **0.056** (Pr[K1 better] 0.00, q10 −0.072, q90 −0.039) — **replicates** with a wider margin than set 2
+(0.031). Shuffled-label K2 = P0 = 1.198 exactly. Exploratory arm K3 (cannot change its select FAIL): 0.037,
++0.005 vs K2 (P 0.73).
+**03:15 Why K3 failed at the gate (search split, CPU):** memory gain over K2 as K2's certified fit data grows —
+390 tasks +0.124; 1022 +0.065; 2073 +0.055; 3056 +0.022 (q10 +0.015). The deployed K2 (fit on ~4000 tasks) has
+already learned to avoid most memory-refutable candidates, so the memory's value at the gate is ≈ +0.01.
+**Finding:** sound countermodel memory is a large free boost when certified data is scarce and largely redundant
+once it is plentiful.
+
+**03:12 Lemma S1 on a NEURAL proposer (C1 fold-A LoRA, fold B, 1979 tasks).** 0 violations for all bounds. Mean
+log-gap / exact: paper T12.3(b) 1.09 / 0% (plain), 0.96 / 0% (+T6.4); **S1 0.40 / 45%, 0.26 / 64%**; S2 0.88 / 0%,
+0.78 / 0%. S1's practical tightness holds for both proposer classes (count model: 0.09 / 92%).
+
+**03:13 REPLICATIONS.** F fresh set 1 (2007 items): F1 error **0.122** vs zero-shot 0.664 (gain 0.543, Pr 0.00),
+shuffled-label 0.735 — **F1 replicates** (set 0: 0.123 vs 0.649). T fresh set 2 (246 tasks, 23 clusters — the
+largest T set): C1 1.264 vs P0 1.277 → +0.013 (Pr[P0 better] 0.42) — **C1's transfer does NOT replicate here.**
+Across the three T fresh sets: +0.172 (14 cl.), +0.300 (13 cl.), +0.013 (23 cl.); inverse-variance pooled (from
+bootstrap spreads) ≈ **+0.11 ± 0.05**, heterogeneity Q ≈ 5.3 on 2 df. C2 transfer: probably positive, smaller and
+more fragile than the first confirmation suggested.
