@@ -113,7 +113,11 @@ def _batch(tok, rows):
     return x.cuda(), y.cuda(), att.cuda()
 
 
-def train_lora(examples, model_name, r, steps, out_dir: Path, lr=2e-4, batch=16, seed=0, log=print) -> dict:
+def train_lora(examples, model_name, r, steps, out_dir: Path, lr=2e-4, batch=16, seed=0, log=print,
+               micro: int = 0) -> dict:
+    """LoRA SFT.  micro > 0 (phase 4): the batch is processed in micro-batches and the LM head is applied only to the
+    target positions (the same token-mean cross-entropy as the full-logit loss, without materialising full-vocabulary
+    fp32 logits over the prompt: Qwen3-4B at batch 16 spilled into shared memory otherwise)."""
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.manual_seed(seed)
@@ -127,18 +131,36 @@ def train_lora(examples, model_name, r, steps, out_dir: Path, lr=2e-4, batch=16,
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     model.train()
+    causal = model.base_model.model                              # LoRA-injected causal LM: backbone + head
     t0, hist = time.time(), []
     for step in range(steps):
         lr_t = lr * min(1.0, (step + 1) / 10) * (0.5 * (1 + math.cos(math.pi * step / steps)))
         for g in opt.param_groups:
             g["lr"] = lr_t
         x, y, att = _batch(tok, rng.sample(examples, min(batch, len(examples))))
-        out = model(input_ids=x, attention_mask=att, labels=y)
-        out.loss.backward()
+        if micro:
+            n_tok = int((y[:, 1:] != -100).sum())
+            lv = 0.0
+            for s0 in range(0, x.shape[0], micro):
+                xs, ys, ats = x[s0:s0 + micro], y[s0:s0 + micro], att[s0:s0 + micro]
+                h = causal.model(input_ids=xs, attention_mask=ats).last_hidden_state[:, :-1]
+                lab = ys[:, 1:]
+                sel = lab != -100
+                part = torch.nn.functional.cross_entropy(causal.lm_head(h[sel]).float(), lab[sel],
+                                                         reduction="sum") / n_tok
+                part.backward()
+                lv += float(part.detach())
+            hist.append(lv)
+        else:
+            out = model(input_ids=x, attention_mask=att, labels=y)
+            out.loss.backward()
+            hist.append(float(out.loss))
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         opt.zero_grad(set_to_none=True)
-        hist.append(float(out.loss))
+        if (step + 1) % 50 == 0:
+            log(json.dumps({"step": step + 1, "loss_last50": round(float(np.mean(hist[-50:])), 4),
+                            "seconds": round(time.time() - t0, 1)}))
     out_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(out_dir))
     info = {"steps": steps, "r": r, "n_examples": len(examples), "seconds": round(time.time() - t0, 1),
@@ -209,7 +231,7 @@ def main(cfg_path):
         spec["control"] = cfg["control"]
     if cfg["system"] == "single":
         info["train"] = train_lora(ex, cfg["model"], cfg["r"], cfg["steps"], out / "adapter", cfg.get("lr", 2e-4),
-                                   cfg.get("batch", 16), cfg.get("seed", 0))
+                                   cfg.get("batch", 16), cfg.get("seed", 0), micro=cfg.get("micro_batch", 0))
         spec["adapter"] = f"runs3/{rid}/adapter"
     else:
         tot = len(ex)
@@ -219,7 +241,7 @@ def main(cfg_path):
             exc = [e for e in ex if e["class"] == c]
             st = max(20, round(cfg["steps"] * len(exc) / tot))
             info["train"][c] = train_lora(exc, cfg["model"], cfg["r"], st, out / "bank" / c, cfg.get("lr", 2e-4),
-                                          cfg.get("batch", 16), cfg.get("seed", 0))
+                                          cfg.get("batch", 16), cfg.get("seed", 0), micro=cfg.get("micro_batch", 0))
             adapters[c] = f"runs3/{rid}/bank/{c}"
         info["router"] = fit_router(cfg["model"], ex, out / "router.json")
         spec["bank"] = {"adapters": adapters, "router": f"runs3/{rid}/router.json", "top": cfg.get("top", 2)}

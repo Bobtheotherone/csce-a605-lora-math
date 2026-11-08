@@ -14,6 +14,9 @@ Spec types
           on base-model prompt features); prompt kinds share the k slots; parse-and-repair of the raw text
   dual    transport by the opposite-operation morphism (T7.4): the duals of a base system's proposals
   mix     sub-systems sharing the k slots of each task: spec["parts"] = [{"spec": {...}, "slots": n}, ...]
+  byclass (phase 4) a sub-system per task class (the public "class" field): spec["by_class"] = {"LOOP": {...},
+          "default": {...}}; classes without an entry use "default" (or no proposals)
+  llm "precision": "fp16acc" (phase 4) loads fp16 weights and enables fp16 GEMM accumulation; default bf16
 Prompt templates are versioned (prompt_version); a version used in any gate or confirmation is never edited.
 """
 from __future__ import annotations
@@ -337,6 +340,10 @@ def _generate(model, tok, prompts, n, spec):
     T = float(spec.get("temperature", 0.9))
     outs = []
     bp = int(spec.get("batch_prompts", 16))
+    if spec.get("precision") == "fp16acc" and "batch_prompts" not in spec:
+        # phase-4 specs: at most max_seqs_per_call sampled sequences per generate call (Qwen3-4B KV cache fits in
+        # VRAM; 16 prompts x 32 samples would spill into shared memory).  Phase-3 specs keep their batching.
+        bp = max(1, int(spec.get("max_seqs_per_call", 128)) // max(1, n))
     for i in range(0, len(prompts), bp):
         chunk = prompts[i:i + bp]
         enc = tok(chunk, return_tensors="pt", padding=True).to("cuda")
@@ -413,6 +420,13 @@ def propose(spec: dict, tasks: list, k: int) -> list:
     if t == "dual":
         base = propose(spec["base"], tasks, k)
         return [{**p, "text": dual_law(p["text"]) or "", "generator": "dual:" + p["generator"]} for p in base]
+    if t == "byclass":                                          # phase 4: a sub-system per task class (public field)
+        out = []
+        for c in sorted({x["class"] for x in tasks}):
+            sub = spec["by_class"].get(c, spec["by_class"].get("default", {"type": "none"}))
+            sub = {**sub, "id": f"{spec['id']}:{c}"}
+            out += propose(sub, [x for x in tasks if x["class"] == c], k)
+        return out
     if t == "mix":
         out, off = [], 0
         for part in spec["parts"]:

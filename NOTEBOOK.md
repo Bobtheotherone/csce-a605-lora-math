@@ -780,3 +780,16 @@ Engine timing: baseline 0.5 s per 600 targets (12 processes), 0.2–12.5 s per l
 reserved half (found in phase 3 by B1-uniform, C-act, C-tot, S-1.7B and C-stat); the textbook local-identity laws
 (x = x*y -> y*z = z, ...) are all POOL3 task laws, hence excluded from (i).
 Tests: protected/phase4/test_protected4.py 15/15 (without the manifest test); phase-3 hygiene and MANIFEST3 still pass.
+**13:15–13:23 GPU cap diagnosis and fixes.** 13:19 read-only preflight: CAPPED (P5, median SM 375 MHz, 15.4 TFLOP/s
+bf16, enforced limit 33 W on AC; Windows overlay still Best performance). Independently, the 4B SFT process (agent's
+own, started 12:48) used 23.6 GB dedicated + 6.8 GB SHARED GPU memory: full-vocabulary fp32 logits over every prompt
+position spilled into system memory. The agent stopped its own chain4a (no output had been written) and added
+micro-batching with the LM head applied to target positions only to src/train3.py (`micro_batch`, same token-mean
+cross-entropy; cfg3/S-4B-r32.json and B-4B.json: micro_batch 4). The user then reported the cause of the cap (the PC
+was set to sleep after 15 min idle) and fixed it; preflight after the fix: OK (175 W limit, 2077 MHz, 84.5 TFLOP/s).
+No system setting was changed by the agent.
+**13:17–13:20 Control bursts on the free split** (k = 64; W-search LOOP 64 + QND 160 + AFF 80 tasks; T-search; --shadow
+= non-reserved laws, descriptive): C-stat4 Y = 6 (Y_iv LOOP 45, AFF 2); C-rand4 Y = 0 (Y_iv LOOP 3); C-brute4 Y = 8
+(Y_iv LOOP 20; best x = y*x -> (y*y)*z = z newly explains 110/600). Controls are strong: the secondary Y4 claim will
+be hard; the primary D4 only asks for >= 1 LoRA discovery on each fresh pair.
+**13:23 chain4a restarted** (preflight, S-4B-r32, B-4B; micro_batch 4).

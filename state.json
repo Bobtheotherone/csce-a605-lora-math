@@ -903,7 +903,386 @@
             }
         },
         "gpu": "13:05 power cap back (P5, 33 W enforced of 175 W); user informed; not changed by the agent",
-        "bursts": [],
+        "bursts": [
+            {
+                "time": "2026-11-08 13:17",
+                "spec": "C-stat4",
+                "direction": "controls",
+                "hypothesis": "C-stat at k=64 on the free split: control baseline and end-to-end check of the phase-4 pipeline",
+                "clusters": "LOOP=0,QND=0,AFF=10",
+                "work_tasks": 304,
+                "work_by_class": {
+                    "LOOP": 64,
+                    "QND": 160,
+                    "AFF": 80
+                },
+                "proposals": 19456,
+                "parse_rate": 1.0,
+                "reserved_parsed": 9527,
+                "Y": 6,
+                "Y_iv": 47,
+                "Y_iv_by_class": {
+                    "LOOP": 45,
+                    "AFF": 2
+                },
+                "status_counts": {
+                    "invalid": 5928,
+                    "certified": 47,
+                    "not_novel": 793,
+                    "trivial": 32,
+                    "reducible": 129
+                },
+                "discoveries": [
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x*(x*y) = x*x",
+                        "explained": 31,
+                        "lcb": 0.0281,
+                        "finders": 3,
+                        "finder_clusters": 2
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (x*y)*z = x*z",
+                        "explained": 31,
+                        "lcb": 0.0281,
+                        "finders": 2,
+                        "finder_clusters": 2
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x = y*(x*y)",
+                        "explained": 31,
+                        "lcb": 0.0281,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (x*y)*y = x*y",
+                        "explained": 31,
+                        "lcb": 0.0281,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = x*y -> y*z = z*y",
+                        "explained": 31,
+                        "lcb": 0.0281,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (y*y)*x = x",
+                        "explained": 27,
+                        "lcb": 0.0232,
+                        "finders": 2,
+                        "finder_clusters": 2
+                    }
+                ],
+                "best": [
+                    [
+                        "LOOP",
+                        "x = y*x -> x*(x*y) = x*x",
+                        31,
+                        0.0281
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> (x*y)*z = x*z",
+                        31,
+                        0.0281
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> x = y*(x*y)",
+                        31,
+                        0.0281
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> (x*y)*y = x*y",
+                        31,
+                        0.0281
+                    ],
+                    [
+                        "LOOP",
+                        "x = x*y -> y*z = z*y",
+                        31,
+                        0.0281
+                    ]
+                ],
+                "seconds": 49.1,
+                "out": "runs4\\C-stat4\\burst-1317",
+                "shadow": {
+                    "certified": 35,
+                    "useful": [
+                        [
+                            "LOOP",
+                            "x = x*y -> x*(y*z) = x*z",
+                            121,
+                            0.1553
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*(y*z) = x*z",
+                            107,
+                            0.1344
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> z*(y*z) = z*z",
+                            107,
+                            0.1344
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> (z*x)*y = z*x",
+                            58,
+                            0.0642
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*y = y*x",
+                            31,
+                            0.0286
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> (y*x)*y = x",
+                            31,
+                            0.0286
+                        ]
+                    ],
+                    "seconds": 49.2
+                },
+                "burst": 1
+            },
+            {
+                "time": "2026-11-08 13:19",
+                "spec": "C-rand4",
+                "direction": "controls",
+                "hypothesis": "C-rand at k=64 on the free split: control baseline",
+                "clusters": "LOOP=0,QND=0,AFF=10",
+                "work_tasks": 304,
+                "work_by_class": {
+                    "LOOP": 64,
+                    "QND": 160,
+                    "AFF": 80
+                },
+                "proposals": 19456,
+                "parse_rate": 1.0,
+                "reserved_parsed": 9724,
+                "Y": 0,
+                "Y_iv": 3,
+                "Y_iv_by_class": {
+                    "LOOP": 3
+                },
+                "status_counts": {
+                    "invalid": 8682,
+                    "certified": 3,
+                    "not_novel": 47,
+                    "reducible": 44,
+                    "trivial": 2
+                },
+                "discoveries": [],
+                "best": [
+                    [
+                        "LOOP",
+                        "(x*y)*z = y*z -> w = w*x",
+                        40,
+                        0.0467
+                    ],
+                    [
+                        "LOOP",
+                        "x = x*y -> (z*y)*y = z",
+                        6,
+                        0.0033
+                    ],
+                    [
+                        "LOOP",
+                        "(x*y)*z = x*y -> y = z*y",
+                        4,
+                        0.0016
+                    ]
+                ],
+                "seconds": 6.4,
+                "out": "runs4\\C-rand4\\burst-1319",
+                "shadow": {
+                    "certified": 4,
+                    "useful": [],
+                    "seconds": 9.4
+                },
+                "burst": 2
+            },
+            {
+                "time": "2026-11-08 13:19",
+                "spec": "C-brute4",
+                "direction": "controls",
+                "hypothesis": "C-brute at k=64 on the free split: control baseline",
+                "clusters": "LOOP=0,QND=0,AFF=10",
+                "work_tasks": 304,
+                "work_by_class": {
+                    "LOOP": 64,
+                    "QND": 160,
+                    "AFF": 80
+                },
+                "proposals": 19456,
+                "parse_rate": 1.0,
+                "reserved_parsed": 9750,
+                "Y": 8,
+                "Y_iv": 20,
+                "Y_iv_by_class": {
+                    "LOOP": 20
+                },
+                "status_counts": {
+                    "invalid": 9403,
+                    "trivial": 8,
+                    "certified": 20,
+                    "reducible": 107,
+                    "not_novel": 212
+                },
+                "discoveries": [
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (y*y)*z = z",
+                        "explained": 110,
+                        "lcb": 0.1413,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = x*y -> z = z*(y*y)",
+                        "explained": 94,
+                        "lcb": 0.1175,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> y*z = z*y",
+                        "explained": 44,
+                        "lcb": 0.0467,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = x*y -> (y*z)*y = z",
+                        "explained": 35,
+                        "lcb": 0.0348,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> z = z*(y*y)",
+                        "explained": 34,
+                        "lcb": 0.0335,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = x*y -> y*z = z*y",
+                        "explained": 31,
+                        "lcb": 0.0297,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x = y*(x*y)",
+                        "explained": 31,
+                        "lcb": 0.0297,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (y*y)*x = x",
+                        "explained": 27,
+                        "lcb": 0.0247,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    }
+                ],
+                "best": [
+                    [
+                        "LOOP",
+                        "x = y*x -> (y*y)*z = z",
+                        110,
+                        0.1413
+                    ],
+                    [
+                        "LOOP",
+                        "x = x*y -> z = z*(y*y)",
+                        94,
+                        0.1175
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> y*z = z*y",
+                        44,
+                        0.0467
+                    ],
+                    [
+                        "LOOP",
+                        "x = x*y -> (y*z)*y = z",
+                        35,
+                        0.0348
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> z = z*(y*y)",
+                        34,
+                        0.0335
+                    ]
+                ],
+                "seconds": 44.0,
+                "out": "runs4\\C-brute4\\burst-1319",
+                "shadow": {
+                    "certified": 17,
+                    "useful": [
+                        [
+                            "LOOP",
+                            "x = y*x -> y*(z*y) = z",
+                            50,
+                            0.0553
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> (y*z)*y = z",
+                            50,
+                            0.0553
+                        ],
+                        [
+                            "LOOP",
+                            "x = x*y -> y*(z*y) = z",
+                            35,
+                            0.0352
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> (y*x)*y = x",
+                            31,
+                            0.03
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*y = y*x",
+                            31,
+                            0.03
+                        ]
+                    ],
+                    "seconds": 27.3
+                },
+                "burst": 3
+            }
+        ],
         "gate4": [],
         "decisions": {}
     }

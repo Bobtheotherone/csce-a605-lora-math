@@ -1,0 +1,17 @@
+{
+ "id": "C-base-4B",
+ "type": "llm",
+ "control": "base",
+ "model": "Qwen3-4B",
+ "adapter": null,
+ "prompt_version": "p3v1",
+ "kinds": [
+  "observe",
+  "imply"
+ ],
+ "temperature": 0.9,
+ "top_p": 0.95,
+ "max_new_tokens": 40,
+ "seed": 0,
+ "precision": "fp16acc"
+}
