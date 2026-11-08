@@ -1,0 +1,39 @@
+{
+ "system": "C-rand4",
+ "type": "random",
+ "control": "rand",
+ "model": null,
+ "proposals": 19456,
+ "parsed": 19456,
+ "reserved_parsed": 9724,
+ "certified_i_iv": 3,
+ "discoveries": [],
+ "yield": 0,
+ "status_counts": {
+  "invalid": 8682,
+  "certified": 3,
+  "not_novel": 47,
+  "reducible": 44,
+  "trivial": 2
+ },
+ "best": [
+  [
+   "LOOP",
+   "(x*y)*z = y*z -> w = w*x",
+   40,
+   0.0467
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (z*y)*y = z",
+   6,
+   0.0033
+  ],
+  [
+   "LOOP",
+   "(x*y)*z = x*y -> y = z*y",
+   4,
+   0.0016
+  ]
+ ]
+}

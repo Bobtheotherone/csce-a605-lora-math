@@ -1,0 +1,127 @@
+﻿12:48:28 chain4a start
+{
+ "time": "2026-11-08 12:48:46",
+ "ok": true,
+ "median_power_w": 174.33,
+ "power_limit_w": 175.0,
+ "median_sm_mhz": 2077,
+ "tflops_bf16": 84.6,
+ "pstates": [
+  "P0",
+  "P2",
+  "P4"
+ ],
+ "max_temp_c": 62,
+ "thresholds": {
+  "min_power_frac": 0.6,
+  "min_sm_mhz": 1500
+ }
+}
+GPU OK
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain4a.ps1:8 char:1
++ & $py -m src.train3 cfg3\S-4B-r32.json 2>&1 | Out-File -Append -Encod ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/398 [00:00<00:45,  8.68it/s]
+Loading weights:   1%|          | 3/398 [00:00<00:29, 13.26it/s]
+Loading weights:   1%|▏         | 5/398 [00:00<00:26, 14.95it/s]
+Loading weights:   4%|▎         | 14/398 [00:00<00:09, 39.18it/s]
+Loading weights:   5%|▍         | 18/398 [00:00<00:13, 28.44it/s]
+Loading weights:   6%|▌         | 22/398 [00:00<00:15, 23.91it/s]
+Loading weights:   6%|▋         | 25/398 [00:01<00:16, 22.70it/s]
+Loading weights:   7%|▋         | 28/398 [00:01<00:16, 22.53it/s]
+Loading weights:   8%|▊         | 33/398 [00:01<00:18, 19.32it/s]
+Loading weights:   9%|▉         | 36/398 [00:01<00:22, 16.41it/s]
+Loading weights:  11%|█         | 42/398 [00:02<00:20, 17.66it/s]
+Loading weights:  12%|█▏        | 46/398 [00:02<00:18, 19.46it/s]
+Loading weights:  13%|█▎        | 52/398 [00:02<00:13, 25.58it/s]
+Loading weights:  14%|█▍        | 56/398 [00:02<00:13, 24.44it/s]
+Loading weights:  15%|█▍        | 59/398 [00:02<00:13, 24.91it/s]
+Loading weights:  16%|█▌        | 62/398 [00:02<00:18, 17.72it/s]
+Loading weights:  18%|█▊        | 72/398 [00:03<00:11, 29.45it/s]
+Loading weights:  19%|█▉        | 76/398 [00:03<00:11, 28.05it/s]
+Loading weights:  20%|██        | 80/398 [00:03<00:11, 27.13it/s]
+Loading weights:  21%|██        | 84/398 [00:03<00:12, 25.48it/s]
+Loading weights:  23%|██▎       | 93/398 [00:04<00:13, 23.24it/s]
+Loading weights:  24%|██▍       | 96/398 [00:04<00:12, 23.88it/s]
+Loading weights:  25%|██▍       | 99/398 [00:04<00:13, 22.04it/s]
+Loading weights:  26%|██▌       | 104/398 [00:04<00:12, 23.53it/s]
+Loading weights:  29%|██▊       | 114/398 [00:04<00:07, 36.81it/s]
+Loading weights:  30%|███       | 120/398 [00:04<00:08, 31.61it/s]
+Loading weights:  31%|███       | 124/398 [00:05<00:09, 27.68it/s]
+Loading weights:  33%|███▎      | 131/398 [00:05<00:08, 31.46it/s]
+Loading weights:  34%|███▍      | 135/398 [00:05<00:11, 21.96it/s]
+Loading weights:  35%|███▍      | 138/398 [00:06<00:17, 14.84it/s]
+Loading weights: 100%|██████████| 398/398 [00:06<00:00, 64.51it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e
+2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\src\train3.py:141: UserWarning: Converting a tensor 
+with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at 
+C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  hist.append(float(out.loss))
+13:23:30 chain4a start
+{
+ "time": "2026-11-08 13:23:50",
+ "ok": true,
+ "median_power_w": 174.52,
+ "power_limit_w": 175.0,
+ "median_sm_mhz": 2070,
+ "tflops_bf16": 84.1,
+ "pstates": [
+  "P0",
+  "P2",
+  "P4"
+ ],
+ "max_temp_c": 72,
+ "thresholds": {
+  "min_power_frac": 0.6,
+  "min_sm_mhz": 1500
+ }
+}
+GPU OK
+python.exe : 
+At C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f54
+3\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\chain4a.ps1:8 char:1
++ & $py -m src.train3 cfg3\S-4B-r32.json 2>&1 | Out-File -Append -Encod ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|          | 3/398 [00:00<00:18, 21.68it/s]
+Loading weights:   2%|▏         | 6/398 [00:00<00:19, 20.32it/s]
+Loading weights:   3%|▎         | 12/398 [00:00<00:11, 33.39it/s]
+Loading weights:   4%|▍         | 16/398 [00:00<00:12, 30.67it/s]
+Loading weights:   6%|▌         | 23/398 [00:00<00:14, 25.72it/s]
+Loading weights:   8%|▊         | 33/398 [00:00<00:09, 40.26it/s]
+Loading weights:  10%|█         | 40/398 [00:01<00:07, 46.40it/s]
+Loading weights:  12%|█▏        | 46/398 [00:01<00:09, 35.36it/s]
+Loading weights:  13%|█▎        | 51/398 [00:01<00:10, 31.88it/s]
+Loading weights:  14%|█▍        | 55/398 [00:01<00:10, 31.28it/s]
+Loading weights:  15%|█▍        | 59/398 [00:01<00:10, 31.18it/s]
+Loading weights:  18%|█▊        | 73/398 [00:01<00:06, 50.86it/s]
+Loading weights:  20%|█▉        | 79/398 [00:02<00:07, 45.37it/s]
+Loading weights:  21%|██        | 84/398 [00:02<00:07, 40.52it/s]
+Loading weights:  22%|██▏       | 89/398 [00:02<00:08, 35.10it/s]
+Loading weights:  24%|██▍       | 96/398 [00:02<00:07, 38.18it/s]
+Loading weights:  25%|██▌       | 101/398 [00:02<00:09, 31.05it/s]
+Loading weights:  28%|██▊       | 112/398 [00:03<00:06, 43.12it/s]
+Loading weights:  29%|██▉       | 117/398 [00:03<00:08, 33.96it/s]
+Loading weights:  31%|███       | 122/398 [00:03<00:08, 34.46it/s]
+Loading weights:  32%|███▏      | 126/398 [00:03<00:10, 26.62it/s]
+Loading weights:  33%|███▎      | 130/398 [00:03<00:09, 28.57it/s]
+Loading weights:  34%|███▎      | 134/398 [00:03<00:08, 30.51it/s]
+Loading weights:  35%|███▌      | 140/398 [00:04<00:07, 36.52it/s]
+Loading weights:  36%|███▋      | 145/398 [00:04<00:06, 39.23it/s]
+Loading weights:  38%|███▊      | 150/398 [00:04<00:05, 41.57it/s]
+Loading weights:  39%|███▉      | 155/398 [00:04<00:06, 36.80it/s]
+Loading weights:  41%|████      | 162/398 [00:04<00:05, 40.58it/s]
+Loading weights:  42%|████▏     | 167/398 [00:04<00:06, 38.38it/s]
+Loading weights: 100%|██████████| 398/398 [00:04<00:00, 84.31it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.

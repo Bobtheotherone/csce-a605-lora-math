@@ -1,0 +1,114 @@
+{
+ "system": "C-brute4",
+ "type": "brute",
+ "control": "brute",
+ "model": null,
+ "proposals": 19456,
+ "parsed": 19456,
+ "reserved_parsed": 9750,
+ "certified_i_iv": 20,
+ "discoveries": [
+  [
+   "LOOP",
+   "x = x*y -> (y*z)*y = z"
+  ],
+  [
+   "LOOP",
+   "x = x*y -> y*z = z*y"
+  ],
+  [
+   "LOOP",
+   "x = x*y -> z = z*(y*y)"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = x"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*z = z"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> x = y*(x*y)"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> y*z = z*y"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> z = z*(y*y)"
+  ]
+ ],
+ "yield": 8,
+ "status_counts": {
+  "invalid": 9403,
+  "trivial": 8,
+  "certified": 20,
+  "reducible": 107,
+  "not_novel": 212
+ },
+ "best": [
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*z = z",
+   110,
+   0.1413
+  ],
+  [
+   "LOOP",
+   "x = x*y -> z = z*(y*y)",
+   94,
+   0.1175
+  ],
+  [
+   "LOOP",
+   "x = y*x -> y*z = z*y",
+   44,
+   0.0467
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (y*z)*y = z",
+   35,
+   0.0348
+  ],
+  [
+   "LOOP",
+   "x = y*x -> z = z*(y*y)",
+   34,
+   0.0335
+  ],
+  [
+   "LOOP",
+   "x = x*y -> y*z = z*y",
+   31,
+   0.0297
+  ],
+  [
+   "LOOP",
+   "x = y*x -> x = y*(x*y)",
+   31,
+   0.0297
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = x",
+   27,
+   0.0247
+  ],
+  [
+   "LOOP",
+   "x = x*x -> y = y*(x*x)",
+   22,
+   0.0187
+  ],
+  [
+   "LOOP",
+   "x = x*y -> x = y*(x*y)",
+   20,
+   0.0163
+  ]
+ ]
+}
