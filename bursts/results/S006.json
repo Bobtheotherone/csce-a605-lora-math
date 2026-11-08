@@ -1,0 +1,134 @@
+{
+ "id": "S006",
+ "track": "S",
+ "family": "S:scorer-gp",
+ "select_fold": "A",
+ "best": "((min(L_FQH, (log1p(N_FPQH0) / min(N_FPQH, L_FQH0))) + (((sqrt((L_FH * N_FPQH)) * N_FPQH) + N_FPQH0) * (L_FPQH / log1p(1)))) + N_FH)",
+ "size": 24,
+ "gens": 75,
+ "MLR_select": 0.08898767539879865,
+ "K1_MLR_select": 0.15735420785082282,
+ "held_out": {
+  "MLR": 0.13757553387931523,
+  "K1_MLR": 0.16499408469216176,
+  "gain": 0.027418550812846516,
+  "frac_pos": 0.999,
+  "q10": 0.016145196276837744
+ },
+ "top": [
+  [
+   "((min(L_FQH, (log1p(N_FPQH0) / min(N_FPQH, L_FQH0))) + (((sqrt((L_FH * N_FPQH)) * N_FPQH) + N_FPQH0) * (L_FPQH / log1p(1)))) + N_FH)",
+   0.09378767539879865,
+   0.08898767539879865,
+   24
+  ],
+  [
+   "((min(L_FQH, (log1p(N_FPQH) / min(N_FPQH, L_FQH0))) + (max(((sqrt((L_FH * N_FPQH)) * N_FPQH) + N_FPQH0), L_FH) * (L_FPQH / log1p(1.272)))) + N_FH)",
+   0.09382217337193058,
+   0.08862217337193058,
+   26
+  ],
+  [
+   "(((min(L_FQH, (log1p(N_FPQH) / min(N_FPQH, L_FQH0))) + (((sqrt((L_FH * (N_FPQH * 1))) * N_FPQH) + N_FPQH0) * (L_FPQH / log1p(1.084)))) - L_FPPQH) + N_FH)",
+   0.09386811202360437,
+   0.08826811202360438,
+   28
+  ],
+  [
+   "((min(L_FQH, (log1p(N_FPQH) / min(N_FPQH, L_FQH0))) + (max(max(((sqrt((L_FH * N_FPQH)) * N_FPQH) + N_FPQH0), L_FPQH), (L_FQH - L_FH)) * (L_FPQH / log1p(1)))) + N_FH)",
+   0.09387692523334085,
+   0.08787692523334084,
+   30
+  ],
+  [
+   "((min(L_FQH, (log1p(N_FPQH0) / min(N_FPQH, L_FQH0))) + (max(max(((sqrt((L_FH * N_FPQH)) * N_FPQH) + N_FPQH0), L_FPQH), (L_FQH - L_FH)) * (L_FPQH / log1p(1)))) + N_FH)",
+   0.09392775037355204,
+   0.08792775037355204,
+   30
+  ]
+ ],
+ "time_s": 53.9,
+ "tree": [
+  "+",
+  [
+   "+",
+   [
+    "min",
+    [
+     "x",
+     "L_FQH"
+    ],
+    [
+     "/",
+     [
+      "log1p",
+      [
+       "x",
+       "N_FPQH0"
+      ]
+     ],
+     [
+      "min",
+      [
+       "x",
+       "N_FPQH"
+      ],
+      [
+       "x",
+       "L_FQH0"
+      ]
+     ]
+    ]
+   ],
+   [
+    "*",
+    [
+     "+",
+     [
+      "*",
+      [
+       "sqrt",
+       [
+        "*",
+        [
+         "x",
+         "L_FH"
+        ],
+        [
+         "x",
+         "N_FPQH"
+        ]
+       ]
+      ],
+      [
+       "x",
+       "N_FPQH"
+      ]
+     ],
+     [
+      "x",
+      "N_FPQH0"
+     ]
+    ],
+    [
+     "/",
+     [
+      "x",
+      "L_FPQH"
+     ],
+     [
+      "log1p",
+      [
+       "c",
+       1.0
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "x",
+   "N_FH"
+  ]
+ ]
+}

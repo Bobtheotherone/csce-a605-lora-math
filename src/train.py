@@ -165,6 +165,9 @@ def _repair_rows(tasks, c, rng):
     return prompts, valid_disp, orders
 
 
+_RL_STATS = {"kernel_calls": 0, "certified": 0.0}
+
+
 def _logq(logits, K):
     mask = torch.full_like(logits, float("-inf"))
     for b, k in enumerate(K):
@@ -196,6 +199,25 @@ def repair_loss(model, tok, tasks, c, rng):
             terms.append(-lq[b, min(v)])
         elif c["loss"] == "uniform":
             terms.append(-lq[b, v].mean())
+        elif c["loss"] == "reinforce":
+            # paper D12.8 RL objective J = E[Y]: sample k candidates from q, the KERNEL checks only those samples
+            # (reward 1 iff certified), REINFORCE with a leave-one-out baseline. Never sees the full set V.
+            K = len(tasks[b]["candidates"])
+            p = lq[b, :K].detach().exp()
+            if c.get("rl_t64_sample", True):
+                from .evaluate import t64_prior
+                pr = t64_prior(tasks[b])
+                surv = torch.tensor([float(pr[orders[b][k]]) for k in range(K)], device=p.device)
+                p = p * surv
+            p = p / p.sum()
+            k_s = c.get("rl_k", 4)
+            smp = torch.multinomial(p, k_s, replacement=True)
+            vs = set(v)
+            r = torch.tensor([1.0 if int(s) in vs else 0.0 for s in smp], device=p.device)
+            base = (r.sum() - r) / max(1, k_s - 1)
+            terms.append(-((r - base) * lq[b, smp]).mean())
+            _RL_STATS["kernel_calls"] += k_s
+            _RL_STATS["certified"] += float(r.sum())
         else:
             raise ValueError(c["loss"])
     loss = torch.stack(terms).mean()
@@ -243,6 +265,9 @@ def fde_loss(model, tok, recs, c):
     logits = lm.option_logits(model, tok, ids, 4, list(range(len(ids))))
     lq = _logq(logits, [b[1] for b in built])
     y = [(F.EVAL_LABELS if r["kind"] == "eval" else F.ENTAIL_LABELS).index(r["label"]) for r in recs]
+    if c.get("label_shuffle"):           # NEGATIVE CONTROL: a fixed random option per item
+        import hashlib
+        y = [int(hashlib.sha256(("flab|" + r["id"]).encode()).hexdigest(), 16) % b[1] for r, b in zip(recs, built)]
     return -torch.stack([lq[b, y[b]] for b in range(len(recs))]).mean()
 
 
@@ -260,7 +285,7 @@ def train(cfg: dict, out_dir: str, log=print) -> dict:
     np.random.seed(c["seed"] + offset)
     torch.manual_seed(c["seed"] + offset)
     rng = random.Random(c["seed"] * 1000003 + offset)
-    model, tok = lm.load(c["model"], base_adapter=c.get("base_adapter"))
+    model, tok = lm.load(c["model"], base_adapter=c.get("base_adapter"), dtype=c.get("dtype", "bf16"))
     if c["init_adapter"]:
         model = PeftModel.from_pretrained(model, c["init_adapter"], is_trainable=True)
     else:
@@ -356,6 +381,9 @@ def train(cfg: dict, out_dir: str, log=print) -> dict:
         opt.zero_grad(set_to_none=True)
         rec["loss"] = round(float(loss), 4)
         hist.append(rec)
+    if c["loss"] == "reinforce":
+        info["rl"] = {"kernel_calls": _RL_STATS["kernel_calls"],
+                      "certified_rate": _RL_STATS["certified"] / max(1, _RL_STATS["kernel_calls"])}
     info.update({"steps_done": len(hist), "train_s": round(time.time() - t1, 2), "hit_time_cap": len(hist) < c["steps"],
                  "loss_first10": float(np.mean([h["loss"] for h in hist[:10]])) if hist else None,
                  "loss_last10": float(np.mean([h["loss"] for h in hist[-10:]])) if hist else None})

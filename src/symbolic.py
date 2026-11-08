@@ -107,6 +107,9 @@ def crossover(rng, a, b):
 
 def fitness(node, X, y, mode, lam):
     f = ev(node, X)
+    if mode == "custom":                      # y is a callable: f-values -> loss (lower is better)
+        val = y(f)
+        return (float(val) + lam * size(node), float(val)) if np.isfinite(val) else (float("inf"), None)
     if not np.all(np.isfinite(f)):
         return float("inf"), None
     if mode == "bound":

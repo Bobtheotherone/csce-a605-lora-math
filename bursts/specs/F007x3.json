@@ -1,0 +1,29 @@
+{
+ "id": "F007x3",
+ "track": "F",
+ "family": "F:fde-sft",
+ "parent": "F007x2",
+ "hypothesis": "x-mirror of F007 (fold B), segment 4/4",
+ "train": {
+  "data": "F",
+  "fold": "B",
+  "steps": 80,
+  "batch": 16,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60,
+  "fde_max_depth": 2
+ },
+ "eval": {
+  "sets": [
+   "F:A"
+  ],
+  "n": {
+   "F:B": 2000,
+   "F:A": 2000
+  },
+  "primary": "F:A"
+ }
+}

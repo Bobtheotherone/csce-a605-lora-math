@@ -1,0 +1,13 @@
+{
+ "id": "F009",
+ "type": "lm",
+ "model": "Qwen3-0.6B",
+ "adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\F009\\adapter",
+ "merge": false,
+ "dtype": "fp32",
+ "base_adapter": "runs/B006/adapter",
+ "prompt": null,
+ "hybrid": null,
+ "fde_prompt": null,
+ "trained_on": "A"
+}

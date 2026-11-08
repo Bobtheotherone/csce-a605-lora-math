@@ -1,0 +1,44 @@
+﻿{
+ "time": "2026-11-08 01:25:48",
+ "track": "F",
+ "set": 0,
+ "n_items": 1937,
+ "n_clusters": 1937,
+ "purpose": "Confirm F1 FDE fine-tune (select PASS 01:20) vs previous incumbent Z0 (as control, erratum 00:35); negative control N2 (shuffled labels)",
+ "arms": {
+  "incumbent": {
+   "mean_loss": 0.12287041817243159
+  },
+  "candidate": {
+   "mean_loss": 0.12287041817243159,
+   "vs_inc_gain": 0.0,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": 0.0,
+   "vs_inc_q90": 0.0,
+   "vs_inc_n_items": 1937,
+   "vs_inc_n_clusters": 1937,
+   "passes_bar": false
+  },
+  "control:Z0": {
+   "mean_loss": 0.6489416623644811,
+   "vs_inc_gain": -0.5260712441920495,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -0.5441404233350542,
+   "vs_inc_q90": -0.5080020650490449,
+   "vs_inc_n_items": 1937,
+   "vs_inc_n_clusters": 1937,
+   "passes_bar": false
+  },
+  "control:N2s3": {
+   "mean_loss": 0.7398038203407331,
+   "vs_inc_gain": -0.6169334021683015,
+   "vs_inc_frac_pos": 0.0,
+   "vs_inc_q10": -0.6334537945276201,
+   "vs_inc_q90": -0.6014455343314403,
+   "vs_inc_n_items": 1937,
+   "vs_inc_n_clusters": 1937,
+   "passes_bar": false
+  }
+ },
+ "verdict": "NOT CONFIRMED"
+}

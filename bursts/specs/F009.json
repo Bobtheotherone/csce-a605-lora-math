@@ -1,0 +1,39 @@
+{
+ "id": "F009",
+ "track": "F",
+ "family": "F:fde-nullspace",
+ "merge": false,
+ "hypothesis": "Exactness of T11.7 is a property of exact arithmetic: in fp32 (no bf16 rounding) the null-space LoRA leaves the repair logits on X_old unchanged to ~1e-4 or better while the plain LoRA drifts by O(1); held-out repair prompts (C4) stay close too. FDE is still learned. fp32, arm null, n_old = 2, tol 1e-6.",
+ "train": {
+  "data": "F",
+  "fold": "A",
+  "steps": 40,
+  "batch": 16,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 36,
+  "fde_max_depth": 2,
+  "base_adapter": "runs/B006/adapter",
+  "retention_probe": {
+   "source": "repair",
+   "n": 64
+  },
+  "dtype": "fp32",
+  "nullspace": {
+   "source": "repair",
+   "n_old": 2,
+   "tol": 1e-06
+  }
+ },
+ "eval": {
+  "sets": [
+   "F:B"
+  ],
+  "n": {
+   "F:B": 1000
+  }
+ },
+ "parent": null
+}

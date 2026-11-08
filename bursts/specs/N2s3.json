@@ -1,0 +1,23 @@
+{
+ "id": "N2s3",
+ "track": "F",
+ "family": "F:negative-control",
+ "parent": "N2s2",
+ "hypothesis": "Negative control N2 for the F track: the exact F1 recipe (4 x 80 steps, depth <= 2, folds A+B) with every FDE label replaced by a fixed random option; must NOT beat zero-shot on fresh data. Segment 4.",
+ "train": {
+  "data": "F",
+  "fold": "AB",
+  "steps": 80,
+  "batch": 16,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60,
+  "fde_max_depth": 2,
+  "label_shuffle": true
+ },
+ "eval": {
+  "sets": []
+ }
+}

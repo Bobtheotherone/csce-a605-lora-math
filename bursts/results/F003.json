@@ -1,0 +1,156 @@
+{
+ "id": "F003",
+ "track": "F",
+ "family": "F:fde-nullspace",
+ "hypothesis": "Exact retention (paper T11.7, C4): theta_0 = base + C1 fold-A repair adapter (merged). A new LoRA learns FDE. Arm 'plain' has no constraint; arm 'null' projects every LoRA A-input onto the orthogonal complement of theta_0's activations on X_old (first n_old repair prompts of fold B). Prediction: null arm keeps repair logits on X_old unchanged up to bf16 noise (T11.9 margin certificate holds), plain arm drifts; FDE still learned in both; retention on held-out repair prompts is the open (C4) question. Arm plain.",
+ "parent": null,
+ "started": "2026-11-08 01:26:03",
+ "train": {
+  "setup_s": 12.6,
+  "global_step_start": 0,
+  "steps_done": 70,
+  "train_s": 25.77,
+  "hit_time_cap": false,
+  "loss_first10": 1.1761500000000003,
+  "loss_last10": 0.82576,
+  "retention": {
+   "held_out": {
+    "n": 64,
+    "max_abs_dlogit": 2.8596200942993164,
+    "mean_max_abs_dlogit": 1.212728500366211,
+    "argmax_same": 0.8125,
+    "T11.9_margin_certified": 0.203125
+   }
+  },
+  "global_step_end": 70,
+  "peak_mem_gb": 8.84
+ },
+ "train_cfg": {
+  "data": "F",
+  "fold": "A",
+  "steps": 70,
+  "total_steps": null,
+  "batch": 16,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 32,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": 2,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "base_adapter": "runs/B006/adapter",
+  "retention_probe": {
+   "source": "repair",
+   "n": 64
+  },
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "F:B": {
+   "n": 2000,
+   "err": 0.336,
+   "acc": 0.6639999999999999,
+   "nll": 0.8134476667793813,
+   "acc_by_slice": {
+    "entail": 0.729957805907173,
+    "entail_d0": 1.0,
+    "entail_d1": 0.8016528925619835,
+    "entail_d2": 0.6724738675958188,
+    "entail_d3": 0.7142857142857143,
+    "entail_nonclassical": 1.0,
+    "entail_plain": 0.7117117117117118,
+    "eval": 0.6276183087664857,
+    "eval_classical_input": 0.6890243902439024,
+    "eval_d1": 0.7761194029850746,
+    "eval_d2": 0.6047516198704104,
+    "eval_d3": 0.5747126436781609,
+    "eval_d4": 0.5173913043478261,
+    "explosion": 1.0
+   },
+   "n_by_slice": {
+    "entail": 711,
+    "entail_d0": 7,
+    "entail_d1": 242,
+    "entail_d2": 287,
+    "entail_d3": 175,
+    "entail_nonclassical": 98,
+    "entail_plain": 666,
+    "eval": 1289,
+    "eval_classical_input": 164,
+    "eval_d1": 335,
+    "eval_d2": 463,
+    "eval_d3": 261,
+    "eval_d4": 230,
+    "explosion": 45
+   },
+   "vs_incumbent": {
+    "incumbent": "Z0",
+    "gain": 0.3265,
+    "frac_pos": 1.0,
+    "q10": 0.305,
+    "q90": 0.348,
+    "n_items": 2000,
+    "n_clusters": 2000
+   }
+  },
+  "R:B": {
+   "n": 600,
+   "MLR": 0.6791223811065731,
+   "p@1": 0.52,
+   "p@3": 0.7533333333333333,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.0853288200671936,
+    "mean_ce_validset": 1.5871967815526056
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.49562289293840467,
+    "FUN4": 0.6415807060151743,
+    "GRAPH5": 0.8303907133472689,
+    "REL3": 0.6796125372733243
+   },
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 0.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K1",
+    "gain": -0.5231316813522642,
+    "frac_pos": 0.0,
+    "q10": -0.5685881329956173,
+    "q90": -0.4783119964361781,
+    "n_items": 600,
+    "n_clusters": 181
+   }
+  }
+ },
+ "eval_s": 65.95,
+ "total_s": 131.35,
+ "compute_s": 91.72,
+ "peak_mem_gb": 9.17,
+ "burst_bar": {
+  "set": "F:B",
+  "gain": 0.3265,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

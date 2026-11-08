@@ -1,0 +1,172 @@
+{
+ "id": "F004",
+ "track": "F",
+ "family": "F:fde-nullspace",
+ "hypothesis": "Exact retention (paper T11.7, C4): theta_0 = base + C1 fold-A repair adapter (merged). A new LoRA learns FDE. Arm 'plain' has no constraint; arm 'null' projects every LoRA A-input onto the orthogonal complement of theta_0's activations on X_old (first n_old repair prompts of fold B). Prediction: null arm keeps repair logits on X_old unchanged up to bf16 noise (T11.9 margin certificate holds), plain arm drifts; FDE still learned in both; retention on held-out repair prompts is the open (C4) question. Arm null, n_old = 2.",
+ "parent": null,
+ "started": "2026-11-08 01:28:19",
+ "train": {
+  "setup_s": 22.57,
+  "nullspace_rank": {
+   "min_free": 390,
+   "max_rank": 635,
+   "mean_frac_free": 0.4933741563031462
+  },
+  "global_step_start": 0,
+  "steps_done": 57,
+  "train_s": 32.18,
+  "hit_time_cap": true,
+  "loss_first10": 1.22612,
+  "loss_last10": 0.7393099999999999,
+  "retention": {
+   "in_Xold": {
+    "n": 2,
+    "max_abs_dlogit": 0.10381507873535156,
+    "mean_max_abs_dlogit": 0.07819795608520508,
+    "argmax_same": 1.0,
+    "T11.9_margin_certified": 1.0
+   },
+   "held_out": {
+    "n": 62,
+    "max_abs_dlogit": 0.3176841735839844,
+    "mean_max_abs_dlogit": 0.16065844893455505,
+    "argmax_same": 1.0,
+    "T11.9_margin_certified": 0.8870967626571655
+   }
+  },
+  "global_step_end": 57,
+  "peak_mem_gb": 9.59
+ },
+ "train_cfg": {
+  "data": "F",
+  "fold": "A",
+  "steps": 70,
+  "total_steps": null,
+  "batch": 16,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 32,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": 2,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": {
+   "source": "repair",
+   "n_old": 2,
+   "tol": 0.0001
+  },
+  "init_adapter": null,
+  "base_adapter": "runs/B006/adapter",
+  "retention_probe": {
+   "source": "repair",
+   "n": 64
+  },
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "F:B": {
+   "n": 2000,
+   "err": 0.3765,
+   "acc": 0.6234999999999999,
+   "nll": 0.8523196799625198,
+   "acc_by_slice": {
+    "entail": 0.7637130801687764,
+    "entail_d0": 0.8571428571428572,
+    "entail_d1": 0.8347107438016529,
+    "entail_d2": 0.7108013937282229,
+    "entail_d3": 0.7485714285714286,
+    "entail_nonclassical": 1.0,
+    "entail_plain": 0.7477477477477478,
+    "eval": 0.5461598138091543,
+    "eval_classical_input": 0.5670731707317074,
+    "eval_d1": 0.6,
+    "eval_d2": 0.5809935205183585,
+    "eval_d3": 0.5325670498084292,
+    "eval_d4": 0.4130434782608695,
+    "explosion": 1.0
+   },
+   "n_by_slice": {
+    "entail": 711,
+    "entail_d0": 7,
+    "entail_d1": 242,
+    "entail_d2": 287,
+    "entail_d3": 175,
+    "entail_nonclassical": 98,
+    "entail_plain": 666,
+    "eval": 1289,
+    "eval_classical_input": 164,
+    "eval_d1": 335,
+    "eval_d2": 463,
+    "eval_d3": 261,
+    "eval_d4": 230,
+    "explosion": 45
+   },
+   "vs_incumbent": {
+    "incumbent": "Z0",
+    "gain": 0.286,
+    "frac_pos": 1.0,
+    "q10": 0.266,
+    "q90": 0.307,
+    "n_items": 2000,
+    "n_clusters": 2000
+   }
+  },
+  "R:B": {
+   "n": 600,
+   "MLR": 0.6470723653616847,
+   "p@1": 0.5233333333333333,
+   "p@3": 0.7683333333333333,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.1099721276324495,
+    "mean_ce_validset": 1.6023472859056163
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.4656334131508639,
+    "FUN4": 0.6122948310312263,
+    "GRAPH5": 0.7983080679657708,
+    "REL3": 0.6452172651094806
+   },
+   "counterfactual": {
+    "n_pairs": 1,
+    "Sens": 0.0,
+    "PairAcc": 0.0,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K1",
+    "gain": -0.4910816656073757,
+    "frac_pos": 0.0,
+    "q10": -0.5357971155541872,
+    "q90": -0.4457969795000442,
+    "n_items": 600,
+    "n_clusters": 181
+   }
+  }
+ },
+ "eval_s": 26.8,
+ "total_s": 97.8,
+ "compute_s": 58.98,
+ "peak_mem_gb": 9.59,
+ "burst_bar": {
+  "set": "F:B",
+  "gain": 0.286,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

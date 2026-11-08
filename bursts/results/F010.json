@@ -1,0 +1,140 @@
+{
+ "id": "F010",
+ "track": "F",
+ "family": "F:fde-nullspace",
+ "hypothesis": "Exactness of T11.7 is a property of exact arithmetic: in fp32 (no bf16 rounding) the null-space LoRA leaves the repair logits on X_old unchanged to ~1e-4 or better while the plain LoRA drifts by O(1); held-out repair prompts (C4) stay close too. FDE is still learned. fp32, arm null, n_old = 8, tol 1e-6, adapters on o_proj/down_proj only (wider inputs keep plasticity; batch 8 to stay in memory).",
+ "parent": null,
+ "started": "2026-11-08 01:54:23",
+ "train": {
+  "setup_s": 39.99,
+  "nullspace_rank": {
+   "min_free": 0,
+   "max_rank": 2182,
+   "mean_frac_free": 0.14499046688988096
+  },
+  "global_step_start": 0,
+  "steps_done": 40,
+  "train_s": 30.11,
+  "hit_time_cap": false,
+  "loss_first10": 1.1865899999999998,
+  "loss_last10": 1.03119,
+  "retention": {
+   "in_Xold": {
+    "n": 8,
+    "max_abs_dlogit": 0.0011243820190429688,
+    "mean_max_abs_dlogit": 0.000767827033996582,
+    "argmax_same": 1.0,
+    "T11.9_margin_certified": 1.0
+   },
+   "held_out": {
+    "n": 56,
+    "max_abs_dlogit": 0.032474517822265625,
+    "mean_max_abs_dlogit": 0.013369577936828136,
+    "argmax_same": 1.0,
+    "T11.9_margin_certified": 1.0
+   }
+  },
+  "global_step_end": 40,
+  "peak_mem_gb": 8.11
+ },
+ "train_cfg": {
+  "data": "F",
+  "fold": "A",
+  "steps": 40,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 36,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": 2,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": {
+   "source": "repair",
+   "n_old": 8,
+   "tol": 1e-06
+  },
+  "init_adapter": null,
+  "base_adapter": "runs/B006/adapter",
+  "retention_probe": {
+   "source": "repair",
+   "n": 64
+  },
+  "model": "Qwen3-0.6B",
+  "dtype": "fp32"
+ },
+ "eval": {
+  "F:B": {
+   "n": 1000,
+   "err": 0.499,
+   "acc": 0.501,
+   "nll": 1.0554128666300675,
+   "acc_by_slice": {
+    "entail": 0.6536312849162011,
+    "entail_d0": 1.0,
+    "entail_d1": 0.5920000000000001,
+    "entail_d2": 0.6834532374100719,
+    "entail_d3": 0.6704545454545454,
+    "entail_nonclassical": 0.9038461538461539,
+    "entail_plain": 0.6276276276276276,
+    "eval": 0.4158878504672897,
+    "eval_classical_input": 0.7613636363636364,
+    "eval_d1": 0.4493670886075949,
+    "eval_d2": 0.4066390041493776,
+    "eval_d3": 0.43181818181818177,
+    "eval_d4": 0.36936936936936937,
+    "explosion": 1.0
+   },
+   "n_by_slice": {
+    "entail": 358,
+    "entail_d0": 6,
+    "entail_d1": 125,
+    "entail_d2": 139,
+    "entail_d3": 88,
+    "entail_nonclassical": 52,
+    "entail_plain": 333,
+    "eval": 642,
+    "eval_classical_input": 88,
+    "eval_d1": 158,
+    "eval_d2": 241,
+    "eval_d3": 132,
+    "eval_d4": 111,
+    "explosion": 25
+   },
+   "vs_incumbent": {
+    "incumbent": "F1",
+    "gain": -0.386,
+    "frac_pos": 0.0,
+    "q10": -0.411,
+    "q90": -0.363,
+    "n_items": 1000,
+    "n_clusters": 1000
+   }
+  }
+ },
+ "eval_s": 10.17,
+ "total_s": 86.59,
+ "compute_s": 40.28,
+ "peak_mem_gb": 8.11,
+ "burst_bar": {
+  "set": "F:B",
+  "gain": -0.386,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

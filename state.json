@@ -5,7 +5,7 @@
                     "created":  "2026-11-08 00:16 (UTC-9)",
                     "loop_started":  "2026-11-08 00:21",
                     "budget":  {
-                                   "max_bursts":  80,
+                                   "max_bursts":  200,
                                    "max_wall_hours":  10,
                                    "select_queries":  8,
                                    "fresh_sets_per_pool":  4
@@ -168,13 +168,48 @@
                    "F":  {
                              "primary_set":  "F:B",
                              "incumbent":  {
-                                               "id":  "Z0",
+                                               "id":  "F1",
+                                               "recipe":  "LoRA r16 FDE SFT on depth\u003c=2 items, 4x80 steps B=16 lr 2e-4",
+                                               "per_fold":  {
+                                                                "A":  {
+                                                                          "id":  "F007x3",
+                                                                          "type":  "lm",
+                                                                          "model":  "Qwen3-0.6B",
+                                                                          "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\F007x3\\adapter",
+                                                                          "merge":  true,
+                                                                          "base_adapter":  null,
+                                                                          "prompt":  null,
+                                                                          "hybrid":  null,
+                                                                          "fde_prompt":  null,
+                                                                          "trained_on":  "B"
+                                                                      },
+                                                                "B":  {
+                                                                          "id":  "F007",
+                                                                          "type":  "lm",
+                                                                          "model":  "Qwen3-0.6B",
+                                                                          "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\F007\\adapter",
+                                                                          "merge":  true,
+                                                                          "base_adapter":  null,
+                                                                          "prompt":  null,
+                                                                          "hybrid":  null,
+                                                                          "fde_prompt":  null,
+                                                                          "trained_on":  "A"
+                                                                      }
+                                                            },
                                                "spec":  {
-                                                            "id":  "Z0",
+                                                            "id":  "F007f3",
                                                             "type":  "lm",
                                                             "model":  "Qwen3-0.6B",
-                                                            "adapter":  null
-                                                        }
+                                                            "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\F007f3\\adapter",
+                                                            "merge":  true,
+                                                            "base_adapter":  null,
+                                                            "prompt":  null,
+                                                            "hybrid":  null,
+                                                            "fde_prompt":  null,
+                                                            "trained_on":  "AB"
+                                                        },
+                                               "select":  "PASS 01:20",
+                                               "fresh":  "CONFIRMED set 0 01:25 (err 0.123 vs Z0 0.649; shuffled-label control 0.740)"
                                            },
                              "burst_bar":  {
                                                "gain":  0.02,
@@ -189,7 +224,7 @@
                                                 "frac_pos":  0.90
                                             },
                              "history":  [
-
+                                             "Z0 -\u003e F1 select PASS 01:20; fresh set 0 confirmed 01:25"
                                          ]
                          },
                    "S":  {
@@ -251,7 +286,7 @@
                                        },
                      "F:fde-sft":  {
                                        "paper":  "Sec. 5, T5.2",
-                                       "bursts":  0,
+                                       "bursts":  4,
                                        "since_progress":  0,
                                        "status":  "active"
                                    },
@@ -269,15 +304,15 @@
                                            },
                      "S:scorer-gp":  {
                                          "paper":  "D4.6 admissible features, T6.4",
-                                         "bursts":  0,
-                                         "since_progress":  0,
+                                         "bursts":  2,
+                                         "since_progress":  1,
                                          "status":  "active"
                                      },
                      "R:count-statistical":  {
                                                  "paper":  "verification-conditioned learning (Sec. 12) with a tabular q; T6.4",
-                                                 "bursts":  2,
-                                                 "since_progress":  0,
-                                                 "status":  "active"
+                                                 "bursts":  5,
+                                                 "since_progress":  3,
+                                                 "status":  "retired (K1 accepted; stacking sub-bar x3)"
                                              },
                      "R:hybrid-count-llm":  {
                                                 "paper":  "D12.1 q as product of experts: count log-odds + lam log q_LLM",
@@ -290,10 +325,12 @@
                  "R: T6.4-masked training (C2: ahead early, -0.033 at equal compute)",
                  "R: option-order augmentation at fixed compute (C3 -0.106; +sym -0.075)",
                  "R: symmetrised inference on a non-equivariant proposer (B013 -0.049)",
-                 "R: approx-rank surrogate w=1,tau=1 (C4 -0.035)"
+                 "R: approx-rank surrogate w=1,tau=1 (C4 -0.035)",
+                 "S: GP scorer procedure (S006 held-out +0.027 \u003c 0.04 in one direction)",
+                 "R: stacked linear count proposer K002-K004 (+0.032..0.047, sub-bar 0.05)"
              ],
     "bursts":  {
-                   "count":  48,
+                   "count":  70,
                    "last":  "B006f3",
                    "chain":  [
 
@@ -302,13 +339,14 @@
                },
     "select_budget":  {
                           "total":  8,
-                          "used":  3
+                          "used":  4
                       },
     "fresh":  {
                   "used":  [
                                "R:fresh:0 (C1)",
                                "T:t-fresh:0 (C1)",
-                               "R:fresh:1 (K1)"
+                               "R:fresh:1 (K1)",
+                               "F:fresh:0 (F1)"
                            ]
               }
 }

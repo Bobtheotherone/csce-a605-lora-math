@@ -13,13 +13,15 @@ MODELS = Path(r"C:\Users\dimen\mdtools\models")
 
 
 def load(name: str = "Qwen3-0.6B", adapter: str | None = None, device: str = "cuda", trainable: bool = False,
-         merge: bool = True, base_adapter: str | None = None):
+         merge: bool = True, base_adapter: str | None = None, dtype: str = "bf16"):
     """merge=True folds the adapter into the weights for fast scoring (bf16 rounding of W + sBA);
     merge=False keeps the exact unmerged algebra (needed for exact-retention measurements, T11.7).
-    base_adapter: an earlier adapter merged into the base FIRST (theta_0 of a continual-learning step)."""
+    base_adapter: an earlier adapter merged into the base FIRST (theta_0 of a continual-learning step).
+    dtype: 'bf16' (default) or 'fp32' (exact-retention measurements without bf16 rounding)."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MODELS / name)
-    model = AutoModelForCausalLM.from_pretrained(MODELS / name, dtype=torch.bfloat16).to(device)
+    dt = torch.float32 if dtype == "fp32" else torch.bfloat16
+    model = AutoModelForCausalLM.from_pretrained(MODELS / name, dtype=dt).to(device)
     if base_adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, base_adapter).merge_and_unload()
@@ -74,6 +76,8 @@ def option_logits(model, tok, ids_list: list, n_opts: int, batch_rows: list, dev
 def score_all(model, tok, prompts: list, n_opts: int, max_tokens_per_batch: int = 48000, device: str = "cuda"):
     """letter logits for every prompt, float32 numpy [N, n_opts]; length-bucketed batches."""
     import numpy as np
+    if next(model.parameters()).dtype == torch.float32:
+        max_tokens_per_batch = min(max_tokens_per_batch, 8000)      # fp32: avoid allocator blow-up / WDDM paging
     ids_list = encode(tok, prompts)
     order = sorted(range(len(ids_list)), key=lambda i: len(ids_list[i]))
     out = np.zeros((len(prompts), n_opts), dtype=np.float32)

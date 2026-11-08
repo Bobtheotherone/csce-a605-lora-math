@@ -156,3 +156,84 @@ K1 Sens 0.90 / PairAcc 0.90 vs C1 0.50 / 0.45 — axiom-sensitivity (T12.4, C3) 
 **01:06–01:08 B027/B028 (R:hybrid-count-llm, product of experts count + λ log q_LLM, eval-only).**
 λ = 1: R:B 0.174; λ = 0.3: 0.167 (K1 0.165); T 1.119 (= C1). The LLM adds no in-family evidence beyond the
 counts; the mixture is best-of-both for deployment but beats neither incumbent on its own track.
+
+**01:09–01:13 Chain F1 = F001, F002, F006, F007 (F:fde-sft; trained on depth ≤ 2 items of FDE fold A only).**
+LoRA r16, B=16, 80 steps per segment. F:B accuracy (2000 held-out items, all depths): zero-shot 0.337 →
+0.666 → 0.818 → 0.838 → **0.889**. F007 slices: explosion probes (P, ¬P ⊨₄ Q? — answer "no") **1.000** (45);
+entailments whose classical and FDE answers differ **1.000** (98); eval items by depth 1/2/3/4:
+0.982 / 0.896 / **0.782 / 0.743** (depths 3–4 never trained: compositional generalisation); entail depth 3
+0.857. Classical-input eval items 0.890 (T5.2(iv) restriction learned too).
+
+**01:13–01:20 F1 cross-fit (F007x0–x3 fold B → F:A; F007f0–f3 folds A+B).** Error reduction vs zero-shot
++0.552 (A→B, q10 +0.536) and +0.535 (B→A, q10 +0.519) → PASS.
+**SELECT QUERY 4/8, track F, F007f3 → PASS** (4 left). F incumbent := F1.
+**01:21–01:25 N2s0–N2s3:** F1 recipe on A+B with random labels (negative control).
+**FRESH CONFIRMATION F set 0 (1937 items):** F1 error **0.123** (accuracy 0.877); Z0 (previous incumbent, as
+control) 0.649 → gain 0.526 (Pr[Z0 better] 0.00, q10 −0.544 for the Z0 arm); N2 (shuffled labels) 0.740 —
+worse than zero-shot. **F1 CONFIRMED.** The paraconsistent competence comes from the FDE labels.
+
+**01:14–01:19 S005/S006 (S:scorer-gp: GP over count-evidence features L_g = group log-odds, N_g = log1p
+support; seeded with K1 = Σ L_g; fitness = MLR).** S005 (selected on fold B, counts from A):
+f = max(L_FQH + min(N_FPQH, log1p|L_FH|, 1.102), L_FH − 0.470) + L_FPQH·min(N_FH, N_FPH) − N_FH —
+selection fold 0.120 vs K1 0.165; held-out fold A (counts from B) **0.1045 vs 0.157, gain +0.053
+(P>0 1.00, q10 +0.041)**. Reverse direction S006 (selected on A): selection 0.089 but held-out B only +0.027
+→ the GP *procedure* fails the cross-fit screen (0.04) in one direction → fail (conservative). Insight it
+gave: weight premise-specific evidence by its support.
+**01:16–01:19 K002–K004 (R:count-statistical, stacked linear proposer).** q_w ∝ exp(w·x) over T6.4
+survivors, x = [L_g, N_g, L_g·N_g], trained with the paper's ℓ_V = −ln q(V) on out-of-fold features (5/10
+cluster folds). Held-out gains vs K1: K002 +0.035 (B) / +0.044 (A); K003 (reg 1e-4, k 10) +0.032 / +0.047;
+K004 (per-family weights) +0.035 / +0.047 — all P>0 1.00, q10 > 0, but below the 0.05 burst bar on R:B →
+fail (bar never lowered). Logged as positive sub-bar evidence: MLR ≈ 0.11–0.13 is reachable in-family.
+
+**Erratum 2026-11-08 01:32 (budget).** Burst budget raised 80 → 200: the 10-h wall-clock budget is the binding
+one and the user asked for full GPU use; 80 bursts were spent in 70 min because every cross-fit (8 bursts) and
+negative control (4 bursts) counts. Select-query (8) and fresh-set (4 per pool) budgets are unchanged.
+
+**01:26–01:30 F003/F004 (F:fde-nullspace, bf16; θ₀ = base + C1 fold-A adapter B006 merged; new LoRA learns
+FDE; retention probe = exact before/after letter logits on 64 repair prompts of fold B, one prompt per
+forward).**
+
+| arm | X_old (protected prompts) max\|Δlogit\| / argmax kept / T11.9 certified | 62–64 other repair prompts: max / mean-max \|Δ\| / argmax kept / certified | FDE acc (F:B) |
+|---|---|---|---|
+| F003 plain LoRA (70 steps) | — | 2.86 / 1.21 / 81.3% / 20.3% | 0.664 |
+| F004 null-space, n_old = 2 (57 steps; free dims ≥ 390, mean free 49%) | **0.104 / 100% / 100%** | **0.318 / 0.161 / 100% / 88.7%** | 0.623 |
+
+The activation-null-space adapter (T11.7) protects the two protected prompts up to bf16 rounding, and —
+the C4-type finding — the protection *generalises*: drift on 62 unprotected repair prompts drops 7.5× (mean)
+and every top-1 choice is kept, while FDE is still learned (explosion 1.0 and non-classical entailments 1.0 in
+both arms). Zero-shot reference: explosion 0/45 and non-classical 0/98 correct (the base model reasons
+classically: ex falso quodlibet).
+F003 compute 91.7 s and F004 59.0 s (overrun: unmerged eval + 128 single-prompt probe forwards).
+**01:30–01:36 F005 (null-space n_old = 8, all modules, bf16) stopped:** 23.96 GB VRAM — fp32 projection
+intermediates saved for backward on 196 modules → WDDM paging; resource overrun, no result.
+**01:40–01:47 F008 (fp32 plain arm, 40 steps):** retention on 64 prompts: max 1.93 / mean-max 0.88 / argmax
+90.6% / certified 32.8%; FDE 0.602. Compute 383 s (eval 363 s: fp32 scoring in 48k-token batches + a second
+model for the incumbent → memory paging); fixed for later runs (fp32 batches ≤ 8k tokens, cache emptied
+before eval). Overrun logged.
+
+**01:51 S track — sharpened bounds on a real proposer (K1 count model, q = softmax of its T6.4-hybrid scores,
+fold B, 1979 tasks).** All bounds valid (0 violations). Mean log-gap (bound vs actual ln rank) / fraction exact:
+paper 1/max_V q 0.866 / 19.5%; **S1 0.091 / 92.4%**; S2 (via ℓ_V) 0.290 / 40.9%. Mean ln rank 0.165;
+mean ℓ_V 0.925. On a real proposer S1 nearly *predicts* the kernel effort, while the paper bound is loose by
+e^0.87 ≈ 2.4×.
+
+**01:47–01:54 F009 (fp32, null-space n_old = 2, SVD tol 1e-6, 40 FDE steps; free dims ≥ 423, mean 52%).**
+**Exact retention, paper T11.7, in a real LLM:** on the two protected repair prompts max |Δlogit| =
+**2.3e-4** (mean 1.4e-4) vs **1.93** for the plain fp32 arm F008 (≈ 8,400× smaller; residual = fp32 rounding +
+the 1e-6 rank cut); argmax and T11.9 margin certificate 100%. On 62 unprotected repair prompts (C4): max 0.206,
+mean-max 0.084 (plain: 1.93 / 0.88), argmax kept 100%, T11.9 certified 95.2% (plain 32.8%). Plasticity cost
+≈ none: FDE accuracy 0.589 vs 0.602 (plain) after 40 steps; explosion probes 1.0. In bf16 (F004) the
+protected-prompt drift was 0.104 — the gap between 1e-1 and 1e-4 is exactly the rounding T11.7's proof abstracts
+from. F009 compute 410 s (overrun; started before the fp32 scoring fix).
+
+**01:55 F010 (fp32, null-space n_old = 8, adapters on o_proj/down_proj only, B = 8, 40 steps; mean free input
+dims 14.5%, some modules fully constrained).** Protected prompts: max |Δlogit| 1.1e-3; 56 unprotected repair
+prompts: max 0.032, mean-max **0.013**, argmax 100%, T11.9 certified **100%**. FDE accuracy 0.501 (zero-shot
+0.337; plain 0.602; n_old = 2: 0.589); explosion probes 1.0. Eval 10 s after the fp32 fix.
+**Retention–plasticity trade-off (T11.7: admissible row space has dimension n − rank U):**
+
+| arm (fp32, 40 steps) | protected max\|Δ\| | unprotected mean-max\|Δ\| | unprotected T11.9 certified | FDE acc |
+|---|---|---|---|---|
+| plain LoRA | — | 0.881 | 32.8% | 0.602 |
+| null-space, 2 prompts | 2.3e-4 | 0.084 | 95.2% | 0.589 |
+| null-space, 8 prompts, o/down only | 1.1e-3 | 0.013 | 100% | 0.501 |

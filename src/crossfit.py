@@ -27,7 +27,7 @@ def chain_of(bid: str) -> list:
     return out[::-1]
 
 
-def mirror(bid: str, fold: str, tag: str, eval_sets: list, primary: str | None) -> dict:
+def mirror(bid: str, fold: str, tag: str, eval_sets: list, primary: str | None, caps: dict | None = None) -> dict:
     chain = chain_of(bid)
     prev = None
     res = None
@@ -41,7 +41,7 @@ def mirror(bid: str, fold: str, tag: str, eval_sets: list, primary: str | None) 
             ns["train"]["steps"] = json.loads(rp.read_text())["train"]["steps_done"]
             ns["train"]["time_cap_s"] = 60
         last = k == len(chain) - 1
-        ns["eval"] = {"sets": eval_sets if last else [], "n": sp.get("eval", {}).get("n", {})}
+        ns["eval"] = {"sets": eval_sets if last else [], "n": {**sp.get("eval", {}).get("n", {}), **(caps or {})}}
         if primary:
             ns["eval"]["primary"] = primary
         ns["hypothesis"] = f"{tag}-mirror of {bid} (fold {fold}), segment {k + 1}/{len(chain)}"
@@ -62,7 +62,9 @@ def main(argv):
     s_main, s_mirror = SETS[track]
     bar = st["tracks"][track]["crossfit_bar"]
     r0 = json.loads((LAB / "bursts" / "results" / f"{bid}.json").read_text())
-    rm = mirror(bid, "B", "x", [s_mirror], s_mirror)
+    n_main = sp.get("eval", {}).get("n", {}).get(s_main)
+    caps = {s_mirror: n_main} if n_main else {}
+    rm = mirror(bid, "B", "x", [s_mirror], s_mirror, caps)
     g0 = r0["eval"][s_main]["vs_incumbent"]
     g1 = rm["eval"][s_mirror]["vs_incumbent"]
     ok = all(g["gain"] >= bar["gain"] and g["frac_pos"] >= bar["frac_pos"] for g in (g0, g1))

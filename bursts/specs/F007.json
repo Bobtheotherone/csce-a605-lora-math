@@ -1,0 +1,27 @@
+{
+ "id": "F007",
+ "track": "F",
+ "family": "F:fde-sft",
+ "parent": "F006",
+ "hypothesis": "Paraconsistent fine-tuning continued (chain F1 segments 3-4): depth-3/4 accuracy keeps rising with training on depth <= 2 only (F002: eval d3 0.674, d4 0.652; entail d3 0.863; explosion 0.978). Segment 4.",
+ "train": {
+  "data": "F",
+  "fold": "A",
+  "steps": 80,
+  "batch": 16,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 38,
+  "fde_max_depth": 2
+ },
+ "eval": {
+  "sets": [
+   "F:B"
+  ],
+  "n": {
+   "F:B": 2000
+  }
+ }
+}

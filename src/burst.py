@@ -96,12 +96,13 @@ def run(spec_path: str) -> dict:
         if spec.get("merge", True):
             model = model.merge_and_unload()
         model.eval()
+        torch.cuda.empty_cache()
         res["train"] = out["info"]
         res["train_cfg"] = {k: v for k, v in out["cfg"].items() if k != "targets"}
         adapter = str(rdir / "adapter")
     t_eval = time.time()
     scorer_spec = {"id": bid, "type": "lm", "model": spec.get("model", "Qwen3-0.6B"), "adapter": adapter,
-                   "merge": spec.get("merge", True),
+                   "merge": spec.get("merge", True), "dtype": (spec.get("train") or {}).get("dtype", "bf16"),
                    "base_adapter": (spec.get("train") or {}).get("base_adapter") or spec.get("base_adapter"),
                    "prompt": spec.get("prompt"), "hybrid": spec.get("hybrid"), "fde_prompt": spec.get("fde_prompt"),
                    "trained_on": (spec.get("train") or {}).get("fold", "A") if spec.get("train") is not None else None}

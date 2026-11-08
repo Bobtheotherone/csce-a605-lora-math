@@ -109,7 +109,7 @@ def score_for_gate(spec: dict, public_tasks: list, kind: str) -> list:
     import torch
     if spec.get("type", "lm") == "lm":
         model, tok = lm.load(spec.get("model", "Qwen3-0.6B"), spec.get("adapter"), merge=spec.get("merge", True),
-                             base_adapter=spec.get("base_adapter"))
+                             base_adapter=spec.get("base_adapter"), dtype=spec.get("dtype", "bf16"))
         if kind == "repair":
             out = spec_repair_scores(model, tok, public_tasks, spec)
         else:
