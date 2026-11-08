@@ -1,0 +1,11 @@
+{
+ "id": "K201",
+ "type": "stack",
+ "key_set": "v2",
+ "reg": 0.001,
+ "k": 5,
+ "fit_source": "p2",
+ "fit_folds": [
+  "A"
+ ]
+}

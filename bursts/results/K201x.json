@@ -1,0 +1,53 @@
+{
+ "id": "K201x",
+ "track": "R2",
+ "family": "R2:count-statistical",
+ "hypothesis": "R2: K2 (stacked count-evidence proposer, ell_V, countermodel-profile keys) fitted on the phase-2 in-family search data beats P0 in-family (baseline: 0.117 vs 1.228 on R2:B). Mirror: fit fold B, eval fold A.",
+ "parent": null,
+ "started": "2026-11-08 03:38:05",
+ "eval": {
+  "R2:A": {
+   "n": 2865,
+   "MLR": 0.1023812532707182,
+   "p@1": 0.8904013961605585,
+   "p@3": 0.9794066317626527,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 0.3976726732546519,
+    "mean_ce_validset": 0.3247320554835061
+   },
+   "MLR_by_family": {
+    "BOOL3": 0.1166965524891055,
+    "MAT2F3": 0.095866474607592,
+    "PERM5": 0.04215914515377916,
+    "SET12": 0.1302920364303751
+   },
+   "counterfactual": {
+    "n_pairs": 25,
+    "Sens": 0.84,
+    "PairAcc": 0.74,
+    "BothCorrect": 0.56,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": 1.0922550872790535,
+    "frac_pos": 1.0,
+    "q10": 1.0708019854044732,
+    "q90": 1.1135330839160702,
+    "n_items": 2865,
+    "n_clusters": 229
+   }
+  }
+ },
+ "eval_s": 5.18,
+ "total_s": 5.19,
+ "compute_s": 5.18,
+ "peak_mem_gb": 0.0,
+ "burst_bar": {
+  "set": "R2:A",
+  "gain": 1.0922550872790535,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

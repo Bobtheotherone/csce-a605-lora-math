@@ -1,0 +1,1 @@
+{"id": "K1p2", "type": "count", "alpha": 0.5, "fit_source": "p2", "fit_folds": ["A", "B"], "hybrid": {"t64_beta": 100.0}}

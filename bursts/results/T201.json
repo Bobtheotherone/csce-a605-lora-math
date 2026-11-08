@@ -1,0 +1,111 @@
+{
+ "id": "T201",
+ "track": "T2",
+ "family": "T2:transfer-lm",
+ "hypothesis": "T2: D1 (phase-1 LoRA, ell_V + K2-teacher distillation, never trained on any phase-2 family) transfers to the held-out families TERN5/PART16 (baseline t-search 0.906 vs P0 1.232); robust to the training fold. Adapter trained on phase-1 fold A.",
+ "parent": null,
+ "started": "2026-11-08 03:38:13",
+ "eval": {
+  "T2": {
+   "n": 3523,
+   "MLR": 1.0585989583054467,
+   "p@1": 0.2639795628725518,
+   "p@3": 0.5597502128867442,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.1424999080654847,
+    "mean_ce_validset": 1.9771997514317823
+   },
+   "MLR_by_family": {
+    "PART16": 1.029614167024778,
+    "TERN5": 1.103609398678253
+   },
+   "counterfactual": {
+    "n_pairs": 68,
+    "Sens": 0.5735294117647058,
+    "PairAcc": 0.14705882352941177,
+    "BothCorrect": 0.014705882352941176,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": 0.17323853389365787,
+    "frac_pos": 1.0,
+    "q10": 0.1397784850303642,
+    "q90": 0.20402286532330313,
+    "n_items": 3523,
+    "n_clusters": 264
+   }
+  },
+  "T2:TERN5": {
+   "n": 1380,
+   "MLR": 1.103609398678253,
+   "p@1": 0.19492753623188405,
+   "p@3": 0.5557971014492754,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.130067598990571,
+    "mean_ce_validset": 2.0101168364928994
+   },
+   "MLR_by_family": {
+    "TERN5": 1.103609398678253
+   },
+   "counterfactual": {
+    "n_pairs": 39,
+    "Sens": 0.46153846153846156,
+    "PairAcc": 0.0641025641025641,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": 0.13075125519317093,
+    "frac_pos": 1.0,
+    "q10": 0.08369945293377745,
+    "q90": 0.17756374782708076,
+    "n_items": 1380,
+    "n_clusters": 131
+   }
+  },
+  "T2:PART16": {
+   "n": 2143,
+   "MLR": 1.029614167024778,
+   "p@1": 0.30844610359309377,
+   "p@3": 0.5622958469435371,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.150505782769857,
+    "mean_ce_validset": 1.9560025632892084
+   },
+   "MLR_by_family": {
+    "PART16": 1.029614167024778
+   },
+   "counterfactual": {
+    "n_pairs": 29,
+    "Sens": 0.7241379310344828,
+    "PairAcc": 0.25862068965517243,
+    "BothCorrect": 0.034482758620689655,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": 0.2005985173778725,
+    "frac_pos": 1.0,
+    "q10": 0.15749278896403182,
+    "q90": 0.24377286626429165,
+    "n_items": 2143,
+    "n_clusters": 133
+   }
+  }
+ },
+ "eval_s": 69.43,
+ "total_s": 69.44,
+ "compute_s": 69.43,
+ "peak_mem_gb": 8.03,
+ "burst_bar": {
+  "set": "T2",
+  "gain": 0.17323853389365787,
+  "frac_pos": 1.0,
+  "pass": true
+ }
+}

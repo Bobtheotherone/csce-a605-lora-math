@@ -1,0 +1,74 @@
+﻿{
+ "time": "2026-11-08 03:42:11",
+ "track": "R2",
+ "set": 0,
+ "mode": "confirm",
+ "n_items": 726,
+ "n_clusters": 59,
+ "purpose": "Confirm K2 fitted on phase-2 in-family search vs incumbent P0; control K1-p2; negative: K2-p2 on shuffled labels",
+ "arms": {
+  "incumbent": {
+   "MLR": 1.177415488170261,
+   "p@1": 0.19834710743801653
+  },
+  "candidate": {
+   "MLR": 0.08225657723219382,
+   "p@1": 0.9146005509641874,
+   "vs_incumbent": {
+    "gain": 1.0951589109380673,
+    "frac_pos": 1.0,
+    "q10": 1.0460657174867192,
+    "q90": 1.1412639007126617,
+    "n_items": 726,
+    "n_clusters": 59
+   }
+  },
+  "control:K1p2": {
+   "MLR": 0.12608151655402625,
+   "p@1": 0.8636363636363636,
+   "vs_incumbent": {
+    "gain": 1.0513339716162349,
+    "frac_pos": 1.0,
+    "q10": 1.001827201463656,
+    "q90": 1.0994466535571956,
+    "n_items": 726,
+    "n_clusters": 59
+   }
+  },
+  "negative:K201n": {
+   "MLR": 1.177415488170261,
+   "p@1": 0.19834710743801653,
+   "vs_incumbent": {
+    "gain": 0.0,
+    "frac_pos": 0.0,
+    "q10": 0.0,
+    "q90": 0.0,
+    "n_items": 726,
+    "n_clusters": 59
+   }
+  }
+ },
+ "primary": {
+  "comparison": "candidate vs incumbent",
+  "gain": 1.0951589109380673,
+  "frac_pos": 1.0,
+  "q10": 1.0460657174867192,
+  "q90": 1.1412639007126617,
+  "n_items": 726,
+  "n_clusters": 59,
+  "passes": true
+ },
+ "negatives_vs_incumbent": {
+  "negative:K201n": {
+   "gain": 0.0,
+   "frac_pos": 0.0,
+   "q10": 0.0,
+   "q90": 0.0,
+   "n_items": 726,
+   "n_clusters": 59,
+   "passes": false
+  }
+ },
+ "verdict": "CONFIRMED",
+ "promoted": "K201f"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "K201",
+ "track": "R2",
+ "family": "R2:count-statistical",
+ "type": "stack",
+ "key_set": "v2",
+ "reg": 0.001,
+ "k": 5,
+ "fit_source": "p2",
+ "train": null,
+ "fit_folds": [
+  "A"
+ ],
+ "eval": {
+  "sets": [
+   "R2:B"
+  ]
+ },
+ "hypothesis": "R2: K2 (stacked count-evidence proposer, ell_V, countermodel-profile keys) fitted on the phase-2 in-family search data beats P0 in-family (baseline: 0.117 vs 1.228 on R2:B). Fit fold A, eval fold B.",
+ "parent": null
+}

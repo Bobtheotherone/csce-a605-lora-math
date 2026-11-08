@@ -1,0 +1,132 @@
+{
+ "candidate better than control:Z0H": {
+  "all": {
+   "gain": 0.113,
+   "frac_pos": 0.9885,
+   "q10": 0.0499,
+   "q90": 0.1783,
+   "n_items": 799,
+   "n_clusters": 59
+  },
+  "PART16": {
+   "gain": 0.1583,
+   "frac_pos": 0.9905,
+   "q10": 0.0657,
+   "q90": 0.25,
+   "n_items": 526,
+   "n_clusters": 35
+  },
+  "TERN5": {
+   "gain": 0.0258,
+   "frac_pos": 0.6485,
+   "q10": -0.0602,
+   "q90": 0.1123,
+   "n_items": 273,
+   "n_clusters": 24
+  }
+ },
+ "candidate better than control:B006f3": {
+  "all": {
+   "gain": 0.1471,
+   "frac_pos": 1.0,
+   "q10": 0.0941,
+   "q90": 0.2016,
+   "n_items": 799,
+   "n_clusters": 59
+  },
+  "PART16": {
+   "gain": 0.1844,
+   "frac_pos": 0.998,
+   "q10": 0.1106,
+   "q90": 0.2541,
+   "n_items": 526,
+   "n_clusters": 35
+  },
+  "TERN5": {
+   "gain": 0.0754,
+   "frac_pos": 0.93,
+   "q10": 0.0094,
+   "q90": 0.144,
+   "n_items": 273,
+   "n_clusters": 24
+  }
+ },
+ "control:Z0H better than control:B006f3": {
+  "all": {
+   "gain": 0.0341,
+   "frac_pos": 0.7155,
+   "q10": -0.0369,
+   "q90": 0.0984,
+   "n_items": 799,
+   "n_clusters": 59
+  },
+  "PART16": {
+   "gain": 0.0261,
+   "frac_pos": 0.635,
+   "q10": -0.0614,
+   "q90": 0.113,
+   "n_items": 526,
+   "n_clusters": 35
+  },
+  "TERN5": {
+   "gain": 0.0496,
+   "frac_pos": 0.72,
+   "q10": -0.0567,
+   "q90": 0.1586,
+   "n_items": 273,
+   "n_clusters": 24
+  }
+ },
+ "candidate better than incumbent": {
+  "all": {
+   "gain": 0.2706,
+   "frac_pos": 1.0,
+   "q10": 0.2154,
+   "q90": 0.3258,
+   "n_items": 799,
+   "n_clusters": 59
+  },
+  "PART16": {
+   "gain": 0.2601,
+   "frac_pos": 1.0,
+   "q10": 0.1925,
+   "q90": 0.3253,
+   "n_items": 526,
+   "n_clusters": 35
+  },
+  "TERN5": {
+   "gain": 0.2909,
+   "frac_pos": 0.9995,
+   "q10": 0.1856,
+   "q90": 0.4012,
+   "n_items": 273,
+   "n_clusters": 24
+  }
+ },
+ "control:Z0H better than incumbent": {
+  "all": {
+   "gain": 0.1576,
+   "frac_pos": 1.0,
+   "q10": 0.1047,
+   "q90": 0.2057,
+   "n_items": 799,
+   "n_clusters": 59
+  },
+  "PART16": {
+   "gain": 0.1018,
+   "frac_pos": 0.978,
+   "q10": 0.0355,
+   "q90": 0.1666,
+   "n_items": 526,
+   "n_clusters": 35
+  },
+  "TERN5": {
+   "gain": 0.2651,
+   "frac_pos": 1.0,
+   "q10": 0.1869,
+   "q90": 0.3468,
+   "n_items": 273,
+   "n_clusters": 24
+  }
+ }
+}

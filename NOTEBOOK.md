@@ -407,3 +407,22 @@ distilled LoRA) 0.952 | 0.906 | 0.974 | 0.862**; K1 fit p2 fold A 0.175 | P0-lev
 P0-level; K2 fit p1+p2 0.117. The phase-1 LLMs transfer to all six unseen families (D1: +0.33 on the held-out
 families, +0.37 on the far one) — a much larger transfer signal on 2.6× more clusters than WORD8. Prompt fix
 before this: subject nouns for the new families added (phase-1 prompts unchanged).
+
+**03:38–03:41 Phase-2 bursts.** K201 (K2 fit p2 fold A → R2:B) 0.117 (+1.111 vs P0); mirror K201x (fit B → R2:A)
+0.102 (+1.092) → cross-fit PASS. T201 (D1 fold-A adapter → T2) 1.059 (+0.173; TERN5 +0.131, PART16 +0.201);
+T201x (fold-B adapter) 0.941 (+0.290; TERN5 +0.256, PART16 +0.313) → cross-fit PASS. (T201/T201x compute
+69–71 s: overrun — the per-family subsets re-scored the same tasks; breakdowns are computed offline from now on.)
+**03:41 PHASE-2 SELECT QUERIES 1–2: R2 K201f → PASS (pending); T2 B039f3 (D1) → PASS (pending).** Not promoted.
+**03:43–03:44 confirm2 (fixed ladder: promotion only on CONFIRMED).**
+R2 fresh set 0 (726 tasks, 59 clusters): K2p2 **0.082** / p@1 0.915 vs P0 1.177 (+1.095, q10 +1.046); K1p2 0.126;
+negative (K2p2 on shuffled labels) 1.177 = P0 → **CONFIRMED, promoted K201f**.
+T2 t-fresh set 0 (799 tasks, 59 clusters — 4× any phase-1 transfer set): D1 **0.976** vs P0 1.247 (+0.271, q10
++0.212); C1 1.123; zero-shot LLM + T6.4 1.089; negative (shuffled-label LoRA N1) 1.462 → **CONFIRMED, promoted
+B039f3**.
+**Post-hoc pairwise on the burned set (stored per-item losses; `tools/fresh_pairwise.py`; not acceptance tests).**
+D1 vs untrained LLM: **+0.113** (Pr 0.989, q10 +0.050); far family PART16 **+0.158** (Pr 0.99), near TERN5 +0.026
+(Pr 0.65). D1 vs C1: **+0.147** (Pr 1.00). Untrained LLM vs C1: +0.034 (Pr 0.72). Untrained LLM vs P0: +0.158
+(TERN5 +0.265, PART16 +0.102). **Reading:** verification-conditioned training adds transferable skill to the LLM
+when it is distilled from the certified statistical teacher (D1), most on the far family; plain ℓ_V fine-tuning
+(C1) adds nothing over the base model's priors on these families; on the near (word) family the base model's
+priors already carry most of the gain.

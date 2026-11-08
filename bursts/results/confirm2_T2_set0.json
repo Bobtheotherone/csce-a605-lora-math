@@ -1,0 +1,86 @@
+﻿{
+ "time": "2026-11-08 03:42:58",
+ "track": "T2",
+ "set": 0,
+ "mode": "confirm",
+ "n_items": 799,
+ "n_clusters": 59,
+ "purpose": "Confirm D1 transfer to held-out TERN5/PART16 vs incumbent P0; controls C1, zero-shot+T6.4; negative: shuffled-label LoRA N1 (363 steps)",
+ "arms": {
+  "incumbent": {
+   "MLR": 1.246641286706159,
+   "p@1": 0.18898623279098872
+  },
+  "candidate": {
+   "MLR": 0.976011284925975,
+   "p@1": 0.3091364205256571,
+   "vs_incumbent": {
+    "gain": 0.27063000178018426,
+    "frac_pos": 1.0,
+    "q10": 0.21184859256273944,
+    "q90": 0.32988574320399866,
+    "n_items": 799,
+    "n_clusters": 59
+   }
+  },
+  "control:B006f3": {
+   "MLR": 1.1231446764901791,
+   "p@1": 0.2327909887359199,
+   "vs_incumbent": {
+    "gain": 0.12349661021598007,
+    "frac_pos": 0.997,
+    "q10": 0.06176470850804697,
+    "q90": 0.1875746855281595,
+    "n_items": 799,
+    "n_clusters": 59
+   }
+  },
+  "control:Z0H": {
+   "MLR": 1.0890193081188742,
+   "p@1": 0.2227784730913642,
+   "vs_incumbent": {
+    "gain": 0.15762197858728513,
+    "frac_pos": 1.0,
+    "q10": 0.10695521644761027,
+    "q90": 0.21318105311996785,
+    "n_items": 799,
+    "n_clusters": 59
+   }
+  },
+  "negative:N1s3": {
+   "MLR": 1.4620005204457116,
+   "p@1": 0.11514392991239049,
+   "vs_incumbent": {
+    "gain": -0.21535923373955257,
+    "frac_pos": 0.0,
+    "q10": -0.263426146649036,
+    "q90": -0.16287931931030972,
+    "n_items": 799,
+    "n_clusters": 59
+   }
+  }
+ },
+ "primary": {
+  "comparison": "candidate vs incumbent",
+  "gain": 0.27063000178018426,
+  "frac_pos": 1.0,
+  "q10": 0.21184859256273944,
+  "q90": 0.32988574320399866,
+  "n_items": 799,
+  "n_clusters": 59,
+  "passes": true
+ },
+ "negatives_vs_incumbent": {
+  "negative:N1s3": {
+   "gain": -0.21535923373955257,
+   "frac_pos": 0.0,
+   "q10": -0.263426146649036,
+   "q90": -0.16287931931030972,
+   "n_items": 799,
+   "n_clusters": 59,
+   "passes": false
+  }
+ },
+ "verdict": "CONFIRMED",
+ "promoted": "B039f3"
+}

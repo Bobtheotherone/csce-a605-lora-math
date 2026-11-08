@@ -239,12 +239,45 @@
                    "R2":  {
                               "primary_set":  "R2:B",
                               "incumbent":  {
-                                                "id":  "P0",
+                                                "id":  "K2p2",
                                                 "spec":  {
-                                                             "id":  "P0",
-                                                             "type":  "t64_random",
-                                                             "seed":  0
-                                                         }
+                                                             "id":  "K201f",
+                                                             "type":  "stack",
+                                                             "key_set":  "v2",
+                                                             "reg":  0.001,
+                                                             "k":  5,
+                                                             "fit_source":  "p2",
+                                                             "fit_folds":  [
+                                                                               "A",
+                                                                               "B"
+                                                                           ]
+                                                         },
+                                                "per_fold":  {
+                                                                 "A":  {
+                                                                           "id":  "K201x",
+                                                                           "type":  "stack",
+                                                                           "key_set":  "v2",
+                                                                           "reg":  0.001,
+                                                                           "k":  5,
+                                                                           "fit_source":  "p2",
+                                                                           "fit_folds":  [
+                                                                                             "B"
+                                                                                         ]
+                                                                       },
+                                                                 "B":  {
+                                                                           "id":  "K201",
+                                                                           "type":  "stack",
+                                                                           "key_set":  "v2",
+                                                                           "reg":  0.001,
+                                                                           "k":  5,
+                                                                           "fit_source":  "p2",
+                                                                           "fit_folds":  [
+                                                                                             "A"
+                                                                                         ]
+                                                                       }
+                                                             },
+                                                "select":  "PASS 03:41 (pending)",
+                                                "fresh":  "CONFIRMED + promoted by confirm2, fresh set 0 03:43 (0.082 vs P0 1.177)"
                                             },
                               "burst_bar":  {
                                                 "gain":  0.05,
@@ -259,18 +292,62 @@
                                                  "frac_pos":  0.9
                                              },
                               "history":  [
-
+                                              "P0 -\u003e K2p2 (K201f): gate2 PASS 03:41, confirm2 CONFIRMED fresh 0"
                                           ]
                           },
                    "T2":  {
                               "primary_set":  "T2",
                               "incumbent":  {
-                                                "id":  "P0",
+                                                "id":  "D1",
                                                 "spec":  {
-                                                             "id":  "P0",
-                                                             "type":  "t64_random",
-                                                             "seed":  0
-                                                         }
+                                                             "id":  "B039f3",
+                                                             "type":  "lm",
+                                                             "model":  "Qwen3-0.6B",
+                                                             "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B039f3\\adapter",
+                                                             "merge":  true,
+                                                             "dtype":  "bf16",
+                                                             "base_adapter":  null,
+                                                             "prompt":  null,
+                                                             "hybrid":  {
+                                                                            "t64_beta":  100.0
+                                                                        },
+                                                             "fde_prompt":  null,
+                                                             "trained_on":  "AB"
+                                                         },
+                                                "per_fold":  {
+                                                                 "A":  {
+                                                                           "id":  "B039x3",
+                                                                           "type":  "lm",
+                                                                           "model":  "Qwen3-0.6B",
+                                                                           "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B039x3\\adapter",
+                                                                           "merge":  true,
+                                                                           "dtype":  "bf16",
+                                                                           "base_adapter":  null,
+                                                                           "prompt":  null,
+                                                                           "hybrid":  {
+                                                                                          "t64_beta":  100.0
+                                                                                      },
+                                                                           "fde_prompt":  null,
+                                                                           "trained_on":  "B"
+                                                                       },
+                                                                 "B":  {
+                                                                           "id":  "B039",
+                                                                           "type":  "lm",
+                                                                           "model":  "Qwen3-0.6B",
+                                                                           "adapter":  "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B039\\adapter",
+                                                                           "merge":  true,
+                                                                           "dtype":  "bf16",
+                                                                           "base_adapter":  null,
+                                                                           "prompt":  null,
+                                                                           "hybrid":  {
+                                                                                          "t64_beta":  100.0
+                                                                                      },
+                                                                           "fde_prompt":  null,
+                                                                           "trained_on":  "A"
+                                                                       }
+                                                             },
+                                                "select":  "PASS 03:41 (pending)",
+                                                "fresh":  "CONFIRMED + promoted by confirm2, t-fresh set 0 03:44 (0.976 vs P0 1.247)"
                                             },
                               "burst_bar":  {
                                                 "gain":  0.05,
@@ -285,7 +362,7 @@
                                                  "frac_pos":  0.9
                                              },
                               "history":  [
-
+                                              "P0 -\u003e D1 (B039f3): gate2 PASS 03:41, confirm2 CONFIRMED t-fresh 0; D1 \u003e zero-shot LLM by 0.113 (Pr 0.99) post hoc"
                                           ]
                           }
                },
@@ -473,10 +550,11 @@
                    "protocol_fix":  "protected.gate2: select PASS -\u003e PENDING only; protected.confirm2 promotes on CONFIRMED vs the unchanged incumbent; per-item fresh losses stored; --replicate mode",
                    "select_budget":  {
                                          "total":  8,
-                                         "used":  0
+                                         "used":  2
                                      },
                    "fresh_used":  [
-
+                                      "fresh:0 (K2p2)",
+                                      "t-fresh:0 (D1)"
                                   ],
                    "burst_budget":  150,
                    "bars":  "same as phase 1, pre-registered: burst 0.05/0.80, cross-fit 0.04/0.85, select 0.03/0.90"

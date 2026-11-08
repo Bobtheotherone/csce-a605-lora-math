@@ -1,0 +1,19 @@
+{
+ "id": "T201",
+ "track": "T2",
+ "family": "T2:transfer-lm",
+ "train": null,
+ "adapter": "runs/B039/adapter",
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "T2",
+   "T2:TERN5",
+   "T2:PART16"
+  ]
+ },
+ "hypothesis": "T2: D1 (phase-1 LoRA, ell_V + K2-teacher distillation, never trained on any phase-2 family) transfers to the held-out families TERN5/PART16 (baseline t-search 0.906 vs P0 1.232); robust to the training fold. Adapter trained on phase-1 fold A.",
+ "parent": null
+}
