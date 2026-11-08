@@ -7,7 +7,9 @@ import random
 
 LETTERS = [chr(ord("A") + i) for i in range(26)]
 
-SUBJECT = {"REL": "R", "FUN": "f", "GRAPH": "the graph", "ENDO": "the map", "WORD": "w"}
+SUBJECT = {"REL": "R", "FUN": "f", "GRAPH": "the graph", "ENDO": "the map", "WORD": "w",
+           # phase 2 (new entries only; phase-1 prompts are unchanged bit-for-bit)
+           "BOOL": "f", "SET": "S", "MAT2F": "A", "PERM": "p", "TERN": "w", "PART": "the partition"}
 
 DEFAULT_REPAIR = {
     "countermodel": True,     # show the checked countermodel (part of the repair input, paper D6.3)

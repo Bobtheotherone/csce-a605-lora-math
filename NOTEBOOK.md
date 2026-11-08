@@ -383,3 +383,27 @@ largest T set): C1 1.264 vs P0 1.277 → +0.013 (Pr[P0 better] 0.42) — **C1's 
 Across the three T fresh sets: +0.172 (14 cl.), +0.300 (13 cl.), +0.013 (23 cl.); inverse-variance pooled (from
 bootstrap spreads) ≈ **+0.11 ± 0.05**, heterogeneity Q ≈ 5.3 on 2 df. C2 transfer: probably positive, smaller and
 more fragile than the first confirmation suggested.
+
+# PHASE 2 (set up 2026-11-08 03:20–03:40, user: "Set up new phase")
+
+**Design.** Rigour-first continuation; same task type and metric (no generative track). Six NEW exhaustive families
+(`protected/families2.py`): in-family BOOL3 (256 Boolean functions), SET12 (4096 subsets of Z/12), MAT2F3
+(81 matrices over F3), PERM5 (120 permutations); held-out TERN5 (243 ternary words; *near*: word vocabulary like
+WORD8) and PART16 (914 partitions of n ≤ 16; *far*). 21,917 exact tasks from the frozen phase-1 generator, pools by
+a new salt (search 40% folds A/B, select 20%, sealed 20%, fresh 20%: 4 in-family sets, 2 larger transfer sets).
+PERM5 initially had two identical properties (order 3 ≡ exactly two fixed points = the 3-cycles); replaced by
+"exactly one fixed point" before the freeze; a property-sanity test (no duplicate/complementary/constant columns,
+axiom ≡ property) guards it. **Ladder fix:** `protected.gate2` records PENDING on select PASS; `protected.confirm2`
+compares with the unchanged incumbent, promotes only on CONFIRMED, stores per-item fresh losses, and has a
+`--replicate` mode. Phase-1 protected files and manifest untouched; phase 2 has its own `MANIFEST2.sha256`.
+Training data: phase-1 search (p1) and phase-2 in-family search (p2); held-out families are evaluation-only.
+Budgets: select 8, fresh 4 + 2 sets, 150 bursts; bars as phase 1 (burst 0.05/0.80, cross-fit 0.04/0.85, select
+0.03/0.90). Incumbents R2 = T2 = P0. 32 tests pass. Commit adc6511.
+
+**03:45 Phase-2 baselines (free pools; MLR / p@1).** R2:B (236 clusters) | T2 held-out (264 clusters) | TERN5 | PART16:
+random 1.817 | 1.801 | 1.796 | 1.810; P0 1.228 | 1.232 | 1.234 | 1.230; zero-shot LLM + T6.4 1.205 | 1.127 |
+1.154 | 1.110; C1 (phase-1 LoRA, never saw any phase-2 family) 0.974 | 1.055 | 1.063 | 1.050; **D1 (phase-1
+distilled LoRA) 0.952 | 0.906 | 0.974 | 0.862**; K1 fit p2 fold A 0.175 | P0-level; **K2 fit p2 fold A 0.117** |
+P0-level; K2 fit p1+p2 0.117. The phase-1 LLMs transfer to all six unseen families (D1: +0.33 on the held-out
+families, +0.37 on the far one) — a much larger transfer signal on 2.6× more clusters than WORD8. Prompt fix
+before this: subject nouns for the new families added (phase-1 prompts unchanged).
