@@ -1,0 +1,27 @@
+{
+ "id": "B040",
+ "family": "R:rl-verifier",
+ "hypothesis": "RL with kernel reward at (almost) equal verifier budget: k = 16 sampled survivors per task (~ the 10-11 survivors' labels ell_V uses) \u2014 if the gap to ell_V (163 steps: 0.596) closes, the k = 4 failure was a sample-budget effect, not a property of learning from verdicts. Segment 1.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "reinforce",
+  "time_cap_s": 45,
+  "rl_k": 16
+ },
+ "track": "R",
+ "parent": null,
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ }
+}

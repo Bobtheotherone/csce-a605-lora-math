@@ -1,0 +1,98 @@
+{
+ "id": "B042",
+ "track": "R",
+ "family": "R:cf-contrastive",
+ "hypothesis": "Counterfactual objective ell_cf (D12.8; T12.4): half of each batch are disjoint-certified-set pairs (same P, Q, other axiom); penalising mass on the partner's certified set raises Sens and PairAcc on fold-B pairs over C1 at equal steps (C1 at 363 steps: Sens 0.64, PairAcc 0.56 on 42 pairs). Segment 1.",
+ "parent": null,
+ "started": "2026-11-08 02:39:24",
+ "train": {
+  "setup_s": 5.3,
+  "global_step_start": 0,
+  "steps_done": 79,
+  "train_s": 21.4,
+  "hit_time_cap": false,
+  "loss_first10": 3.3856699999999997,
+  "loss_last10": 0.49945000000000006,
+  "global_step_end": 79,
+  "peak_mem_gb": 8.76
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "distill": null,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 1.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 1.021231295403254,
+   "p@1": 0.27993936331480546,
+   "p@3": 0.584133400707428,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 3.5931941050627585,
+    "mean_ce_validset": 4.519006325961637
+   },
+   "MLR_by_family": {
+    "ENDO24": 1.0487560532934934,
+    "FUN4": 1.1478336623629946,
+    "GRAPH5": 0.9923744998027085,
+    "REL3": 0.9786234030011898
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.9523809523809523,
+    "PairAcc": 0.5238095238095238,
+    "BothCorrect": 0.38095238095238093,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2",
+    "gain": -0.9102420496411057,
+    "frac_pos": 0.0,
+    "q10": -0.9472710326472196,
+    "q90": -0.8742840350350919,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 17.78,
+ "total_s": 48.64,
+ "compute_s": 39.18,
+ "peak_mem_gb": 8.76,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.9102420496411057,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

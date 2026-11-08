@@ -1,0 +1,27 @@
+{
+ "id": "F015",
+ "track": "F",
+ "family": "F:fde-sft",
+ "parent": "F014",
+ "hypothesis": "Paraconsistent fine-tuning on ALL depths (1-4) for 400 steps beats F1 (depth <= 2, 320 steps; F:B acc 0.889) by >= 0.02 accuracy on held-out items, mainly on depth 3-4, and raises depth-5/6 extrapolation. Segment 2.",
+ "train": {
+  "data": "F",
+  "fold": "A",
+  "steps": 100,
+  "batch": 16,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 40,
+  "fde_max_depth": null
+ },
+ "eval": {
+  "sets": [
+   "F:B"
+  ],
+  "n": {
+   "F:B": 2000
+  }
+ }
+}

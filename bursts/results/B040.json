@@ -1,0 +1,103 @@
+{
+ "id": "B040",
+ "track": "R",
+ "family": "R:rl-verifier",
+ "hypothesis": "RL with kernel reward at (almost) equal verifier budget: k = 16 sampled survivors per task (~ the 10-11 survivors' labels ell_V uses) \u2014 if the gap to ell_V (163 steps: 0.596) closes, the k = 4 failure was a sample-budget effect, not a property of learning from verdicts. Segment 1.",
+ "parent": null,
+ "started": "2026-11-08 02:37:30",
+ "train": {
+  "setup_s": 5.21,
+  "global_step_start": 0,
+  "rl": {
+   "kernel_calls": 10112,
+   "certified_rate": 0.2932159810126582
+  },
+  "steps_done": 79,
+  "train_s": 23.17,
+  "hit_time_cap": false,
+  "loss_first10": -0.0010600000000000006,
+  "loss_last10": 0.01182,
+  "global_step_end": 79,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 79,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "reinforce",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "distill": null,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B",
+  "rl_k": 16
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.8587500051536152,
+   "p@1": 0.4092976250631632,
+   "p@3": 0.6457806973218797,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 3.151472577464562,
+    "mean_ce_validset": 3.9019883133774047
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.5484009783200483,
+    "FUN4": 0.7405131950143705,
+    "GRAPH5": 1.1390407800379747,
+    "REL3": 0.8715563257996527
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.35714285714285715,
+    "PairAcc": 0.32142857142857145,
+    "BothCorrect": 0.023809523809523808,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2",
+    "gain": -0.7477607593914668,
+    "frac_pos": 0.0,
+    "q10": -0.7876949477171759,
+    "q90": -0.7082673661503043,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 18.84,
+ "total_s": 51.54,
+ "compute_s": 42.01,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.7477607593914668,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

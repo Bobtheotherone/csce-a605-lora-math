@@ -1,0 +1,103 @@
+{
+ "id": "B041",
+ "track": "R",
+ "family": "R:rl-verifier",
+ "hypothesis": "RL with kernel reward at (almost) equal verifier budget: k = 16 sampled survivors per task (~ the 10-11 survivors' labels ell_V uses) \u2014 if the gap to ell_V (163 steps: 0.596) closes, the k = 4 failure was a sample-budget effect, not a property of learning from verdicts. Segment 2.",
+ "parent": "B040",
+ "started": "2026-11-08 02:38:25",
+ "train": {
+  "setup_s": 5.6,
+  "global_step_start": 79,
+  "rl": {
+   "kernel_calls": 10752,
+   "certified_rate": 0.4015997023809524
+  },
+  "steps_done": 84,
+  "train_s": 26.8,
+  "hit_time_cap": false,
+  "loss_first10": -0.02021,
+  "loss_last10": 0.006619999999999999,
+  "global_step_end": 163,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 84,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "reinforce",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "distill": null,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B040\\adapter",
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B",
+  "rl_k": 16
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.8154601688906746,
+   "p@1": 0.43456291056088936,
+   "p@3": 0.6538655886811521,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 6.14775343866638,
+    "mean_ce_validset": 6.915321131909503
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.8649945538254166,
+    "FUN4": 0.8186306979941209,
+    "GRAPH5": 0.8026866430110237,
+    "REL3": 0.7963204453200848
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.4523809523809524,
+    "PairAcc": 0.40476190476190477,
+    "BothCorrect": 0.11904761904761904,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2",
+    "gain": -0.7044709231285262,
+    "frac_pos": 0.0,
+    "q10": -0.7426924037594592,
+    "q90": -0.6660077213076535,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 20.21,
+ "total_s": 56.69,
+ "compute_s": 47.01,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.7044709231285262,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}

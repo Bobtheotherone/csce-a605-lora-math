@@ -321,3 +321,16 @@ probability mass on candidates true at the countermodel 0.507 (zero-shot; unifor
 top-1 choice violating T6.4: **0.593 → 0.125 / 0.123**. Never told the theorem, the LoRA learned to read the
 countermodel and avoid candidates it satisfies — but not completely, which is why the explicit T6.4 hybrid still
 helps (B003 plain 0.962 vs hybrid 0.596 at equal steps).
+
+**02:33–02:37 Chain F2 = F014–F017 (F:fde-sft on ALL depths, 4×100 steps).** F:B 0.738, 0.840, 0.901, 0.893 vs F1
+0.889 → +0.004 (P>0 0.67), burst bar fail; eval depth 4 0.713 (F1 0.743). Training on deep items does not beat
+the depth ≤ 2 curriculum at this budget: shallow items carry the compositional signal. Last select query kept.
+
+**02:38–02:41 B040–B041 (R:rl-verifier, k = 16) and B042–B043 (R:cf-contrastive, ℓ_cf weight 1).**
+RL with kernel reward, 16 sampled survivors per task: MLR 0.859 → **0.815** at 163 steps (k = 4: 1.178; ℓ_V:
+0.596); sampled-certified rate → 0.40; 10,752 verifier calls in segment 2 (ℓ_V uses ≈14k labels for the same
+steps). Learning from verdicts works once the sample budget is adequate, at ≈ half the efficiency of the full
+certificate set. ℓ_cf (half of each batch = disjoint-certified-set pairs): fold-B pairs (42) **Sens 0.952,
+PairAcc 0.583, BothCorrect 0.381** vs C1 at equal steps 0.524 / 0.488 / 0.095 (T12.4 bound ½ + ½·Sens = 0.976
+holds); cost: MLR 0.951 vs 0.596 at equal steps. Direct demonstration of D12.8 ℓ_cf → T12.4 Sens → pair accuracy
+(C3: Sens > 0 under changed axioms).

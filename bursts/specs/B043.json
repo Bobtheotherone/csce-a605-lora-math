@@ -1,0 +1,27 @@
+{
+ "id": "B043",
+ "family": "R:cf-contrastive",
+ "parent": "B042",
+ "hypothesis": "Counterfactual objective ell_cf (D12.8; T12.4): half of each batch are disjoint-certified-set pairs (same P, Q, other axiom); penalising mass on the partner's certified set raises Sens and PairAcc on fold-B pairs over C1 at equal steps (C1 at 363 steps: Sens 0.64, PairAcc 0.56 on 42 pairs). Segment 2.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 84,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 45,
+  "cf_weight": 1.0
+ },
+ "track": "R",
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ }
+}

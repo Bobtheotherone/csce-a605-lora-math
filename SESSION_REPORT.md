@@ -1,8 +1,8 @@
 # SESSION REPORT — burst-loop research on the paper's learning mechanism
 
 Branch `agent/f5ce81ed` (local git repo in `lab/`; no remote is configured, so nothing was pushed).
-Session: 2026-11-08, loop 00:21 → 02:20 local time (UTC−9), on an RTX 5090 Laptop GPU with Qwen3-0.6B (+ a 1.7B probe).
-About 120 bursts. Select queries used: 6 of 8 (5 PASS, 1 FAIL). Fresh sets burned: R 0/1/2, T 0, F 0.
+Session: 2026-11-08, loop 00:21 → 02:45 local time (UTC−9), on an RTX 5090 Laptop GPU with Qwen3-0.6B (+ a 1.7B probe).
+About 140 bursts. Select queries used: 7 of 8 (5 PASS, 2 FAIL; 1 kept in reserve). Fresh sets burned: R 0/1/2, T 0, F 0.
 The sealed pools were never generated or read. Full log: `NOTEBOOK.md`; state: `state.json`; paper anchors: `PAPER_DIGEST.md`.
 
 ## 1. What was built (before the loop)
@@ -51,13 +51,35 @@ The sealed pools were never generated or read. Full log: `NOTEBOOK.md`; state: `
   - Only 14 fresh clusters, so this is the weakest confirmation in the session.
   - Shuffled-label and zero-shot controls are worse than P0.
 - **Count and stacked models cannot transfer** (no keys), and zero-shot Qwen3-1.7B is at P0 level (1.276).
-- **Longer LoRA training (663 steps)** looked better on t-search (0.876–1.022) but **FAILED the select gate**. Transfer is the LLM's unique value and is real, but small and noisy.
+- **Two transfer recipes looked better on the free WORD8 split, passed both cross-fit directions, and then FAILED the select gate:**
+  - longer LoRA training (663 steps): t-search 0.876–1.022;
+  - D1 distillation (below): +0.055 / +0.088.
+- Transfer is the LLM's unique value and is real against P0, but improvements over C1 are small relative to cluster noise.
+
+**Distillation: certified statistical teacher → neural student (NEW).**
+- D1 trains the LoRA with ℓ_V plus cross-entropy to out-of-fold K2 soft targets.
+- At equal steps it beats C1 in-family (0.419 vs 0.468) and on WORD8 search (1.064 vs 1.119).
+- Its T gate failed (see above).
+- Probe: training makes the proposer rediscover Theorem 6.4. Without the hybrid, its top choice violates T6.4 59% of the time zero-shot (worse than random), 12.5% after training. Mass on ruled-out candidates falls from 0.51 to 0.23.
+
+**Learning from verifier verdicts only (D12.8 RL objective).** REINFORCE with kernel reward on k sampled hypotheses per task:
+- k = 4 does not learn in 163 steps (1.178).
+- k = 16 does (0.815; sampled certification rate 0.40).
+- Both trail the full-certificate ℓ_V (0.596) at comparable verifier budgets.
+
+**Counterfactual objective (D12.8 ℓ_cf → T12.4).** On fold-B axiom pairs it raises:
+- sensitivity to the axiom: 0.95 vs 0.52;
+- PairAcc: 0.58 vs 0.49;
+- BothCorrect: 0.38 vs 0.10.
+The cost is overall MLR at equal steps.
 
 **Track F: paraconsistent fine-tuning (paper Sec. 5).**
 - **F1** is a LoRA trained only on FDE items of depth ≤ 2. Fresh error **0.123** (accuracy 0.877) vs zero-shot 0.649; the shuffled-label control gets 0.740.
 - Zero-shot, the model reasons classically: **0/45 explosion probes** ("P, ¬P ⊨ Q?" answered "yes") and **0/98 non-classical entailments** correct.
 - After fine-tuning both are **1.000**.
 - Depth-3/4 evaluation items, never trained on, reach 0.78/0.74 (chance 0.25): compositional generalisation of the four-valued truth tables.
+- **Extrapolation probe:** 1,200 depth-5/6 items generated outside the protected stream score 0.62/0.59 (zero-shot 0.30).
+- **F2:** training on all depths (400 steps) gives no gain over the depth-≤2 curriculum (0.893 vs 0.889), so the shallow items carry the signal.
 
 **Exact retention and consolidation (paper T11.7, T11.9, C4, D12.6).**
 - θ₀ is the C1 repair proposer; a new LoRA learns FDE.
@@ -91,7 +113,9 @@ The sealed pools were never generated or read. Full log: `NOTEBOOK.md`; state: `
 - **T6.4-masked training:** ahead early, −0.033 at equal compute.
 - **Option-order augmentation:** −0.106. T12.5 symmetrisation helps only an equivariantly trained proposer (+0.03) and hurts otherwise (−0.05).
 - **Smooth-rank surrogate loss** (Qin, Liu & Li 2010): −0.035.
-- **RL with kernel reward** (D12.8 objective, REINFORCE, 4 sampled hypotheses per task) does not learn in 163 steps: MLR 1.178 vs 0.596 for ℓ_V. Verdicts on a few samples carry far less signal than the full certified set.
+- **RL with kernel reward and k = 4** does not learn. With k = 16 it learns, at about half the efficiency of ℓ_V (see above).
+- **All-depth FDE training (F2):** no gain over the depth-≤2 curriculum.
+- **Two T recipes that failed the select gate:** longer training and distillation.
 - **LLM + count product of experts:** adds nothing in-family (0.167 vs 0.165).
 - **Stacked proposer without countermodel keys:** +0.035, sub-bar.
 

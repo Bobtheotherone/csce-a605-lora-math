@@ -1,0 +1,98 @@
+{
+ "id": "B043",
+ "track": "R",
+ "family": "R:cf-contrastive",
+ "hypothesis": "Counterfactual objective ell_cf (D12.8; T12.4): half of each batch are disjoint-certified-set pairs (same P, Q, other axiom); penalising mass on the partner's certified set raises Sens and PairAcc on fold-B pairs over C1 at equal steps (C1 at 363 steps: Sens 0.64, PairAcc 0.56 on 42 pairs). Segment 2.",
+ "parent": "B042",
+ "started": "2026-11-08 02:40:16",
+ "train": {
+  "setup_s": 5.51,
+  "global_step_start": 79,
+  "steps_done": 84,
+  "train_s": 23.87,
+  "hit_time_cap": false,
+  "loss_first10": 0.2414,
+  "loss_last10": 0.02044,
+  "global_step_end": 163,
+  "peak_mem_gb": 8.76
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 84,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "label_shuffle": false,
+  "t64_mask": false,
+  "distill": null,
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 45,
+  "cf_weight": 1.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B042\\adapter",
+  "base_adapter": null,
+  "retention_probe": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 0.9514253290357587,
+   "p@1": 0.3163213744315311,
+   "p@3": 0.6043456291056089,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 6.075794839345127,
+    "mean_ce_validset": 6.932660992714875
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.8621789650203983,
+    "FUN4": 1.0357148157603795,
+    "GRAPH5": 1.013305161203262,
+    "REL3": 0.9234441355069133
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.9523809523809523,
+    "PairAcc": 0.5833333333333334,
+    "BothCorrect": 0.38095238095238093,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "K2",
+    "gain": -0.8404360832736103,
+    "frac_pos": 0.0,
+    "q10": -0.8718433780627536,
+    "q90": -0.8085604183441834,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  }
+ },
+ "eval_s": 17.76,
+ "total_s": 51.13,
+ "compute_s": 41.63,
+ "peak_mem_gb": 8.76,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.8404360832736103,
+  "frac_pos": 0.0,
+  "pass": false
+ }
+}
