@@ -1,0 +1,20 @@
+{
+ "candidate": "B039",
+ "track": "T",
+ "fold_A_to_B": {
+  "gain": 0.055430454981928196,
+  "frac_pos": 0.9165,
+  "q10": 0.003640278912421681
+ },
+ "fold_B_to_A": {
+  "gain": 0.08792215664761437,
+  "frac_pos": 0.996,
+  "q10": 0.044601657165534894
+ },
+ "bar": {
+  "gain": 0.04,
+  "frac_pos": 0.85
+ },
+ "pass": true,
+ "gate_spec": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs\\B039f3\\spec.json"
+}

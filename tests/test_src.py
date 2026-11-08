@@ -61,6 +61,25 @@ def test_t64_prior_matches_theorem(tasks):
         assert all(pr[j] == 1 for j in t["valid"])          # every certified repair survives T6.4 pruning
 
 
+def test_count_keyset_off_switch(tasks):
+    """key_set v1 (default) is the accepted K1 model bit-for-bit; v2 only adds keys."""
+    from src.countmodel import CountModel, keys
+    tr = load_repair("search", "A")[:300]
+    a, b = CountModel(0.5).fit(tr), CountModel(0.5, key_set="v1").fit(tr)
+    for t in tasks:
+        assert np.array_equal(a.score(t), b.score(t))
+        for H in t["candidates"]:
+            assert keys(t, H) == keys(t, H, "v1") and keys(t, H, "v2")[:len(keys(t, H))] == keys(t, H)
+
+
+def test_stack_scores_need_no_labels(tasks):
+    """the gate scorer for K2 gives identical scores on public views (labels stripped) and on full tasks."""
+    cfg = {"type": "stack", "key_set": "v2", "reg": 1e-3, "k": 5, "fit_folds": ["A"]}
+    full = E.score_for_gate(cfg, tasks[:20], "repair")
+    pub = E.score_for_gate(cfg, [public_view(t) for t in tasks[:20]], "repair")
+    assert all(np.array_equal(x, y) for x, y in zip(full, pub))
+
+
 def test_fde_prompt_public_only():
     r = load_fde("search", "B")[0]
     assert fde_prompt(r) == fde_prompt(public_view(r))

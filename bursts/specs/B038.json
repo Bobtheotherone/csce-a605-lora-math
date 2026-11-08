@@ -1,0 +1,30 @@
+{
+ "id": "B038",
+ "family": "R:distill-teacher",
+ "parent": "B037",
+ "hypothesis": "NEW: distillation from a statistical teacher. The LoRA proposer is trained with ell_V plus cross-entropy to out-of-fold K2 soft targets (fold A). The teacher's cross-task statistics speed up in-family learning beyond C1 at equal steps (C1 hybrid R:B seg1-4: 0.743, 0.596, 0.502, 0.468) while the LLM keeps its language-based transfer (C1 T 1.119 at seg 4). Segment 3.",
+ "train": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 40,
+  "distill": {
+   "path": "cache/teacher_A.json",
+   "weight": 1.0
+  }
+ },
+ "track": "R",
+ "hybrid": {
+  "t64_beta": 100.0
+ },
+ "eval": {
+  "sets": [
+   "R:B"
+  ]
+ }
+}

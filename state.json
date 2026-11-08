@@ -161,7 +161,8 @@
                                             },
                              "history":  [
                                              "P0 -\u003e C1 (B006f3) select PASS 00:39; fresh set 0 confirmed",
-                                             "B032f6 (663-step LoRA) select FAIL 02:14 -\u003e T stays C1"
+                                             "B032f6 (663-step LoRA) select FAIL 02:14 -\u003e T stays C1",
+                                             "B039f3 (distilled LLM) select FAIL 02:30 -\u003e T stays C1"
                                          ]
                          },
                    "F":  {
@@ -348,7 +349,13 @@
                                            "bursts":  1,
                                            "since_progress":  0,
                                            "status":  "done (curve; no law validated)"
-                                       }
+                                       },
+                     "R:distill-teacher":  {
+                                               "paper":  "D12.8 ell_V + distillation from an out-of-fold certified statistical teacher",
+                                               "bursts":  4,
+                                               "since_progress":  1,
+                                               "status":  "T gate FAIL 02:30 (in-family +0.049 vs C1 at equal steps)"
+                                           }
                  },
     "tabu":  [
                  "R: T6.4-masked training (C2: ahead early, -0.033 at equal compute)",
@@ -359,7 +366,7 @@
                  "R: stacked linear count proposer K002-K004 (+0.032..0.047, sub-bar 0.05)"
              ],
     "bursts":  {
-                   "count":  120,
+                   "count":  132,
                    "last":  "B006f3",
                    "chain":  [
 
@@ -368,7 +375,7 @@
                },
     "select_budget":  {
                           "total":  8,
-                          "used":  6
+                          "used":  7
                       },
     "fresh":  {
                   "used":  [

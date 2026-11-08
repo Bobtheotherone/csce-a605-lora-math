@@ -1,0 +1,32 @@
+{
+ "id": "B039x3",
+ "family": "R:distill-teacher",
+ "parent": "B039x2",
+ "hypothesis": "x-mirror of B039 (fold B), segment 4/4",
+ "train": {
+  "data": "R",
+  "fold": "B",
+  "steps": 100,
+  "batch": 8,
+  "lr": 0.0002,
+  "r": 16,
+  "alpha": 32,
+  "loss": "validset",
+  "time_cap_s": 60,
+  "distill": {
+   "path": "cache/teacher_A.json",
+   "weight": 1.0
+  }
+ },
+ "eval": {
+  "sets": [
+   "T"
+  ],
+  "n": {},
+  "primary": "T"
+ },
+ "track": "R",
+ "hybrid": {
+  "t64_beta": 100.0
+ }
+}

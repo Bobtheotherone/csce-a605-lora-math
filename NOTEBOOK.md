@@ -296,3 +296,28 @@ with T6.4 on 600 held-out fold-B tasks; θ₀ = C1 fold-A: MLR 0.4544).**
 
 Consolidation with the C4 exact-retention projection keeps the old skill (no measurable effort change on unseen
 clusters) while adding the new one; without it the old skill measurably degrades.
+
+**02:19–02:23 Chain D1 = B036–B039 (R:distill-teacher, NEW: statistical teacher → neural student).** LoRA proposer
+trained with ℓ_V + cross-entropy to out-of-fold K2 soft targets (`src/teacher.py`: K2 refitted on 4/5 of the
+fold's clusters, scoring the 5th; no task's own label shapes its target). R:B (LLM + T6.4) by segment vs C1:
+0.724 (0.743), 0.609 (0.596), 0.502 (0.502), **0.419 (0.468)**; WORD8 t-search at segment 4: **1.064 vs C1 1.119
+(+0.055, P>0 0.92) → T burst bar PASS.** The teacher's cross-task statistics flow into the LLM and the
+language-based transfer is kept (slightly improved). Cross-fit for T launched 02:25 (`--track T`; first launch
+02:24 stopped: the cross-fit tool took the track from the spec (R) and would have mirrored on R:A vs K2 — added a
+`--track` override).
+
+**02:27–02:30 Cross-fit of D1 for T (B039x0–x3 on fold B with its own OOF teacher; B039f0–f3 on A+B).** WORD8:
+fold A +0.055 (P>0 0.917, q10 +0.004), fold B +0.088 (P>0 0.996, q10 +0.045) → screen PASS.
+**02:30 SELECT QUERY 7/8, track T, B039f3 → FAIL** (1 left, kept in reserve). Second T recipe whose t-search gain
+does not survive t-select. Reading: transfer of the LLM proposer to WORD8 is real vs P0 (confirmed for C1) but
+improvements over C1 are small relative to cluster-level noise on ~100-cluster splits. T stays C1.
+
+**02:32 Probes (`src/probes.py`; no protected pool touched).**
+(a) FDE depth extrapolation: 1200 eval items of depth 5–6 generated with an independent seed (the protected stream
+has depth ≤ 4): F1 (trained on depth ≤ 2) **0.617 (d5), 0.585 (d6)**; zero-shot 0.295; chance 0.25. Accuracy by
+depth 1→6: 0.98, 0.90, 0.78, 0.74, 0.62, 0.59 — graceful compositional extrapolation.
+(b) **The trained proposer internalised Theorem 6.4 from certified labels alone** (plain scoring, no hybrid, fold B):
+probability mass on candidates true at the countermodel 0.507 (zero-shot; uniform 0.5) → 0.234 (C1) / 0.245 (D1);
+top-1 choice violating T6.4: **0.593 → 0.125 / 0.123**. Never told the theorem, the LoRA learned to read the
+countermodel and avoid candidates it satisfies — but not completely, which is why the explicit T6.4 hybrid still
+helps (B003 plain 0.962 vs hybrid 0.596 at equal steps).

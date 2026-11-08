@@ -1,0 +1,7 @@
+{
+ "note": "Previous confirmed incumbents (use if a candidate fails the sealed test).",
+ "R": {"id": "K1", "spec": "runs/K001f/spec.json", "what": "count log-odds over certified literal co-occurrence keys + T6.4", "fresh": "set 1: MLR 0.106, p@1 0.890"},
+ "R_neural": {"id": "C1", "spec": "runs/B006f3/spec.json", "what": "LoRA proposer + T6.4", "fresh": "set 0: MLR 0.550; set 1: 0.455"},
+ "T": {"id": "P0", "spec": "runs/P0/spec.json", "what": "T6.4 countermodel pruning + random tie-break (no learning)"},
+ "F": {"id": "Z0", "spec": "runs/Z0/spec.json", "what": "zero-shot Qwen3-0.6B"}
+}

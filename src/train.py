@@ -32,6 +32,7 @@ DEFAULTS = dict(
     loss="validset",          # validset | first | uniform
     label_shuffle=False,      # NEGATIVE CONTROL: train on a fixed random candidate set of the same size
     t64_mask=False,           # softmax over T6.4 survivors only during training (matches hybrid inference)
+    distill=None,             # {"path": "cache/teacher_A.json", "weight": 1.0}: out-of-fold K2 soft targets
     shuffle_aug=False,        # random option permutation per example per step
     prompt=None, fde_prompt=None,
     seed=0, time_cap_s=38.0,
@@ -166,6 +167,7 @@ def _repair_rows(tasks, c, rng):
 
 
 _RL_STATS = {"kernel_calls": 0, "certified": 0.0}
+_TEACHERS = {}
 
 
 def _logq(logits, K):
@@ -221,6 +223,25 @@ def repair_loss(model, tok, tasks, c, rng):
         else:
             raise ValueError(c["loss"])
     loss = torch.stack(terms).mean()
+    if c.get("distill"):
+        # distillation from an out-of-fold statistical teacher (K2): cross-entropy H(p_teacher, q) in display order
+        import re
+        dcfg = c["distill"]
+        # the out-of-fold teacher must match the training fold(s): teacher_<fold>.json
+        path = re.sub(r"teacher_(A|B|AB)\.json", f"teacher_{c['fold']}.json", dcfg["path"])
+        if path not in _TEACHERS:
+            _TEACHERS[path] = json.loads(Path(path).read_text())
+        T = _TEACHERS[path]
+        dterms = []
+        for b, t in enumerate(tasks):
+            if t["id"] not in T:
+                continue
+            pt = T[t["id"]]
+            K = len(t["candidates"])
+            w = torch.tensor([pt[orders[b][k]] for k in range(K)], device=lq.device, dtype=lq.dtype)
+            dterms.append(-(w * lq[b, :K].clamp(min=-1e4)).sum())
+        if dterms:
+            loss = loss + dcfg.get("weight", 1.0) * torch.stack(dterms).mean()
     if c.get("ar_weight", 0) > 0:
         # smooth-rank surrogate of ln(rank of the first certified repair) (Qin, Liu & Li 2010, "A general
         # approximation framework for direct optimization of IR measures"): soft max over V, sigmoid indicator for

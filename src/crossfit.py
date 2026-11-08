@@ -58,7 +58,7 @@ def main(argv):
     full = "--full" in argv
     st = json.loads(STATE.read_text())
     sp = json.loads((LAB / "bursts" / "specs" / f"{bid}.json").read_text(encoding="utf-8-sig"))
-    track = sp["track"]
+    track = argv[argv.index("--track") + 1] if "--track" in argv else sp["track"]
     s_main, s_mirror = SETS[track]
     bar = st["tracks"][track]["crossfit_bar"]
     r0 = json.loads((LAB / "bursts" / "results" / f"{bid}.json").read_text())
