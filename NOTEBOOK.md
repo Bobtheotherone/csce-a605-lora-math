@@ -686,3 +686,11 @@ model evidence.
 Decision: after chain c, a SECOND formal gate query with the refined full system B1-uniform (best search-split
 configuration), so the ladder is exercised on both the pre-registered and the refined full system; Y = 0 makes FAIL
 the expected outcome for both.
+
+**09:30–10:29 GATE QUERY 1 (protected.phase3.gate3): candidate = the pre-registered full system B1 (routed bank),
+incumbent = C-base; W-select (480 tasks) / U-select; reason logged. Verdict: FAIL** (printed: FAIL; select budget
+remaining 7/8). No PENDING candidate, so confirm3 cannot run in confirm mode; fresh pairs W1/U1 and W2/U2 stay unused.
+**10:30 RL crashed (CUDA OOM):** the loss materialised full-vocabulary logits (151,936) for every position of 64
+sequences (~11 GB fp32). Fixed in src/rl3.py: LM head applied to generated positions only, micro-batches of 16 with
+gradient accumulation; smoke test passed (1 step, 29 s). RL rerun queued in tools/chain3d.ps1 after chain c, followed
+by GATE QUERY 2 (refined full system B1-uniform) and the finalisation pass (tools/finalize3.ps1).

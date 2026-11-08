@@ -77,11 +77,20 @@ def main(cfg_path):
         model.train()
         att = (g != tok.pad_token_id).long()
         att[:, :P] = enc["attention_mask"].repeat_interleave(G, 0)
-        logits = model(input_ids=g, attention_mask=att).logits[:, P - 1:-1].float()
-        lp = torch.log_softmax(logits, -1).gather(-1, g[:, P:].unsqueeze(-1)).squeeze(-1)
-        mask = att[:, P:].float()
-        loss = -(adv[:, None] * lp * mask).sum() / (B * G)
-        loss.backward()
+        causal = model.base_model.model                      # LoRA-injected causal LM: backbone + head
+        loss_val = 0.0
+        mb = int(cfg.get("micro_batch", 16))
+        for s0 in range(0, g.shape[0], mb):                  # micro-batches; head applied to generated positions only
+            gs, ats = g[s0:s0 + mb], att[s0:s0 + mb]
+            h = causal.model(input_ids=gs, attention_mask=ats).last_hidden_state[:, P - 1:-1]
+            logits = causal.lm_head(h).float()
+            lp = torch.log_softmax(logits, -1).gather(-1, gs[:, P:].unsqueeze(-1)).squeeze(-1)
+            mask = ats[:, P:].float()
+            part = -(adv[s0:s0 + mb, None] * lp * mask).sum() / (B * G)
+            part.backward()
+            loss_val += float(part)
+            del h, logits, lp
+        loss = torch.tensor(loss_val)
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         opt.zero_grad(set_to_none=True)
