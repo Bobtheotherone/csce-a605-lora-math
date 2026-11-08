@@ -726,3 +726,13 @@ generated; numbers-vs-JSON 15/15; paper built.
   any-support). Transport 73/73. Lean 73/73 (corrected portfolio).
 - Paper v2: ../paper_v2/mathematical_discovery_v2.pdf (136 pages, offline build, 0 errors / 0 undefined references /
   0 overfull boxes; SHA-256 A7E7EAA7…BA03); original PDF and latex/ untouched (SHA-256 2E7357A4…6936 unchanged).
+**12:20–12:28 GPU power cap resolved (after the user's changes; no system setting was changed by the agent).**
+The user set the Windows power mode to Best performance (verified: AC overlay ded574b5-…c238 = Best performance) and
+NVIDIA "Prefer maximum performance"; machine = ASUS ROG Zephyrus G16 GU605CX on AC, G-Helper running (mode Turbo on AC,
+Silent on battery; GPU mode Standard; custom power limits stored but not auto-applied). Read-only load test
+(tools/gpu_preflight.py + a matmul/forward benchmark): under load the GPU now draws 174.4 W of its 175 W limit at
+~2.1 GHz (phase 3 ran at P5, ~33 W, memory 810 MHz), bf16 matmul 84 TFLOP/s, and the Qwen3-0.6B forward pass that
+took 8.6 s while capped takes 0.80 s (10.8x). Temperatures <= 78 C, no thermal slowdown; "SW power cap active" now
+means the 175 W TGP ceiling. Safeguard: every future GPU chain runs `python -m tools.gpu_preflight` first and stops on a
+non-zero exit (CAPPED); results land in runs3/analysis/gpu_preflight_*.json. Phase-3 timings stand as recorded (they
+were measured under the cap and are reported as such).
