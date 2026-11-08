@@ -1,0 +1,43 @@
+{
+ "LOOP": {
+  "candidates": 167,
+  "status": {
+   "invalid": 167
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain_all_certified": null,
+  "ruleset_lcb": null,
+  "n_tasks": 48
+ },
+ "QND": {
+  "candidates": 649,
+  "status": {
+   "not_novel": 50,
+   "invalid": 599
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain_all_certified": null,
+  "ruleset_lcb": null,
+  "n_tasks": 176
+ },
+ "AFF": {
+  "candidates": 1391,
+  "status": {
+   "invalid": 1390,
+   "trivial": 1
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain_all_certified": null,
+  "ruleset_lcb": null,
+  "n_tasks": 840
+ }
+}

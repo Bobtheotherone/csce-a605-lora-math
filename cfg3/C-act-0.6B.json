@@ -1,0 +1,1 @@
+{"id": "C-act-0.6B", "system": "single", "model": "Qwen3-0.6B", "r": 16, "steps": 300, "batch": 16, "kinds": ["observe", "imply"], "teacher_k": 4, "control": "act"}

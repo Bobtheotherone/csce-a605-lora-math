@@ -542,3 +542,38 @@ compared two None keys for 0-operation consequents (e.g. `x = z`) and was caught
 not move any threshold (α, m, D, P1–P3 bars unchanged).
 Reading: the base rates are low — exhaustive enumeration in size order meets IMP-3 laws first, none novel; recombined
 corpus material yields LOOP identity-element laws. A positive result needs laws that refute many R3 violators.
+
+**Erratum (clock).** Times written in rules3's docstring ("06:25"), PHASE3_PLAN §10 ("05:30–06:35", "probe 06:20") and
+the two preceding NOTEBOOK entries were estimated, not read from the clock: the probe ran ≈ 05:50–05:58 and the
+freeze commit cdac327 is 06:02:19 (authoritative). Frozen files are not edited for this.
+
+**06:03–06:20 GPU state.** A smoke run of C-base (untrained Qwen3-0.6B) was far too slow; profiling: a forward of
+128 × 215 tokens takes 8.6 s and a cached decode step for 128 sequences 0.8 s (≈ 25× slower than the hardware).
+`nvidia-smi` under full load: P5, SM ≈ 0.9–1.3 GHz, memory clock 810 MHz (max 14,001), ≈ 33 W, SW power cap active —
+a laptop power mode. System settings are not modified (rule); compute is planned around it: LoRA SFT ≈ 3.9 s/step
+(0.6B, batch 16), generation stops at the first newline (the parsed first line is unchanged).
+
+**06:20–06:30 Control baselines, FULL free search split (968 work tasks × 16 = 15,488 proposals each).**
+| system | (i)–(iv) records | not novel | yield (i)–(v) | rule-set gain | time |
+|---|---|---|---|---|---|
+| S-obstr (countermodel-guided A → Q, training-class prior) | 0 | 115 | 0 | 0 | 9 s |
+| C-stat | 33 (LOOP) | 587 | 0 | 0.0001 | 26 s |
+| C-rand | 1 | 17 | 0 | 0 | 6 s |
+| C-brute | 0 | 145 | 0 | 0 | 23 s |
+
+**06:30 POWER ANALYSIS of criterion (v) (free U-search; analysis only, never training data).** For every R3-violator
+pair (H, Q) of U-search with H an identity, every pointwise law H → Q′ (Q′ = Q, or consequent(Q) when Q is an
+implication) under EVERY injective map of Q′'s variables into var(H) ∪ fresh (≤ 4 variables): 29,953 candidate laws
+(AFF 19,562; QND 8,448; LOOP 1,943) → certified (i)–(iv): AFF 1, LOOP 5, QND 0 (142 not novel); none of the 6
+changes any rank on U-search, even with the minimum cost D = 2 and no multiplicity correction
+(`runs3/analysis/power_single_allmaps_usearch.json`). Shared-name variant: 2,207 candidates, 0 certified.
+**Diagnosis.** R3 violations are STRUCTURE-level implications (∀H ⇒ ∀Q in K), while G3 implications are POINTWISE
+(∀v̄ (H → Q)); the latter almost never hold (0.02%), and identities of the held-out classes that are not already in
+the frozen fact KB are absent at the sizes searched. Hence, in this benchmark, a single law can essentially never be
+"useful" in the frozen T9.3/D8.1 sense (the oracle ceiling of 0.73 nats is reachable only by structure-level
+reasoning outside G3). **Consequence (stated before any gated or fresh data is touched):** P1 and P2 cannot be met by
+any system; per the rules, infeasible bars are reported as failed, not moved. The protocol continues unchanged
+(gate3 → confirm3 only on a gate PASS). The deep loop now answers the descriptive questions that remain informative
+on the search split: which systems produce certified, novel-to-system (i)–(iv) laws (secondary metric Y_iv, never
+an acceptance metric), Tier-A lifting of such laws beyond finite universes, transport (T7.4), the paraconsistent
+ledger (D5.4–T5.6), adapter bank vs matched single LoRAs (T11.3), distillation and model size.

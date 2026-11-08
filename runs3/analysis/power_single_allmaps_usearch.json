@@ -1,0 +1,56 @@
+{
+ "AFF": {
+  "candidates": 19562,
+  "status": {
+   "invalid": 19560,
+   "trivial": 1,
+   "certified": 1
+  },
+  "certified": 1,
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain_all_certified": 0.0,
+  "ruleset_lcb": 0.0,
+  "n_tasks": 840,
+  "examples": [
+   "x*x = x*y -> y*x = y*y"
+  ]
+ },
+ "LOOP": {
+  "candidates": 1943,
+  "status": {
+   "invalid": 1938,
+   "certified": 5
+  },
+  "certified": 5,
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain_all_certified": 0.0,
+  "ruleset_lcb": 0.0,
+  "n_tasks": 48,
+  "examples": [
+   "x*(x*y) = x*y -> x*y = y*x",
+   "x*(x*y) = x*y -> x*z = z*x",
+   "x*(y*z) = x*y -> w = z*(z*w)",
+   "x*(y*z) = x*y -> x = z*(z*x)",
+   "x*(y*z) = x*y -> y = z*(z*y)"
+  ]
+ },
+ "QND": {
+  "candidates": 8448,
+  "status": {
+   "not_novel": 142,
+   "invalid": 8306
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "useful_bonferroni_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain_all_certified": null,
+  "ruleset_lcb": null,
+  "n_tasks": 176,
+  "examples": []
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "id": "C-rand",
+ "type": "random",
+ "control": "rand",
+ "seed": 0
+}

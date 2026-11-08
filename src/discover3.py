@@ -208,6 +208,48 @@ def _compact(law):
     return (law[0],) + tuple((walk(e[0]), walk(e[1])) for e in law[1:])
 
 
+# ------------------------------------------------------------------ obstruction-guided implications (C14.1)
+@functools.lru_cache(maxsize=1)
+def _antecedent_prior() -> tuple:
+    """POOL3 EQ laws ranked by how often they are R3 violators (imply the goal) on TRAINING tasks (free data)."""
+    from collections import Counter
+
+    from protected.phase3.tasks3 import implies_mask, load_train3
+    cnt = Counter()
+    for t in load_train3():
+        imp = implies_mask(t)
+        for j, k in enumerate(t["menu"]):
+            if imp[j]:
+                cnt[k] += 1
+    return tuple(k for k, _ in cnt.most_common() if L.parse_canonical(k)[0] == "EQ")
+
+
+def _obstr(spec, tasks, k):
+    """for a work task (K, P, Q, countermodel): implications A -> Q (Q an identity) or A -> consequent(Q) (Q an
+    implication) for antecedents A that FAIL at the countermodel (T6.4 survivors: the only candidates a refutation
+    can matter for), in the order of the training-class prior; skip-k offset by spec['offset']."""
+    prior = [L.parse_canonical(s) for s in _antecedent_prior()]
+    off = int(spec.get("offset", 0))
+    pk = pool_keys()
+    out = []
+    for t in tasks:
+        Q = L.parse_canonical(t["Q"])
+        tgt = Q[1] if Q[0] == "EQ" else Q[2]
+        cm = np.array([t["countermodel"]["table"]], dtype=np.int64)
+        laws = []
+        for A in prior:
+            if L.show(A) in (t["Q"], t["P"]) or L.evaluate(A, cm)[0][0]:
+                continue
+            law = L.canonical(("IMP", A[1], tgt))
+            if law is not None and L.show(law) not in pk and L.show(law) not in laws:
+                laws.append(L.show(law))
+            if len(laws) >= off + k:
+                break
+        for slot, s in enumerate(laws[off:off + k]):
+            out.append({"task_id": t["id"], "slot": slot, "kind": "obstr", "text": s, "generator": "obstr"})
+    return out
+
+
 # ------------------------------------------------------------------ transport (T7.4: opposite operation)
 def dual_law(text: str):
     law = L.parse_canonical(text)
@@ -295,11 +337,11 @@ def _generate(model, tok, prompts, n, spec):
         chunk = prompts[i:i + bp]
         enc = tok(chunk, return_tensors="pt", padding=True).to("cuda")
         torch.manual_seed(int(spec.get("seed", 0)) * 1_000_003 + i)
-        with torch.no_grad():
+        with torch.no_grad():                                   # only the first line is parsed: stop at a newline
             g = model.generate(**enc, do_sample=T > 0, temperature=T if T > 0 else None,
                                top_p=float(spec.get("top_p", 0.95)) if T > 0 else None, top_k=None,
                                max_new_tokens=int(spec.get("max_new_tokens", 40)), num_return_sequences=n,
-                               pad_token_id=tok.pad_token_id)
+                               pad_token_id=tok.pad_token_id, stop_strings=["\n"], tokenizer=tok)
         texts = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
         outs += [texts[j * n:(j + 1) * n] for j in range(len(chunk))]
     return outs
@@ -351,6 +393,8 @@ def propose(spec: dict, tasks: list, k: int) -> list:
         return _brute(spec, tasks, k)
     if t == "stat":
         return _stat(spec, tasks, k)
+    if t == "obstr":
+        return _obstr(spec, tasks, k)
     if t == "llm":
         return _llm(spec, tasks, k)
     if t == "dual":
