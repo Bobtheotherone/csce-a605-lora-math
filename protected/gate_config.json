@@ -1,0 +1,12 @@
+{
+ "budget_total": 8,
+ "tracks": {
+  "R": {"kind": "repair", "pool": "select", "bar": 0.03, "metric": "mean ln(rank of first certified repair), lower is better"},
+  "T": {"kind": "repair", "pool": "t-select", "bar": 0.03, "metric": "same metric on the held-out transfer family WORD8"},
+  "F": {"kind": "fde", "pool": "select", "bar": 0.01, "metric": "FDE error rate (1 - accuracy), lower is better"}
+ },
+ "max_items": {"fde": 4000},
+ "frac_pos": 0.90,
+ "n_boot": 2000,
+ "seed": 7
+}

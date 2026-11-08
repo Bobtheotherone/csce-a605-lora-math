@@ -1,0 +1,9 @@
+{
+ "id": "B001",
+ "track": "R",
+ "family": "R:lora-validset",
+ "hypothesis": "LoRA trained with ell_repair = -ln q(V) (D12.8) on fold A lowers MLR on held-out clusters (fold B) below the zero-shot level; smoke test of the full pipeline.",
+ "parent": null,
+ "train": {"data": "R", "fold": "A", "steps": 100, "batch": 8, "lr": 2e-4, "r": 16, "alpha": 32, "loss": "validset", "time_cap_s": 38},
+ "eval": {"sets": ["R:B", "T"]}
+}

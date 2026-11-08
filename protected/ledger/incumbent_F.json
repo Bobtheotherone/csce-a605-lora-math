@@ -1,0 +1,6 @@
+{
+ "id": "Z0",
+ "type": "lm",
+ "model": "Qwen3-0.6B",
+ "adapter": null
+}

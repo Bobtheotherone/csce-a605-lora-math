@@ -1,0 +1,123 @@
+{
+ "id": "B001",
+ "track": "R",
+ "family": "R:lora-validset",
+ "hypothesis": "LoRA trained with ell_repair = -ln q(V) (D12.8) on fold A lowers MLR on held-out clusters (fold B) below the zero-shot level; smoke test of the full pipeline.",
+ "parent": null,
+ "started": "2026-11-08 00:17:35",
+ "train": {
+  "setup_s": 4.97,
+  "global_step_start": 0,
+  "steps_done": 79,
+  "train_s": 38.14,
+  "hit_time_cap": true,
+  "loss_first10": 2.73409,
+  "loss_last10": 2.1961500000000003,
+  "global_step_end": 79,
+  "peak_mem_gb": 9.99
+ },
+ "train_cfg": {
+  "data": "R",
+  "fold": "A",
+  "steps": 100,
+  "total_steps": null,
+  "batch": 8,
+  "lr": 0.0002,
+  "warmup": 10,
+  "schedule": "constant",
+  "weight_decay": 0.0,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "loss": "validset",
+  "shuffle_aug": false,
+  "prompt": null,
+  "fde_prompt": null,
+  "seed": 0,
+  "time_cap_s": 38,
+  "cf_weight": 0.0,
+  "mix_f": 0.0,
+  "fde_max_depth": null,
+  "ret_weight": 0.0,
+  "ret_source": null,
+  "ret_n": 64,
+  "nullspace": null,
+  "init_adapter": null,
+  "model": "Qwen3-0.6B"
+ },
+ "eval": {
+  "R:B": {
+   "n": 1979,
+   "MLR": 1.1802244603135645,
+   "p@1": 0.2900454775138959,
+   "p@3": 0.5462354724608388,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.268850501293503,
+    "mean_ce_validset": 2.2225178848462352
+   },
+   "MLR_by_family": {
+    "ENDO24": 0.9907044569021513,
+    "FUN4": 1.3165217033854548,
+    "GRAPH5": 1.216059175236877,
+    "REL3": 1.2061682348123766
+   },
+   "counterfactual": {
+    "n_pairs": 42,
+    "Sens": 0.047619047619047616,
+    "PairAcc": 0.3333333333333333,
+    "BothCorrect": 0.047619047619047616,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": -0.009187509468058243,
+    "frac_pos": 0.413,
+    "q10": -0.06343779923289723,
+    "q90": 0.043847959526385386,
+    "n_items": 1979,
+    "n_clusters": 197
+   }
+  },
+  "T": {
+   "n": 1006,
+   "MLR": 1.6377891240455011,
+   "p@1": 0.10337972166998012,
+   "p@3": 0.3489065606361829,
+   "T12.3": {
+    "violations": 0,
+    "mean_gap_best": 1.245982869788582,
+    "mean_ce_validset": 2.652508531876991
+   },
+   "MLR_by_family": {
+    "WORD8": 1.6377891240455011
+   },
+   "counterfactual": {
+    "n_pairs": 16,
+    "Sens": 0.0625,
+    "PairAcc": 0.0625,
+    "BothCorrect": 0.0,
+    "T12.4_holds": true
+   },
+   "vs_incumbent": {
+    "incumbent": "P0",
+    "gain": -0.37631352779895655,
+    "frac_pos": 0.0,
+    "q10": -0.4357650854657417,
+    "q90": -0.31771745180693123,
+    "n_items": 1006,
+    "n_clusters": 103
+   }
+  }
+ },
+ "eval_s": 40.09,
+ "total_s": 86.6,
+ "compute_s": 78.23,
+ "peak_mem_gb": 9.99,
+ "burst_bar": {
+  "set": "R:B",
+  "gain": -0.009187509468058243,
+  "frac_pos": 0.413,
+  "pass": false
+ }
+}

@@ -1,0 +1,83 @@
+"""Tests for the mutable research code: off-switch == incumbent (bit-for-bit), batch == single equivalence,
+canonical-order restoration, symbolic search sanity."""
+from __future__ import annotations
+
+import random
+
+import numpy as np
+import pytest
+
+from protected.data import load_fde, load_repair, public_view
+from src import evaluate as E
+from src import symbolic
+from src.prompts import DEFAULT_REPAIR, fde_prompt, repair_prompt
+
+
+@pytest.fixture(scope="module")
+def tasks():
+    return load_repair("search", "B")[:40]
+
+
+def test_prompt_off_switch_bit_for_bit(tasks):
+    for t in tasks:
+        p0, o0 = repair_prompt(t)
+        p1, o1 = repair_prompt(t, dict(DEFAULT_REPAIR))
+        p2, o2 = repair_prompt(public_view(t))
+        assert p0 == p1 == p2 and o0 == o1 == o2 == list(range(len(t["candidates"])))
+
+
+def test_shuffle_restores_canonical_order(tasks):
+    for t in tasks:
+        p, order = repair_prompt(t, {"shuffle": True, "shuffle_seed": 3})
+        assert sorted(order) == list(range(len(t["candidates"])))
+        raw = np.arange(22, dtype=np.float32)          # fake logit = display position
+        s = np.full(len(t["candidates"]), np.nan)
+        for k, j in enumerate(order):
+            s[j] = raw[k]
+        for j in range(len(t["candidates"])):
+            assert s[j] == order.index(j)
+
+
+def test_hybrid_off_is_identity(tasks):
+    s = np.random.default_rng(0).normal(size=len(tasks[0]["candidates"]))
+    assert np.array_equal(E.combine(tasks[0], s, None), s)
+    assert np.array_equal(E.combine(tasks[0], s, {}), s)
+
+
+def test_fde_prompt_public_only():
+    r = load_fde("search", "B")[0]
+    assert fde_prompt(r) == fde_prompt(public_view(r))
+
+
+def test_symbolic_fit_and_bound():
+    rng = np.random.default_rng(0)
+    X = {"a": rng.uniform(0, 2, 400), "b": rng.uniform(0, 2, 400)}
+    y = X["a"] + X["b"]
+    r = symbolic.gp(X, y, mode="fit", lam=1e-3, pop=200, gens=60, seed=1, time_cap=20)
+    assert r["raw"] < 0.05
+    r = symbolic.gp(X, y, mode="bound", lam=1e-3, pop=200, gens=40, seed=2, time_cap=20)
+    f = symbolic.ev(r["tree"], X)
+    assert np.all(y <= f + 1e-9)
+
+
+# ------------------------------------------------------------------ GPU tests
+torch = pytest.importorskip("torch")
+gpu = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA")
+
+
+@gpu
+def test_batch_equals_single_and_fresh_lora_equals_base(tasks):
+    from peft import LoraConfig, get_peft_model
+    from src import lm
+    model, tok = lm.load("Qwen3-0.6B")
+    prompts = [repair_prompt(t)[0] for t in tasks[:6]]
+    batch = lm.score_all(model, tok, prompts, 22)
+    single = np.stack([lm.score_all(model, tok, [p], 22)[0] for p in prompts])
+    assert np.max(np.abs(batch - single)) < 0.15
+    assert np.array_equal(batch.argmax(1), single.argmax(1))
+    # a freshly initialised LoRA (B = 0) is the off-switch: identical scores, bit-for-bit
+    pm = get_peft_model(model, LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "down_proj"],
+                                          task_type="CAUSAL_LM"))
+    pm.eval()
+    again = lm.score_all(pm, tok, prompts, 22)
+    assert np.array_equal(again, batch)

@@ -1,0 +1,123 @@
+"""Scoring and metrics on FREE splits, plus the candidate-side scorer that protected.gate / protected.confirm call.
+
+Scores are always returned in CANONICAL order: repair -> the task's candidate list order; FDE -> the protected
+label order (fde.EVAL_LABELS / fde.ENTAIL_LABELS).  Builders read public fields only."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from protected import fde, metric
+from . import lm
+from .prompts import fde_prompt, repair_prompt
+
+N_LET = 22
+
+
+def t64_prior(t: dict) -> np.ndarray:
+    """paper T6.4 (countermodel pruning): 1 if the candidate literal is FALSE at the countermodel (may be a
+    certified repair), 0 if it is true there (provably not a repair)."""
+    return np.array([float(t["cm_profile"][k] != s) for k, s in t["candidates"]])
+
+
+def combine(t: dict, s: np.ndarray, hybrid: dict | None) -> np.ndarray:
+    if not hybrid:
+        return s
+    out = s.copy()
+    if hybrid.get("t64_beta"):
+        out = out + hybrid["t64_beta"] * t64_prior(t)
+    return out
+
+
+def repair_scores(model, tok, tasks: list, pcfg: dict | None = None, hybrid: dict | None = None) -> list:
+    built = [repair_prompt(t, pcfg) for t in tasks]
+    raw = lm.score_all(model, tok, [b[0] for b in built], N_LET)
+    out = []
+    for t, (_, order), r in zip(tasks, built, raw):
+        s = np.full(len(t["candidates"]), np.nan, dtype=np.float64)
+        for k, j in enumerate(order):
+            s[j] = r[k]
+        out.append(combine(t, s, hybrid))
+    return out
+
+
+def fde_probs(model, tok, recs: list, pcfg: dict | None = None) -> list:
+    built = [fde_prompt(r, pcfg) for r in recs]
+    raw = lm.score_all(model, tok, [b[0] for b in built], 4)
+    out = []
+    for (_, n), r in zip(built, raw):
+        z = r[:n].astype(np.float64)
+        z = np.exp(z - z.max())
+        out.append(z / z.sum())
+    return out
+
+
+def score_for_gate(spec: dict, public_tasks: list, kind: str) -> list:
+    """candidate-side scorer used by the protected gate and confirmation (public fields only)."""
+    import torch
+    if spec.get("type", "lm") == "lm":
+        model, tok = lm.load(spec.get("model", "Qwen3-0.6B"), spec.get("adapter"), merge=spec.get("merge", True))
+        if kind == "repair":
+            out = repair_scores(model, tok, public_tasks, spec.get("prompt"), spec.get("hybrid"))
+        else:
+            out = fde_probs(model, tok, public_tasks, spec.get("fde_prompt"))
+        del model
+        torch.cuda.empty_cache()
+    elif spec["type"] == "t64_random":
+        out = [t64_prior(t) + 1e-6 * _hash_noise(t, spec.get("seed", 0)) for t in public_tasks]
+    else:
+        raise ValueError(spec["type"])
+    return [np.asarray(s, dtype=np.float64) for s in out]
+
+
+def _hash_noise(t, seed):
+    import hashlib
+    h = hashlib.sha256(f"noise|{seed}|{t['id']}".encode()).digest()
+    rng = np.random.default_rng(int.from_bytes(h[:8], "little"))
+    return rng.random(len(t["candidates"]))
+
+
+# ------------------------------------------------------------------ metrics on free splits
+def repair_metrics(tasks: list, scores: list) -> tuple:
+    valids = [t["valid"] for t in tasks]
+    lr = metric.ln_ranks(scores, valids)
+    ranks = np.exp(lr).round().astype(int)
+    m = {"n": len(tasks), "MLR": float(lr.mean()), "p@1": metric.p_at(ranks, 1), "p@3": metric.p_at(ranks, 3),
+         "T12.3": metric.effort_bound_check(scores, valids)}
+    fams = sorted({t["family"] for t in tasks})
+    m["MLR_by_family"] = {f: float(np.mean([x for x, t in zip(lr, tasks) if t["family"] == f])) for f in fams}
+    ids = {t["id"]: i for i, t in enumerate(tasks)}
+    top1, vs, pairs = {}, {}, set()
+    for i, t in enumerate(tasks):
+        top1[t["id"]] = tuple(t["candidates"][int(np.nanargmax(scores[i]))])
+        vs[t["id"]] = {tuple(t["candidates"][j]) for j in t["valid"]}
+        for b in t.get("cf_disjoint", []):
+            if b in ids:
+                pairs.add(tuple(sorted((t["id"], b))))
+    m["counterfactual"] = metric.counterfactual(top1, vs, sorted(pairs))
+    # chance reference: expected MLR of a uniformly random order with pessimistic ties is not needed; report
+    # the T6.4-only scorer reference on the same tasks for context
+    return m, lr
+
+
+def fde_metrics(recs: list, probs: list) -> tuple:
+    labels = [(fde.EVAL_LABELS if r["kind"] == "eval" else fde.ENTAIL_LABELS).index(r["label"]) for r in recs]
+    err = metric.fde_errors(probs, labels)
+    m = {"n": len(recs), "err": float(err.mean()), "acc": float(1 - err.mean())}
+    nll = [-math.log(max(p[y], 1e-12)) for p, y in zip(probs, labels)]
+    m["nll"] = float(np.mean(nll))
+    sl = {}
+    for i, r in enumerate(recs):
+        keys = [r["kind"], f"{r['kind']}_d{r['depth']}"]
+        if r["kind"] == "entail":
+            keys.append("explosion" if r.get("explosion_probe") else "entail_plain")
+            if r.get("classical_label") != r["label"]:
+                keys.append("entail_nonclassical")
+        elif r.get("classical_input"):
+            keys.append("eval_classical_input")
+        for k in keys:
+            sl.setdefault(k, []).append(err[i])
+    m["acc_by_slice"] = {k: float(1 - np.mean(v)) for k, v in sorted(sl.items())}
+    m["n_by_slice"] = {k: len(v) for k, v in sorted(sl.items())}
+    return m, err
