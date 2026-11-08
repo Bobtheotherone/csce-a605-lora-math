@@ -646,6 +646,35 @@
                 "seconds": 659.8,
                 "out": "runs3\\C-act-0.6B\\burst-0724",
                 "burst": 2
+            },
+            {
+                "time": "2026-11-08 07:56",
+                "spec": "C-tot-0.6B",
+                "direction": "T11.3 matched control (total rank 40)",
+                "hypothesis": "single LoRA with the bank's total rank matches the bank",
+                "work_tasks": 224,
+                "proposals": 3584,
+                "parse_rate": 0.919,
+                "Y": 0,
+                "Y_iv": 12,
+                "Y_iv_by_class": {
+                    "LOOP": 12
+                },
+                "Y_iv_found_by_class": {
+                    "LOOP": 12
+                },
+                "status_counts": {
+                    "certified": 12,
+                    "invalid": 1193,
+                    "trivial": 7,
+                    "not_novel": 223,
+                    "reducible": 6
+                },
+                "ruleset_gain": 0.0,
+                "ruleset_tasks_changed": 0,
+                "seconds": 668.8,
+                "out": "runs3\\C-tot-0.6B\\burst-0756",
+                "burst": 3
             }
         ],
         "resource_note": "GPU observed power-capped (P5, ~33 W, memory clock 810 MHz, SW power cap active) from 06:15; system settings not modified; compute planned around ~3.9 s/LoRA step and ~0.8 s/decode step (128 sequences) on Qwen3-0.6B.",

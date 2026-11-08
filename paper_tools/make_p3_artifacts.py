@@ -285,6 +285,20 @@ def comparisons():
         lines += [r"\bottomrule", r"\end{tabular}"]
         write(f"tab_p3_compare_{re.sub(r'[^A-Za-z0-9]', '', name)}.tex", "\n".join(lines) + "\n")
         SOURCES[f"tab_p3_compare_{name}.tex"] = str(f.relative_to(LAB))
+        if name == "final":
+            def nm(s):
+                return re.sub(r"[^A-Za-z]", "", s.replace("1.7", "OneSeven").replace("0.6", "").replace("1", "One"))
+            for s, v in j["systems"].items():
+                mac(f"pThreeCmp{nm(s)}Yiv", fmt(v["Y_iv"]), f"{f.name} systems.{s}.Y_iv")
+                mac(f"pThreeCmp{nm(s)}Corpus", fmt(v["in_other_corpus"]), f"{f.name} systems.{s}.in_other_corpus")
+            for k, v in j["paired"].items():
+                a, b = [x.strip() for x in k.split(" - ")]
+                base = f"pThreeCmp{nm(a)}Minus{nm(b)}"
+                mac(base + "Mean", fmt(v["mean"], 1), f"{f.name} paired[{k}].mean")
+                mac(base + "Lo", fmt(v["q025"], 0), f"{f.name} paired[{k}].q025")
+                mac(base + "Hi", fmt(v["q975"], 0), f"{f.name} paired[{k}].q975")
+            mac("pThreeCmpTasks", fmt(j["n_tasks"]), f"{f.name} n_tasks")
+            mac("pThreeCmpClusters", fmt(j["n_clusters"]), f"{f.name} n_clusters")
 
 
 def ledger():

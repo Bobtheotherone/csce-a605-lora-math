@@ -296,8 +296,10 @@ def burst_step(bid):
 
 # ======================================================================================= tables
 class Table:
-    def __init__(self, fname, colspec, ncols):
-        self.fname, self.colspec, self.ncols = fname, colspec, ncols
+    def __init__(self, fname, colspec, ncols, ragged=()):
+        """ragged: indices of p{} columns typeset ragged-right; rows of such tables end with \\tabularnewline
+        (core LaTeX), because \\raggedright redefines \\\\ inside a cell."""
+        self.fname, self.colspec, self.ncols, self.ragged = fname, colspec, ncols, set(ragged)
         self.lines, self.cells, self.cols = [], [], [f"col{i}" for i in range(ncols)]
         TABLES[fname] = self
 
@@ -327,7 +329,12 @@ class Table:
     def row(self, rid, cells, cols=None):
         cols = cols or self.cols
         assert len(cells) == len(cols), (self.fname, rid, len(cells), len(cols))
-        self.lines.append(" & ".join(self._cell(rid, c, x) for c, x in zip(cols, cells)) + r" \\")
+        out = [self._cell(rid, c, x) for c, x in zip(cols, cells)]
+        if self.ragged and len(cells) == self.ncols:
+            out = [r"\raggedright " + s if i in self.ragged and s not in ("", "--") else s for i, s in enumerate(out)]
+            self.lines.append(" & ".join(out) + r" \tabularnewline")
+        else:
+            self.lines.append(" & ".join(out) + r" \\")
 
     def span(self, rid, content):
         self.lines.append(f"\\multicolumn{{{self.ncols}}}{{@{{}}l}}{{{self._cell(rid, 'span', content)}}} \\\\")
@@ -1262,7 +1269,7 @@ def part_bench():
            [(2, n, "in-family") for n in fam2.INFAMILY2] + [(2, n, "held out") for n in fam2.TRANSFER2]
     built = {1: fam1.build_families(), 2: fam2.build_families2()}
     src = {1: ("protected/families.py", "build_families()"), 2: ("protected/families2.py", "build_families2()")}
-    tab = Table("tab_p12_families.tex", "@{}llp{2.25in}rrp{1.55in}@{}", 6)
+    tab = Table("tab_p12_families.tex", "@{}llp{2.25in}rrp{1.55in}@{}", 6, ragged=(2, 5))
     cols = ["Family", "Role", "Universe", "|U|", "Props", "Theory axiom"]
     tab.rule("top")
     tab.head(["Family", "Role", "Universe (generator text)", "$|U|$", "Props.", "Optional theory axiom"], cols)
@@ -1326,35 +1333,49 @@ def part_splits():
         n = macro(f"pSplit{nm}N", r.v("eval", es, "n", kind="int"))
         c = macro(f"pSplit{nm}Clusters", r.v("eval", es, "vs_incumbent", "n_clusters", kind="int"))
         return n, c
-    rows = [("search, fold A (R:A)", "repair, four families", "training; cross-fit evaluation", ev("K010x", "R:A", "RA")),
-            ("search, fold B (R:B)", "repair, four families", "burst evaluation", ev("B006", "R:B", "RB")),
-            ("t-search (T)", "repair, WORD8", "transfer evaluation only", ev("B007", "T", "T")),
-            ("FDE search, fold B (F:B)", "FDE items, hash-ordered sample", "burst evaluation", ev("F007", "F:B", "FB"))]
+    rows = [("search, fold A (R:A)", "repair, in-family", "training, cross-fit", ev("K010x", "R:A", "RA")),
+            ("search, fold B (R:B)", "repair, in-family", "burst evaluation", ev("B006", "R:B", "RB")),
+            ("t-search (T)", "repair, WORD8", "evaluation only", ev("B007", "T", "T")),
+            ("FDE search, fold B (F:B)", "FDE (sample)", "burst evaluation", ev("F007", "F:B", "FB"))]
     for lab, what, use, (n, c) in rows:
         tab.row(f"split {lab}", [lab, what, use, n, c])
+    def joined(vs):                                    # "a, b, c" with every number carried as a V
+        return (", ".join(f"@{i}@" for i in range(len(vs))), vs)
+
+    def use_text(labs):
+        def uniq(xs):
+            return [x + ("" if xs.count(x) == 1 else " twice" if xs.count(x) == 2 else " repeatedly")
+                    for i, x in enumerate(xs) if x not in xs[:i]]
+        conf = uniq([lab for lab, role in labs if role != "replication"])
+        rep = uniq([lab for lab, role in labs if role == "replication"])
+        return "; ".join(x for x in ("confirm " + ", ".join(conf) if conf else "",
+                                     "replicate " + ", ".join(rep) if rep else "") if x)
     for track, sets, what in (("R", (0, 1, 2, 3), "repair"), ("T", (0, 1, 2), "repair, WORD8"), ("F", (0, 1), "FDE")):
-        for s in sets:
-            new_lab = L1_DESIGN[(track, s)][0]
-            role = {"new": "confirmation", "replication": "replication"}[L1_DESIGN[(track, s)][2]]
-            P = f"p{track}Set{W(s)}"
-            tab.row(f"fresh {track}{s}", [(f"fresh {track}, set @0@", [V(s, [(L1P, f'[track={track},set={s}].set')], None, "int")]),
-                                          what, f"{role} of {new_lab}", MACROS[P + "NItems"], MACROS[P + "NClusters"]])
+        ids = [V(s, [(L1P, f"[track={track},set={s}].set")], None, "int") for s in sets]
+        labs = [(L1_DESIGN[(track, s)][0], L1_DESIGN[(track, s)][2]) for s in sets]
+        tab.row(f"fresh {track}", [(f"fresh {track}, sets @0@--@1@", [ids[0], ids[-1]]), what, use_text(labs),
+                                   joined([MACROS[f"p{track}Set{W(s)}NItems"] for s in sets]),
+                                   joined([MACROS[f"p{track}Set{W(s)}NClusters"] for s in sets])])
     tab.rule("mid")
     tab.span("phase 2", (r"\emph{Phase 2 (@0@ tasks in all pools, as recorded in the lab state file)}",
                          [MACROS["pBenchTwoTasksRecorded"]]))
-    for key, lab, what, use in (("R2:A", "search, fold A (R2:A)", "repair, four families", "training; mirror evaluation"),
-                                ("R2:B", "search, fold B (R2:B)", "repair, four families", "burst evaluation"),
-                                ("T2", "t-search (T2)", "repair, TERN5 + PART16", "transfer evaluation only"),
-                                ("T2:TERN5", "\\quad of which TERN5", "near held-out family", ""),
-                                ("T2:PART16", "\\quad of which PART16", "far held-out family", "")):
+    for key, lab, what, use in (("R2:A", "search, fold A (R2:A)", "repair, in-family", "training, mirror"),
+                                ("R2:B", "search, fold B (R2:B)", "repair, in-family", "burst evaluation"),
+                                ("T2", "t-search (T2)", "repair, held out", "evaluation only"),
+                                ("T2:TERN5", "\\quad of which TERN5", "near family", ""),
+                                ("T2:PART16", "\\quad of which PART16", "far family", "")):
         tab.row(f"split {key}", [lab, what, use, MACROS[f"pBaseTwo{word(key)}N"], MACROS[f"pBaseTwo{word(key)}Clusters"]])
-    for tr, s in P2_ROWS:
-        rec = ledger_rec(L2P, tr, s)
-        P = f"p{word(tr)}Set{W(s)}"
-        lab = P2_ROWS[(tr, s)][1][1]
-        tab.row(f"fresh {tr}{s}", [(("fresh" if tr == "R2" else "t-fresh") + " " + tr + ", set @0@", [rec.v("set", kind="int")]),
-                                   "repair" if tr == "R2" else "repair, TERN5 + PART16",
-                                   ("@0@ " + lab, [rec.v("mode", kind="txt")]), MACROS[P + "NItems"], MACROS[P + "NClusters"]])
+    for tr in ("R2", "T2"):
+        sets = [s for t, s in P2_ROWS if t == tr]
+        recs = [ledger_rec(L2P, tr, s) for s in sets]
+        lab = P2_ROWS[(tr, sets[0])][1][1]
+        modes = [r.v("mode", kind="txt") for r in recs]
+        tab.row(f"fresh {tr}", [(("fresh" if tr == "R2" else "t-fresh") + " " + tr + ", sets @0@--@1@",
+                                 [recs[0].v("set", kind="int"), recs[-1].v("set", kind="int")]),
+                                "repair" if tr == "R2" else "repair, held out",
+                                (", ".join(f"@{i}@" for i in range(len(modes))) + " " + lab, modes),
+                                joined([MACROS[f"p{word(tr)}Set{W(s)}NItems"] for s in sets]),
+                                joined([MACROS[f"p{word(tr)}Set{W(s)}NClusters"] for s in sets])])
     tab.rule("bottom")
 
 
@@ -1438,7 +1459,7 @@ ERRATA_CAUSE = (("other tail", "percentiles swapped: the v1 report printed the 9
 
 
 def part_errata():
-    tab = Table("tab_p12_errata.tex", "@{}rp{2.0in}llp{2.45in}@{}", 5)
+    tab = Table("tab_p12_errata.tex", "@{}rp{1.95in}llp{2.35in}@{}", 5, ragged=(1, 4))
     cols = ["#", "Item", "Version 1", "This paper", "Cause"]
     tab.rule("top")
     tab.head([r"\#", "Item", "Version 1", "This paper", "Cause"], cols)
@@ -1550,7 +1571,7 @@ def save_fig(fig, name, preview):
 def fig_curves(cur, preview):
     name = "p12_training_curves.pdf"
     p0rb, p0t = MACROS["pBaseRBPzeroMLR"], MACROS["pPzeroTMLR"]
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(3.3, 3.7), layout="constrained")
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(3.3, 3.35), layout="constrained")
     styles = {"C1": dict(color=INK, marker="o", ls="-", label=r"C1: LoRA trained with $\ell_V$"),
               "D1": dict(color=MID, marker="s", ls="--", mfc="white", label=r"D1: $\ell_V$ + K2 distillation")}
     for nm in ("C1", "D1"):

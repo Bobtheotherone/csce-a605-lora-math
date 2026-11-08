@@ -617,3 +617,15 @@ tasks × 16 slots; utility on all of U-search).**
   laws (72 invalid, 3 not novel); 1,022 s (over the 15-min burst cap: throttled GPU, logged deviation).
 - C-act (single LoRA r = 16, 300 steps, same SFT data) trained in 1,156 s; its burst is running; C-tot and C-shuf
   follow. Symbolic references on the same subset (CPU): C-stat Y_iv 29, C-rand 1, C-brute 0, S-obstr 0; all Y = 0.
+
+**07:24–08:07 Bursts 2–3 (T11.3 matched single LoRAs, same SFT data and steps as the bank).**
+- Burst 2 — C-act (r = 16): Y = 0, Y_iv = 12 (all LOOP), parse rate 0.906, rule-set gain 0.0001, 660 s.
+- Burst 3 — C-tot (r = 40): Y = 0, Y_iv = 12 (all LOOP), parse rate 0.919, rule-set gain 0, 669 s.
+**08:10 Interim paired comparison** (`tools/compare3.py interim`, burst subset 224 tasks / 28 clusters, Y_iv with
+95% cluster-bootstrap intervals; descriptive): C-base 0, C-act 12 [6, 12], C-tot 12 [6, 12], C-stat 29 [10, 26],
+C-rand 1, C-brute 0. C-act − C-stat −9.8 [−16, −3]; C-act − C-rand +8.7 [6, 11]; C-act − C-tot −0.05 [−3, 2].
+7 of C-act's 12 laws are corpus laws of some training class that also hold in LOOP (transfer of known material).
+Reading: fine-tuning on certified artifacts turns an unparseable proposer (parse 0.17) into one that produces
+certified LOOP laws, but the explicit statistical recombination of the same corpus finds more — the phase-1/2
+pattern (explicit statistical proposers ≥ LLM in family) recurs.
+RL smoke test (1 step) passed; RL config reduced to 30 steps (B = 4 prompts × G = 16) for the time budget.
