@@ -577,3 +577,32 @@ any system; per the rules, infeasible bars are reported as failed, not moved. Th
 on the search split: which systems produce certified, novel-to-system (i)–(iv) laws (secondary metric Y_iv, never
 an acceptance metric), Tier-A lifting of such laws beyond finite universes, transport (T7.4), the paraconsistent
 ledger (D5.4–T5.6), adapter bank vs matched single LoRAs (T11.3), distillation and model size.
+
+**06:32–06:38 Lifting beyond finite universes (descriptive; the 34 (i)–(iv) records of C-stat + C-rand on the full
+search split).** Frozen harness `protected.phase3.lean3` (the P2 Tier-A instrument): **3/34 lifted** (AFF only).
+Two defects of the FROZEN tactic portfolio, found from the Lean log (erratum; the frozen file is not edited, P2's
+Tier-A count keeps the frozen portfolio — moot while there is no discovery):
+ (1) AFF: Mathlib's `ring` falls back to `ring_nf` and does not fail when it cannot close the goal, so
+     `first | ring | linear_combination h | …` stops at `ring` with an unsolved goal;
+ (2) LOOP/QG: the portfolio cannot use the unique-solvability hypotheses (`∃!`), and `simp_all` likewise "succeeds"
+     without closing goals.
+Descriptive re-lift with `tools/lean_ext3.py` (same statements; `ring1` + linear_combination for AFF; for loops,
+cancellation and identity facts derived inside the proof as iff-lemmas — `a*b = a*c ↔ b = c`, `b*a = c*a ↔ b = c`,
+`a*b = a ↔ b = e`, `a*b = b ↔ a = e` — each branch required to close its goal): **34/34 lifted**, whole file
+compiles (return code 0, 18.9 s), axioms ⊆ {propext, Classical.choice, Quot.sound}. So every certified law found so
+far holds in ALL loops (any cardinality) resp. over EVERY commutative ring — the finite ⊨_n certificates lift.
+Example: `x = x*y → (y*y)*z = z` in every loop (a right "local identity" is the identity).
+Transport T7.4 (opposite operation, `tools/transport3.py`): 34/34 images certified (precision 1.0; LOOP and AFF are
+closed under the opposite operation).
+
+**06:47 Bank B1 trained** (Qwen3-0.6B; five rank-8 adapters SG/CSG/MON/BAND/QG, 67/56/41/43/93 steps ≈ 300 total,
+batch 16, 3,964 SFT examples incl. 387 teacher-distilled; router: nearest centroid on base features, τ fitted by
+cross-entropy = 500 (grid maximum), held-out routing accuracy 0.998 → effectively top-1 after the 0.1 rounding).
+GPU chain started (`tools/chain3.ps1`): bursts B1, C-base; train + burst C-act (r16), C-tot (r40), C-shuf.
+
+**06:50 Power analysis, identity channel** (`tools/power3_identities.py`, free U-search): for every R3-violator pair
+and every alignment in which H and Q differ at exactly one subterm, the bridging identity H|p = Q|p: 588 bridges
+(AFF 277, QND 203, LOOP 108) — **all are POOL3 laws** (≤ 3 operations), hence excluded by (i). With the implication
+channel (6 certified of 29,953 targeted laws, no rank moved), **no law outside the pool can refute an R3 violation in
+one step on U-search**: criterion (v) is unattainable by construction in this benchmark. Per the rules the P1/P2/P3
+bars stay as frozen and are reported as failed; decide3 remains the formal record.

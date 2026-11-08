@@ -1,0 +1,281 @@
+{
+ "AFF||x*((x*x)*y) = y*((x*x)*y) -> x*x = y*x": {
+  "name": "s_47ee3749d7aa",
+  "lifted": false,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "AFF||x*(x*y) = y*(x*y) -> x*z = y*z": {
+  "name": "s_e8f530578be6",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ],
+  "error_in_span": false
+ },
+ "AFF||x*x = x*y -> y*x = y*y": {
+  "name": "s_4fedf5322128",
+  "lifted": false,
+  "axioms": [
+   "propext",
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "AFF||x*x = x*y -> z*x = z*y": {
+  "name": "s_a0a359194223",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ],
+  "error_in_span": false
+ },
+ "AFF||x*x = y*x -> x*y = y*y": {
+  "name": "s_5188100346eb",
+  "lifted": true,
+  "axioms": [
+   "propext"
+  ],
+  "error_in_span": false
+ },
+ "LOOP||(x*y)*x = x*x -> x = y*x": {
+  "name": "s_e006059cb1d4",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||(x*y)*x = x*y -> (x*x)*(x*y) = y*x": {
+  "name": "s_ef4abfe24128",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||(x*y)*y = x*y -> x = y*(y*x)": {
+  "name": "s_77be29f203f4",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||(x*y)*y = y*y -> x*(y*(x*x)) = x*y": {
+  "name": "s_0a88697464f2",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||(x*y)*z = x*y -> y = z*y": {
+  "name": "s_956036713d49",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*(x*x) -> (x*x)*x = x": {
+  "name": "s_46ad694c9321",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*(x*y) -> y = y*(x*y)": {
+  "name": "s_9b8b43d78e01",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*(y*(y*x)) -> (y*(y*x))*x = x": {
+  "name": "s_9e43f63b8930",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*(y*y) -> (y*y)*x = x": {
+  "name": "s_07a91c2be1b1",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*x -> (x*x)*y = y": {
+  "name": "s_5bbbf780568c",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*x -> y = y*(x*x)": {
+  "name": "s_40fcc63fbce4",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> (x*y)*x = x*(y*x)": {
+  "name": "s_766f7ba35b26",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> (x*y)*y = x*(y*y)": {
+  "name": "s_765f7ae6109e",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> (x*y)*y = y*x": {
+  "name": "s_f4d56b9a2721",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> (y*y)*z = z": {
+  "name": "s_5adc8571c877",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> x = x*(y*y)": {
+  "name": "s_d7518f7f7c45",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> x = y*((y*y)*x)": {
+  "name": "s_a5357545605e",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> x = y*(x*y)": {
+  "name": "s_3c9332f4c982",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = x*y -> x = y*(y*(x*y))": {
+  "name": "s_db5121af69c0",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> (x*x)*y = y*(x*x)": {
+  "name": "s_4840eaec92ca",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> (x*y)*y = x": {
+  "name": "s_3a6a885dfb21",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> (x*y)*y = y*(y*x)": {
+  "name": "s_324f9b5b6b04",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> (x*y)*z = x*z": {
+  "name": "s_0928f7c46599",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> (y*y)*x = x": {
+  "name": "s_3edd8d4dd97b",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> x = x*(y*(y*y))": {
+  "name": "s_0c522aed950d",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> x*(x*y) = x*x": {
+  "name": "s_d730cff98f83",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x = y*x -> x*y = y*x": {
+  "name": "s_7ff21accf58b",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x*(y*y) = y*y -> y = y*x": {
+  "name": "s_906b1431e1b0",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "LOOP||x*(y*z) = x*y -> z = z*z": {
+  "name": "s_773c54f4fc20",
+  "lifted": false,
+  "axioms": [
+   "sorryAx"
+  ],
+  "error_in_span": true
+ },
+ "_meta": {
+  "seconds": 46.5,
+  "returncode": 1,
+  "file": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs3\\analysis\\lean_cstat_search\\Disc3.lean"
+ }
+}

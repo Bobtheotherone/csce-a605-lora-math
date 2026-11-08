@@ -1,0 +1,35 @@
+{
+ "AFF": {
+  "bridges": 277,
+  "status": {
+   "in_pool": 277
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain": null,
+  "examples": []
+ },
+ "LOOP": {
+  "bridges": 108,
+  "status": {
+   "in_pool": 108
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain": null,
+  "examples": []
+ },
+ "QND": {
+  "bridges": 203,
+  "status": {
+   "in_pool": 203
+  },
+  "certified": 0,
+  "useful_alpha05_D2": 0,
+  "max_tasks_changed": 0,
+  "ruleset_gain": null,
+  "examples": []
+ }
+}

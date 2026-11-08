@@ -1,0 +1,60 @@
+{
+ "n_examples": 3964,
+ "by_kind": {
+  "observe": 3849,
+  "imply": 115
+ },
+ "teacher": 387,
+ "train": {
+  "SG": {
+   "steps": 67,
+   "r": 8,
+   "n_examples": 890,
+   "seconds": 233.6,
+   "loss_first10": 1.1141851723194123,
+   "loss_last10": 0.23044566959142684,
+   "peak_vram_gb": 6.94
+  },
+  "CSG": {
+   "steps": 56,
+   "r": 8,
+   "n_examples": 738,
+   "seconds": 216.6,
+   "loss_first10": 1.136723619699478,
+   "loss_last10": 0.3882470399141312,
+   "peak_vram_gb": 7.3
+  },
+  "MON": {
+   "steps": 41,
+   "r": 8,
+   "n_examples": 544,
+   "seconds": 135.8,
+   "loss_first10": 1.0851735830307008,
+   "loss_last10": 0.263194340467453,
+   "peak_vram_gb": 7.3
+  },
+  "BAND": {
+   "steps": 43,
+   "r": 8,
+   "n_examples": 568,
+   "seconds": 140.4,
+   "loss_first10": 1.536044144630432,
+   "loss_last10": 0.6365517735481262,
+   "peak_vram_gb": 7.3
+  },
+  "QG": {
+   "steps": 93,
+   "r": 8,
+   "n_examples": 1224,
+   "seconds": 349.3,
+   "loss_first10": 0.948368851840496,
+   "loss_last10": 0.1360833004117012,
+   "peak_vram_gb": 7.3
+  }
+ },
+ "router": {
+  "tau": 500,
+  "l_route_heldout": 0.2683892250061035,
+  "acc_heldout": 0.998
+ }
+}
