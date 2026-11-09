@@ -1098,5 +1098,23 @@ RESULT (as of this record): with E5833, SIX duality classes = 12 laws of the 84 
 models: E5833/E40070, E36514/E9603, E11205/E35100, E11280/E34778, E5837/E40221 (Table 20.2 -> Austin with the ETP's
 finite triviality) and E21714/E24200 (Table 20.3: nontrivial infinite model; finite side still open).
 ATTRIBUTION: ALL SYMBOLIC (S-mask / S-patch, Trace-Tree's published method re-implemented with our checker).  None is
-a LoRA discovery; the LoRA-attributable target set is now the 30 remaining classes.  Record check for the five newer
+a LoRA discovery; the LoRA-attributable target set is now the 35 remaining classes (42 - E5834/E40037 - these 6).  Record check for the five newer
 classes: pending (web agent).
+11:25-11:30 RECORD CHECK (two web agents; public Markdown pages only; STATUS ONLY -- told not to relay any construction
+or anything about other laws; I read no construction).  Finding: the public, UNREFEREED repository
+github.com/YanbiaoLab/Order5-Austin-Law-Proofs (same GitHub org as Trace-Tree; batches archived 2026-09-09..09-17)
+CLAIMS Lean/"Judge"-accepted certificates for nearly all 130 order-5 laws: 122 nontrivial infinite models, 4 proved
+impossible, 4 awaiting certificates; 10 laws still open on the finite side.  All six of our classes are among its
+claims (E5833/E40070: "Aurora-56" batch, 2026-09-09; E36514, E11205, E11280, E5837 + duals: 2026-09-09 batches;
+E21714/E24200: 2026-09-11, with a claimed Lean proof of the finite side too, i.e. claimed Austin).  The ETP blueprint
+still lists all of them as open; Trace-Tree v3 and ALPS name none of them.  The 10:05 check ("E5833 open in every
+source") missed this repository -- superseded.
+CONSEQUENCE: our six results are INDEPENDENT RE-DERIVATIONS of unrefereed Sep-2026 claims (with independent complete
+Lean proofs -- an independent confirmation, not new mathematics), and they are symbolic, not LoRA.  The "84 open
+laws" are open in the ETP record but claimed in this repo, except:
+  infinite side open in every public record: E9663/E36487 (Table 20.2) and E23357/E23653 (Table 20.3);
+  finite side open (Table 20.3): E13102/E33273, E20911/E25087, E23337/E23354, E23357/E23653.
+Claimed impossible (force x = y): E5834/E40037 (Twee) and E12294/E33856.  Qwen3's training data predates Sep 2026
+and the LoRA rows are non-open laws only, so a LoRA-unique certification of a claimed law would still be "not in the
+training data" (a temporal hold-out), but only E9663/E36487 or E23357/E23653 (or a finite-side result) would be new.
+The running chain6c (L0c-8B, then L2c-8B) covers all 84 laws, including the two classes open everywhere; unchanged.

@@ -20,10 +20,28 @@ trace-tree clause model (free magma on one atom with exceptional products); the 
 Table 20.2 pairs (finite models trivial per the ETP): with these infinite models they are AUSTIN laws.
 E21714/E24200 is a Table 20.3 pair: the result is "a nontrivial (infinite) model exists"; the finite side stays open.
 ALL SIX CLASSES: SYMBOLIC credit (S-mask / S-patch = Trace-Tree's published method re-implemented with our checker).
-None is credited to the LoRA.  Novelty: a record check on the day is pending for the five classes after E5833.
+None is credited to the LoRA.
+
+2026-11-09 11:25-11:30, record check (web agents, public Markdown pages only, STATUS ONLY -- no construction read):
+  The public, unrefereed repository github.com/YanbiaoLab/Order5-Austin-Law-Proofs (same GitHub org as Trace-Tree;
+  batches archived 2026-09-09..09-17, README status "as of 2026-09-15/17") CLAIMS, for the 130 order-5 laws:
+  122 nontrivial infinite models archived, 4 proved impossible, 4 awaiting certificates; 10 laws open on the finite
+  side.  All six classes above are among its claims (E5833/E40070 in the "Aurora-56" batch of 2026-09-09;
+  E21714/E24200 also with a Lean finite-triviality proof, i.e. claimed Austin, 2026-09-11).  The ETP blueprint still
+  lists all of them as open.  => Our six results are INDEPENDENT RE-DERIVATIONS (with independent Lean proofs) of
+  unrefereed Sep-2026 claims, NOT new mathematics.  The 10:05 check (E5833 "open in every source") missed this repo.
+  Still open in EVERY public record found (ETP + Trace-Tree + ALPS + Order5 repo), among the 84:
+    infinite side (no model anywhere): E9663/E36487 (Table 20.2) and E23357/E23653 (Table 20.3)
+    finite side (Table 20.3, nontrivial finite model unknown): E13102/E33273, E20911/E25087, E23337/E23354,
+    E23357/E23653
+  Claimed impossible (law forces x = y): E5834/E40037, E12294/E33856.
 """
 RESOLVED_TRIVIAL_TWEE = [5834, 40037]
 SYMBOLIC_PROVISIONAL = []
 SYMBOLIC_VERIFIED_AUSTIN = [5833, 40070, 36514, 9603, 11205, 35100, 11280, 34778, 5837, 40221]
 SYMBOLIC_VERIFIED_INFINITE_T203 = [21714, 24200]
 SYMBOLIC_VERIFIED = SYMBOLIC_VERIFIED_AUSTIN + SYMBOLIC_VERIFIED_INFINITE_T203
+# Status-only snapshot of github.com/YanbiaoLab/Order5-Austin-Law-Proofs (unrefereed; read 2026-11-09 11:28)
+ORDER5_REPO_IMPOSSIBLE = [5834, 40037, 12294, 33856]
+OPEN_EVERYWHERE_INFINITE = [9663, 36487, 23357, 23653]
+OPEN_EVERYWHERE_FINITE = [13102, 33273, 20911, 25087, 23337, 23354, 23357, 23653]
