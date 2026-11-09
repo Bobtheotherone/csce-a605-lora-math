@@ -1,6 +1,6 @@
 # PHASE 7 PLAN — DRAFT - NOT FROZEN
 
-Draft written 2026-11-09 ~15:00 in research phase R0 (no runs). Charter: `../frontier.md` v3. Reasoning and
+Draft written 2026-11-09 ~14:52 in research phase R0 (no runs). Charter: `../frontier.md` v3. Reasoning and
 derivations: `research/PHASE7_R0.md`. Numbers: `research/r0_numbers.json`.
 **Nothing here binds until the freeze (§10).** Until then every change is logged in `NOTEBOOK.md` with its reason.
 After the freeze no bar moves; an infeasible threshold is reported as failed.
@@ -129,4 +129,4 @@ logged in `NOTEBOOK.md` with clock time **before** any arm touches GATE, T_req o
 - Exact list of derivation rules, taken from the family's general theory, each with a unit test.
 
 ## Progress
-- 2026-11-09 15:15 — R0 done: memo, this draft, runbook. No runs. Next: runbook step 1 on AC power.
+- 2026-11-09 14:56 — R0 done: memo, this draft, runbook. No runs. Next: runbook step 1 on AC power.

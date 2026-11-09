@@ -1,6 +1,6 @@
 # RUNBOOK — phase 7, from "plugged in" to the Gate A decision
 
-Written in R0, 2026-11-09 ~15:05. Plan: `PHASE7_PLAN.md` (DRAFT). Memo: `research/PHASE7_R0.md`.
+Written in R0, 2026-11-09 ~14:52. Plan: `PHASE7_PLAN.md` (DRAFT). Memo: `research/PHASE7_R0.md`.
 Run everything from `lab/` with `C:\Users\dimen\mdtools\venv-lab\Scripts\python.exe` and
 `PYTHONPATH=D:\Claude\Project_LoRA\lab\compat;D:\Claude\Project_LoRA\lab`. PowerShell 5.1: no `&&`; write Python to
 files, never `python -c` with quotes; `python -u` for logs. Durations are estimates, to be replaced by measurements.

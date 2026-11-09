@@ -1,10 +1,10 @@
 # PHASE 7 — research memo R0 (no runs)
 
-Written 2026-11-09 14:41–15:15 local time by the phase-7 lead (Claude Fable 5.2). Charter: `../frontier.md` v3.
+Written 2026-11-09 14:41–14:56 local time (system clock) by the phase-7 lead (Claude Fable 5.2). Charter: `../frontier.md` v3.
 - **Power.** 14:41: 40 %, `PowerOnline` True (the laptop was already charging). R0 rules were kept anyway: no GPU, no
   model load, no install, no download, no subagent. One stdlib script ran (< 1 s): `research/r0_numbers.py`
   → `research/r0_numbers.json`. Every derived number below is from that file unless another file is named.
-- **Web.** Two method pages were read directly at ~14:57, both of TTT-Discover (arXiv 2601.16175: abstract and HTML
+- **Web.** Two method pages were read directly at ~14:54, both of TTT-Discover (arXiv 2601.16175: abstract and HTML
   v2); see §6. PatternBoost and FunSearch were not read; what is said about them comes from
   `Routes to legitimate serendipitous discovery.md` lines 53–55 and from my memory. RUNBOOK step 2 covers them
   (3 pages of the allowance remain).
@@ -334,7 +334,7 @@ audit (R1); only ≥ 65.8× predicts attributable discoveries.
 2. Gate A shows S-GP or C-10× ahead of L2 (π_c < ½ significantly). Then the family's improvable entries belong to
    symbolic or classical search on this hardware, which is itself a reportable, quantified negative.
 
-## 6. Addendum: what TTT-Discover actually does (read 14:57, arXiv 2601.16175 v2), and what it changes here
+## 6. Addendum: what TTT-Discover actually does (read ~14:54, arXiv 2601.16175 v2), and what it changes here
 
 Facts from the paper's abstract, §3.2–3.3 and Table 2:
 - Objective: J_β(θ) = E_s[ln E_{a∼π_θ}[e^{β(s)R(s,a)}]], weights w = e^{βR}/E[e^{βR}], advantage
