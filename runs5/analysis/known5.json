@@ -1,0 +1,350 @@
+{
+ "structures": 112,
+ "with_known_hit": 43,
+ "hits": [
+  {
+   "src": "pools/dev_o6:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*w))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o6:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*y))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o6:base",
+   "law": "x = (y*((z*w)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((((y*z)*(y*z))*z)*x)*x)*z",
+   "hint": null,
+   "known": [
+    "E41082"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = ((((y*y)*(z*y))*x)*x)*(z*y)",
+   "hint": null,
+   "known": [
+    "E41082"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*((z*w)*u))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*((z*w)*w))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*((z*w)*y))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*((z*y)*w))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*((z*x)*w))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*(w*u)))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*(w*y)))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*(w*z)))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*(y*w)))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*(x*w)))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (((y*y)*y)*x)*(y*(z*(z*w)))",
+   "hint": null,
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*(((y*z)*w)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*(((z*y)*w)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*(((z*w)*u)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*(((x*z)*w)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*(((z*x)*w)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*(((z*w)*z)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*((z*(z*w))*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*((z*(w*u))*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*((z*(w*x))*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/dev_o7:base",
+   "law": "x = (y*((z*(w*y))*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/explore_r1:base",
+   "law": "x = (y*(((z*(z*w))*u)*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/explore_r1:base",
+   "law": "x = (y*((z*(w*(x*y)))*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "pools/explore_r2:base",
+   "law": "x = (y*((z*((w*u)*(x*y)))*y))*((x*x)*y)",
+   "hint": null,
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "harvest/S1_train_o7",
+   "law": "x = ((((y*y)*(y*z))*x)*x)*(y*z)",
+   "hint": "x*x = y*y",
+   "known": [
+    "E41082"
+   ]
+  },
+  {
+   "src": "harvest/S1_train_o7",
+   "law": "x = (y*(((z*w)*w)*y))*((x*x)*y)",
+   "hint": "x = x*(x*(x*x))",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "ladder/L2_calib32_k64",
+   "law": "x = (y*((y*x)*x))*(z*z)",
+   "hint": "(x*((x*y)*y))*((z*z)*(z*z)) = y",
+   "known": [
+    "E26105"
+   ]
+  },
+  {
+   "src": "ladder/L2_calib32_k64",
+   "law": "x = (y*(y*y))*((x*z)*z)",
+   "hint": "((x*(x*x))*(y*(y*y)))*((z*z)*(x*(x*x))) = z",
+   "known": [
+    "E22634"
+   ]
+  },
+  {
+   "src": "ladder/S0_calib32_k64",
+   "law": "x = (y*((y*x)*x))*(z*z)",
+   "hint": "x*x = y*y",
+   "known": [
+    "E26105"
+   ]
+  },
+  {
+   "src": "ladder/S0_calib32_k64",
+   "law": "x = (y*(y*y))*((x*z)*z)",
+   "hint": "x*(x*(x*x)) = x*x",
+   "known": [
+    "E22634"
+   ]
+  },
+  {
+   "src": "ladder/S1_calib32_k64",
+   "law": "x = (y*((y*x)*x))*(z*z)",
+   "hint": "x*x = y*y",
+   "known": [
+    "E26105"
+   ]
+  },
+  {
+   "src": "explore/L0_r2",
+   "law": "x = (y*((((y*z)*(y*w))*y)*y))*((x*x)*y)",
+   "hint": "x = (y*((z*w)*y))*((x*x)*y)",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "explore/L0_r2",
+   "law": "x = (y*(((y*((z*y)*w))*y)*y))*((x*x)*y)",
+   "hint": "x = (y*(((z*y)*w)*y))*((x*x)*y)",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "explore/L0_r3",
+   "law": "x = (((y*y)*y)*x)*(y*(((y*z)*((w*x)*u))*v))",
+   "hint": "x = (((y*y)*y)*x)*(y*z)",
+   "known": [
+    "E28770"
+   ]
+  },
+  {
+   "src": "explore/L0_r3",
+   "law": "x = (y*((z*(((w*u)*w)*(x*y)))*y))*((x*x)*y)",
+   "hint": "x = (y*((z*(y*z))*y))*((x*x)*y)",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "explore/L0_r3",
+   "law": "x = (y*((z*((w*u)*((z*x)*y)))*y))*((x*x)*y)",
+   "hint": "x = (y*((z*(w*x))*y))*((x*x)*y)",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "explore/L2_r3",
+   "law": "x = (y*((z*(((w*u)*w)*(x*y)))*y))*((x*x)*y)",
+   "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "explore/S1_r3",
+   "law": "x = (y*((z*(((w*u)*w)*(x*y)))*y))*((x*x)*y)",
+   "hint": "x = x*(x*(x*x))",
+   "known": [
+    "E22818"
+   ]
+  }
+ ]
+}

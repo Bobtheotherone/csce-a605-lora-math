@@ -18,7 +18,8 @@ for ($r = 1; $r -le $Rounds; $r++) {
         if (Test-Path $out) { continue }
         & $py -m tools.gpu_preflight | Out-Null
         if ($LASTEXITCODE -ne 0) { Write-Output "PREFLIGHT FAILED $(Get-Date -Format HH:mm) (GPU capped); CPU arms only"; if ($arm -like "L*") { continue } }
-        & $py -m tools.burst5 --spec "specs5/$arm.json" --pool $pool --split explore --status HARD --k 64 --out $out
+        # 05:03: exploration uses tools.burst5x (fresh process per law + 240 s timeout; same acceptance code path)
+        & $py -m tools.burst5x --spec "specs5/$arm.json" --pool $pool --split explore --status HARD --k 64 --out $out
         Write-Output "round $r arm $arm done $(Get-Date -Format HH:mm)"
     }
     $prev = $pool

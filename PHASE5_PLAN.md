@@ -108,4 +108,7 @@ read, certificate failing re-check) voids the affected runs; K6 (throttling or W
 - [x] 03:40 freeze MANIFEST5 (sha256 36b4413e…); plan sha256 at freeze a6d6a506…
 - [x] 03:43 K1 ladder: every arm settles the same 2 of 16 calibration classes (the ALPS-known pairs, via the base
   step); D = D' = 0, p = 1.0 → **K1 TRIGGERED**; no confirmation pool
-- [ ] exploration rounds (4b) → ledger opening (§5) → vetting → SESSION_REPORT_PHASE5.md
+- [x] 03:44–06:46 exploration rounds 1–3 (802 HARD laws of orders 8–10, k 64): settled L0 8, L2 7, S1 4, L1 1
+- [x] 06:47 ledger opening (§5): 0 lines, 0 hits — no O-entry settled
+- [x] 06:47 positive control on known laws: 43/112 structures hit a known law, all seeds or targets
+- [ ] round 4 (second block, second opening) → SESSION_REPORT_PHASE5.md

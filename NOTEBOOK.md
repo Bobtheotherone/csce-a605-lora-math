@@ -969,3 +969,37 @@ Per PHASE5_PLAN 4b the night continues with exploration rounds (descriptive; led
 of the dev order-7 HARD+MODEL laws): HARD 212, MODEL 2, TRIVIAL 95, rest FIN.
 03:55 Round 1, L2: 2/212 HARD laws settled (hints are law-shaped variants, e.g. (x*((y*z)*y))*(x*x) = z), 13.5
 distinct hints/law, parse 0.96, 487 s generation (27k samples) + 236 s acceptance.
+04:21 Round 1 done (212 HARD order-8 laws, k 64): settled L2 2 (6,597 checker calls), S1 1 (19,431), L0 1 (16,997;
+51 distinct hints/law), L1 1 (1,448; parse 0.32).  The S1 settlement is one of L2's two (different hint: x = y*(x*y));
+L2's other one, (((x*x)*x)*y)*(x*((y*z)*(w*z))) = y, used an order-11 law-shaped hint outside S1's enumeration.
+Descriptive only (K1 triggered).  Round 2 screening done 04:21.
+04:59 Round 2 (290 HARD laws), L2: the frozen runner's worker pool stalled (one worker > 24 CPU-min on one law, the
+others idle; pooled memo caches 21 GB of 31 GB RAM); at 05:00 the burst process ended without output or traceback
+(its sealed O-check lines up to then are in the ledger; duplicates will be deduplicated at opening).  Stopped my own
+chain tree (chain5d/chain5c/burst5 and their workers; two orphaned gpu_preflight children too).  New exploration-only
+runner tools/burst5x.py: a fresh process per law (no cache growth) and a 240 s wall-clock timeout per law (recorded
+as "timeout", unsettled); acceptance is the frozen code path (tools.burst5.accept_law -> accept5.run_proposal);
+the frozen burst5 is unchanged and was used for every pre-registered run.  05:01 chain5c restarted detached
+(rounds 2-5; finished outputs are skipped).
+05:51 Round 2 done (290 HARD order-9 laws, k 64, burst5x): settled L0 4 (24,828 calls), L2 3 (11,536), S1 2
+(26,367), L1 0 (416; parse low).  Timeouts (240 s): L2 2, S1 2, L0 2, L1 0.  Running totals (rounds 1-2, 502 laws):
+L2 5, L0 5, S1 3, L1 1.  Round 3 started 05:51.  Plan: stop after round 3 (~06:40), then open the ledger.
+06:46 Round 3 done (300 HARD order-10 laws): L0 3, L2 2, S1 1, L1 0; no timeouts.  Chain stopped at 06:46:27 (my
+own tree; the round-4 screening had just started and was killed before writing its pool).  Exploration totals
+(rounds 1-3, 802 HARD laws, k 64; tools/report5): settled L0 8 (4 unique to L0), L2 7 (3 unique), S1 4 (0 unique),
+L1 1 (0 unique); checker calls L0 70,465, S1 75,059, L2 32,026, L1 4,359.
+06:47 LEDGER OPENING (the one pre-registered opening, PHASE5_PLAN §5): protected/phase5/ledger5/o_hits.bin does not
+exist -- the acceptor writes a line only when a structure satisfies an O-entry, so no certified structure produced
+tonight (screening models, base completions, harvest, ladder, exploration) satisfied any of the 84 open laws, and no
+finite magma met the E677/E255 or E854/E10 entries.  tools.open5 run for the record (below).
+06:47:04 tools.open5: n_lines 0, n_hits 0 (runs5/oledger_opened.json).
+06:47 Positive control / base rate of the serendipity channel on KNOWN laws (tools/known5 -> runs5/analysis/known5.json;
+no O-entry involved): of 112 certified structures (base completions of pool laws, harvest, ladder, exploration), 43
+satisfy at least one of the 44 laws with public answers -- every one of them the generator's own seed law (E28770 14,
+E22818 21, E41082 3; the T-law extends that seed) or the calibration target itself (E26105 3, E22634 2).  Zero
+structures satisfy a known law that is neither its seed nor its target; none satisfies any of the 28 Trace-Tree-new
+laws.  So the channel works mechanically, and its hits so far are structural relatives only -- consistent with 0 hits
+on O, whose laws are never seeds.  Observation: L0 often proposes the T-law's seed law itself as the hint (it shortens
+the extension back to its parent), e.g. x = (((y*y)*y)*x)*(y*z) = E28770.
+06:47:45 Second exploration block started (round 4 only, same runner); its structures go to the same ledger file
+(empty at the first opening, so every line in it is post-opening); second opening at the end of the block.

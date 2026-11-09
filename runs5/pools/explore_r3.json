@@ -1,0 +1,4413 @@
+{
+ "steps": 1,
+ "from": "runs5/pools/explore_r2.json",
+ "n": 400,
+ "secs": 25.6,
+ "counts": {
+  "explore/FIN": 61,
+  "explore/HARD": 300,
+  "explore/TRIVIAL": 39
+ },
+ "laws": [
+  {
+   "key": "((((((x*y)*x)*x)*y)*((z*x)*(w*x)))*w)*y = w",
+   "law": "x = ((((((y*z)*y)*y)*z)*((w*y)*(x*y)))*x)*z",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((((((x*y)*x)*x)*y)*(x*(z*x)))*z)*(y*x) = z",
+   "law": "x = ((((((y*z)*y)*y)*z)*(y*(x*y)))*x)*(z*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((((x*y)*x)*y)*z)*(x*w))*((w*z)*x))*z = x",
+   "law": "x = ((((((x*y)*x)*y)*z)*(x*w))*((w*z)*x))*z",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "((((((x*y)*x)*y)*z)*w)*(z*(w*u)))*(z*x) = w",
+   "law": "x = ((((((y*z)*y)*z)*w)*x)*(w*(x*u)))*(w*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.034
+  },
+  {
+   "key": "((((((x*y)*z)*(z*(z*y)))*(y*x))*w)*w)*y = w",
+   "law": "x = ((((((y*z)*w)*(w*(w*z)))*(z*y))*x)*x)*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.06
+  },
+  {
+   "key": "((((((x*y)*z)*y)*(w*u))*(y*w))*(u*w))*u = w",
+   "law": "x = ((((((y*z)*w)*z)*(x*u))*(z*x))*(u*x))*u",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(((((x*(y*z))*(w*x))*w)*(z*y))*(x*z))*w = z",
+   "law": "x = (((((y*(z*x))*(w*y))*w)*(x*z))*(y*x))*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(((((x*(y*z))*x)*(z*w))*(x*z))*(w*z))*w = z",
+   "law": "x = (((((y*(z*x))*y)*(x*w))*(y*x))*(w*x))*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((((x*y)*((x*y)*z))*((x*w)*z))*w)*w)*z = w",
+   "law": "x = (((((y*z)*((y*z)*w))*((y*x)*w))*x)*x)*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*(x*(y*z)))*(w*(x*y)))*y)*y)*w = y",
+   "law": "x = (((((y*x)*(y*(x*z)))*(w*(y*x)))*x)*x)*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.044
+  },
+  {
+   "key": "(((((x*y)*(x*y))*x)*(x*z))*(y*z))*(z*x) = z",
+   "law": "x = (((((y*z)*(y*z))*y)*(y*x))*(z*x))*(x*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((((x*y)*(x*y))*x)*z)*(y*z))*(z*(z*x)) = z",
+   "law": "x = (((((y*z)*(y*z))*y)*x)*(z*x))*(x*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((((x*y)*(x*z))*(z*y))*z)*(z*(y*x)))*y = z",
+   "law": "x = (((((y*z)*(y*x))*(x*z))*x)*(x*(z*y)))*z",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((((x*y)*(y*(y*(y*x))))*(x*z))*w)*w)*x = w",
+   "law": "x = (((((y*z)*(z*(z*(z*y))))*(y*w))*x)*x)*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(((((x*y)*(y*x))*y)*z)*(x*z))*((z*w)*y) = z",
+   "law": "x = (((((y*z)*(z*y))*z)*x)*(y*x))*((x*w)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*(y*z))*x)*(y*((w*u)*y)))*w)*x = w",
+   "law": "x = (((((y*z)*(z*w))*y)*(z*((x*u)*z)))*x)*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.039
+  },
+  {
+   "key": "(((((x*y)*(z*(z*x)))*z)*(y*w))*(x*y))*z = y",
+   "law": "x = (((((y*x)*(z*(z*y)))*z)*(x*w))*(y*x))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.047
+  },
+  {
+   "key": "(((((x*y)*(z*x))*z)*((y*w)*u))*(x*y))*z = y",
+   "law": "x = (((((y*x)*(z*y))*z)*((x*w)*u))*(y*x))*z",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(((((x*y)*x)*((y*(z*w))*x))*(w*x))*w)*y = w",
+   "law": "x = (((((y*z)*y)*((z*(w*x))*y))*(x*y))*x)*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*x)*((y*(z*w))*x))*w)*(w*z))*y = w",
+   "law": "x = (((((y*z)*y)*((z*(w*x))*y))*x)*(x*w))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(((((x*y)*x)*((y*(z*w))*x))*w)*(z*w))*y = w",
+   "law": "x = (((((y*z)*y)*((z*(w*x))*y))*x)*(w*x))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(((((x*y)*x)*((z*w)*u))*(x*z))*(u*z))*u = z",
+   "law": "x = (((((y*z)*y)*((x*w)*u))*(y*x))*(u*x))*u",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(((((x*y)*x)*(x*(x*y)))*(y*z))*(z*x))*y = z",
+   "law": "x = (((((y*z)*y)*(y*(y*z)))*(z*x))*(x*y))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(((((x*y)*x)*(x*(z*y)))*(y*z))*(z*x))*y = z",
+   "law": "x = (((((y*z)*y)*(y*(x*z)))*(z*x))*(x*y))*z",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*x)*(y*z))*w)*(z*w))*((z*u)*y) = w",
+   "law": "x = (((((y*z)*y)*(z*w))*x)*(w*x))*((w*u)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.051
+  },
+  {
+   "key": "(((((x*y)*x)*(z*(z*w)))*(x*z))*(w*z))*w = z",
+   "law": "x = (((((y*z)*y)*(x*(x*w)))*(y*x))*(w*x))*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((((x*y)*x)*(z*w))*(x*z))*((x*w)*z))*w = z",
+   "law": "x = (((((y*z)*y)*(x*w))*(y*x))*((y*w)*x))*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((((x*y)*x)*z)*((w*y)*u))*((z*v)*y))*z = y",
+   "law": "x = (((((y*x)*y)*z)*((w*x)*u))*((z*v)*x))*z",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.048
+  },
+  {
+   "key": "(((((x*y)*x)*z)*(w*y))*w)*(z*(z*(y*x))) = w",
+   "law": "x = (((((y*z)*y)*w)*(x*z))*x)*(w*(w*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*x)*z)*(y*w))*((z*u)*y))*(z*w) = y",
+   "law": "x = (((((y*x)*y)*z)*(x*w))*((z*u)*x))*(z*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.05
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*(w*(u*w))))*(z*y) = w",
+   "law": "x = (((((y*z)*y)*w)*x)*(w*(x*(u*x))))*(w*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.255
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*(z*w)))*(z*(y*x)) = w",
+   "law": "x = (((((y*z)*y)*w)*x)*(w*(w*x)))*(w*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*w))*((w*z)*(y*x)) = w",
+   "law": "x = (((((y*z)*y)*w)*x)*(w*x))*((x*w)*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*y)*(x*z))*((y*w)*(z*y)))*z)*x = z",
+   "law": "x = (((((y*z)*z)*(y*x))*((z*w)*(x*z)))*x)*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((((x*y)*y)*(x*z))*x)*w)*((w*x)*(w*z)) = w",
+   "law": "x = (((((y*z)*z)*(y*w))*y)*x)*((x*y)*(x*w))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((((x*y)*y)*x)*((y*z)*(w*y)))*w)*(y*x) = w",
+   "law": "x = (((((y*z)*z)*y)*((z*w)*(x*z)))*x)*(z*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*y)*x)*(y*((z*(w*u))*y)))*z)*x = z",
+   "law": "x = (((((y*z)*z)*y)*(z*((x*(w*u))*z)))*x)*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.028
+  },
+  {
+   "key": "(((((x*y)*y)*z)*x)*(z*(y*((x*y)*z))))*z = x",
+   "law": "x = (((((x*y)*y)*z)*x)*(z*(y*((x*y)*z))))*z",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*z)*(y*w))*y)*x)*((x*y)*(x*w)) = x",
+   "law": "x = (((((x*y)*z)*(y*w))*y)*x)*((x*y)*(x*w))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((((x*((x*y)*((z*x)*z)))*(z*y))*w)*w)*z = w",
+   "law": "x = ((((y*((y*z)*((w*y)*w)))*(w*z))*x)*x)*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((((x*((x*y)*(x*(z*w))))*(w*y))*z)*z)*w = z",
+   "law": "x = ((((y*((y*z)*(y*(x*w))))*(w*z))*x)*x)*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((((x*((x*y)*z))*y)*(y*(z*w)))*(w*x))*y = w",
+   "law": "x = ((((y*((y*z)*w))*z)*(z*(w*x)))*(x*y))*z",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((((x*((y*x)*z))*(z*w))*(u*(u*x)))*u)*z = u",
+   "law": "x = ((((y*((z*y)*w))*(w*u))*(x*(x*y)))*x)*w",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.05
+  },
+  {
+   "key": "((((x*(x*((x*y)*z)))*(z*y))*(x*w))*w)*z = w",
+   "law": "x = ((((y*(y*((y*z)*w)))*(w*z))*(y*x))*x)*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((((x*(x*((x*y)*z)))*(z*y))*w)*(x*w))*z = w",
+   "law": "x = ((((y*(y*((y*z)*w)))*(w*z))*x)*(y*x))*w",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*(x*((y*x)*y)))*(y*z))*(w*x))*w)*y = w",
+   "law": "x = ((((y*(y*((z*y)*z)))*(z*w))*(x*y))*x)*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((((x*(x*((y*x)*y)))*(y*z))*w)*(x*w))*y = w",
+   "law": "x = ((((y*(y*((z*y)*z)))*(z*w))*x)*(y*x))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(x*(x*(y*z))))*(z*w))*(y*x))*y)*z = y",
+   "law": "x = ((((y*(y*(y*(x*z))))*(z*w))*(x*y))*x)*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(x*(y*((z*w)*u))))*(z*w))*y)*y)*z = y",
+   "law": "x = ((((y*(y*(x*((z*w)*u))))*(z*w))*x)*x)*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((((x*(x*(y*((z*w)*u))))*z)*y)*(z*y))*z = y",
+   "law": "x = ((((y*(y*(x*((z*w)*u))))*z)*x)*(z*x))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((((x*(x*y))*(y*x))*(y*(y*z)))*(z*x))*y = z",
+   "law": "x = ((((y*(y*z))*(z*y))*(z*(z*x)))*(x*y))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((((x*(x*y))*(z*y))*z)*(z*((y*w)*x)))*y = z",
+   "law": "x = ((((y*(y*z))*(x*z))*x)*(x*((z*w)*y)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(y*(x*z)))*y)*(y*w))*(y*(w*y)))*y = w",
+   "law": "x = ((((y*(z*(y*w)))*z)*(z*x))*(z*(x*z)))*z",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((((x*(y*x))*(y*x))*(y*z))*(y*(z*y)))*y = z",
+   "law": "x = ((((y*(z*y))*(z*y))*(z*x))*(z*(x*z)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.029
+  },
+  {
+   "key": "((((x*(y*x))*z)*w)*(z*((w*u)*(w*z))))*z = w",
+   "law": "x = ((((y*(z*y))*w)*x)*(w*((x*u)*(x*w))))*w",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "((((x*(y*x))*z)*y)*(z*(y*x)))*(x*(y*z)) = y",
+   "law": "x = ((((y*(x*y))*z)*x)*(z*(x*y)))*(y*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((((x*(y*z))*((w*y)*x))*x)*(x*u))*(x*z) = u",
+   "law": "x = ((((y*(z*w))*((u*z)*y))*y)*(y*x))*(y*w)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.031
+  },
+  {
+   "key": "((((x*(y*z))*(w*(y*z)))*z)*y)*(z*(x*z)) = y",
+   "law": "x = ((((y*(x*z))*(w*(x*z)))*z)*x)*(z*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.486
+  },
+  {
+   "key": "((((x*(y*z))*(x*(w*z)))*x)*u)*(x*(x*y)) = u",
+   "law": "x = ((((y*(z*w))*(y*(u*w)))*y)*x)*(y*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.063
+  },
+  {
+   "key": "((((x*(y*z))*(x*w))*x)*y)*((y*x)*(y*w)) = y",
+   "law": "x = ((((y*(x*z))*(y*w))*y)*x)*((x*y)*(x*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*(y*z))*(y*x))*(x*y))*z)*((y*x)*w) = z",
+   "law": "x = ((((y*(z*x))*(z*y))*(y*z))*x)*((z*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((((x*(y*z))*x)*((x*w)*y))*z)*((y*x)*w) = z",
+   "law": "x = ((((y*(z*x))*y)*((y*w)*z))*x)*((z*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*x)*(x*y))*z)*(y*((z*w)*(y*w))))*y = z",
+   "law": "x = ((((y*y)*(y*z))*x)*(z*((x*w)*(z*w))))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((((x*x)*(y*z))*(y*x))*((y*w)*(z*x)))*z = y",
+   "law": "x = ((((y*y)*(x*z))*(x*y))*((x*w)*(z*y)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((((x*x)*(y*z))*y)*(((x*y)*w)*(z*x)))*z = y",
+   "law": "x = ((((y*y)*(x*z))*x)*(((y*x)*w)*(z*y)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((((x*x)*(y*z))*y)*((y*w)*(z*x)))*(u*z) = y",
+   "law": "x = ((((y*y)*(x*z))*x)*((x*w)*(z*y)))*(u*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((((x*x)*(y*z))*y)*((y*w)*(z*x)))*(z*u) = y",
+   "law": "x = ((((y*y)*(x*z))*x)*((x*w)*(z*y)))*(z*u)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.039
+  },
+  {
+   "key": "((((x*x)*y)*(y*(z*(w*u))))*(x*z))*(y*v) = z",
+   "law": "x = ((((y*y)*z)*(z*(x*(w*u))))*(y*x))*(z*v)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.17
+  },
+  {
+   "key": "((((x*x)*y)*(y*(z*w)))*(x*z))*((y*u)*v) = z",
+   "law": "x = ((((y*y)*z)*(z*(x*w)))*(y*x))*((z*u)*v)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.06
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*(y*((w*z)*y)))*(y*x) = w",
+   "law": "x = ((((y*y)*z)*(w*x))*(z*((x*w)*z)))*(z*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*z)*(y*((y*x)*(w*x))) = z",
+   "law": "x = ((((y*y)*z)*(x*w))*x)*(z*((z*y)*(w*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.084
+  },
+  {
+   "key": "((((x*x)*y)*z)*(y*(((z*w)*w)*(y*w))))*y = z",
+   "law": "x = ((((y*y)*z)*x)*(z*(((x*w)*w)*(z*w))))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "((((x*y)*((x*z)*(w*y)))*x)*z)*(x*(x*u)) = z",
+   "law": "x = ((((y*z)*((y*x)*(w*z)))*y)*x)*(y*(y*u))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.069
+  },
+  {
+   "key": "((((x*y)*((z*(w*u))*x))*x)*(x*v))*(x*y) = v",
+   "law": "x = ((((y*z)*((w*(u*v))*y))*y)*(y*x))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.081
+  },
+  {
+   "key": "((((x*y)*((z*w)*(x*w)))*x)*(x*u))*(x*y) = u",
+   "law": "x = ((((y*z)*((w*u)*(y*u)))*y)*(y*x))*(y*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.056
+  },
+  {
+   "key": "((((x*y)*((z*w)*x))*x)*((y*x)*u))*(x*y) = u",
+   "law": "x = ((((y*z)*((w*u)*y))*y)*((z*y)*x))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.031
+  },
+  {
+   "key": "((((x*y)*(x*z))*(x*w))*u)*(w*(u*(u*u))) = w",
+   "law": "x = (((y*y)*y)*x)*(y*((x*z)*((w*z)*(u*z))))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "((((x*y)*(x*z))*x)*(y*((z*z)*(x*z))))*y = x",
+   "law": "x = ((((x*y)*(x*z))*x)*(y*((z*z)*(x*z))))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*y)*(x*z))*x)*w)*(((y*w)*x)*(w*z)) = w",
+   "law": "x = ((((y*z)*(y*w))*y)*x)*(((z*x)*y)*(x*w))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((((x*y)*(x*z))*x)*y)*(((x*y)*y)*(w*x)) = y",
+   "law": "x = ((((y*x)*(y*z))*y)*x)*(((y*x)*x)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((((x*y)*(y*x))*z)*(y*x))*((z*z)*(w*x)) = z",
+   "law": "x = ((((y*z)*(z*y))*x)*(z*y))*((x*x)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.11
+  },
+  {
+   "key": "((((x*y)*(y*z))*y)*z)*(y*((z*y)*(x*y))) = z",
+   "law": "x = ((((y*z)*(z*x))*z)*x)*(z*((x*z)*(y*z)))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((((x*y)*(z*x))*(x*w))*y)*(((x*w)*x)*z) = y",
+   "law": "x = ((((y*x)*(z*y))*(y*w))*x)*(((y*w)*y)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((((x*y)*(z*x))*(x*w))*y)*((w*(y*x))*z) = y",
+   "law": "x = ((((y*x)*(z*y))*(y*w))*x)*((w*(x*y))*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((((x*y)*(z*x))*(x*y))*z)*(((z*y)*x)*w) = z",
+   "law": "x = ((((y*z)*(x*y))*(y*z))*x)*(((x*z)*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*z)*(((x*(z*w))*z)*u) = z",
+   "law": "x = ((((y*z)*(x*y))*y)*x)*(((y*(x*w))*x)*u)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*z)*(((z*(y*w))*x)*u) = z",
+   "law": "x = ((((y*z)*(x*y))*y)*x)*(((x*(z*w))*y)*u)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.08
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*z)*(((z*y)*x)*(w*z)) = z",
+   "law": "x = ((((y*z)*(x*y))*y)*x)*(((x*z)*y)*(w*x))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((((x*y)*(z*y))*((w*y)*y))*(w*y))*(y*u) = w",
+   "law": "x = ((((y*z)*(w*z))*((x*z)*z))*(x*z))*(z*u)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.038
+  },
+  {
+   "key": "((((x*y)*(z*y))*y)*w)*((y*z)*(w*(x*y))) = w",
+   "law": "x = ((((y*z)*(w*z))*z)*x)*((z*w)*(x*(y*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*y)*x)*(x*((y*z)*(x*w))))*y)*(x*w) = y",
+   "law": "x = ((((y*x)*y)*(y*((x*z)*(y*w))))*x)*(y*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((((x*y)*x)*(x*(z*w)))*(y*x))*((w*x)*z) = y",
+   "law": "x = ((((y*x)*y)*(y*(z*w)))*(x*y))*((w*y)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.054
+  },
+  {
+   "key": "((((x*y)*x)*(x*(z*w)))*y)*(((u*w)*x)*z) = y",
+   "law": "x = ((((y*x)*y)*(y*(z*w)))*x)*(((u*w)*y)*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*y)*((((w*z)*u)*x)*u) = y",
+   "law": "x = ((((y*x)*y)*(y*z))*x)*((((w*z)*u)*y)*u)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.029
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*y)*((((w*z)*w)*x)*w) = y",
+   "law": "x = ((((y*x)*y)*(y*z))*x)*((((w*z)*w)*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*y)*(((z*w)*(x*z))*w) = y",
+   "law": "x = ((((y*x)*y)*(y*z))*x)*(((z*w)*(y*z))*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((((x*y)*x)*x)*(z*x))*(((z*x)*(z*y))*w) = z",
+   "law": "x = ((((y*z)*y)*y)*(x*y))*(((x*y)*(x*z))*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((((x*y)*x)*x)*(z*y))*(((x*y)*y)*(z*x)) = y",
+   "law": "x = ((((y*x)*y)*y)*(z*x))*(((y*x)*x)*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*y)*x)*x)*y)*(((x*(x*z))*y)*(z*x)) = y",
+   "law": "x = ((((y*x)*y)*y)*x)*(((y*(y*z))*x)*(z*y))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*y)*y)*((z*y)*x))*w)*(((w*z)*y)*z) = w",
+   "law": "x = ((((y*z)*z)*((w*z)*y))*x)*(((x*w)*z)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*y)*y)*(x*y))*z)*(y*(x*((x*y)*x))) = z",
+   "law": "x = ((((y*z)*z)*(y*z))*x)*(z*(y*((y*z)*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((((x*y)*y)*(y*x))*z)*(((z*(w*y))*y)*w) = z",
+   "law": "x = ((((y*z)*z)*(z*y))*x)*(((x*(w*z))*z)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((((x*y)*y)*y)*(z*w))*((y*w)*(z*(x*y))) = z",
+   "law": "x = ((((y*z)*z)*z)*(x*w))*((z*w)*(x*(y*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.043
+  },
+  {
+   "key": "((((x*y)*y)*y)*(z*y))*(((z*y)*(z*w))*x) = z",
+   "law": "x = ((((y*z)*z)*z)*(x*z))*(((x*z)*(x*w))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.044
+  },
+  {
+   "key": "((((x*y)*y)*y)*x)*((y*((x*(y*z))*z))*y) = z",
+   "law": "x = (y*((x*((x*y)*z))*y))*(z*(y*(y*(y*z))))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*(((w*y)*w)*(x*(y*x))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*(((w*z)*w)*(y*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 4.977
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*((y*w)*((x*z)*(y*x))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*((z*w)*((y*x)*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.166
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*((y*w)*((z*x)*(x*y))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*((z*w)*((x*y)*(y*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.266
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*((y*x)*((z*y)*(x*y))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*((z*y)*((x*z)*(y*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*(y*(((z*y)*y)*(x*y))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*(z*(((x*z)*z)*(y*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((((x*y)*z)*(x*z))*(x*(y*x)))*((y*z)*y) = x",
+   "law": "x = (y*(z*y))*(((x*y)*x)*((z*x)*(z*(y*x))))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*y)*z)*y)*((((y*x)*(x*z))*z)*y))*z = y",
+   "law": "x = ((((y*x)*z)*x)*((((x*y)*(y*z))*z)*x))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*(((x*y)*(z*(z*w)))*y))*x)*y)*(x*z) = y",
+   "law": "x = (((y*(((y*x)*(z*(z*w)))*x))*y)*x)*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((x*(((y*x)*(x*(z*y)))*x))*x)*z)*(x*y) = z",
+   "law": "x = (((y*(((z*y)*(y*(x*z)))*y))*y)*x)*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "(((x*(((y*x)*y)*z))*x)*(x*y))*((w*x)*z) = y",
+   "law": "x = (((y*(((x*y)*x)*z))*y)*(y*x))*((w*y)*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((x*(((y*z)*w)*x))*(u*x))*z)*((z*x)*v) = z",
+   "law": "x = (((y*(((z*x)*w)*y))*(u*y))*x)*((x*y)*v)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 4.986
+  },
+  {
+   "key": "(((x*((x*((y*z)*w))*u))*x)*(u*y))*(x*y) = u",
+   "law": "x = (((y*((y*((z*w)*u))*x))*y)*(x*z))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(((x*((x*((y*z)*w))*u))*x)*u)*((x*w)*y) = u",
+   "law": "x = (((y*((y*((z*w)*u))*x))*y)*x)*((y*u)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.046
+  },
+  {
+   "key": "(((x*((x*(y*(y*z)))*w))*x)*(w*x))*(x*y) = w",
+   "law": "x = (((y*((y*(z*(z*w)))*x))*y)*(x*y))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(((x*((x*(y*z))*w))*x)*(x*y))*(x*(z*w)) = y",
+   "law": "x = (((y*((y*(x*z))*w))*y)*(y*x))*(y*(z*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.067
+  },
+  {
+   "key": "(((x*((x*(y*z))*w))*x)*w)*((z*x)*(y*x)) = w",
+   "law": "x = (((y*((y*(z*w))*x))*y)*x)*((w*y)*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.046
+  },
+  {
+   "key": "(((x*((x*y)*z))*((y*x)*y))*z)*(x*(z*y)) = z",
+   "law": "x = (((y*((y*z)*x))*((z*y)*z))*x)*(y*(x*z))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*((x*y)*z))*x)*((x*w)*y))*(x*(w*z)) = y",
+   "law": "x = (((y*((y*x)*z))*y)*((y*w)*x))*(y*(w*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "(((x*((y*x)*x))*(((x*z)*w)*x))*w)*(x*u) = w",
+   "law": "x = (((y*((z*y)*y))*(((y*w)*x)*y))*x)*(y*u)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.047
+  },
+  {
+   "key": "(((x*((y*x)*x))*((x*z)*x))*z)*((w*x)*w) = z",
+   "law": "x = (((y*((z*y)*y))*((y*x)*y))*x)*((w*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.051
+  },
+  {
+   "key": "(((x*((y*x)*x))*((x*z)*x))*z)*((y*x)*w) = z",
+   "law": "x = (((y*((z*y)*y))*((y*x)*y))*x)*((z*y)*w)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.046
+  },
+  {
+   "key": "(((x*((y*x)*x))*((x*z)*x))*z)*(x*(z*w)) = z",
+   "law": "x = (((y*((z*y)*y))*((y*x)*y))*x)*(y*(x*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(((x*((y*x)*y))*(x*z))*(x*y))*((y*x)*w) = y",
+   "law": "x = (((y*((x*y)*x))*(y*z))*(y*x))*((x*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((x*((y*z)*x))*(w*x))*y)*(((y*z)*x)*u) = y",
+   "law": "x = (((y*((x*z)*y))*(w*y))*x)*(((x*z)*y)*u)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 9.446
+  },
+  {
+   "key": "(((x*((y*z)*x))*x)*y)*(((x*(y*w))*y)*z) = y",
+   "law": "x = (((y*((x*z)*y))*y)*x)*(((y*(x*w))*x)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((x*(x*(y*((z*w)*u))))*(x*w))*z)*(x*u) = z",
+   "law": "x = (((y*(y*(z*((x*w)*u))))*(y*w))*x)*(y*u)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(((x*(x*(y*(y*z))))*(x*w))*u)*(x*(x*w)) = u",
+   "law": "x = (((y*(y*(z*(z*w))))*(y*u))*x)*(y*(y*u))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(((x*(x*(y*z)))*x)*(w*y))*(x*(x*(z*u))) = w",
+   "law": "x = (((y*(y*(z*w)))*y)*(x*z))*(y*(y*(w*u)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 9.376
+  },
+  {
+   "key": "(((x*(x*y))*((x*z)*z))*w)*(z*(w*(w*w))) = z",
+   "law": "x = (((y*y)*y)*x)*(y*((x*(x*z))*((w*z)*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((x*(x*y))*((z*x)*(z*x)))*(z*x))*(x*w) = z",
+   "law": "x = (((y*(y*z))*((x*y)*(x*y)))*(x*y))*(y*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 7.447
+  },
+  {
+   "key": "(((x*(x*y))*((z*x)*x))*((z*x)*x))*(x*w) = z",
+   "law": "x = (((y*(y*z))*((x*y)*y))*((x*y)*y))*(y*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 8.124
+  },
+  {
+   "key": "(((x*(x*y))*(x*((x*z)*(w*z))))*w)*(x*y) = w",
+   "law": "x = (((y*(y*z))*(y*((y*w)*(x*w))))*x)*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.031
+  },
+  {
+   "key": "(((x*(x*y))*(x*(x*((z*w)*u))))*w)*(x*y) = w",
+   "law": "x = (((y*(y*z))*(y*(y*((w*x)*u))))*x)*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.049
+  },
+  {
+   "key": "(((x*(x*y))*(x*z))*w)*((y*z)*(w*(w*w))) = z",
+   "law": "x = (((y*y)*y)*(x*z))*(y*((x*w)*((z*w)*w)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(((x*(x*y))*(x*z))*w)*(x*((x*(w*y))*z)) = w",
+   "law": "x = (((y*(y*z))*(y*w))*x)*(y*((y*(x*z))*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.027
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*((x*(w*z))*((u*w)*x)) = z",
+   "law": "x = (((y*(y*z))*y)*x)*((y*(w*x))*((u*w)*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.094
+  },
+  {
+   "key": "(((x*(x*y))*z)*((w*y)*x))*((z*(z*x))*x) = z",
+   "law": "x = (((y*(y*z))*x)*((w*z)*y))*((x*(x*y))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "(((x*(y*(x*z)))*(z*(w*x)))*y)*((y*x)*w) = y",
+   "law": "x = (((y*(x*(y*z)))*(z*(w*y)))*x)*((x*y)*w)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*(y*(x*z)))*(z*(x*w)))*y)*((y*x)*w) = y",
+   "law": "x = (((y*(x*(y*z)))*(z*(y*w)))*x)*((x*y)*w)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*(y*(x*z)))*(z*x))*y)*(((x*y)*x)*w) = y",
+   "law": "x = (((y*(x*(y*z)))*(z*y))*x)*(((y*x)*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((x*(y*(y*x)))*x)*y)*(((x*(y*z))*y)*w) = y",
+   "law": "x = (((y*(x*(x*y)))*y)*x)*(((y*(x*z))*x)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(((x*(y*(z*x)))*(w*x))*(w*y))*((y*x)*z) = y",
+   "law": "x = (((y*(x*(z*y)))*(w*y))*(w*x))*((x*y)*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*(y*x))*((y*x)*y))*z)*(x*((y*z)*y)) = z",
+   "law": "x = (((y*(z*y))*((z*y)*z))*x)*(y*((z*x)*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((x*(y*x))*(x*(z*y)))*y)*(x*((w*z)*u)) = y",
+   "law": "x = (((y*(x*y))*(y*(z*x)))*x)*(y*((w*z)*u))",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.083
+  },
+  {
+   "key": "(((x*(y*x))*(x*y))*y)*((z*x)*((w*u)*z)) = y",
+   "law": "x = (((y*(x*y))*(y*x))*x)*((z*y)*((w*u)*z))",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.036
+  },
+  {
+   "key": "(((x*(y*x))*(x*z))*(x*w))*(z*(w*(w*w))) = z",
+   "law": "x = (((y*y)*y)*x)*((y*z)*((x*z)*((z*w)*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.134
+  },
+  {
+   "key": "(((x*(y*x))*(x*z))*y)*(((x*(y*w))*y)*z) = y",
+   "law": "x = (((y*(x*y))*(y*z))*x)*(((y*(x*w))*x)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.123
+  },
+  {
+   "key": "(((x*(y*x))*(z*w))*(x*(((z*w)*w)*z)))*x = z",
+   "law": "x = (((y*(z*y))*(x*w))*(y*(((x*w)*w)*x)))*y",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "(((x*(y*x))*(z*x))*((x*z)*y))*((y*x)*w) = y",
+   "law": "x = (((y*(x*y))*(z*y))*((y*z)*x))*((x*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*((((x*z)*(y*w))*y)*z) = y",
+   "law": "x = (((y*(x*y))*y)*x)*((((y*z)*(x*w))*x)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*((((y*x)*(y*z))*y)*w) = y",
+   "law": "x = (((y*(x*y))*y)*x)*((((x*y)*(x*z))*x)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*((((y*x)*z)*y)*(w*x)) = y",
+   "law": "x = (((y*(x*y))*y)*x)*((((x*y)*z)*x)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.063
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*(((x*z)*y)*(w*(z*x))) = y",
+   "law": "x = (((y*(x*y))*y)*x)*(((y*z)*x)*(w*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 2.293
+  },
+  {
+   "key": "(((x*(y*x))*x)*z)*((x*w)*((z*y)*(w*y))) = z",
+   "law": "x = (((y*(z*y))*y)*x)*((y*w)*((x*z)*(w*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((x*(y*x))*x)*z)*(x*((x*((z*w)*u))*w)) = z",
+   "law": "x = (((y*(z*y))*y)*x)*(y*((y*((x*w)*u))*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.03
+  },
+  {
+   "key": "(((x*(y*x))*z)*(x*(((z*w)*w)*z)))*(x*y) = z",
+   "law": "x = (((y*(z*y))*x)*(y*(((x*w)*w)*x)))*(y*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*(y*x))*z)*(z*(z*w)))*(((x*y)*x)*y) = z",
+   "law": "x = (y*(z*(y*z)))*(((w*x)*x)*(x*((z*y)*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((x*(y*x))*z)*(z*z))*(((x*y)*x)*(y*z)) = z",
+   "law": "x = ((x*y)*(z*(y*z)))*((x*x)*(x*((z*y)*z)))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*(y*z))*w)*((x*(w*u))*((z*z)*w)))*x = w",
+   "law": "x = (((y*(z*w))*x)*((y*(x*u))*((w*w)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.032
+  },
+  {
+   "key": "(((x*(y*z))*y)*(x*((z*z)*(y*z))))*(x*z) = y",
+   "law": "x = (((y*(x*z))*x)*(y*((z*z)*(x*z))))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(((x*x)*((x*y)*(y*x)))*z)*((z*x)*(w*x)) = z",
+   "law": "x = (((y*y)*((y*z)*(z*y)))*x)*((x*y)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.047
+  },
+  {
+   "key": "(((x*x)*(x*((y*z)*(x*w))))*y)*((w*x)*w) = y",
+   "law": "x = (((y*y)*(y*((x*z)*(y*w))))*x)*((w*y)*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.278
+  },
+  {
+   "key": "(((x*x)*(x*(y*(x*(z*w)))))*(y*w))*(x*z) = y",
+   "law": "x = (((y*y)*(y*(x*(y*(z*w)))))*(x*w))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.677
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*(x*y)))*(((z*w)*x)*y) = z",
+   "law": "x = (((y*y)*(y*z))*(x*(y*z)))*(((x*w)*y)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.304
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*x))*((x*((x*z)*w))*y) = z",
+   "law": "x = (((y*y)*(y*z))*(x*y))*((y*((y*x)*w))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.099
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*x))*((x*((z*w)*u))*y) = z",
+   "law": "x = (((y*y)*(y*z))*(x*y))*((y*((x*w)*u))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.387
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*x))*((x*(z*(w*u)))*y) = z",
+   "law": "x = (((y*y)*(y*z))*(x*y))*((y*(x*(w*u)))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.274
+  },
+  {
+   "key": "(((x*x)*(y*((y*x)*x)))*z)*((z*x)*(w*x)) = z",
+   "law": "x = (((y*y)*(z*((z*y)*y)))*x)*((x*y)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.203
+  },
+  {
+   "key": "(((x*x)*(y*(y*x)))*z)*((z*(x*z))*(w*x)) = z",
+   "law": "x = (((y*y)*(z*(z*y)))*x)*((x*(y*x))*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.254
+  },
+  {
+   "key": "(((x*x)*(y*(y*x)))*z)*((z*x)*(w*(u*x))) = z",
+   "law": "x = (((y*y)*(z*(z*y)))*x)*((x*y)*(w*(u*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.83
+  },
+  {
+   "key": "(((x*x)*(y*x))*z)*(x*((x*((w*z)*y))*u)) = z",
+   "law": "x = (((y*y)*(z*y))*x)*(y*((y*((w*x)*z))*u))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 2.344
+  },
+  {
+   "key": "(((x*x)*x)*(y*(z*x)))*(((w*x)*(y*w))*z) = y",
+   "law": "x = (((y*y)*y)*(x*(z*y)))*(((w*y)*(x*w))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.236
+  },
+  {
+   "key": "(((x*x)*x)*(y*x))*(((z*x)*(y*(z*w)))*w) = y",
+   "law": "x = (((y*y)*y)*(x*y))*(((z*y)*(x*(z*w)))*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.084
+  },
+  {
+   "key": "(((x*x)*x)*(y*x))*(((z*x)*(y*z))*(y*w)) = y",
+   "law": "x = (((y*y)*y)*(x*y))*(((z*y)*(x*z))*(x*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.04
+  },
+  {
+   "key": "(((x*x)*x)*y)*((((x*z)*y)*y)*((z*w)*x)) = y",
+   "law": "x = (((y*y)*y)*x)*((((y*z)*x)*x)*((z*w)*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(((x*x)*x)*y)*(((x*y)*y)*((z*(x*w))*x)) = y",
+   "law": "x = (((y*y)*y)*x)*(((y*x)*x)*((z*(y*w))*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.025
+  },
+  {
+   "key": "(((x*x)*x)*y)*(((x*y)*y)*((z*w)*(z*x))) = y",
+   "law": "x = (((y*y)*y)*x)*(((y*x)*x)*((z*w)*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.9
+  },
+  {
+   "key": "(((x*x)*x)*y)*((x*z)*((x*((x*y)*w))*z)) = y",
+   "law": "x = (((y*y)*y)*x)*((y*z)*((y*((y*x)*w))*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.112
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*(((x*z)*((w*y)*u))*v)) = y",
+   "law": "x = (((y*y)*y)*x)*(y*(((y*z)*((w*x)*u))*v))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.796
+  },
+  {
+   "key": "(((x*y)*((x*z)*y))*(z*(x*z)))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*(((x*y)*x)*((z*(x*y))*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(((x*y)*((z*(w*x))*z))*(w*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*((x*(w*y))*x))*(w*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.754
+  },
+  {
+   "key": "(((x*y)*((z*(x*w))*z))*(w*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*((x*(y*w))*x))*(w*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.085
+  },
+  {
+   "key": "(((x*y)*((z*w)*z))*((u*w)*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*((x*w)*x))*((u*w)*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 3.612
+  },
+  {
+   "key": "(((x*y)*((z*w)*z))*((y*w)*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*((x*w)*x))*((z*w)*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.357
+  },
+  {
+   "key": "(((x*y)*((z*w)*z))*(w*(x*y)))*((z*z)*x) = z",
+   "law": "x = (((y*z)*((x*w)*x))*(w*(y*z)))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.277
+  },
+  {
+   "key": "(((x*y)*(y*z))*(((y*((y*w)*w))*x)*z))*x = z",
+   "law": "x = (((y*z)*(z*x))*(((z*((z*w)*w))*y)*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.075
+  },
+  {
+   "key": "(((x*y)*(y*z))*((x*z)*((y*(y*w))*z)))*x = z",
+   "law": "x = (((y*z)*(z*x))*((y*x)*((z*(z*w))*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.07
+  },
+  {
+   "key": "(((x*y)*(z*((w*x)*w)))*(((y*y)*x)*z))*x = z",
+   "law": "x = (((y*z)*(x*((w*y)*w)))*(((z*z)*y)*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.166
+  },
+  {
+   "key": "(((x*y)*(z*(x*(y*z))))*(((y*y)*x)*z))*x = z",
+   "law": "x = (((y*z)*(x*(y*(z*x))))*(((z*z)*y)*x))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.003
+  },
+  {
+   "key": "(((x*y)*(z*(y*x)))*(z*z))*((x*(x*y))*x) = z",
+   "law": "x = (y*((z*y)*y))*((x*x)*(((y*z)*x)*(z*y)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.053
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*(w*y)))*(x*u))*z))*x = z",
+   "law": "x = (((y*z)*y)*(((z*(x*(w*z)))*(y*u))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.476
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*y))*((w*x)*w))*z))*x = z",
+   "law": "x = (((y*z)*y)*(((z*(x*z))*((w*y)*w))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.187
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*y))*(x*(w*u)))*z))*x = z",
+   "law": "x = (((y*z)*y)*(((z*(x*z))*(y*(w*u)))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.078
+  },
+  {
+   "key": "(((x*y)*x)*(x*(z*(y*x))))*(((z*y)*z)*y) = z",
+   "law": "x = (((y*z)*y)*(y*(x*(z*y))))*(((x*z)*x)*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*y)*x)*(x*(z*(y*x))))*((z*z)*(z*y)) = z",
+   "law": "x = (((y*z)*y)*(y*(x*(z*y))))*((x*x)*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*y)*x)*x)*(((z*(x*w))*(z*(w*z)))*w) = z",
+   "law": "x = (y*(((x*y)*x)*((y*z)*x)))*(z*(z*(w*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.069
+  },
+  {
+   "key": "(((x*y)*y)*((y*x)*(x*y)))*((x*z)*(x*w)) = y",
+   "law": "x = ((y*z)*(w*z))*(((x*z)*(z*x))*(x*(x*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((x*y)*y)*(x*((z*(z*(z*x)))*y)))*(x*z) = y",
+   "law": "x = (((y*x)*x)*(y*((z*(z*(z*y)))*x)))*(y*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*y)*z)*((((y*w)*y)*(z*(x*y)))*w))*z = w",
+   "law": "x = (((y*z)*w)*((((z*x)*z)*(w*(y*z)))*x))*w",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.055
+  },
+  {
+   "key": "(((x*y)*z)*((((z*y)*(y*w))*(x*y))*z))*x = z",
+   "law": "x = (((y*z)*x)*((((x*z)*(z*w))*(y*z))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.036
+  },
+  {
+   "key": "(((x*y)*z)*(((x*w)*(z*w))*((y*y)*z)))*x = z",
+   "law": "x = (((y*z)*x)*(((y*w)*(x*w))*((z*z)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((x*y)*z)*(((y*((y*w)*w))*x)*(u*z)))*x = z",
+   "law": "x = (((y*z)*x)*(((z*((z*w)*w))*y)*(u*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "(((x*y)*z)*(((y*(x*z))*y)*x))*((y*z)*z) = y",
+   "law": "x = (((y*x)*z)*(((x*(y*z))*x)*y))*((x*z)*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(((x*y)*z)*(((y*x)*(z*w))*((y*y)*z)))*x = z",
+   "law": "x = (((y*z)*x)*(((z*y)*(x*w))*((z*z)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(((x*y)*z)*((w*((w*x)*y))*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*x)*((w*((w*y)*z))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*y)*z)*((w*((x*y)*y))*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*x)*((w*((y*z)*z))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(((x*y)*z)*((w*y)*x))*(((z*w)*(z*x))*x) = z",
+   "law": "x = (((y*z)*x)*((w*z)*y))*(((x*w)*(x*y))*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*y)*z)*((w*y)*x))*((z*(z*(x*z)))*x) = z",
+   "law": "x = (((y*z)*x)*((w*z)*y))*((x*(x*(y*x)))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(((x*y)*z)*((x*y)*(((x*w)*w)*(x*z))))*y = x",
+   "law": "x = (((x*y)*z)*((x*y)*(((x*w)*w)*(x*z))))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*y)*z)*((y*w)*(((z*(y*u))*z)*w)))*y = w",
+   "law": "x = (((y*z)*w)*((z*x)*(((w*(z*u))*w)*x)))*z",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(((x*y)*z)*(w*(x*(y*x))))*((z*z)*(x*y)) = z",
+   "law": "x = (((y*z)*x)*(w*(y*(z*y))))*((x*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.029
+  },
+  {
+   "key": "(((x*y)*z)*(x*(z*y)))*((w*(w*(z*x)))*z) = w",
+   "law": "x = (((y*z)*w)*(y*(w*z)))*((x*(x*(w*y)))*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((x*y)*z)*(x*x))*(((z*y)*z)*((w*z)*y)) = x",
+   "law": "x = ((y*(z*w))*(z*(y*z)))*((x*x)*(z*(y*x)))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*y)*z)*x)*((y*(z*((z*x)*w)))*(x*y)) = z",
+   "law": "x = ((y*z)*(((w*(z*x))*x)*y))*(z*(x*(y*z)))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "((x*(((y*z)*x)*z))*(z*z))*(((x*z)*w)*x) = z",
+   "law": "x = (y*(z*(x*y)))*((x*x)*((x*(y*(x*w)))*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.049
+  },
+  {
+   "key": "((x*((x*y)*y))*(y*(x*y)))*(((x*y)*z)*x) = y",
+   "law": "x = (y*(z*(x*y)))*(((x*y)*x)*((x*(x*y))*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*((y*(z*x))*w))*(w*w))*(((x*w)*u)*x) = w",
+   "law": "x = (y*(z*(x*y)))*((x*x)*((x*((y*w)*u))*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.383
+  },
+  {
+   "key": "((x*((y*(z*x))*y))*(((w*w)*x)*(u*y)))*x = y",
+   "law": "x = ((y*((x*(z*y))*x))*(((w*w)*y)*(u*x)))*y",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "((x*((y*x)*y))*(((z*z)*(x*z))*(w*y)))*x = y",
+   "law": "x = ((y*((x*y)*x))*(((z*z)*(y*z))*(w*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "((x*((y*x)*y))*(((z*z)*x)*(w*(w*y))))*x = y",
+   "law": "x = ((y*((x*y)*x))*(((z*z)*y)*(w*(w*x))))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*((y*z)*(y*w)))*(z*x))*((y*(y*w))*x) = y",
+   "law": "x = ((y*((x*z)*(x*w)))*(z*y))*((x*(x*w))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((x*((y*z)*(y*w)))*(z*x))*((y*y)*(x*z)) = y",
+   "law": "x = ((y*((x*z)*(x*w)))*(z*y))*((x*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "((x*((y*z)*x))*((x*w)*((z*(x*z))*w)))*x = w",
+   "law": "x = ((y*((z*w)*y))*((y*x)*((w*(y*w))*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((x*((y*z)*x))*(x*((((w*y)*w)*w)*y)))*x = y",
+   "law": "x = ((y*((x*z)*y))*(y*((((w*x)*w)*w)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.133
+  },
+  {
+   "key": "((x*(x*(y*(z*w))))*(((y*y)*x)*(u*w)))*x = w",
+   "law": "x = ((y*(y*(z*(w*x))))*(((z*z)*y)*(u*x)))*y",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((x*(x*(y*z)))*(((y*y)*x)*((w*x)*z)))*x = z",
+   "law": "x = ((y*(y*(z*x)))*(((z*z)*y)*((w*y)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((x*(x*y))*((((z*w)*w)*x)*((u*y)*y)))*x = y",
+   "law": "x = ((y*(y*x))*((((z*w)*w)*y)*((u*x)*x)))*y",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "((x*(x*y))*(((z*(z*x))*x)*((w*y)*y)))*x = y",
+   "law": "x = ((y*(y*x))*(((z*(z*y))*y)*((w*x)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.053
+  },
+  {
+   "key": "((x*(x*y))*(((z*z)*x)*((w*y)*y)))*(x*w) = y",
+   "law": "x = ((y*(y*x))*(((z*z)*y)*((w*x)*x)))*(y*w)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*(x*y))*(y*(x*y)))*(((x*y)*(x*z))*x) = y",
+   "law": "x = (y*((z*y)*(x*y)))*(((x*y)*x)*((x*y)*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((x*(x*y))*(z*(x*z)))*((x*(z*y))*(x*y)) = z",
+   "law": "x = ((y*z)*((y*x)*z))*(((x*z)*x)*((y*z)*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((x*(y*(x*(x*z))))*(w*x))*(((y*u)*y)*x) = y",
+   "law": "x = ((y*(x*(y*(y*z))))*(w*y))*(((x*u)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((x*(y*(x*(x*z))))*(w*x))*((y*(y*u))*x) = y",
+   "law": "x = ((y*(x*(y*(y*z))))*(w*y))*((x*(x*u))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((x*(y*(x*z)))*((w*y)*x))*(((y*u)*y)*x) = y",
+   "law": "x = ((y*(x*(y*z)))*((w*x)*y))*(((x*u)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.033
+  },
+  {
+   "key": "((x*(y*(x*z)))*(w*(u*x)))*((y*(y*u))*x) = y",
+   "law": "x = ((y*(x*(y*z)))*(w*(u*y)))*((x*(x*u))*y)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.055
+  },
+  {
+   "key": "((x*(y*(x*z)))*(w*x))*(((y*(y*u))*y)*x) = y",
+   "law": "x = ((y*(x*(y*z)))*(w*y))*(((x*(x*u))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((x*(y*(y*z)))*((x*z)*((y*(x*y))*z)))*x = z",
+   "law": "x = ((y*(z*(z*x)))*((y*x)*((z*(y*z))*x)))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*(y*(z*x)))*((x*w)*((u*(x*u))*w)))*x = w",
+   "law": "x = ((y*(z*(w*y)))*((y*x)*((u*(y*u))*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((x*(y*x))*((z*x)*z))*((y*(x*(z*x)))*y) = z",
+   "law": "x = (y*(((z*x)*z)*y))*((x*(z*x))*((z*y)*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((x*(y*x))*(z*y))*(((z*w)*((u*w)*y))*y) = w",
+   "law": "x = ((y*(z*y))*(w*z))*(((w*x)*((u*x)*z))*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "((x*(y*x))*(z*y))*(((z*w)*(w*y))*(y*z)) = w",
+   "law": "x = ((y*(z*y))*(w*z))*(((w*x)*(x*z))*(z*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*(y*z))*(((w*x)*w)*(x*u)))*((v*x)*v) = w",
+   "law": "x = ((y*(z*w))*(((x*y)*x)*(y*u)))*((v*y)*v)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.027
+  },
+  {
+   "key": "((x*(y*z))*(((z*w)*(w*x))*z))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*((x*((y*w)*(w*x)))*((x*z)*y))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*(y*z))*(((z*z)*x)*(z*y)))*(y*(w*x)) = y",
+   "law": "x = ((y*(x*z))*(((z*z)*y)*(z*x)))*(x*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.086
+  },
+  {
+   "key": "((x*(y*z))*(((z*z)*x)*(z*y)))*(y*(x*z)) = y",
+   "law": "x = ((y*(x*z))*(((z*z)*y)*(z*x)))*(x*(y*z))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*(y*z))*((w*x)*z))*((y*(y*(z*w)))*z) = y",
+   "law": "x = ((y*(x*z))*((w*y)*z))*((x*(x*(z*w)))*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*(y*z))*(w*(x*z)))*((y*(y*(z*w)))*z) = y",
+   "law": "x = ((y*(x*z))*(w*(y*z)))*((x*(x*(z*w)))*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*(y*z))*(w*z))*((y*((z*y)*(z*w)))*z) = y",
+   "law": "x = ((y*(x*z))*(w*z))*((x*((z*x)*(z*w)))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.077
+  },
+  {
+   "key": "((x*(y*z))*(w*z))*((y*(y*(z*w)))*(z*x)) = y",
+   "law": "x = ((y*(x*z))*(w*z))*((x*(x*(z*w)))*(z*y))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*(y*z))*(y*x))*(((w*z)*(z*u))*(y*x)) = z",
+   "law": "x = ((y*(z*x))*(z*y))*(((w*x)*(x*u))*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.256
+  },
+  {
+   "key": "((x*y)*((((x*z)*(y*w))*w)*x))*(y*(w*y)) = w",
+   "law": "x = ((y*z)*((((y*w)*(z*x))*x)*y))*(z*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((x*y)*((((x*z)*w)*w)*(x*u)))*(y*(w*y)) = w",
+   "law": "x = ((y*z)*((((y*w)*x)*x)*(y*u)))*(z*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.049
+  },
+  {
+   "key": "((x*y)*((((x*z)*w)*w)*x))*((z*y)*(w*y)) = w",
+   "law": "x = ((y*z)*((((y*w)*x)*x)*y))*((w*z)*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "((x*y)*((((x*z)*x)*(y*((w*z)*x)))*z))*y = z",
+   "law": "x = ((y*z)*((((y*x)*y)*(z*((w*x)*y)))*x))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "((x*y)*((((x*z)*x)*(y*(w*x)))*(y*z)))*y = z",
+   "law": "x = ((y*z)*((((y*x)*y)*(z*(w*y)))*(z*x)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*((((y*(y*z))*(w*y))*x)*(w*y)))*x = w",
+   "law": "x = ((y*z)*((((z*(z*w))*(x*z))*y)*(x*z)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*((((y*z)*(w*y))*x)*(w*y)))*(x*y) = w",
+   "law": "x = ((y*z)*((((z*w)*(x*z))*y)*(x*z)))*(y*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.107
+  },
+  {
+   "key": "((x*y)*((((z*y)*(y*w))*w)*x))*(y*(w*y)) = w",
+   "law": "x = ((y*z)*((((w*z)*(z*x))*x)*y))*(z*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((x*y)*((((z*y)*w)*z)*(w*y)))*(w*(y*w)) = z",
+   "law": "x = ((y*z)*((((x*z)*w)*x)*(w*z)))*(w*(z*w))",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.131
+  },
+  {
+   "key": "((x*y)*(((x*z)*w)*(x*z)))*(((u*x)*w)*x) = z",
+   "law": "x = (y*(z*(y*w)))*(((x*y)*(z*(x*y)))*(u*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "((x*y)*(((y*((z*y)*w))*y)*y))*((x*x)*y) = x",
+   "law": "x = ((x*y)*(((y*((z*y)*w))*y)*y))*((x*x)*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(((y*x)*(y*x))*(x*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*y)*((y*x)*(y*x)))*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*(((y*x)*x)*((z*x)*y)))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*(((x*(y*w))*(y*(y*x)))*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "((x*y)*(((y*z)*(z*x))*y))*(((x*w)*w)*x) = y",
+   "law": "x = (y*(z*(z*y)))*((x*((y*w)*(w*x)))*(x*y))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(((z*(w*(y*u)))*z)*z))*((y*v)*y) = z",
+   "law": "x = (y*(z*y))*((x*(x*(((w*y)*u)*x)))*(y*v))",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.052
+  },
+  {
+   "key": "((x*y)*(((z*(y*w))*w)*x))*((z*y)*(w*y)) = w",
+   "law": "x = ((y*z)*(((w*(z*x))*x)*y))*((w*z)*(x*z))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(((z*w)*u)*y))*((((z*w)*y)*z)*y) = z",
+   "law": "x = ((y*z)*(((x*w)*u)*z))*((((x*w)*z)*x)*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.09
+  },
+  {
+   "key": "((x*y)*(((z*w)*w)*z))*((x*(x*(w*z)))*x) = z",
+   "law": "x = (y*(((x*z)*y)*y))*((x*(z*(z*x)))*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*(((z*w)*x)*(((z*w)*w)*(z*y))))*x = z",
+   "law": "x = ((y*z)*(((x*w)*y)*(((x*w)*w)*(x*z))))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*(((z*y)*z)*((y*(x*w))*z)))*(x*x) = z",
+   "law": "x = ((y*z)*(((x*z)*x)*((z*(y*w))*x)))*(y*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((x*y)*(((z*y)*z)*x))*((((x*z)*y)*y)*y) = z",
+   "law": "x = ((y*z)*(((x*z)*x)*y))*((((y*x)*z)*z)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((x*y)*(((z*z)*x)*y))*((y*(x*w))*(y*w)) = y",
+   "law": "x = ((y*x)*(((z*z)*y)*x))*((x*(y*w))*(x*w))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((x*y)*((x*(z*w))*y))*(((z*w)*(w*y))*y) = w",
+   "law": "x = ((y*z)*((y*(w*x))*z))*(((w*x)*(x*z))*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*((x*z)*((((w*z)*y)*(x*w))*z)))*x = z",
+   "law": "x = ((y*z)*((y*x)*((((w*x)*z)*(y*w))*x)))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*((x*z)*(((w*y)*(x*(x*w)))*z)))*x = z",
+   "law": "x = ((y*z)*((y*x)*(((w*z)*(y*(y*w)))*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "((x*y)*((x*z)*(((w*y)*(x*w))*z)))*(x*z) = z",
+   "law": "x = ((y*z)*((y*x)*(((w*z)*(y*w))*x)))*(y*x)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*((x*z)*((z*(z*(z*x)))*y)))*(x*z) = y",
+   "law": "x = ((y*x)*((y*z)*((z*(z*(z*y)))*x)))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((x*y)*((y*(((y*z)*x)*w))*((x*x)*w)))*y = w",
+   "law": "x = ((y*z)*((z*(((z*w)*y)*x))*((y*y)*x)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "((x*y)*((y*((z*w)*(u*x)))*x))*((u*u)*x) = u",
+   "law": "x = ((y*z)*((z*((w*u)*(x*y)))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.044
+  },
+  {
+   "key": "((x*y)*((y*((z*y)*(x*z)))*y))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*((x*(((w*y)*(x*w))*x))*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((x*y)*((y*((z*y)*x))*(w*y)))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*(((x*z)*((y*(x*w))*x))*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.047
+  },
+  {
+   "key": "((x*y)*((y*((z*y)*x))*y))*((x*w)*(x*z)) = y",
+   "law": "x = ((y*z)*(w*z))*((x*((z*(x*y))*x))*(x*z))",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.043
+  },
+  {
+   "key": "((x*y)*((y*(x*z))*((x*y)*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*(x*y))*((z*y)*x))*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((y*(z*w))*(((x*(y*z))*x)*z)))*y = z",
+   "law": "x = ((y*z)*((z*(x*w))*(((y*(z*x))*y)*x)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((y*(z*w))*(((x*y)*(w*x))*z)))*y = z",
+   "law": "x = ((y*z)*((z*(x*w))*(((y*z)*(w*y))*x)))*z",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "((x*y)*((y*(z*x))*((z*y)*z)))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*(((x*(z*x))*((y*x)*z))*(z*y))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((z*(x*(w*z)))*((w*x)*x)))*(w*w) = z",
+   "law": "x = ((y*z)*((x*(y*(w*x)))*((w*y)*y)))*(w*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((z*(x*z))*((w*x)*(x*z))))*(w*w) = z",
+   "law": "x = ((y*z)*((x*(y*x))*((w*y)*(y*x))))*(w*w)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((z*w)*(w*((w*y)*z))))*((y*x)*y) = w",
+   "law": "x = (y*(z*y))*((((w*(y*x))*x)*(x*w))*(y*z))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*((z*w)*(w*(y*(z*x)))))*((y*x)*y) = w",
+   "law": "x = (y*(z*y))*(((((z*w)*y)*x)*(x*w))*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*((z*x)*((((w*z)*w)*w)*(z*y))))*x = z",
+   "law": "x = ((y*z)*((x*y)*((((w*x)*w)*w)*(x*z))))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*((z*y)*((y*z)*z)))*(((x*y)*z)*x) = y",
+   "law": "x = (y*(z*(x*y)))*(((z*(z*x))*(x*z))*(x*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((z*y)*((y*z)*z)))*((x*z)*(x*z)) = y",
+   "law": "x = ((y*z)*(y*z))*(((y*(y*x))*(x*y))*(x*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((x*y)*((z*y)*z))*((((x*w)*x)*u)*(z*x)) = z",
+   "law": "x = ((y*x)*(z*(y*(w*y))))*((x*(u*x))*(u*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.174
+  },
+  {
+   "key": "((x*y)*(x*(((((z*(w*x))*y)*z)*z)*y)))*x = y",
+   "law": "x = ((y*x)*(y*(((((z*(w*y))*x)*z)*z)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "((x*y)*(x*((z*((x*w)*z))*y)))*(x*(z*x)) = y",
+   "law": "x = ((y*x)*(y*((z*((y*w)*z))*x)))*(y*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "((x*y)*(x*((z*((y*z)*x))*(z*y))))*(x*z) = y",
+   "law": "x = ((y*x)*(y*((z*((x*z)*y))*(z*x))))*(y*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(x*((z*(x*(x*z)))*(y*w))))*(x*z) = y",
+   "law": "x = ((y*x)*(y*((z*(y*(y*z)))*(x*w))))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "((x*y)*(x*((z*(x*(x*z)))*y)))*(x*(x*z)) = y",
+   "law": "x = ((y*x)*(y*((z*(y*(y*z)))*x)))*(y*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((x*y)*(x*(y*(z*x))))*((y*(w*(z*x)))*y) = x",
+   "law": "x = (y*(((x*z)*w)*y))*((((x*z)*y)*x)*(y*x))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*(((z*x)*(w*(x*w)))*x) = w",
+   "law": "x = (y*(((x*y)*x)*(y*z)))*(((z*w)*y)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.03
+  },
+  {
+   "key": "((x*y)*(y*((y*z)*(x*y))))*(((z*y)*z)*x) = z",
+   "law": "x = ((y*z)*(z*((z*x)*(y*z))))*(((x*z)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((x*y)*(y*((y*z)*(x*y))))*((z*(x*z))*x) = z",
+   "law": "x = ((y*z)*(z*((z*x)*(y*z))))*((x*(y*x))*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(y*(z*(x*(y*w)))))*((z*(y*z))*x) = z",
+   "law": "x = ((y*z)*(z*(x*(y*(z*w)))))*((x*(z*x))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((x*y)*(z*((w*x)*(u*x))))*(((y*u)*y)*x) = y",
+   "law": "x = ((y*x)*(z*((w*y)*(u*y))))*(((x*u)*x)*y)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.051
+  },
+  {
+   "key": "((x*y)*(z*((x*z)*(w*x))))*((y*y)*(x*w)) = y",
+   "law": "x = ((y*x)*(z*((y*z)*(w*y))))*((x*x)*(y*w))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(z*(w*z)))*((((x*w)*x)*u)*(z*x)) = z",
+   "law": "x = ((y*x)*(z*(y*(w*y))))*(((x*w)*x)*(u*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.052
+  },
+  {
+   "key": "((x*y)*(z*(x*((w*u)*x))))*((y*y)*(w*x)) = y",
+   "law": "x = ((y*x)*(z*(y*((w*u)*y))))*((x*x)*(w*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.217
+  },
+  {
+   "key": "((x*y)*(z*(y*(w*x))))*((u*(u*(y*z)))*y) = u",
+   "law": "x = ((y*z)*(w*(z*(u*y))))*((x*(x*(z*w)))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.115
+  },
+  {
+   "key": "((x*y)*(z*(y*z)))*(((w*y)*(u*(w*y)))*y) = z",
+   "law": "x = (y*(((y*z)*w)*(y*z)))*(((x*y)*x)*(y*u))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.185
+  },
+  {
+   "key": "((x*y)*(z*(z*((z*(y*w))*u))))*((y*x)*y) = z",
+   "law": "x = (y*(z*y))*((((w*((u*y)*x))*x)*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.022
+  },
+  {
+   "key": "((x*y)*(z*(z*((z*y)*(z*w)))))*((y*x)*y) = z",
+   "law": "x = (y*(z*y))*(((((w*x)*(y*x))*x)*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*(z*(z*((z*y)*w))))*((y*(w*x))*y) = z",
+   "law": "x = (y*((z*w)*y))*((((w*(y*x))*x)*x)*(y*z))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(z*(z*(y*(w*(x*y))))))*((y*x)*y) = z",
+   "law": "x = (y*(z*y))*((((((y*z)*w)*y)*x)*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((x*y)*(z*(z*(y*(w*(x*z))))))*((y*x)*y) = z",
+   "law": "x = (y*(z*y))*((((((x*z)*w)*y)*x)*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "((x*y)*(z*x))*(((y*x)*(z*(x*(y*z))))*y) = z",
+   "law": "x = (y*((((x*y)*z)*x)*(z*y)))*((z*x)*(y*z))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(z*y))*(((w*(z*u))*(w*(y*z)))*y) = w",
+   "law": "x = ((y*z)*(w*z))*(((x*(w*u))*(x*(z*w)))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.038
+  },
+  {
+   "key": "((x*y)*(z*y))*(((w*z)*(w*(y*(z*w))))*y) = w",
+   "law": "x = ((y*z)*(w*z))*(((x*w)*(x*(z*(w*x))))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*(z*z))*((x*((((w*z)*z)*z)*y))*x) = z",
+   "law": "x = (y*((z*(x*(x*(x*w))))*y))*((x*x)*(z*y))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.043
+  },
+  {
+   "key": "((x*y)*(z*z))*((y*(y*((w*(y*x))*y)))*y) = z",
+   "law": "x = (y*(((y*((z*y)*w))*y)*y))*((x*x)*(y*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((x*y)*x)*(((z*(y*x))*(w*(x*(z*w))))*z) = w",
+   "law": "x = (y*((((x*y)*z)*x)*((z*w)*y)))*(z*(w*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "((x*y)*y)*(((z*(y*w))*((z*x)*(w*z)))*w) = z",
+   "law": "x = (y*(((x*y)*(z*x))*((y*w)*x)))*(w*(w*z))",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*y)*(((z*y)*(x*(y*((y*z)*x))))*z) = x",
+   "law": "x = (y*((((x*(y*z))*z)*x)*(z*y)))*(z*(z*x))",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((((x*y)*((z*x)*w))*x)*x))*((z*z)*x) = z",
+   "law": "x = (y*((((y*z)*((x*y)*w))*y)*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(x*((((y*(x*z))*z)*y)*(z*(y*x))))*(z*z) = y",
+   "law": "x = (y*((((x*(y*z))*z)*x)*(z*(x*y))))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((((y*(z*w))*x)*(z*x))*x))*((y*x)*y) = z",
+   "law": "x = (y*((((z*(x*w))*y)*(x*y))*y))*((z*y)*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.523
+  },
+  {
+   "key": "(x*((((y*(z*x))*y)*y)*x))*((y*(z*w))*z) = y",
+   "law": "x = (y*((((x*(z*y))*x)*x)*y))*((x*(z*w))*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((((y*x)*z)*(z*y))*x))*(((w*x)*w)*x) = w",
+   "law": "x = (y*((((z*y)*w)*(w*z))*y))*(((x*y)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(x*((((y*x)*z)*w)*(x*y)))*(((y*x)*y)*x) = y",
+   "law": "x = (y*((((x*y)*z)*w)*(y*x)))*(((x*y)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(x*((((y*x)*z)*y)*((z*w)*(x*w))))*(z*z) = y",
+   "law": "x = (y*((((x*y)*z)*x)*((z*w)*(y*w))))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((((y*z)*((x*w)*y))*x)*((z*w)*y)))*x = w",
+   "law": "x = (y*((((z*w)*((y*x)*z))*y)*((w*x)*z)))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(x*((((y*z)*(w*y))*x)*((z*(w*x))*y)))*x = w",
+   "law": "x = (y*((((z*w)*(x*z))*y)*((w*(x*y))*z)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*((((y*z)*x)*y)*(x*w)))*(((w*u)*x)*u) = y",
+   "law": "x = (y*((((x*z)*y)*x)*(y*w)))*(((w*u)*y)*u)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.124
+  },
+  {
+   "key": "(x*((((y*z)*x)*z)*((w*(u*x))*u)))*(w*w) = z",
+   "law": "x = (y*((((z*x)*y)*x)*((w*(u*y))*u)))*(w*w)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "(x*((((y*z)*y)*(((z*x)*y)*z))*(w*z)))*x = z",
+   "law": "x = (y*((((z*x)*z)*(((x*y)*z)*x))*(w*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(x*((((y*z)*y)*(x*(x*(y*w))))*(x*z)))*x = z",
+   "law": "x = (y*((((z*x)*z)*(y*(y*(z*w))))*(y*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.025
+  },
+  {
+   "key": "(x*((((y*z)*y)*(x*(y*w)))*(z*y)))*(x*y) = z",
+   "law": "x = (y*((((z*x)*z)*(y*(z*w)))*(x*z)))*(y*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((((y*z)*z)*((x*w)*(w*y)))*(w*x)))*x = w",
+   "law": "x = (y*((((z*w)*w)*((y*x)*(x*z)))*(x*y)))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(x*(((x*y)*((y*z)*z))*x))*(((w*x)*w)*x) = w",
+   "law": "x = (y*(((y*z)*((z*w)*w))*y))*(((x*y)*x)*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*(((x*y)*(y*z))*x))*(((w*(u*x))*w)*x) = w",
+   "law": "x = (y*(((y*z)*(z*w))*y))*(((x*(u*y))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.085
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*(y*x))))*(((w*x)*w)*x) = w",
+   "law": "x = (y*(((y*z)*w)*(y*(z*y))))*(((x*y)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.053
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*(y*z))))*(((y*x)*z)*x) = y",
+   "law": "x = (y*(z*(y*x)))*((((z*x)*y)*(z*(x*y)))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*y)))*(((w*(x*w))*w)*x) = w",
+   "law": "x = (y*(((y*z)*w)*(y*z)))*(((x*(y*x))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.074
+  },
+  {
+   "key": "(x*(((x*y)*z)*x))*(((z*((x*w)*z))*z)*x) = z",
+   "law": "x = (y*(((y*z)*x)*y))*(((x*((y*w)*x))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*(((x*y)*z)*x))*(((z*y)*(w*(y*w)))*y) = w",
+   "law": "x = (y*(((x*y)*x)*(y*z)))*((w*(z*(y*w)))*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*(((y*((y*x)*((z*x)*w)))*(x*w))*z))*x = z",
+   "law": "x = (y*(((z*((z*y)*((x*y)*w)))*(y*w))*x))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*(((y*(x*y))*x)*x))*(((z*w)*(z*x))*x) = z",
+   "law": "x = (y*(((z*(y*z))*y)*y))*(((x*w)*(x*y))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*(((y*(x*z))*y)*(x*w)))*((u*(w*x))*u) = y",
+   "law": "x = (y*(((x*(y*z))*x)*(y*w)))*((u*(w*y))*u)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(x*(((y*(y*z))*((y*(x*w))*(u*z)))*z))*x = z",
+   "law": "x = (y*(((z*(z*x))*((z*(y*w))*(u*x)))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.033
+  },
+  {
+   "key": "(x*(((y*(y*z))*((y*x)*(w*(z*x))))*z))*x = z",
+   "law": "x = (y*(((z*(z*x))*((z*y)*(w*(x*y))))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "(x*(((y*(y*z))*x)*((z*(w*x))*(y*w))))*x = z",
+   "law": "x = (y*(((z*(z*x))*y)*((x*(w*y))*(z*w))))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*(((y*(z*(x*w)))*y)*(w*y)))*((x*u)*x) = y",
+   "law": "x = (y*(z*y))*(((x*w)*(x*(((w*y)*u)*x)))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.035
+  },
+  {
+   "key": "(x*(((y*(z*w))*z)*x))*((((y*w)*x)*y)*x) = y",
+   "law": "x = (y*(((x*(z*w))*z)*y))*((((x*w)*y)*x)*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(x*(((y*(z*x))*y)*((z*x)*(w*z))))*(z*z) = y",
+   "law": "x = (y*(((x*(z*y))*x)*((z*y)*(w*z))))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(x*(((y*(z*x))*y)*(x*z)))*((w*(z*x))*w) = y",
+   "law": "x = (y*(((x*(z*y))*x)*(y*z)))*((w*(z*y))*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.06
+  },
+  {
+   "key": "(x*(((y*x)*((z*w)*u))*(((w*x)*w)*z)))*x = z",
+   "law": "x = (y*(((z*y)*((x*w)*u))*(((w*y)*w)*x)))*y",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "(x*(((y*x)*((z*y)*w))*((z*x)*w)))*(z*z) = y",
+   "law": "x = (y*(((x*y)*((z*x)*w))*((z*y)*w)))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "(x*(((y*x)*(y*(z*w)))*((w*x)*z)))*(w*w) = y",
+   "law": "x = (y*(((x*y)*(x*(z*w)))*((w*y)*z)))*(w*w)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*(z*(w*x)))*u)))*(z*z) = y",
+   "law": "x = (y*(((x*y)*x)*((z*(z*(w*y)))*u)))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*((w*y)*z))))*(z*z) = y",
+   "law": "x = (y*(((x*y)*x)*((z*y)*((w*x)*z))))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*((w*z)*z))))*(z*z) = y",
+   "law": "x = (y*(((x*y)*x)*((z*y)*((w*z)*z))))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*(w*z))))*((w*z)*z) = y",
+   "law": "x = (y*(((x*y)*x)*((z*y)*(w*z))))*((w*z)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*z)*(x*(y*(x*w))))))*x = y",
+   "law": "x = (y*(((x*y)*x)*((z*z)*(y*(x*(y*w))))))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*(((y*x)*y)*(x*z)))*((w*(z*(y*x)))*w) = y",
+   "law": "x = (y*(((x*y)*x)*(y*z)))*((w*(z*(x*y)))*w)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(x*(((y*y)*((((y*z)*x)*y)*z))*(w*z)))*x = z",
+   "law": "x = (y*(((z*z)*((((z*x)*y)*z)*x))*(w*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(x*(((y*y)*((((z*w)*x)*y)*(x*w)))*w))*x = w",
+   "law": "x = (y*(((z*z)*((((w*x)*y)*z)*(y*x)))*x))*y",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(x*(((y*y)*(((z*(x*w))*y)*z))*(u*z)))*x = z",
+   "law": "x = (y*(((z*z)*(((x*(y*w))*z)*x))*(u*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.034
+  },
+  {
+   "key": "(x*(((y*y)*(((z*x)*y)*(z*(x*z))))*z))*x = z",
+   "law": "x = (y*(((z*z)*(((x*y)*z)*(x*(y*x))))*x))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(x*(((y*y)*(((z*x)*y)*z))*((z*w)*z)))*x = z",
+   "law": "x = (y*(((z*z)*(((x*y)*z)*x))*((x*w)*x)))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.027
+  },
+  {
+   "key": "(x*(((y*z)*(y*w))*(x*y)))*(((y*x)*y)*x) = y",
+   "law": "x = (y*(((x*z)*(x*w))*(y*x)))*(((x*y)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*(((y*z)*(y*x))*((x*w)*w)))*((z*y)*z) = y",
+   "law": "x = (y*(((x*z)*(x*y))*((y*w)*w)))*((z*x)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*(((y*z)*(z*x))*(y*z)))*((x*(z*x))*x) = y",
+   "law": "x = (y*((y*z)*y))*(((z*x)*((y*z)*(z*x)))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.147
+  },
+  {
+   "key": "(x*(((y*z)*w)*((x*w)*y)))*(((y*x)*y)*x) = y",
+   "law": "x = (y*(((x*z)*w)*((y*w)*x)))*(((x*y)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(x*(((y*z)*x)*(z*y)))*(((z*x)*(z*x))*x) = y",
+   "law": "x = (y*((y*z)*(y*z)))*(((x*z)*(y*(z*x)))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(x*(((y*z)*y)*((x*z)*w)))*(((z*u)*y)*z) = y",
+   "law": "x = (y*(((x*z)*x)*((y*z)*w)))*(((z*u)*x)*z)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.096
+  },
+  {
+   "key": "(x*(((y*z)*y)*x))*((((x*(x*y))*z)*z)*z) = y",
+   "law": "x = (y*(((x*z)*x)*y))*((((y*(y*x))*z)*z)*z)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(((y*z)*y)*x))*((((x*(y*w))*z)*z)*z) = y",
+   "law": "x = (y*(((x*z)*x)*y))*((((y*(x*w))*z)*z)*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*((x*((y*z)*w))*(((z*x)*z)*(y*x))))*x = y",
+   "law": "x = (y*((y*((x*z)*w))*(((z*y)*z)*(x*y))))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*((x*y)*(z*x)))*(((y*w)*((x*y)*w))*x) = w",
+   "law": "x = (y*((y*z)*(w*y)))*(((z*x)*((y*z)*x))*y)",
+   "order": 10,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*((x*y)*(z*y)))*(((w*(z*x))*(y*u))*x) = y",
+   "law": "x = (y*((z*x)*((y*w)*u)))*(((x*w)*(x*y))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 6.157
+  },
+  {
+   "key": "(x*((y*(((z*w)*z)*(u*x)))*x))*((u*u)*x) = u",
+   "law": "x = (y*((z*(((w*u)*w)*(x*y)))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.275
+  },
+  {
+   "key": "(x*((y*((x*((x*y)*x))*(z*x)))*x))*(z*z) = y",
+   "law": "x = (y*((x*((y*((y*x)*y))*(z*y)))*y))*(z*z)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.061
+  },
+  {
+   "key": "(x*((y*((z*w)*((y*u)*x)))*x))*((u*u)*x) = u",
+   "law": "x = (y*((z*((w*u)*((z*x)*y)))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.586
+  },
+  {
+   "key": "(x*((y*((z*y)*w))*x))*(((w*(u*w))*w)*x) = w",
+   "law": "x = (y*((z*((w*z)*x))*y))*(((x*(u*x))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.046
+  },
+  {
+   "key": "(x*((y*(x*y))*(((y*(z*x))*z)*(y*w))))*x = y",
+   "law": "x = (y*((x*(y*x))*(((x*(z*y))*z)*(x*w))))*y",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*((y*(y*z))*x))*(((z*((y*w)*z))*z)*x) = z",
+   "law": "x = (y*((z*(z*x))*y))*(((x*((z*w)*x))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.027
+  },
+  {
+   "key": "(x*((y*(z*(z*((z*w)*u))))*x))*((z*z)*x) = z",
+   "law": "x = (y*((z*(x*(x*((x*w)*u))))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.077
+  },
+  {
+   "key": "(x*((y*(z*(z*(z*(z*w)))))*x))*((z*z)*x) = z",
+   "law": "x = (y*((z*(x*(x*(x*(x*w)))))*y))*((x*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "(x*((y*(z*x))*(((y*z)*y)*z)))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*(((x*(z*(x*z)))*((y*x)*z))*y)",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((y*x)*((((x*y)*z)*z)*((y*w)*w))))*x = y",
+   "law": "x = (y*((x*y)*((((y*x)*z)*z)*((x*w)*w))))*y",
+   "order": 10,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(x*((y*z)*((((x*z)*z)*y)*z)))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*(((x*(z*(x*(x*y))))*(x*z))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((y*z)*(z*x)))*((((z*x)*(z*y))*w)*x) = z",
+   "law": "x = (y*(z*((w*x)*(y*x))))*(((y*x)*(x*w))*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "(x*((y*z)*x))*(((z*(((z*x)*w)*z))*z)*x) = z",
+   "law": "x = (y*((z*x)*y))*(((x*(((x*y)*w)*x))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(x*(y*((y*z)*(x*z))))*(((x*(y*z))*z)*x) = z",
+   "law": "x = (y*(z*((z*x)*(y*x))))*(((y*(z*x))*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*(y*(x*((z*(y*z))*w))))*(((x*w)*w)*x) = y",
+   "law": "x = (y*(z*(z*y)))*((((z*((w*x)*w))*y)*x)*y)",
+   "order": 10,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  }
+ ]
+}

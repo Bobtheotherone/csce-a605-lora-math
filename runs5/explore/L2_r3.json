@@ -1,0 +1,3344 @@
+{
+ "spec": {
+  "id": "L2",
+  "type": "llm",
+  "model": "Qwen3-4B",
+  "precision": "fp16",
+  "temperature": 0.9,
+  "top_p": 0.95,
+  "max_new_tokens": 48,
+  "oversample": 2,
+  "seed": 0,
+  "prompt_version": "p5v1",
+  "shots": [
+   [
+    "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+    "x = x*(y*(x*y))"
+   ],
+   [
+    "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+    "x = y*((y*x)*x)"
+   ],
+   [
+    "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+    "x = y*(x*y)"
+   ]
+  ],
+  "grammar_mask": true,
+  "token_budget": 40000,
+  "adapter": "artifacts/phase5/L2-r32"
+ },
+ "pool": "runs5/pools/explore_r3.json",
+ "split": "explore",
+ "status": "HARD",
+ "k": 64,
+ "n_laws": 300,
+ "solved": 2,
+ "calls": 13893,
+ "secs_propose": 865.4,
+ "secs_total": 1181.5,
+ "mean_hints": 16.843333333333334,
+ "parse_rate": 0.9165885416666667,
+ "timeouts": [],
+ "runner": "burst5x (fresh process per law, timeout 240 s)",
+ "laws": [
+  {
+   "key": "((((((x*y)*x)*x)*y)*(x*(z*x)))*z)*(y*x) = z",
+   "n_hints": 14,
+   "calls": 47,
+   "status": {
+    "NONE": 11,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((((x*y)*x)*y)*z)*w)*(z*(w*u)))*(z*x) = w",
+   "n_hints": 21,
+   "calls": 57,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((((x*y)*z)*(z*(z*y)))*(y*x))*w)*w)*y = w",
+   "n_hints": 27,
+   "calls": 108,
+   "status": {
+    "NONE": 27
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*(y*z))*(w*x))*w)*(z*y))*(x*z))*w = z",
+   "n_hints": 14,
+   "calls": 50,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*(y*z))*x)*(z*w))*(x*z))*(w*z))*w = z",
+   "n_hints": 12,
+   "calls": 24,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*((x*y)*z))*((x*w)*z))*w)*w)*z = w",
+   "n_hints": 24,
+   "calls": 54,
+   "status": {
+    "NONE": 10,
+    "TOO_STRONG": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(x*(y*z)))*(w*(x*y)))*y)*y)*w = y",
+   "n_hints": 16,
+   "calls": 25,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(x*y))*x)*(x*z))*(y*z))*(z*x) = z",
+   "n_hints": 8,
+   "calls": 23,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(x*y))*x)*z)*(y*z))*(z*(z*x)) = z",
+   "n_hints": 7,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(y*(y*(y*x))))*(x*z))*w)*w)*x = w",
+   "n_hints": 15,
+   "calls": 45,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(y*x))*y)*z)*(x*z))*((z*w)*y) = z",
+   "n_hints": 34,
+   "calls": 118,
+   "status": {
+    "NONE": 28,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(y*z))*x)*(y*((w*u)*y)))*w)*x = w",
+   "n_hints": 21,
+   "calls": 63,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*(z*(z*x)))*z)*(y*w))*(x*y))*z = y",
+   "n_hints": 30,
+   "calls": 102,
+   "status": {
+    "NONE": 24,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*((y*(z*w))*x))*(w*x))*w)*y = w",
+   "n_hints": 8,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*((y*(z*w))*x))*w)*(w*z))*y = w",
+   "n_hints": 6,
+   "calls": 18,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*((y*(z*w))*x))*w)*(z*w))*y = w",
+   "n_hints": 8,
+   "calls": 8,
+   "status": {
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*((z*w)*u))*(x*z))*(u*z))*u = z",
+   "n_hints": 12,
+   "calls": 33,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*(x*(x*y)))*(y*z))*(z*x))*y = z",
+   "n_hints": 7,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*(y*z))*w)*(z*w))*((z*u)*y) = w",
+   "n_hints": 40,
+   "calls": 132,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 30
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*(z*(z*w)))*(x*z))*(w*z))*w = z",
+   "n_hints": 36,
+   "calls": 132,
+   "status": {
+    "NONE": 32,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*(z*w))*(x*z))*((x*w)*z))*w = z",
+   "n_hints": 34,
+   "calls": 97,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 21
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*z)*(w*y))*w)*(z*(z*(y*x))) = w",
+   "n_hints": 8,
+   "calls": 29,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*z)*(y*w))*((z*u)*y))*(z*w) = y",
+   "n_hints": 49,
+   "calls": 172,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 41
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*(w*(u*w))))*(z*y) = w",
+   "n_hints": 22,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*(z*w)))*(z*(y*x)) = w",
+   "n_hints": 8,
+   "calls": 23,
+   "status": {
+    "NONE": 5,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*w))*((w*z)*(y*x)) = w",
+   "n_hints": 17,
+   "calls": 53,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*y)*(x*z))*((y*w)*(z*y)))*z)*x = z",
+   "n_hints": 14,
+   "calls": 38,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*y)*x)*((y*z)*(w*y)))*w)*(y*x) = w",
+   "n_hints": 15,
+   "calls": 39,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((((x*y)*y)*x)*(y*((z*(w*u))*y)))*z)*x = z",
+   "n_hints": 23,
+   "calls": 65,
+   "status": {
+    "NONE": 14,
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*((x*y)*((z*x)*z)))*(z*y))*w)*w)*z = w",
+   "n_hints": 10,
+   "calls": 34,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*((x*y)*(x*(z*w))))*(w*y))*z)*z)*w = z",
+   "n_hints": 12,
+   "calls": 39,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*((x*y)*z)))*(z*y))*(x*w))*w)*z = w",
+   "n_hints": 11,
+   "calls": 35,
+   "status": {
+    "NONE": 8,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*((y*x)*y)))*(y*z))*(w*x))*w)*y = w",
+   "n_hints": 21,
+   "calls": 66,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*((y*x)*y)))*(y*z))*w)*(x*w))*y = w",
+   "n_hints": 14,
+   "calls": 37,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*(x*(y*z))))*(z*w))*(y*x))*y)*z = y",
+   "n_hints": 13,
+   "calls": 25,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*(y*((z*w)*u))))*(z*w))*y)*y)*z = y",
+   "n_hints": 24,
+   "calls": 48,
+   "status": {
+    "NONE": 8,
+    "TOO_STRONG": 16
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*(y*((z*w)*u))))*z)*y)*(z*y))*z = y",
+   "n_hints": 23,
+   "calls": 68,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*y))*(y*x))*(y*(y*z)))*(z*x))*y = z",
+   "n_hints": 8,
+   "calls": 32,
+   "status": {
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(x*y))*(z*y))*z)*(z*((y*w)*x)))*y = z",
+   "n_hints": 23,
+   "calls": 65,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*x))*(y*x))*(y*z))*(y*(z*y)))*y = z",
+   "n_hints": 6,
+   "calls": 18,
+   "status": {
+    "NONE": 4,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*x))*z)*y)*(z*(y*x)))*(x*(y*z)) = y",
+   "n_hints": 7,
+   "calls": 22,
+   "status": {
+    "NONE": 5,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*z))*(w*(y*z)))*z)*y)*(z*(x*z)) = y",
+   "n_hints": 12,
+   "calls": 18,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*z))*(x*(w*z)))*x)*u)*(x*(x*y)) = u",
+   "n_hints": 17,
+   "calls": 24,
+   "status": {
+    "TOO_STRONG": 15,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*z))*(x*w))*x)*y)*((y*x)*(y*w)) = y",
+   "n_hints": 17,
+   "calls": 40,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*z))*(y*x))*(x*y))*z)*((y*x)*w) = z",
+   "n_hints": 9,
+   "calls": 9,
+   "status": {
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*(y*z))*x)*((x*w)*y))*z)*((y*x)*w) = z",
+   "n_hints": 7,
+   "calls": 16,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*(x*y))*z)*(y*((z*w)*(y*w))))*y = z",
+   "n_hints": 13,
+   "calls": 31,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*(y*z))*(y*x))*((y*w)*(z*x)))*z = y",
+   "n_hints": 11,
+   "calls": 14,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*(y*z))*y)*(((x*y)*w)*(z*x)))*z = y",
+   "n_hints": 25,
+   "calls": 43,
+   "status": {
+    "TOO_STRONG": 19,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*y)*(y*(z*(w*u))))*(x*z))*(y*v) = z",
+   "n_hints": 30,
+   "calls": 36,
+   "status": {
+    "TOO_STRONG": 28,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*y)*(y*(z*w)))*(x*z))*((y*u)*v) = z",
+   "n_hints": 14,
+   "calls": 20,
+   "status": {
+    "TOO_STRONG": 12,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*(y*((w*z)*y)))*(y*x) = w",
+   "n_hints": 10,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*z)*(y*((y*x)*(w*x))) = z",
+   "n_hints": 9,
+   "calls": 27,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*x)*y)*z)*(y*(((z*w)*w)*(y*w))))*y = z",
+   "n_hints": 10,
+   "calls": 16,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*((x*z)*(w*y)))*x)*z)*(x*(x*u)) = z",
+   "n_hints": 8,
+   "calls": 8,
+   "status": {
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*((z*(w*u))*x))*x)*(x*v))*(x*y) = v",
+   "n_hints": 12,
+   "calls": 15,
+   "status": {
+    "NONE": 1,
+    "TOO_STRONG": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*((z*w)*x))*x)*((y*x)*u))*(x*y) = u",
+   "n_hints": 6,
+   "calls": 6,
+   "status": {
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(x*z))*(x*w))*u)*(w*(u*(u*u))) = w",
+   "n_hints": 1,
+   "calls": 1,
+   "status": {
+    "MODEL": 1
+   },
+   "first": 0,
+   "models": [
+    {
+     "i": 0,
+     "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+     "order": "kbo_lr",
+     "nrules": 5,
+     "neqs": 0,
+     "nconst": 0,
+     "rules_noconst": [
+      "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+      "(((y*y)*y)*x)*(y*((x*z)*w)) = x",
+      "(((y*y)*y)*((x*x)*x))*(y*z) = (x*x)*x",
+      "(((z*z)*z)*(((x*x)*x)*y))*(z*(y*w)) = ((x*x)*x)*y",
+      "(((w*w)*w)*(((x*x)*x)*(((y*y)*y)*z)))*(w*z) = ((x*x)*x)*(((y*y)*y)*z)"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "((((x*y)*(x*z))*x)*y)*(((x*y)*y)*(w*x)) = y",
+   "n_hints": 13,
+   "calls": 31,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(y*x))*z)*(y*x))*((z*z)*(w*x)) = z",
+   "n_hints": 16,
+   "calls": 31,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(z*x))*(x*w))*y)*(((x*w)*x)*z) = y",
+   "n_hints": 12,
+   "calls": 30,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(z*x))*(x*y))*z)*(((z*y)*x)*w) = z",
+   "n_hints": 4,
+   "calls": 4,
+   "status": {
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*z)*(((x*(z*w))*z)*u) = z",
+   "n_hints": 19,
+   "calls": 37,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*z)*(((z*(y*w))*x)*u) = z",
+   "n_hints": 7,
+   "calls": 10,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*(z*y))*y)*w)*((y*z)*(w*(x*y))) = w",
+   "n_hints": 9,
+   "calls": 30,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*(x*((y*z)*(x*w))))*y)*(x*w) = y",
+   "n_hints": 15,
+   "calls": 36,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*(x*(z*w)))*(y*x))*((w*x)*z) = y",
+   "n_hints": 10,
+   "calls": 25,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*y)*((((w*z)*w)*x)*w) = y",
+   "n_hints": 8,
+   "calls": 29,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*y)*(((z*w)*(x*z))*w) = y",
+   "n_hints": 22,
+   "calls": 67,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*x)*(z*x))*(((z*x)*(z*y))*w) = z",
+   "n_hints": 12,
+   "calls": 21,
+   "status": {
+    "NONE": 2,
+    "TOO_STRONG": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*x)*(z*y))*(((x*y)*y)*(z*x)) = y",
+   "n_hints": 13,
+   "calls": 28,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*((z*y)*x))*w)*(((w*z)*y)*z) = w",
+   "n_hints": 8,
+   "calls": 23,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*(x*y))*z)*(y*(x*((x*y)*x))) = z",
+   "n_hints": 8,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*(y*x))*z)*(((z*(w*y))*y)*w) = z",
+   "n_hints": 10,
+   "calls": 34,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*(z*w))*((y*w)*(z*(x*y))) = z",
+   "n_hints": 10,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*(z*y))*(((z*y)*(z*w))*x) = z",
+   "n_hints": 17,
+   "calls": 41,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*x)*((y*((x*(y*z))*z))*y) = z",
+   "n_hints": 10,
+   "calls": 34,
+   "status": {
+    "NONE": 8,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*(((w*y)*w)*(x*(y*x))) = z",
+   "n_hints": 7,
+   "calls": 10,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*((y*w)*((x*z)*(y*x))) = z",
+   "n_hints": 5,
+   "calls": 8,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*((y*w)*((z*x)*(x*y))) = z",
+   "n_hints": 13,
+   "calls": 19,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*((y*x)*((z*y)*(x*y))) = z",
+   "n_hints": 8,
+   "calls": 26,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*(y*(((z*y)*y)*(x*y))) = z",
+   "n_hints": 8,
+   "calls": 26,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*z)*y)*((((y*x)*(x*z))*z)*y))*z = y",
+   "n_hints": 8,
+   "calls": 29,
+   "status": {
+    "TOO_STRONG": 1,
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(((x*y)*(z*(z*w)))*y))*x)*y)*(x*z) = y",
+   "n_hints": 30,
+   "calls": 108,
+   "status": {
+    "NONE": 26,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(((y*x)*(x*(z*y)))*x))*x)*z)*(x*y) = z",
+   "n_hints": 8,
+   "calls": 26,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(((y*z)*w)*x))*(u*x))*z)*((z*x)*v) = z",
+   "n_hints": 26,
+   "calls": 59,
+   "status": {
+    "TOO_STRONG": 15,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((x*((y*z)*w))*u))*x)*(u*y))*(x*y) = u",
+   "n_hints": 13,
+   "calls": 43,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((x*((y*z)*w))*u))*x)*u)*((x*w)*y) = u",
+   "n_hints": 15,
+   "calls": 27,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((x*(y*(y*z)))*w))*x)*(w*x))*(x*y) = w",
+   "n_hints": 8,
+   "calls": 17,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((x*(y*z))*w))*x)*(x*y))*(x*(z*w)) = y",
+   "n_hints": 11,
+   "calls": 30,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((x*(y*z))*w))*x)*w)*((z*x)*(y*x)) = w",
+   "n_hints": 11,
+   "calls": 32,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((x*y)*z))*x)*((x*w)*y))*(x*(w*z)) = y",
+   "n_hints": 10,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((y*x)*x))*((x*z)*x))*z)*((w*x)*w) = z",
+   "n_hints": 11,
+   "calls": 29,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((y*x)*x))*((x*z)*x))*z)*(x*(z*w)) = z",
+   "n_hints": 3,
+   "calls": 12,
+   "status": {
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((y*x)*y))*(x*z))*(x*y))*((y*x)*w) = y",
+   "n_hints": 2,
+   "calls": 5,
+   "status": {
+    "TOO_STRONG": 1,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((y*z)*x))*(w*x))*y)*(((y*z)*x)*u) = y",
+   "n_hints": 15,
+   "calls": 42,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*((y*z)*x))*x)*y)*(((x*(y*w))*y)*z) = y",
+   "n_hints": 23,
+   "calls": 77,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 18
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*(y*((z*w)*u))))*(x*w))*z)*(x*u) = z",
+   "n_hints": 27,
+   "calls": 69,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*(y*(y*z))))*(x*w))*u)*(x*(x*w)) = u",
+   "n_hints": 19,
+   "calls": 40,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 12
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*(y*z)))*x)*(w*y))*(x*(x*(z*u))) = w",
+   "n_hints": 2,
+   "calls": 8,
+   "status": {
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*((x*z)*z))*w)*(z*(w*(w*w))) = z",
+   "n_hints": 18,
+   "calls": 33,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*((z*x)*(z*x)))*(z*x))*(x*w) = z",
+   "n_hints": 38,
+   "calls": 83,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 23
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*((z*x)*x))*((z*x)*x))*(x*w) = z",
+   "n_hints": 6,
+   "calls": 24,
+   "status": {
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*(x*((x*z)*(w*z))))*w)*(x*y) = w",
+   "n_hints": 22,
+   "calls": 55,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*(x*(x*((z*w)*u))))*w)*(x*y) = w",
+   "n_hints": 31,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 20,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*(x*z))*w)*((y*z)*(w*(w*w))) = z",
+   "n_hints": 6,
+   "calls": 9,
+   "status": {
+    "NONE": 1,
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*(x*z))*w)*(x*((x*(w*y))*z)) = w",
+   "n_hints": 8,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*((x*(w*z))*((u*w)*x)) = z",
+   "n_hints": 21,
+   "calls": 45,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(x*y))*z)*((w*y)*x))*((z*(z*x))*x) = z",
+   "n_hints": 17,
+   "calls": 32,
+   "status": {
+    "TOO_STRONG": 12,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*(x*z)))*(z*x))*y)*(((x*y)*x)*w) = y",
+   "n_hints": 24,
+   "calls": 81,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 19
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*(y*x)))*x)*y)*(((x*(y*z))*y)*w) = y",
+   "n_hints": 16,
+   "calls": 40,
+   "status": {
+    "NONE": 8,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*((y*x)*y))*z)*(x*((y*z)*y)) = z",
+   "n_hints": 10,
+   "calls": 37,
+   "status": {
+    "NONE": 9,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*(x*z))*(x*w))*(z*(w*(w*w))) = z",
+   "n_hints": 12,
+   "calls": 24,
+   "status": {
+    "NONE": 4,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*(x*z))*y)*(((x*(y*w))*y)*z) = y",
+   "n_hints": 42,
+   "calls": 135,
+   "status": {
+    "NONE": 31,
+    "TOO_STRONG": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*(z*x))*((x*z)*y))*((y*x)*w) = y",
+   "n_hints": 18,
+   "calls": 69,
+   "status": {
+    "NONE": 17,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*((((x*z)*(y*w))*y)*z) = y",
+   "n_hints": 27,
+   "calls": 69,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*((((y*x)*(y*z))*y)*w) = y",
+   "n_hints": 13,
+   "calls": 28,
+   "status": {
+    "NONE": 5,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*((((y*x)*z)*y)*(w*x)) = y",
+   "n_hints": 7,
+   "calls": 28,
+   "status": {
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*(((x*z)*y)*(w*(z*x))) = y",
+   "n_hints": 24,
+   "calls": 57,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*x)*z)*((x*w)*((z*y)*(w*y))) = z",
+   "n_hints": 10,
+   "calls": 28,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*x)*z)*(x*((x*((z*w)*u))*w)) = z",
+   "n_hints": 15,
+   "calls": 27,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*x))*z)*(z*(z*w)))*(((x*y)*x)*y) = z",
+   "n_hints": 16,
+   "calls": 37,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*z))*w)*((x*(w*u))*((z*z)*w)))*x = w",
+   "n_hints": 18,
+   "calls": 24,
+   "status": {
+    "TOO_STRONG": 16,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*(y*z))*y)*(x*((z*z)*(y*z))))*(x*z) = y",
+   "n_hints": 9,
+   "calls": 27,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*((x*y)*(y*x)))*z)*((z*x)*(w*x)) = z",
+   "n_hints": 42,
+   "calls": 162,
+   "status": {
+    "NONE": 40,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(x*((y*z)*(x*w))))*y)*((w*x)*w) = y",
+   "n_hints": 28,
+   "calls": 106,
+   "status": {
+    "NONE": 26,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(x*(y*(x*(z*w)))))*(y*w))*(x*z) = y",
+   "n_hints": 20,
+   "calls": 59,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*(x*y)))*(((z*w)*x)*y) = z",
+   "n_hints": 21,
+   "calls": 48,
+   "status": {
+    "NONE": 9,
+    "TOO_STRONG": 12
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*x))*((x*((x*z)*w))*y) = z",
+   "n_hints": 1,
+   "calls": 4,
+   "status": {
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*x))*((x*((z*w)*u))*y) = z",
+   "n_hints": 4,
+   "calls": 13,
+   "status": {
+    "NONE": 3,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(x*y))*(z*x))*((x*(z*(w*u)))*y) = z",
+   "n_hints": 8,
+   "calls": 32,
+   "status": {
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(y*((y*x)*x)))*z)*((z*x)*(w*x)) = z",
+   "n_hints": 6,
+   "calls": 24,
+   "status": {
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(y*(y*x)))*z)*((z*(x*z))*(w*x)) = z",
+   "n_hints": 12,
+   "calls": 39,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(y*(y*x)))*z)*((z*x)*(w*(u*x))) = z",
+   "n_hints": 28,
+   "calls": 70,
+   "status": {
+    "TOO_STRONG": 14,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*(y*x))*z)*(x*((x*((w*z)*y))*u)) = z",
+   "n_hints": 2,
+   "calls": 2,
+   "status": {
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*(y*(z*x)))*(((w*x)*(y*w))*z) = y",
+   "n_hints": 12,
+   "calls": 30,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*(y*x))*(((z*x)*(y*(z*w)))*w) = y",
+   "n_hints": 3,
+   "calls": 9,
+   "status": {
+    "NONE": 2,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*(y*x))*(((z*x)*(y*z))*(y*w)) = y",
+   "n_hints": 9,
+   "calls": 30,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*y)*((((x*z)*y)*y)*((z*w)*x)) = y",
+   "n_hints": 17,
+   "calls": 41,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*y)*(((x*y)*y)*((z*(x*w))*x)) = y",
+   "n_hints": 1,
+   "calls": 4,
+   "status": {
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*y)*(((x*y)*y)*((z*w)*(z*x))) = y",
+   "n_hints": 3,
+   "calls": 6,
+   "status": {
+    "NONE": 1,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*y)*((x*z)*((x*((x*y)*w))*z)) = y",
+   "n_hints": 10,
+   "calls": 13,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*(((x*z)*((w*y)*u))*v)) = y",
+   "n_hints": 1,
+   "calls": 4,
+   "status": {
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*((x*z)*y))*(z*(x*z)))*((x*y)*x) = z",
+   "n_hints": 17,
+   "calls": 50,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*((z*(w*x))*z))*(w*x))*((z*z)*x) = z",
+   "n_hints": 21,
+   "calls": 78,
+   "status": {
+    "NONE": 19,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*((z*(x*w))*z))*(w*x))*((z*z)*x) = z",
+   "n_hints": 15,
+   "calls": 54,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*((z*w)*z))*((u*w)*x))*((z*z)*x) = z",
+   "n_hints": 42,
+   "calls": 102,
+   "status": {
+    "TOO_STRONG": 22,
+    "NONE": 20
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*((z*w)*z))*((y*w)*x))*((z*z)*x) = z",
+   "n_hints": 20,
+   "calls": 71,
+   "status": {
+    "NONE": 17,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*((z*w)*z))*(w*(x*y)))*((z*z)*x) = z",
+   "n_hints": 20,
+   "calls": 65,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*(y*z))*(((y*((y*w)*w))*x)*z))*x = z",
+   "n_hints": 10,
+   "calls": 28,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*(y*z))*((x*z)*((y*(y*w))*z)))*x = z",
+   "n_hints": 25,
+   "calls": 55,
+   "status": {
+    "TOO_STRONG": 15,
+    "NONE": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*(z*((w*x)*w)))*(((y*y)*x)*z))*x = z",
+   "n_hints": 6,
+   "calls": 18,
+   "status": {
+    "NONE": 4,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*(z*(y*x)))*(z*z))*((x*(x*y))*x) = z",
+   "n_hints": 12,
+   "calls": 36,
+   "status": {
+    "NONE": 8,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*(w*y)))*(x*u))*z))*x = z",
+   "n_hints": 37,
+   "calls": 97,
+   "status": {
+    "TOO_STRONG": 17,
+    "NONE": 20
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*y))*((w*x)*w))*z))*x = z",
+   "n_hints": 15,
+   "calls": 54,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*y))*(x*(w*u)))*z))*x = z",
+   "n_hints": 24,
+   "calls": 74,
+   "status": {
+    "NONE": 16,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*(x*(z*(y*x))))*((z*z)*(z*y)) = z",
+   "n_hints": 8,
+   "calls": 26,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*x)*(((z*(x*w))*(z*(w*z)))*w) = z",
+   "n_hints": 30,
+   "calls": 102,
+   "status": {
+    "NONE": 24,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*y)*((y*x)*(x*y)))*((x*z)*(x*w)) = y",
+   "n_hints": 35,
+   "calls": 98,
+   "status": {
+    "TOO_STRONG": 14,
+    "NONE": 21
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*((((y*w)*y)*(z*(x*y)))*w))*z = w",
+   "n_hints": 8,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*((((z*y)*(y*w))*(x*y))*z))*x = z",
+   "n_hints": 19,
+   "calls": 58,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*(((x*w)*(z*w))*((y*y)*z)))*x = z",
+   "n_hints": 31,
+   "calls": 85,
+   "status": {
+    "NONE": 18,
+    "TOO_STRONG": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*(((y*((y*w)*w))*x)*(u*z)))*x = z",
+   "n_hints": 30,
+   "calls": 99,
+   "status": {
+    "NONE": 23,
+    "TOO_STRONG": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*(((y*x)*(z*w))*((y*y)*z)))*x = z",
+   "n_hints": 21,
+   "calls": 60,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*((w*((x*y)*y))*x))*((z*z)*x) = z",
+   "n_hints": 9,
+   "calls": 24,
+   "status": {
+    "NONE": 5,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*((w*y)*x))*((z*(z*(x*z)))*x) = z",
+   "n_hints": 12,
+   "calls": 24,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*(w*(x*(y*x))))*((z*z)*(x*y)) = z",
+   "n_hints": 11,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*(x*(z*y)))*((w*(w*(z*x)))*z) = w",
+   "n_hints": 11,
+   "calls": 32,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*z)*x)*((y*(z*((z*x)*w)))*(x*y)) = z",
+   "n_hints": 8,
+   "calls": 17,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(((y*z)*x)*z))*(z*z))*(((x*z)*w)*x) = z",
+   "n_hints": 24,
+   "calls": 75,
+   "status": {
+    "NONE": 17,
+    "TOO_STRONG": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((x*y)*y))*(y*(x*y)))*(((x*y)*z)*x) = y",
+   "n_hints": 21,
+   "calls": 72,
+   "status": {
+    "NONE": 17,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*(z*x))*w))*(w*w))*(((x*w)*u)*x) = w",
+   "n_hints": 18,
+   "calls": 33,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*x)*y))*(((z*z)*(x*z))*(w*y)))*x = y",
+   "n_hints": 16,
+   "calls": 55,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*z)*(y*w)))*(z*x))*((y*(y*w))*x) = y",
+   "n_hints": 14,
+   "calls": 38,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*z)*(y*w)))*(z*x))*((y*y)*(x*z)) = y",
+   "n_hints": 10,
+   "calls": 25,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*z)*x))*((x*w)*((z*(x*z))*w)))*x = w",
+   "n_hints": 6,
+   "calls": 6,
+   "status": {
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*z)*x))*(x*((((w*y)*w)*w)*y)))*x = y",
+   "n_hints": 3,
+   "calls": 6,
+   "status": {
+    "NONE": 1,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(x*(y*z)))*(((y*y)*x)*((w*x)*z)))*x = z",
+   "n_hints": 22,
+   "calls": 40,
+   "status": {
+    "TOO_STRONG": 16,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(x*y))*(((z*(z*x))*x)*((w*y)*y)))*x = y",
+   "n_hints": 25,
+   "calls": 55,
+   "status": {
+    "TOO_STRONG": 15,
+    "NONE": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(x*y))*(y*(x*y)))*(((x*y)*(x*z))*x) = y",
+   "n_hints": 4,
+   "calls": 7,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(x*y))*(z*(x*z)))*((x*(z*y))*(x*y)) = z",
+   "n_hints": 12,
+   "calls": 42,
+   "status": {
+    "NONE": 10,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*(x*(x*z))))*(w*x))*(((y*u)*y)*x) = y",
+   "n_hints": 37,
+   "calls": 88,
+   "status": {
+    "TOO_STRONG": 20,
+    "NONE": 17
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*(x*(x*z))))*(w*x))*((y*(y*u))*x) = y",
+   "n_hints": 15,
+   "calls": 26,
+   "status": {
+    "TOO_STRONG": 12,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*(x*z)))*((w*y)*x))*(((y*u)*y)*x) = y",
+   "n_hints": 24,
+   "calls": 78,
+   "status": {
+    "NONE": 18,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*(x*z)))*(w*x))*(((y*(y*u))*y)*x) = y",
+   "n_hints": 37,
+   "calls": 100,
+   "status": {
+    "NONE": 21,
+    "TOO_STRONG": 16
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*(z*x)))*((x*w)*((u*(x*u))*w)))*x = w",
+   "n_hints": 32,
+   "calls": 65,
+   "status": {
+    "NONE": 11,
+    "TOO_STRONG": 21
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*x))*((z*x)*z))*((y*(x*(z*x)))*y) = z",
+   "n_hints": 16,
+   "calls": 61,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*x))*(z*y))*(((z*w)*(w*y))*(y*z)) = w",
+   "n_hints": 22,
+   "calls": 76,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 18
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*z))*(((w*x)*w)*(x*u)))*((v*x)*v) = w",
+   "n_hints": 15,
+   "calls": 33,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*z))*(((z*z)*x)*(z*y)))*(y*(w*x)) = y",
+   "n_hints": 18,
+   "calls": 57,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*z))*(w*z))*((y*((z*y)*(z*w)))*z) = y",
+   "n_hints": 43,
+   "calls": 91,
+   "status": {
+    "TOO_STRONG": 27,
+    "NONE": 16
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*(y*z))*(y*x))*(((w*z)*(z*u))*(y*x)) = z",
+   "n_hints": 25,
+   "calls": 70,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((x*z)*(y*w))*w)*x))*(y*(w*y)) = w",
+   "n_hints": 19,
+   "calls": 58,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((x*z)*w)*w)*(x*u)))*(y*(w*y)) = w",
+   "n_hints": 29,
+   "calls": 59,
+   "status": {
+    "TOO_STRONG": 19,
+    "NONE": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((x*z)*w)*w)*x))*((z*y)*(w*y)) = w",
+   "n_hints": 22,
+   "calls": 61,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 12
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((x*z)*x)*(y*((w*z)*x)))*z))*y = z",
+   "n_hints": 9,
+   "calls": 9,
+   "status": {
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((x*z)*x)*(y*(w*x)))*(y*z)))*y = z",
+   "n_hints": 14,
+   "calls": 28,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((y*(y*z))*(w*y))*x)*(w*y)))*x = w",
+   "n_hints": 31,
+   "calls": 77,
+   "status": {
+    "NONE": 14,
+    "TOO_STRONG": 17
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((((z*y)*(y*w))*w)*x))*(y*(w*y)) = w",
+   "n_hints": 17,
+   "calls": 56,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((x*z)*w)*(x*z)))*(((u*x)*w)*x) = z",
+   "n_hints": 17,
+   "calls": 44,
+   "status": {
+    "NONE": 9,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((y*x)*(y*x))*(x*y)))*((x*z)*x) = y",
+   "n_hints": 19,
+   "calls": 64,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((y*x)*x)*((z*x)*y)))*((x*w)*x) = y",
+   "n_hints": 47,
+   "calls": 148,
+   "status": {
+    "TOO_STRONG": 14,
+    "NONE": 33
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((z*w)*w)*z))*((x*(x*(w*z)))*x) = z",
+   "n_hints": 39,
+   "calls": 117,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 26
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((z*w)*x)*(((z*w)*w)*(z*y))))*x = z",
+   "n_hints": 13,
+   "calls": 34,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((z*y)*z)*((y*(x*w))*z)))*(x*x) = z",
+   "n_hints": 16,
+   "calls": 43,
+   "status": {
+    "NONE": 9,
+    "TOO_STRONG": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((z*y)*z)*x))*((((x*z)*y)*y)*y) = z",
+   "n_hints": 25,
+   "calls": 94,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 23
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(((z*z)*x)*y))*((y*(x*w))*(y*w)) = y",
+   "n_hints": 37,
+   "calls": 124,
+   "status": {
+    "NONE": 29,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((x*z)*(((w*y)*(x*(x*w)))*z)))*x = z",
+   "n_hints": 25,
+   "calls": 70,
+   "status": {
+    "TOO_STRONG": 10,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((x*z)*((z*(z*(z*x)))*y)))*(x*z) = y",
+   "n_hints": 15,
+   "calls": 51,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 12
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*(((y*z)*x)*w))*((x*x)*w)))*y = w",
+   "n_hints": 22,
+   "calls": 37,
+   "status": {
+    "TOO_STRONG": 17,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*((z*w)*(u*x)))*x))*((u*u)*x) = u",
+   "n_hints": 17,
+   "calls": 38,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*((z*y)*(x*z)))*y))*((x*w)*x) = y",
+   "n_hints": 36,
+   "calls": 90,
+   "status": {
+    "TOO_STRONG": 18,
+    "NONE": 18
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*((z*y)*x))*(w*y)))*((x*w)*x) = y",
+   "n_hints": 39,
+   "calls": 114,
+   "status": {
+    "NONE": 25,
+    "TOO_STRONG": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*(x*z))*((x*y)*y)))*((x*z)*x) = y",
+   "n_hints": 24,
+   "calls": 75,
+   "status": {
+    "NONE": 17,
+    "TOO_STRONG": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*(z*w))*(((x*(y*z))*x)*z)))*y = z",
+   "n_hints": 18,
+   "calls": 57,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((y*(z*w))*(((x*y)*(w*x))*z)))*y = z",
+   "n_hints": 19,
+   "calls": 64,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*(x*(w*z)))*((w*x)*x)))*(w*w) = z",
+   "n_hints": 13,
+   "calls": 46,
+   "status": {
+    "NONE": 11,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*w)*(w*(y*(z*x)))))*((y*x)*y) = w",
+   "n_hints": 23,
+   "calls": 80,
+   "status": {
+    "NONE": 19,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*x)*((((w*z)*w)*w)*(z*y))))*x = z",
+   "n_hints": 19,
+   "calls": 64,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*y)*((y*z)*z)))*(((x*y)*z)*x) = y",
+   "n_hints": 26,
+   "calls": 95,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 23
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*y)*((y*z)*z)))*((x*z)*(x*z)) = y",
+   "n_hints": 38,
+   "calls": 149,
+   "status": {
+    "NONE": 37,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*y)*z))*((((x*w)*x)*u)*(z*x)) = z",
+   "n_hints": 29,
+   "calls": 74,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(x*(((((z*(w*x))*y)*z)*z)*y)))*x = y",
+   "n_hints": 15,
+   "calls": 33,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(x*((z*((x*w)*z))*y)))*(x*(z*x)) = y",
+   "n_hints": 17,
+   "calls": 35,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(x*((z*(x*(x*z)))*(y*w))))*(x*z) = y",
+   "n_hints": 21,
+   "calls": 60,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(x*((z*(x*(x*z)))*y)))*(x*(x*z)) = y",
+   "n_hints": 16,
+   "calls": 54,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*(((z*x)*(w*(x*w)))*x) = w",
+   "n_hints": 11,
+   "calls": 26,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(y*((y*z)*(x*y))))*(((z*y)*z)*x) = z",
+   "n_hints": 15,
+   "calls": 48,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(y*(z*(x*(y*w)))))*((z*(y*z))*x) = z",
+   "n_hints": 26,
+   "calls": 71,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(w*z)))*((((x*w)*x)*u)*(z*x)) = z",
+   "n_hints": 10,
+   "calls": 13,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(x*((w*u)*x))))*((y*y)*(w*x)) = y",
+   "n_hints": 43,
+   "calls": 79,
+   "status": {
+    "TOO_STRONG": 31,
+    "NONE": 12
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(y*(w*x))))*((u*(u*(y*z)))*y) = u",
+   "n_hints": 44,
+   "calls": 101,
+   "status": {
+    "TOO_STRONG": 25,
+    "NONE": 19
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(y*z)))*(((w*y)*(u*(w*y)))*y) = z",
+   "n_hints": 8,
+   "calls": 14,
+   "status": {
+    "NONE": 2,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(z*((z*(y*w))*u))))*((y*x)*y) = z",
+   "n_hints": 28,
+   "calls": 70,
+   "status": {
+    "TOO_STRONG": 14,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(z*((z*y)*(z*w)))))*((y*x)*y) = z",
+   "n_hints": 33,
+   "calls": 105,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 24
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(z*(y*(w*(x*y))))))*((y*x)*y) = z",
+   "n_hints": 10,
+   "calls": 22,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*(z*(y*(w*(x*z))))))*((y*x)*y) = z",
+   "n_hints": 23,
+   "calls": 67,
+   "status": {
+    "NONE": 14,
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*y))*(((w*(z*u))*(w*(y*z)))*y) = w",
+   "n_hints": 31,
+   "calls": 60,
+   "status": {
+    "NONE": 9,
+    "TOO_STRONG": 22
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*y))*(((w*z)*(w*(y*(z*w))))*y) = w",
+   "n_hints": 23,
+   "calls": 68,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*z))*((x*((((w*z)*z)*z)*y))*x) = z",
+   "n_hints": 19,
+   "calls": 67,
+   "status": {
+    "NONE": 16,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*(z*z))*((y*(y*((w*(y*x))*y)))*y) = z",
+   "n_hints": 6,
+   "calls": 24,
+   "status": {
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*x)*(((z*(y*x))*(w*(x*(z*w))))*z) = w",
+   "n_hints": 9,
+   "calls": 30,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*y)*(((z*(y*w))*((z*x)*(w*z)))*w) = z",
+   "n_hints": 16,
+   "calls": 52,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((x*y)*((z*x)*w))*x)*x))*((z*z)*x) = z",
+   "n_hints": 1,
+   "calls": 4,
+   "status": {
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*(x*z))*z)*y)*(z*(y*x))))*(z*z) = y",
+   "n_hints": 10,
+   "calls": 34,
+   "status": {
+    "NONE": 8,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*(z*x))*y)*y)*x))*((y*(z*w))*z) = y",
+   "n_hints": 12,
+   "calls": 30,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*x)*z)*(z*y))*x))*(((w*x)*w)*x) = w",
+   "n_hints": 7,
+   "calls": 28,
+   "status": {
+    "NONE": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*x)*z)*w)*(x*y)))*(((y*x)*y)*x) = y",
+   "n_hints": 11,
+   "calls": 20,
+   "status": {
+    "TOO_STRONG": 8,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*x)*z)*y)*((z*w)*(x*w))))*(z*z) = y",
+   "n_hints": 24,
+   "calls": 63,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*z)*(w*y))*x)*((z*(w*x))*y)))*x = w",
+   "n_hints": 11,
+   "calls": 26,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*z)*x)*y)*(x*w)))*(((w*u)*x)*u) = y",
+   "n_hints": 19,
+   "calls": 58,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*z)*y)*(((z*x)*y)*z))*(w*z)))*x = z",
+   "n_hints": 11,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*z)*y)*(x*(x*(y*w))))*(x*z)))*x = z",
+   "n_hints": 4,
+   "calls": 13,
+   "status": {
+    "TOO_STRONG": 1,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((((y*z)*y)*(x*(y*w)))*(z*y)))*(x*y) = z",
+   "n_hints": 7,
+   "calls": 16,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((x*y)*(y*z))*x))*(((w*(u*x))*w)*x) = w",
+   "n_hints": 22,
+   "calls": 67,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*(y*x))))*(((w*x)*w)*x) = w",
+   "n_hints": 1,
+   "calls": 4,
+   "status": {
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*(y*z))))*(((y*x)*z)*x) = y",
+   "n_hints": 28,
+   "calls": 97,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 23
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*y)))*(((w*(x*w))*w)*x) = w",
+   "n_hints": 15,
+   "calls": 33,
+   "status": {
+    "TOO_STRONG": 9,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((x*y)*z)*x))*(((z*((x*w)*z))*z)*x) = z",
+   "n_hints": 19,
+   "calls": 52,
+   "status": {
+    "NONE": 11,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((x*y)*z)*x))*(((z*y)*(w*(y*w)))*y) = w",
+   "n_hints": 12,
+   "calls": 30,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(x*y))*x)*x))*(((z*w)*(z*x))*x) = z",
+   "n_hints": 7,
+   "calls": 16,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(x*z))*y)*(x*w)))*((u*(w*x))*u) = y",
+   "n_hints": 26,
+   "calls": 62,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(y*z))*((y*(x*w))*(u*z)))*z))*x = z",
+   "n_hints": 8,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 7,
+    "NONE": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(y*z))*((y*x)*(w*(z*x))))*z))*x = z",
+   "n_hints": 25,
+   "calls": 61,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(y*z))*x)*((z*(w*x))*(y*w))))*x = z",
+   "n_hints": 5,
+   "calls": 11,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(z*(x*w)))*y)*(w*y)))*((x*u)*x) = y",
+   "n_hints": 20,
+   "calls": 44,
+   "status": {
+    "TOO_STRONG": 12,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(z*x))*y)*((z*x)*(w*z))))*(z*z) = y",
+   "n_hints": 26,
+   "calls": 65,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*(z*x))*y)*(x*z)))*((w*(z*x))*w) = y",
+   "n_hints": 2,
+   "calls": 2,
+   "status": {
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*((z*y)*w))*((z*x)*w)))*(z*z) = y",
+   "n_hints": 10,
+   "calls": 31,
+   "status": {
+    "NONE": 7,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*(y*(z*w)))*((w*x)*z)))*(w*w) = y",
+   "n_hints": 28,
+   "calls": 94,
+   "status": {
+    "NONE": 22,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*(z*(w*x)))*u)))*(z*z) = y",
+   "n_hints": 27,
+   "calls": 84,
+   "status": {
+    "NONE": 19,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*((w*y)*z))))*(z*z) = y",
+   "n_hints": 22,
+   "calls": 56,
+   "status": {
+    "TOO_STRONG": 11,
+    "NONE": 11
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*((w*z)*z))))*(z*z) = y",
+   "n_hints": 28,
+   "calls": 73,
+   "status": {
+    "NONE": 15,
+    "TOO_STRONG": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*(w*z))))*((w*z)*z) = y",
+   "n_hints": 5,
+   "calls": 17,
+   "status": {
+    "NONE": 4,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*z)*(x*(y*(x*w))))))*x = y",
+   "n_hints": 8,
+   "calls": 14,
+   "status": {
+    "NONE": 2,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*y)*((((y*z)*x)*y)*z))*(w*z)))*x = z",
+   "n_hints": 10,
+   "calls": 25,
+   "status": {
+    "TOO_STRONG": 5,
+    "NONE": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*y)*(((z*(x*w))*y)*z))*(u*z)))*x = z",
+   "n_hints": 12,
+   "calls": 12,
+   "status": {
+    "TOO_STRONG": 12
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*y)*(((z*x)*y)*(z*(x*z))))*z))*x = z",
+   "n_hints": 5,
+   "calls": 17,
+   "status": {
+    "TOO_STRONG": 1,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*y)*(((z*x)*y)*z))*((z*w)*z)))*x = z",
+   "n_hints": 20,
+   "calls": 32,
+   "status": {
+    "TOO_STRONG": 16,
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*z)*(y*w))*(x*y)))*(((y*x)*y)*x) = y",
+   "n_hints": 17,
+   "calls": 62,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 15
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*z)*(y*x))*((x*w)*w)))*((z*y)*z) = y",
+   "n_hints": 24,
+   "calls": 90,
+   "status": {
+    "NONE": 22,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*z)*(z*x))*(y*z)))*((x*(z*x))*x) = y",
+   "n_hints": 12,
+   "calls": 39,
+   "status": {
+    "NONE": 9,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*z)*w)*((x*w)*y)))*(((y*x)*y)*x) = y",
+   "n_hints": 17,
+   "calls": 56,
+   "status": {
+    "TOO_STRONG": 4,
+    "NONE": 13
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*z)*x)*(z*y)))*(((z*x)*(z*x))*x) = y",
+   "n_hints": 25,
+   "calls": 94,
+   "status": {
+    "NONE": 23,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(((y*z)*y)*x))*((((x*(y*w))*z)*z)*z) = y",
+   "n_hints": 9,
+   "calls": 36,
+   "status": {
+    "NONE": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((x*((y*z)*w))*(((z*x)*z)*(y*x))))*x = y",
+   "n_hints": 12,
+   "calls": 31,
+   "status": {
+    "NONE": 6,
+    "TOO_STRONG": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((x*y)*(z*y)))*(((w*(z*x))*(y*u))*x) = y",
+   "n_hints": 30,
+   "calls": 69,
+   "status": {
+    "NONE": 13,
+    "TOO_STRONG": 17
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*(((z*w)*z)*(u*x)))*x))*((u*u)*x) = u",
+   "n_hints": 5,
+   "calls": 1,
+   "status": {
+    "MODEL": 1
+   },
+   "first": 0,
+   "models": [
+    {
+     "i": 0,
+     "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+     "order": "kbo_lr",
+     "nrules": 2,
+     "neqs": 0,
+     "nconst": 0,
+     "rules_noconst": [
+      "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+      "(y*(z*y))*((x*x)*y) = x"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "(x*((y*((x*((x*y)*x))*(z*x)))*x))*(z*z) = y",
+   "n_hints": 9,
+   "calls": 27,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*((z*w)*((y*u)*x)))*x))*((u*u)*x) = u",
+   "n_hints": 19,
+   "calls": 67,
+   "status": {
+    "NONE": 16,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*((z*y)*w))*x))*(((w*(u*w))*w)*x) = w",
+   "n_hints": 40,
+   "calls": 121,
+   "status": {
+    "TOO_STRONG": 13,
+    "NONE": 27
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*(x*y))*(((y*(z*x))*z)*(y*w))))*x = y",
+   "n_hints": 17,
+   "calls": 59,
+   "status": {
+    "TOO_STRONG": 3,
+    "NONE": 14
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*(y*z))*x))*(((z*((y*w)*z))*z)*x) = z",
+   "n_hints": 15,
+   "calls": 48,
+   "status": {
+    "NONE": 11,
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*(z*(z*((z*w)*u))))*x))*((z*z)*x) = z",
+   "n_hints": 5,
+   "calls": 17,
+   "status": {
+    "NONE": 4,
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*(z*(z*(z*(z*w)))))*x))*((z*z)*x) = z",
+   "n_hints": 4,
+   "calls": 16,
+   "status": {
+    "NONE": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*z)*((((x*z)*z)*y)*z)))*((x*y)*x) = z",
+   "n_hints": 14,
+   "calls": 50,
+   "status": {
+    "NONE": 12,
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*z)*(z*x)))*((((z*x)*(z*y))*w)*x) = z",
+   "n_hints": 14,
+   "calls": 38,
+   "status": {
+    "TOO_STRONG": 6,
+    "NONE": 8
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((y*z)*x))*(((z*(((z*x)*w)*z))*z)*x) = z",
+   "n_hints": 8,
+   "calls": 26,
+   "status": {
+    "TOO_STRONG": 2,
+    "NONE": 6
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(y*((y*z)*(x*z))))*(((x*(y*z))*z)*x) = z",
+   "n_hints": 30,
+   "calls": 111,
+   "status": {
+    "NONE": 27,
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(y*(x*((z*(y*z))*w))))*(((x*w)*w)*x) = y",
+   "n_hints": 27,
+   "calls": 84,
+   "status": {
+    "NONE": 19,
+    "TOO_STRONG": 8
+   },
+   "first": null,
+   "models": []
+  }
+ ]
+}

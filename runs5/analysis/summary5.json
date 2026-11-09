@@ -1,0 +1,117 @@
+{
+ "ladder": {
+  "rows": {
+   "L0": {
+    "laws": 16,
+    "solved": 0,
+    "calls": 585,
+    "secs": 38.2,
+    "proposals": 567,
+    "parse": 0.893,
+    "unique": 0
+   },
+   "L1": {
+    "laws": 16,
+    "solved": 0,
+    "calls": 77,
+    "secs": 12.2,
+    "proposals": 75,
+    "parse": 0.079,
+    "unique": 0
+   },
+   "L2": {
+    "laws": 16,
+    "solved": 2,
+    "calls": 154,
+    "secs": 30.5,
+    "proposals": 149,
+    "parse": 0.982,
+    "unique": 0
+   },
+   "S0": {
+    "laws": 16,
+    "solved": 2,
+    "calls": 671,
+    "secs": 2.9,
+    "proposals": 675,
+    "parse": null,
+    "unique": 0
+   },
+   "S1": {
+    "laws": 16,
+    "solved": 1,
+    "calls": 992,
+    "secs": 0.6,
+    "proposals": 1024,
+    "parse": null,
+    "unique": 0
+   }
+  },
+  "settled": {
+   "L2": [
+    "(x*((x*y)*y))*(z*z) = y",
+    "(x*(x*x))*((y*z)*z) = y"
+   ],
+   "S0": [
+    "(x*((x*y)*y))*(z*z) = y",
+    "(x*(x*x))*((y*z)*z) = y"
+   ],
+   "S1": [
+    "(x*((x*y)*y))*(z*z) = y"
+   ]
+  },
+  "K1": {
+   "S_star": "S1",
+   "D": 0,
+   "D_prime": 0,
+   "p": 1.0,
+   "passes": false
+  }
+ },
+ "explore": {
+  "rows": {
+   "L0": {
+    "laws": 802,
+    "solved": 8,
+    "calls": 70465,
+    "secs": 3279.7,
+    "proposals": 42814,
+    "parse": 0.906,
+    "unique": 4
+   },
+   "L1": {
+    "laws": 802,
+    "solved": 1,
+    "calls": 4359,
+    "secs": 679.4,
+    "proposals": 2137,
+    "parse": 0.159,
+    "unique": 0
+   },
+   "L2": {
+    "laws": 802,
+    "solved": 7,
+    "calls": 32026,
+    "secs": 3017.6,
+    "proposals": 12421,
+    "parse": 0.938,
+    "unique": 3
+   },
+   "S1": {
+    "laws": 802,
+    "solved": 4,
+    "calls": 75059,
+    "secs": 1295.8000000000002,
+    "proposals": 51328,
+    "parse": null,
+    "unique": 0
+   }
+  },
+  "settled": {
+   "L0": 8,
+   "L1": 1,
+   "L2": 7,
+   "S1": 4
+  }
+ }
+}
