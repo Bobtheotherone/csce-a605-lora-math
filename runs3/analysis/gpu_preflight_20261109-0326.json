@@ -1,0 +1,150 @@
+{
+ "time": "2026-11-09 03:26:40",
+ "ok": true,
+ "median_power_w": 174.38,
+ "power_limit_w": 175.0,
+ "median_sm_mhz": 2077,
+ "tflops_bf16": 84.9,
+ "pstates": [
+  "P0",
+  "P2",
+  "P4"
+ ],
+ "max_temp_c": 63,
+ "thresholds": {
+  "min_power_frac": 0.6,
+  "min_sm_mhz": 1500
+ },
+ "samples": [
+  {
+   "pstate": "P0",
+   "clocks.sm": 1597,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 23.27,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 0,
+   "temperature.gpu": 33
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2085,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.81,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 48
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2047,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 173.6,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 49
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2062,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.45,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 51
+  },
+  {
+   "pstate": "P0",
+   "clocks.sm": 2040,
+   "clocks.mem": 14001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.19,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 53
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2107,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.38,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 55
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2100,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.36,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 56
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2100,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.47,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 57
+  },
+  {
+   "pstate": "P4",
+   "clocks.sm": 2130,
+   "clocks.mem": 9001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.24,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 59
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2085,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.42,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 60
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2077,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.41,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 61
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2077,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.37,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 62
+  },
+  {
+   "pstate": "P2",
+   "clocks.sm": 2077,
+   "clocks.mem": 11001,
+   "clocks.max.mem": 14001,
+   "power.draw": 174.46,
+   "enforced.power.limit": 175.0,
+   "utilization.gpu": 100,
+   "temperature.gpu": 63
+  }
+ ]
+}
