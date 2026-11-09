@@ -2,10 +2,12 @@
 
 Written 2026-11-09 14:41–15:15 local time by the phase-7 lead (Claude Fable 5.2). Charter: `../frontier.md` v3.
 - **Power.** 14:41: 40 %, `PowerOnline` True (the laptop was already charging). R0 rules were kept anyway: no GPU, no
-  model load, no install, no download, no subagent, no web page. One stdlib script ran (< 1 s): `research/r0_numbers.py`
+  model load, no install, no download, no subagent. One stdlib script ran (< 1 s): `research/r0_numbers.py`
   → `research/r0_numbers.json`. Every derived number below is from that file unless another file is named.
-- **Not done in R0.** No web page was read. What is said about TTT-Discover, PatternBoost and FunSearch comes from
-  `Routes to legitimate serendipitous discovery.md` lines 53–55 and from my memory; RUNBOOK step 2 verifies it.
+- **Web.** Two method pages were read directly at ~14:57, both of TTT-Discover (arXiv 2601.16175: abstract and HTML
+  v2); see §6. PatternBoost and FunSearch were not read; what is said about them comes from
+  `Routes to legitimate serendipitous discovery.md` lines 53–55 and from my memory. RUNBOOK step 2 covers them
+  (3 pages of the allowance remain).
 - **Firewall.** No target instance exists yet (targets are frozen after the record check). I recalled no construction
   for any table entry or magma question; I know only general method classes. Everything below is general machinery.
 - **Status words.** [K] Lean-checked in the paper or lab; [D] derived here (elementary, not machine-checked);
@@ -60,7 +62,7 @@ conclusion is that this hardware cannot produce an attributable LoRA discovery i
 | 1 | Openness | `SESSION_REPORT_PHASE6.md` §3: 6/6 certified classes already claimed; blueprint listed 84 open | Targets are entries of a dated record table. Five-source record check on the freeze day and on the claim day. Requested set T_req and observation set O are disjoint and frozen | D6.9 needs CertNovel relative to a corpus 𝒦; here 𝒦 = the dated record closed under fixed derivation rules (§2.3) | Status-only subagent report with per-entry value and last-improved date; `record7.py` snapshot hash; pytest that every target has value > lower bound |
 | 2 | Attribution | Phases 3–6: symbolic ≥ LoRA every time (`SESSION_REPORT_PHASE4.md` §3: C-brute4 Y 8 vs LoRA 4; phase 6: 6 vs 0) | Work where proposals are scarce: check cost c makes B/c ≪ |𝔄|. Matched arms incl. a symbolic *learner* (S-GP as an EDA) and classical 10× | R1 [D] from T12.3(a) [K+P]: credit needs ≥ 4.19 nats of mass ratio | Gate A: paired exact sign test vs each of six controls (§2.1); reach audit at 10× |
 | 3 | Learning signal | `SESSION_REPORT_PHASE6.md` §5.2: SFT imitated mask/patch outputs; pass/fail only | Dense certified objective → level-set ladder; on-policy elite-CE; no rival outputs in training | L1, L2 [D]; T12.3(a); D12.8 REINFORCE; P12.9 | Realised efficiency η̂_t > 0 on fresh proposals each round (D12.6 gate C3: LCB^imp > 0) |
-| 4 | Diversity | `runs6/stageA/`: 207 → 14.3 distinct; 34 passes (`r0_numbers.json`) | First-certification reward; ≤ 2 passes per elite; sampler dedup; mixture share λ = 0.25 with frozen base | L3, L4 [D]; KL anchor shown insufficient for rare sets (L5 [D]) | Distinct certified programs per instance per round ≥ 0.5× the L0 value; duplicate rate reported every round; rollback rule |
+| 4 | Diversity | `runs6/stageA/`: 207 → 14.3 distinct; 34 passes (`r0_numbers.json`) | First-certification reward; one pass per fresh elite batch; sampler dedup; mixture share λ = 0.25 with frozen base | L3, L4 [D]; KL anchor shown insufficient for rare sets (L5 [D]) | Distinct certified programs per instance per round ≥ 0.5× the L0 value; duplicate rate reported every round; rollback rule |
 | 5 | Power | `archive/frontier_v1.md` B3: ≤ 3 LOOP clusters, bootstrap could not pass | Integer-valued objective on ≥ 80 held-out entries; every entry informative; paired sign test | Exact binomial: n = 80 needs 51 wins; power 0.91 at π = 0.70, 0.99 at 0.75 (`r0_numbers.json`) | Power simulation on training entries before the freeze |
 | 6 | Verification | `SESSION_REPORT_PHASE6.md` §5.4: a normalisation bug certified bogus programs | Certificate is the explicit object; verifier is a coverage count, independent of DSL and solver; second checker in another language; Lean `decide` only at small size | I1 (T12.2, T8.6): acceptance independent of ϑ and of the solver | Mutation tests (remove a block ⇒ reject); two-language agreement on every candidate |
 | 7 | Theory–practice | T12.3/C3 confirmed only on repair benchmarks (`SESSION_REPORT.md` §2) | Q1 is C14.3's effort estimand and C14.2's transfer estimand, on the family that holds the open targets | §2.1; paper tests need n ≥ 14,023 (`latex/sec14_system.tex` 315, 336), infeasible, so we test large effects exactly and say so | Q1 decision SUPPORTED / FALSIFIED / INCONCLUSIVE |
@@ -189,8 +191,8 @@ Consequences:
 - All targets are certified artifacts, so I7 holds. No uncertified output is ever a target; failures are simply
   unused. Phase 1 already found pure REINFORCE at k = 4 not learning and at k = 16 half as efficient as ℓ_V
   (`SESSION_REPORT.md` §2); the elite-CE form is the ℓ_V form.
-- Freshness is part of the objective: each elite is used in ≤ 2 gradient passes, so steps per round ≤ 2m/batch for m
-  fresh elites. Phase 6 used 34 passes.
+- Freshness is part of the objective: each fresh batch of elites gets one pass (§6; at most 2 if the pilot shows
+  under-fitting), so steps per round ≤ m/batch for m fresh elites. Phase 6 used 34 passes.
 
 **Reward and P12.9.** Reward of a proposal = 1[certified] · 1[first certification of its canonical form on this
 instance] · 1[value in the instance's current top-κ]. Check against P12.9 (`sec12_coupling.tex` 317–339):
@@ -281,7 +283,30 @@ plateau is measured on TRAIN entries before the freeze; B is chosen there and no
   compositions never seen. If S-GP matches L2 there, the credit is symbolic and will be reported so.
 - My prior [J]: Q1 SUPPORTED 15–25 %; an L2-credited discovery given Q1, 20–30 %.
 
-### 4.8 One falsifiable quantitative prediction
+### 4.8 Transfer and falsifiability (hypotheses (e), (f)), and the verdict on each starting hypothesis
+- **T7.4 does not apply literally.** It transports equational derivations along a signature morphism with bridges
+  (`work/blueprint.md` line 139). Our "transports" are combinatorial maps object → object between entries. We keep
+  only T7.4's logical form (certified source + certified bridge ⇒ certified target) and do not rely on it: every
+  derived object is re-verified directly. As C14.2 itself says, target validity is a theorem; only the effort gain is
+  conjectural.
+- **C14.2 is what the warm start tests.** Arm T = adapter trained on certified artifacts of TRAIN entries, evaluated on
+  never-trained entries; arm 0 = frozen base; arm sh = same recipe with instance labels shuffled. Phase 2 supports
+  transfer for a LoRA distilled from certified labels (+0.148, Pr 0.99, `SESSION_REPORT.md` §2b) and shows the
+  shuffled control at baseline. Phase 7 asks the same on a family with open entries.
+- **Conjectures tested.** C14.3 (first estimand, effort form) and C14.2. Refuting outcome: Q1 FALSIFIED (§2.1), i.e.
+  for some control the win probability is significantly below 0.60; in particular L2 not ahead of L0 refutes the
+  C14.3-type claim on this family, and L2 not ahead of L2-sh refutes the C14.2-type claim.
+
+| hypothesis | verdict | where |
+|---|---|---|
+| (a) reach via T12.3 | confirmed and sharpened: 4.19-nat rule; coverage clause forces level sets | §0, §4.5 |
+| (b) RL with ℓ_ret and P12.9 | sharpened: elite-CE is the REINFORCE/ℓ_V gradient; text-diversity bonus refuted (breaks P12.9); ℓ_ret refuted as reach protection (L5); T11.9 not applicable to sampling; T11.7 only for isolation | §4.3, §4.4 |
+| (c) T9.3 break-even | confirmed against 1× arms (N > 120 at Δp = 0.2); gives nothing against C-10×, where only reach counts | §4.5 |
+| (d) D6.9 L3 | operational with a disjoint observation set O; novelty is record-relative, weaker than the paper's CertNovel; LCB needed for attribution, not for utility | §2.3 |
+| (e) T7.4 / C2 | T7.4 used in form only; C14.2 tested by the warm start with the "sh" control | §4.8 |
+| (f) falsifiability | Q1 has a three-valued decision with an explicit FALSIFIED region; P1 below | §2.1, §4.9 |
+
+### 4.9 One falsifiable quantitative prediction
 **P1.** On GATE entries after 5 test-time rounds, pooled over entries, L2's fresh-proposal hit rate at r_ref(s) is
 ≥ 10× (2.30 nats) that of each of L0-ICL and S-GP, **and** L2 at budget B is strictly better than C-10× on ≥ 60 % of
 discordant entries. P1 is refuted if the pooled ratio against either learner has a 95 % upper bound below 3×, or if
@@ -308,6 +333,39 @@ audit (R1); only ≥ 65.8× predicts attributable discoveries.
    cannot produce, and more budget does not help because the 10× audit scales with it.
 2. Gate A shows S-GP or C-10× ahead of L2 (π_c < ½ significantly). Then the family's improvable entries belong to
    symbolic or classical search on this hardware, which is itself a reportable, quantified negative.
+
+## 6. Addendum: what TTT-Discover actually does (read 14:57, arXiv 2601.16175 v2), and what it changes here
+
+Facts from the paper's abstract, §3.2–3.3 and Table 2:
+- Objective: J_β(θ) = E_s[ln E_{a∼π_θ}[e^{β(s)R(s,a)}]], weights w = e^{βR}/E[e^{βR}], advantage
+  A = w − 1 − λ·ln(π_θ/π_θ0). β(s) is set adaptively per state by a KL constraint. States are reused by a PUCT rule
+  that scores a state by the **maximum** reward of its children.
+- Schedule: LoRA rank 32, 50 steps, 512 rollouts per step (8 groups of 64 sharing a context), **one gradient step
+  per batch, no off-policy steps**. Reward is 0 when validity checks fail.
+- Scale: main results use gpt-oss-120b through a hosted training API, "a few hundred dollars per problem"; that is
+  25,600 rollouts for one problem.
+- Qwen3-8B variant (Table 2): Erdős minimum overlap 0.380932 against best human 0.380927 (not a record); first
+  autocorrelation inequality 1.50525 and second 0.9472, which the paper reports as better than the 8B evolutionary
+  baseline. So an 8B model with test-time training is competitive but did not set those records.
+
+Consequences for this design:
+1. **The objectives coincide in the limit [D].** For R = 1[a ∈ V]: ln E[e^{βR}] = ln(1 + (e^β − 1)·q_θ(V)) = β + ln q_θ(V)
+   + o(1) as β → ∞. So TTT-Discover's entropic objective with an indicator reward is, up to a constant, ln q_θ(V), the
+   quantity T12.3(a) ties to effort, and its gradient is identity L2. Top-κ elite-CE is the hard-threshold case. The
+   plan may use the smooth form (weights e^{βr} on certified first-found values, β per instance from a KL budget)
+   as long as weights are zero on uncertified outputs. The positive-only form stays the default because I7 forbids
+   uncertified targets; TTT-Discover's "− 1" baseline pushes away from below-average samples, which I7 does not
+   clearly allow.
+2. **Freshness is confirmed as standard practice.** The default becomes **one pass per fresh batch** (was "≤ 2").
+3. **Its KL term is a penalty inside the advantage**, the same role as D12.8's ℓ_ret. L5 still applies: it protects
+   bulk behaviour, not rare sets, so the frozen-base mixture (L4) stays.
+4. **New risk R-scale.** The published evidence is for per-problem training with 25,600 rollouts of a 120B model. Our
+   default is 80 × 32 × 5 = 12,800 proposals shared by 80 instances, i.e. 160 per instance, with an 8B model. The
+   amortised ladder is therefore **not** covered by that evidence; it rests on the lab's own phase 1–2 result that
+   learning across instances works. G0 tests exactly this. If G0 fails, design A2 concentrates the budget: fewer
+   instances (the hash-first 16 of GATE cannot be used for Q1 power, so A2 would need its own pre-registered gate).
+5. **Their problems have continuous rewards; ours are integers with many ties.** Ties make top-κ sets large and η̂
+   noisy. The pilot must report the tie structure; ties are broken by first-certification time only.
 
 **What "no design on this hardware" would mean, precisely.** Not that the LoRA cannot learn (phase 1 shows it can),
 but that max over feasible designs of Σ_t(η_t^L2 − η_t^sym)·ln(1/κ) < 4.19 nats within the rounds the budget allows:

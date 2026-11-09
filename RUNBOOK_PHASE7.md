@@ -15,8 +15,9 @@ files, never `python -c` with quotes; `python -u` for logs. Durations are estima
 ## 1. Apply the user's answers to the R0 batch (5 min)
 Family preference; approved downloads and installs. Log them in `NOTEBOOK.md`. Nothing unapproved is fetched.
 
-## 2. Method check (≤ 5 web pages, ≤ 20 min, read directly, methods only)
-TTT-Discover (arXiv 2601.16175): objective, update schedule, what is reused across steps. PatternBoost (2411.00566):
+## 2. Method check (≤ 3 web pages left of the R0 allowance, ≤ 15 min, read directly, methods only)
+TTT-Discover (arXiv 2601.16175) was read in R0 (memo §6); its Appendix A.1 (adaptive β) is worth one page if the
+smooth weights are adopted. PatternBoost (2411.00566):
 global/local alternation, elite fraction. FunSearch: islands, prompt construction. The repository's page on general
 methods and bounds (not entry pages). Write differences from memo §4 into `research/PHASE7_R0_addendum.md`.
 
@@ -39,7 +40,7 @@ Order matters: verifier first, engine on synthetic parameters, record opened las
 | `src/dsl7.py` | grammar, parser, evaluator of group generators, canonical form, token mask |
 | `src/inst7.py` | orbits of k- and t-sets; weighted orbit set cover (greedy + bounded improvement; `milp` when small) |
 | `src/loop7.py` | round runner: sample → dedup → solve (process pool, timeouts) → verify → archive → elites; **checkpoint after every round** (`runs7/<arm>/<seed>/round_<r>.json` + adapter) and `--resume` |
-| `src/lora7.py` | on-policy elite-CE update on `qwen5` (≤ 2 passes per elite, KL anchor, mixture sampling, rollback) |
+| `src/lora7.py` | on-policy elite-CE update on `qwen5` (one pass per fresh batch, KL anchor, mixture sampling, rollback) |
 | `src/sgp7.py`, `src/slib7.py`, `src/sa7.py` | S-GP learner, S-lib enumeration, classical annealing |
 | `tools/pilot7.py`, `tools/gateA7.py`, `tools/report7.py`, `tools/power7.py`, `tools/freeze7.py` | pilot/G0, gate driver, tables, power simulation, manifest |
 | `tools/chain7a.ps1` | background chain: preflight → arms in order → report; each step skips finished rounds |

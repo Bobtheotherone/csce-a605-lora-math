@@ -40,8 +40,8 @@ After the freeze no bar moves; an infeasible threshold is reported as failed.
 - **Verifier** `protected/phase7/cover7.py`: explicit block list → number of uncovered t-sets (0 required) and size.
 - **Round (all instances of the active split at once):** n proposals per instance from q̃ = 0.75·q_ϑ + 0.25·q_0, dedup
   against the archive before solving; solve; verify; update archive; elites = first-certified proposals in the
-  instance's top-κ, κ = 1/8; one LoRA update on (context without target → elite) pairs, ≤ 2 passes per elite, soft
-  KL anchor to the frozen base on the round's prompts.
+  instance's top-κ, κ = 1/8; one LoRA update on (context without target → elite) pairs, one pass per fresh batch (memo
+  §6), soft KL anchor to the frozen base on the round's prompts.
 - **Warm start:** R_w rounds on TRAIN only; its full cost is D. **Test time:** R = 5 rounds on the active split,
   starting from the warm-start checkpoint; test-time updates use only that split's own certified feedback.
 - **Rollback rule per round:** revert the update if distinct certified programs per instance < 0.5× L0's, or if the
