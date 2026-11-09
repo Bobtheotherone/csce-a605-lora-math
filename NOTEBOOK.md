@@ -1118,3 +1118,7 @@ Claimed impossible (force x = y): E5834/E40037 (Twee) and E12294/E33856.  Qwen3'
 and the LoRA rows are non-open laws only, so a LoRA-unique certification of a claimed law would still be "not in the
 training data" (a temporal hold-out), but only E9663/E36487 or E23357/E23653 (or a finite-side result) would be new.
 The running chain6c (L0c-8B, then L2c-8B) covers all 84 laws, including the two classes open everywhere; unchanged.
+11:32 Multi-clause training programs (tools.clausedata6p; non-open dev laws that no single mask certifies; greedy
+patching, <= 2 extra clauses; 120 s per law): 469 laws tried, 28 certified, 49 rows (3,000 s) -> runs6/sft/
+clause_rows_patch.json.  chain6c adds them to the L2c-8B training set (firewall re-asserted at training) once the
+L0c-8B run on the 84 laws finishes (running since 11:01).

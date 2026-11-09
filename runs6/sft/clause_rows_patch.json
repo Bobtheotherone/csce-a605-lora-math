@@ -1,0 +1,345 @@
+[
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(y*(y*z)))*z)*x)*x)*z",
+  "program": "S(y,z,h1) => C(<<<<y,<y,h1>>,z>,x>,x>,z,x) ; => C(<<<<<<<<h2,<h2,h3>>,h4>,h4>,h4>,h4>,h4>,x>,x>,h4,x) ; => C(<<<h5,h5>,x>,x>,h5,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(y*(y*z)))*z)*x)*x)*z",
+  "program": "S(y,z,h1) & S(y,<y,h1>,h2) => C(<<<h2,z>,x>,x>,z,x) ; => C(<<<<<<<h3,h4>,h4>,h4>,h4>,h4>,x>,x>,h4,x) ; => C(<<<h5,h5>,x>,x>,h5,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*(((y*z)*z)*z))))",
+  "program": "S(y,z,h1) => C(y,<x,<x,<y,<<h1,z>,z>>>>,x) ; => C(h2,<x,<x,<h2,<h2,<h2,<h2,<h2,<<h3,h4>,h4>>>>>>>>,x) ; => C(h5,<x,<x,<h5,h5>>>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*(y*x))*x)*(y*z)",
+  "program": "S(y,x,h1) & S(y,z,h2) => C(<<<<y,y>,z>,h1>,x>,h2,x) ; S(<<<<h3,h3>,<h3,h3>>,h4>,<<h3,h3>,h5>>,h5,<<h3,h3>,h5>) => C(<<h3,h3>,h5>,<<h3,h3>,h4>,h5)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*((x*z)*(y*(z*z))))",
+  "program": "S(y,z,h1) & S(x,z,h2) => C(h1,<x,<h2,<y,<z,z>>>>,x) ; S(h3,<<h3,<h4,h4>>,<h5,<<h4,h4>,<h4,h4>>>>,<h3,<h4,h4>>) => C(<h5,<h4,h4>>,<h3,<h4,h4>>,h3)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*(y*(x*z)))*x)*(y*z)",
+  "program": "S(x,z,h1) & S(y,h1,h2) & S(y,z,h3) => C(<<<y,y>,h2>,x>,h3,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*(y*(x*z)))*x)*(y*z)",
+  "program": "S(x,z,h1) & S(y,h1,h2) & S(y,z,h3) => C(<<<y,y>,h2>,x>,h3,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*(y*x))*x)*((z*y)*z)",
+  "program": "S(y,x,h1) & S(<z,y>,z,h2) => C(<<<y,y>,h1>,x>,h2,x) ; S(<<<h3,h3>,h4>,h5>,h6,h5) => C(<<<h6,h6>,<h6,x>>,x>,<h5,<<<h3,h3>,h4>,h5>>,x) ; S(<<<h7,h7>,h8>,h9>,h10,h9) & S(<<<h11,h11>,h12>,h13>,<<<h7,h7>,h8>,h9>,h13) => C(<<<<<<h7,h7>,h8>,h9>,<<<h7,h7>,h8>,h9>>,h9>,h10>,<h13,<<<h11,h11>,h12>,h13>>,h10)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(x*((x*z)*(z*z)))",
+  "program": "S(y,<z,y>,h1) & S(x,z,h2) => C(h1,<x,<h2,<z,z>>>,x) ; S(h3,<h4,<h5,<h6,h6>>>,h4) => C(<<h4,<h5,<h6,h6>>>,h4>,<x,<<x,h3>,<h3,h3>>>,x) ; S(<h7,<h8,<h9,h9>>>,<h10,<h11,<h12,h12>>>,h10) & S(h13,<h7,<h8,<h9,h9>>>,h7) => C(<<h10,<h11,<h12,h12>>>,h10>,<h13,<h7,<<h7,<h8,<h9,h9>>>,<h7,<h8,<h9,h9>>>>>>,h13)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(((z*x)*x)*(z*z)))",
+  "program": "S(y,z,h1) & S(z,x,h2) & S(h2,x,h3) => C(h1,<x,<h3,<z,z>>>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(((z*x)*x)*(z*z)))",
+  "program": "S(y,z,h1) & S(z,x,h2) & S(h2,x,h3) => C(h1,<x,<h3,<z,z>>>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(x*y))*(((z*z)*y)*x))*y",
+  "program": "S(x,y,h1) & S(y,h1,h2) => C(<h2,<<<z,z>,y>,x>>,y,x) ; S(<<z,z>,<<<h3,h3>,h4>,h5>>,h4,h5) => C(<<<<<h3,h3>,h4>,h5>,<h4,<<<h3,h3>,h4>,h5>>>,h5>,<<<h3,h3>,h4>,h5>,h4)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(x*y))*(((z*z)*y)*x))*y",
+  "program": "S(x,y,h1) & S(y,h1,h2) & S(z,z,h3) => C(<h2,<<h3,y>,x>>,y,x) ; S(<<z,z>,<<h4,h5>,h6>>,h5,h6) => C(<<<<h4,h5>,h6>,<h5,<<h4,h5>,h6>>>,h6>,<<h4,h5>,h6>,h5)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(x*y))*(((z*z)*y)*x))*y",
+  "program": "S(x,y,h1) & S(y,h1,h2) & S(<z,z>,y,h3) => C(<h2,<h3,x>>,y,x) ; S(<<z,z>,<h4,h5>>,h6,h5) => C(<<<h4,h5>,<h6,<h4,h5>>>,h5>,<h4,h5>,h6)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*((x*x)*((y*z)*z))",
+  "program": "S(z,y,h1) & S(y,z,h2) => C(<y,h1>,<<x,x>,<h2,z>>,x) ; S(<h3,h4>,<<<h5,h6>,<h5,h6>>,<h7,h8>>,<h5,h6>) & S(<h5,h6>,<<<h5,h6>,<h5,h6>>,<h7,h8>>,<h5,h6>) => C(<<h3,h4>,<<<<h5,h6>,<h5,h6>>,<h7,h8>>,<h3,h4>>>,<<x,x>,<h5,h6>>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*((x*x)*((y*z)*z))",
+  "program": "S(z,y,h1) & S(<y,z>,z,h2) => C(<y,h1>,<<x,x>,h2>,x) ; S(<h3,h4>,<<h5,h5>,h6>,h5) => C(<<h3,h4>,<<<h5,h5>,h6>,<h3,h4>>>,<<x,x>,<h5,<<h5,h5>,h6>>>,x) ; S(<h7,h8>,<<<h9,h10>,<h9,h10>>,h11>,<h9,h10>) & S(<h9,h10>,<<<h9,h10>,<h9,h10>>,h11>,<h9,h10>) => C(<<h7,h8>,<<<<h9,h10>,<h9,h10>>,h11>,<h7,h8>>>,<<x,x>,<h9,h10>>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*((x*x)*((y*z)*z))",
+  "program": "S(y,<z,y>,h1) & S(y,z,h2) & S(h2,z,h3) => C(h1,<<x,x>,h3>,x) ; S(h4,<<h5,h5>,h6>,h5) => C(<<<h5,h5>,h6>,h5>,<<x,x>,<<<<h5,h5>,h6>,h4>,h4>>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*((((z*x)*z)*y)*x))*y",
+  "program": "S(y,x,h1) & S(z,x,h2) => C(<h1,<<<h2,z>,y>,x>>,y,x) ; S(<h3,<<<h4,h5>,h6>,h7>>,h6,h7) & S(<<h7,<h3,<<<h4,h5>,h6>,h7>>>,<<<h8,h9>,h6>,h10>>,h6,h10) => C(<<<<<h8,h9>,h6>,h10>,h6>,h10>,<<<h8,h9>,h6>,h10>,h6)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*((((z*x)*z)*y)*x))*y",
+  "program": "S(y,x,h1) & S(z,x,h2) & S(h2,z,h3) => C(<h1,<<h3,y>,x>>,y,x) ; S(<h4,<<h5,h6>,h7>>,h6,h7) & S(<<h7,<h4,<<h5,h6>,h7>>>,<<h8,h6>,h9>>,h6,h9) => C(<<<<h8,h6>,h9>,h6>,h9>,<<h8,h6>,h9>,h6)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*((((z*x)*z)*y)*x))*y",
+  "program": "S(y,x,h1) & S(z,x,h2) => C(<h1,<<<h2,z>,y>,x>>,y,x) ; => C(<<<<<h3,h4>,h5>,h6>,h5>,h6>,<<<h3,h4>,h5>,h6>,h5)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*(y*z))*((z*(x*x))*z)",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(<h1,h2>,<<z,<x,x>>,z>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*(y*z))*((z*(x*x))*z)",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(<h1,h2>,<<z,<x,x>>,z>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*(z*y)))*(z*(x*z))",
+  "program": "S(z,y,h1) & S(x,z,h2) => C(<y,<<x,x>,h1>>,<z,h2>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*(z*y)))*(z*(x*z))",
+  "program": "S(z,y,h1) & S(x,z,h2) => C(<y,<<x,x>,h1>>,<z,h2>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*y)*(((z*y)*(x*x))*z)",
+  "program": "S(y,x,h1) & S(z,y,h2) => C(<h1,y>,<<h2,<x,x>>,z>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*(z*y)))*((x*x)*(y*z))",
+  "program": "S(z,<z,y>,h1) & S(y,z,h2) => C(<y,h1>,<<x,x>,h2>,x) ; S(<h3,h4>,<<h5,h5>,h6>,h5) => C(<<<h5,h5>,h6>,<<h3,h4>,h5>>,<<x,x>,<<<h5,h5>,h6>,<h3,h4>>>,x) ; S(<h7,h8>,<<<<h9,h9>,h10>,<<h9,h9>,h10>>,h11>,<<h9,h9>,h10>) & S(<h7,h8>,<<h9,h9>,h10>,h9) => C(<<<<<h9,h9>,h10>,<<h9,h9>,h10>>,h11>,h9>,<<x,x>,<<<<<h9,h9>,h10>,<<h9,h9>,h10>>,h11>,<h7,h8>>>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*(z*y)))*((x*x)*(y*z))",
+  "program": "S(y,<z,<z,y>>,h1) & S(y,z,h2) => C(h1,<<x,x>,h2>,x) ; S(h3,<<h4,h4>,h5>,h4) => C(<<<h4,h4>,h5>,<h3,h4>>,<<x,x>,<<<h4,h4>,h5>,h3>>,x) ; S(h6,<<<<h7,h7>,h8>,<<h7,h7>,h8>>,h9>,<<h7,h7>,h8>) & S(h6,<<h7,h7>,h8>,h7) => C(<<<<<h7,h7>,h8>,<<h7,h7>,h8>>,h9>,h7>,<<x,x>,<<<<<h7,h7>,h8>,<<h7,h7>,h8>>,h9>,h6>>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*(x*x))*(((z*y)*y)*z)",
+  "program": "S(y,z,h1) & S(<z,y>,y,h2) => C(<h1,<x,x>>,<h2,z>,x) ; S(<h3,<h4,h4>>,<h5,h6>,h4) => C(<<<h5,h6>,<h3,<h4,h4>>>,<x,x>>,<<h4,<h5,h6>>,<h3,<h4,h4>>>,x) ; S(<h7,<<h8,<h9,h9>>,<h8,<h9,h9>>>>,<h10,h11>,<h8,<h9,h9>>) & S(<h8,<h9,h9>>,<h10,h11>,h9) => C(<<<h10,h11>,<h7,<<h8,<h9,h9>>,<h8,<h9,h9>>>>>,<x,x>>,<h9,<h7,<<h8,<h9,h9>>,<h8,<h9,h9>>>>>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((((x*z)*x)*z)*y)*x))*y",
+  "program": "S(x,z,h1) & S(h1,x,h2) => C(<y,<<<h2,z>,y>,x>>,y,x) ; S(<h3,<<<h4,h5>,h3>,h3>>,h3,h3) & S(<h3,<<<h4,h5>,h3>,h3>>,h3,h3) => C(<h3,<h3,h3>>,h3,h3) ; S(<h6,<h6,h6>>,h6,h6) & S(<h6,<h6,h6>>,h6,h6) => C(<h6,<h6,h6>>,h6,h6)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((((x*z)*x)*z)*y)*x))*y",
+  "program": "S(x,z,h1) & S(h1,x,h2) & S(h2,z,h3) => C(<y,<<h3,y>,x>>,y,x) ; S(<h4,<<h5,h4>,h4>>,h4,h4) & S(<h4,<<h5,h4>,h4>>,h4,h4) => C(<h4,<h4,h4>>,h4,h4) ; S(<h6,<h6,h6>>,h6,h6) & S(<h6,<h6,h6>>,h6,h6) => C(<h6,<h6,h6>>,h6,h6)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((((x*z)*x)*z)*y)*x))*y",
+  "program": "S(x,z,h1) & S(<h1,x>,z,h2) & S(h2,y,h3) => C(<y,<h3,x>>,y,x) ; S(<h4,<h5,h6>>,h4,h6) => C(<y,<<<h6,<h5,h6>>,y>,h4>>,y,h4) ; S(<h7,<h8,h9>>,h7,h9) & S(<h9,<h8,h9>>,h9,h9) => C(<h9,<h9,h7>>,h9,h7)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((y*z)*(x*z))*y)*x))*y",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(h1,h2,h3) & S(h3,y,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((y*z)*(x*z))*y)*x))*y",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(h1,h2,h3) & S(h3,y,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((z*x)*(z*y))))*y)",
+  "program": "S(z,x,h1) & S(z,y,h2) & S(h1,h2,h3) & S(y,h3,h4) => C(y,<<x,h4>,y>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*x)*z)*(y*x))*x))*y",
+  "program": "S(<z,x>,z,h1) & S(y,x,h2) & S(h1,h2,h3) => C(<y,<h3,x>>,y,x) ; S(<h4,<h5,h6>>,h4,h6) => C(<y,<<<h6,<h4,<h5,h6>>>,<y,h4>>,h4>>,y,h4) ; S(<h7,<h8,h9>>,h7,h9) & S(<h7,<h10,h11>>,h7,h11) => C(<<h7,<h10,h11>>,<<<h9,<h7,<h8,h9>>>,h11>,h7>>,<h7,<h10,h11>>,h7)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*x)*z)*(y*x))*x))*y",
+  "program": "S(z,x,h1) & S(h1,z,h2) & S(y,x,h3) & S(h2,h3,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*x)*z)*(y*x))*x))*y",
+  "program": "S(<z,x>,z,h1) & S(y,x,h2) & S(h1,h2,h3) => C(<y,<h3,x>>,y,x) ; => C(<y,<<<h4,<h5,<h6,h4>>>,<y,h5>>,h5>>,y,h5) ; => C(<<h7,<h8,h9>>,<<<h10,<h7,<h11,h10>>>,h9>,h7>>,<h7,<h8,h9>>,h7)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*z)*z)*(y*x))*x))*y",
+  "program": "S(x,z,h1) & S(h1,z,h2) & S(y,x,h3) & S(h2,h3,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*z)*z)*(y*x))*x))*y",
+  "program": "S(x,z,h1) & S(h1,z,h2) & S(y,x,h3) & S(h2,h3,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*((x*y)*(z*(z*x))))*y)",
+  "program": "S(x,y,h1) & S(z,x,h2) & S(z,h2,h3) & S(h1,h3,h4) => C(y,<<x,h4>,y>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*(x*(z*y)))*y)*x))*y",
+  "program": "S(z,y,h1) & S(x,h1,h2) & S(z,h2,h3) & S(h3,y,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*(x*(z*y)))*y)*x))*y",
+  "program": "S(z,y,h1) & S(x,h1,h2) & S(z,h2,h3) & S(h3,y,h4) => C(<y,<h4,x>>,y,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*(((y*z)*x)*z)))*y)",
+  "program": "S(y,z,h1) & S(h1,x,h2) & S(h2,z,h3) & S(y,h3,h4) => C(y,<<x,h4>,y>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((z*y)*z)",
+  "program": "S(x,z,h1) & S(z,y,h2) => C(<y,<<h1,x>,y>>,<h2,z>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((z*y)*z)",
+  "program": "S(x,z,h1) & S(z,y,h2) => C(<y,<<h1,x>,y>>,<h2,z>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*((z*(x*(y*x)))*z)",
+  "program": "S(z,y,h1) & S(y,x,h2) => C(<y,h1>,<<z,<x,h2>>,z>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*(x*(y*x)))*y))*(z*z)",
+  "program": "S(y,x,h1) & S(x,h1,h2) & S(x,h2,h3) => C(<y,<h3,y>>,<z,z>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*(x*(y*x)))*y))*(z*z)",
+  "program": "S(y,x,h1) & S(x,h1,h2) & S(x,h2,h3) => C(<y,<h3,y>>,<z,z>,x)",
+  "orientation": "law",
+  "kind": "patch"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*(((x*z)*x)*x))*z)",
+  "program": "S(x,z,h1) & S(h1,x,h2) & S(h2,x,h3) => C(<y,y>,<<z,h3>,z>,x)",
+  "orientation": "dual",
+  "kind": "patch"
+ }
+]
