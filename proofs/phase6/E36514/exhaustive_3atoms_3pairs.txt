@@ -1,0 +1,4 @@
+﻿atoms=3 max_pairs=3 |B|=471 triples=104487111 (expected 104487111)
+counts: {'total': 104487111, 'e_yx': 0, 'e_xz': 0, 'e_both': 0, 'e_wy': 0, 'e_vu': 0, 'e_ty': 104487111, 'fail': 0}
+failures sample: []
+time 10.1s

@@ -1,0 +1,50 @@
+﻿F1 done 268 special trees 0.2s
+F2 done 240 0.3s
+F3 done 0.5s
+F4 done 0.8s
+F5/F6 done 10.8s
+F1 special y         triples=  35064 failures=0
+     h1=z*y   free=29196 c1=2934 c2=2934
+     h2=h1*y  free=32130 c1=2934 c2=0
+     h3=y*h2  free=35064 c1=0 c2=0
+     h4=x*h3  free=34796 c1=268 c2=0
+     r=y*h4   free=0 c1=34796 c2=268
+F2 nested special    triples=   9600 failures=0
+     h1=z*y   free=6392 c1=1528 c2=1680
+     h2=h1*y  free=8080 c1=1520 c2=0
+     h3=y*h2  free=9600 c1=0 c2=0
+     h4=x*h3  free=9360 c1=240 c2=0
+     r=y*h4   free=0 c1=9360 c2=240
+F3 exc z*y           triples=  21450 failures=0
+     h1=z*y   free=0 c1=21450 c2=0
+     h2=h1*y  free=19404 c1=2046 c2=0
+     h3=y*h2  free=21450 c1=0 c2=0
+     h4=x*h3  free=21450 c1=0 c2=0
+     r=y*h4   free=0 c1=21450 c2=0
+F3 exc h1*y          triples=  12150 failures=0
+     h1=z*y   free=10638 c1=1512 c2=0
+     h2=h1*y  free=10638 c1=1512 c2=0
+     h3=y*h2  free=12150 c1=0 c2=0
+     h4=x*h3  free=12150 c1=0 c2=0
+     r=y*h4   free=0 c1=12150 c2=0
+F4 aim step4         triples=  13168 failures=0
+     h1=z*y   free=12928 c1=0 c2=240
+     h2=h1*y  free=13168 c1=0 c2=0
+     h3=y*h2  free=13168 c1=0 c2=0
+     h4=x*h3  free=13168 c1=0 c2=0
+     r=y*h4   free=0 c1=13168 c2=0
+F5 random terms      triples=  60000 failures=0
+     h1=z*y   free=59999 c1=0 c2=1
+     h2=h1*y  free=60000 c1=0 c2=0
+     h3=y*h2  free=60000 c1=0 c2=0
+     h4=x*h3  free=60000 c1=0 c2=0
+     r=y*h4   free=0 c1=60000 c2=0
+F6 built-from        triples= 120000 failures=0
+     h1=z*y   free=107784 c1=12216 c2=0
+     h2=h1*y  free=110325 c1=9675 c2=0
+     h3=y*h2  free=120000 c1=0 c2=0
+     h4=x*h3  free=116775 c1=3225 c2=0
+     r=y*h4   free=0 c1=116775 c2=3225
+TOTAL triples 271432 failures 0
+cross-validation pairs 74208 mismatches 0 fast tags free/c1/c2 [54247, 19336, 625] generic clause-2 firings 508 0.9s
+literal-LFP law checks 3013 failures 0

@@ -67,4 +67,9 @@ record re-checked on the day (blueprint ch. 20, Trace-Tree repo/abstract, ALPS, 
 - [x] 09:01-10:05 Stage A (hint channel, 42 classes, k 256): S1 0, S0 0, L0 (4B) 0, L2 (4B LoRA) 0, L0 (8B) 0
 - [x] 09:21-09:42 deep completion of the 42 classes alone (symbolic, 10-30x limits): 168/168 LIMIT
 - [x] 09:47 S-mask on the 84 open laws: E5833/E40070 certified (SYMBOLIC credit; provisional; vetting running)
-- [ ] 8B hint LoRA (L2h-8B) on the 42 classes; clause arms L0c/L2c; checker induction (research running)
+- [x] 10:31 checker induction (back-links + joint premise re-checks): calibration 10/32 -> 22/32
+- [x] 10:35 S-mask v2 on the 84: 5 classes certified (E5833, E36514, E11205, E11280, E21714 + duals); 10:43 S-patch:
+      E5837/E40221 (2 clauses).  10:12-11:06 all six independently VERIFIED (Lean 4, re-compiled).  SYMBOLIC credit.
+- [x] 10:52-11:01 8B hint LoRA (L2h-8B) on the 42 classes: 0/42
+- [ ] clause arms L0c-8B / L2c-8B on the open laws and calibration (chain6c, running from 11:01)
+- [ ] record check of the five new classes; attribution table; Stage R if no LoRA-unique settlement

@@ -1,0 +1,6 @@
+﻿U: 3 atoms, <= 3 pairings: 471 trees
+numpy LFP: 1 iterations, 0.2s, #C-triples = 0, #b-shapes = 270
+max #o per (a,b) in LFP: 0
+Cr vs LFP on shaped triples: checked 127170, mismatches 0; unshaped false-positives 0
+Er vs LFP-derived E on U x U: mismatches 0
+products on U x U (221841): exceptional 0 (by C-depth {}); rec vs numpy-LFP mismatches 0; rec vs set-LFP mismatches 0

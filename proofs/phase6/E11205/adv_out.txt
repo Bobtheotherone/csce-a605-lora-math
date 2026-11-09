@@ -1,0 +1,9 @@
+﻿seed 1: pool=194 exception-rich y's=182 max pairings=48
+FC on subtree-closure of adversarial pool: |U|=590 shapes=539 rounds=2 exceptional=177 mismatches=0 nonfunctional=0 phantom_w=45 phantom_u=50
+seed 2: pool=207 exception-rich y's=195 max pairings=48
+FC on subtree-closure of adversarial pool: |U|=633 shapes=570 rounds=3 exceptional=188 mismatches=0 nonfunctional=0 phantom_w=54 phantom_u=46
+seed 3: pool=180 exception-rich y's=168 max pairings=48
+FC on subtree-closure of adversarial pool: |U|=579 shapes=528 rounds=2 exceptional=165 mismatches=0 nonfunctional=0 phantom_w=33 phantom_u=42
+STRUCTURED adversarial: {'triples': 2297582, 'xy': 49688, 'zy': 49688, 'both': 760, 'xy_phantom': 21237, 'zy_phantom': 21237, 'mid1': 0, 'mid2': 0, 'outer': 2297582, 'fail': 0, 'nearmiss2': 637719, 'nearmiss3': 164068}
+RANDOM deep (300k): {'triples': 300000, 'xy': 96781, 'zy': 96691, 'both': 31673, 'xy_phantom': 38661, 'zy_phantom': 38705, 'mid1': 0, 'mid2': 0, 'outer': 300000, 'fail': 0, 'nearmiss2': 6213, 'nearmiss3': 2}
+FC pool checks OK   total 15s

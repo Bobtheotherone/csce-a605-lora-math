@@ -185,16 +185,40 @@ class TooManyBranches(Exception):
     pass
 
 
-def _possible(prem, sigma, clauses, depth, fresh):
+def _embeds(g, goal, th=None, used=frozenset()):
+    """Is there rho with rho(g) contained in goal (distinct atoms to distinct atoms)?  One-way matching."""
+    if not g:
+        return True
+    for j, a in enumerate(goal):
+        if j in used:
+            continue
+        t2 = match(g[0], a, dict(th or {}))
+        if t2 is not None and _embeds(g[1:], goal, t2, used | {j}):
+            return True
+    return False
+
+
+def _possible(prem, sigma, clauses, depth, fresh, anc=()):
     """Can the premises S(p, q, h) (under sigma) hold jointly for SOME instance?  Over-approximation (sound for
     closing branches): a premise holds by Raw (h unifies with <p, q>) or by a clause instance whose head unifies
-    with (p, q) and whose output unifies with h, its own premises checked recursively to the given depth."""
+    with (p, q) and whose output unifies with h, its own premises checked recursively to the given depth.
+    10:35 (research agent, soundness re-derived in NOTEBOOK): CYCLIC BACK-LINKS.  If an ancestor goal on the current
+    recursion path has an instance contained in this goal, this goal is impossible: every recursive call strictly
+    decreases the multiset of least-fixed-point derivation ranks of the goal's atoms (Raw removes an atom, a clause
+    inversion replaces it by premises of smaller rank), so a satisfiable bud would give the ancestor a satisfying
+    instance of strictly smaller measure -- impossible by well-foundedness.  Running out of depth still returns
+    True; no result is cached."""
     if not prem:
         return True
+    goal = [subst((p, (q, h)), sigma) for p, q, h in prem]
+    for g in anc:
+        if len(g) <= len(goal) and _embeds(g, goal):
+            return False
+    anc = anc + (goal,)
     p, q, h = prem[0]
     p, q, h = subst(p, sigma), subst(q, sigma), subst(h, sigma)
     mu = unify(h, (p, q))
-    if mu is not None and _possible(prem[1:], _compose(sigma, mu), clauses, depth, fresh):
+    if mu is not None and _possible(prem[1:], _compose(sigma, mu), clauses, depth, fresh, anc):
         return True
     for c in clauses:
         k = fresh[0]
@@ -204,9 +228,9 @@ def _possible(prem, sigma, clauses, depth, fresh):
         if mu is None:
             continue
         s2 = _compose(sigma, mu)
-        if depth > 0 and not _possible(cr.prem, s2, clauses, depth - 1, fresh):
+        if depth > 0 and not _possible(cr.prem, s2, clauses, depth - 1, fresh, anc):
             continue
-        if _possible(prem[1:], s2, clauses, depth, fresh):
+        if _possible(prem[1:], s2, clauses, depth, fresh, anc):
             return True
     return False
 
@@ -236,7 +260,10 @@ def check_law(law, clauses, max_branches: int = 20000, depth: int = 2):
     def val(u, vals, sigma):
         return subst(u, sigma) if is_var(u) else subst(vals[id(u)], sigma)
 
-    def explore(i, sigma, facts, vals):
+    def explore(i, sigma, facts, vals, obl=()):
+        # obl: premises of every exceptional choice made so far in this branch; they must hold JOINTLY, so they are
+        # re-checked together whenever the branch substitution grows (10:40: checking each choice's premises only
+        # at the moment of the choice missed contradictions created by later choices)
         n = nodes[i]
         A, B = val(n[0], vals, sigma), val(n[1], vals, sigma)
         if i == len(nodes) - 1:                       # root
@@ -255,14 +282,14 @@ def check_law(law, clauses, max_branches: int = 20000, depth: int = 2):
         if out is not None:
             vals2 = dict(vals)
             vals2[id(n)] = out
-            return explore(i + 1, sigma, facts + [(A, B, out)], vals2)
+            return explore(i + 1, sigma, facts + [(A, B, out)], vals2, obl)
         # free branch
         vals2 = dict(vals)
         vals2[id(n)] = (A, B)
-        ok, why = explore(i + 1, sigma, facts + [(A, B, (A, B))], vals2)
+        ok, why = explore(i + 1, sigma, facts + [(A, B, (A, B))], vals2, obl)
         if not ok:
             return ok, why
-        # exceptional branches (premises ignored = over-approximation)
+        # exceptional branches (a clause fires here; its premises join the branch's joint obligations)
         for c in clauses:
             k = fresh[0]
             fresh[0] += 1_000
@@ -272,12 +299,13 @@ def check_law(law, clauses, max_branches: int = 20000, depth: int = 2):
             if mu is None:
                 continue
             s2 = _compose(sigma, mu)
-            if not _possible(cr.prem, s2, clauses, depth, fresh):
-                continue                                  # the clause cannot fire here: branch closed
+            obl2 = tuple(obl) + tuple(cr.prem)
+            if not _possible(list(obl2), s2, clauses, depth, fresh):
+                continue                                  # these clause firings cannot all happen: branch closed
             outv = subst(cr.head[2], s2)
             vals3 = dict(vals)
             vals3[id(n)] = outv
-            ok, why = explore(i + 1, s2, facts + [(A, B, outv)], vals3)
+            ok, why = explore(i + 1, s2, facts + [(A, B, outv)], vals3, obl2)
             if not ok:
                 return ok, why
         return True, "ok"

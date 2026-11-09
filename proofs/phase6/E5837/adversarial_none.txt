@@ -1,0 +1,19 @@
+﻿
+F1 special y         triples=  35064 failures=268
+F2 nested special    triples=   9600 failures=240
+F3 exc z*y           triples=  21450 failures=0
+F3 exc h1*y          triples=  12150 failures=0
+F4 aim step4         triples=  13168 failures=0
+F5 random terms      triples=  60000 failures=0
+F6 built-from        triples= 120000 failures=3241
+TOTAL triples 271432 failures 3749
+FAIL F1 special y x= a | y pairings 16 | z= <a,<<a,a>,a>>
+FAIL F1 special y x= a | y pairings 16 | z= <a,<<a,a>,a>>
+FAIL F1 special y x= a | y pairings 16 | z= <a,<<b,a>,a>>
+FAIL F1 special y x= a | y pairings 16 | z= <a,<<b,a>,a>>
+FAIL F1 special y x= b | y pairings 16 | z= <b,<<a,b>,b>>
+FAIL F1 special y x= b | y pairings 16 | z= <b,<<a,b>,b>>
+cross-validation pairs 74208 mismatches 0 fast tags free/c1/c2 [54830, 19378, 0] generic clause-2 firings 0 0.5s
+literal-LFP law checks 3013 failures 13
+
+

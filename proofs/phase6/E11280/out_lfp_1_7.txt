@@ -1,0 +1,11 @@
+﻿U: 1 atoms, <= 7 pairings: 626 trees
+numpy LFP: 3 iterations, 1.0s, #C-triples = 25, #b-shapes = 428
+max #o per (a,b) in LFP: 1
+Cr vs LFP on shaped triples: checked 267928, mismatches 0; unshaped false-positives 0
+Er vs LFP-derived E on U x U: mismatches 0
+products on U x U (391876): exceptional 25 (by C-depth {1: 23, 2: 2}); rec vs numpy-LFP mismatches 0; rec vs set-LFP mismatches 0
+  example exceptional: a . <<a,<a,a>>,<a,a>> = a
+  example exceptional: a . <<a,<a,a>>,<<a,a>,a>> = <a,a>
+  example exceptional: a . <<a,<<a,a>,a>>,<a,a>> = a
+  example exceptional: a . <<a,<a,a>>,<<a,<a,a>>,a>> = <a,<a,a>>
+  example exceptional: a . <<a,<a,a>>,<<<a,a>,a>,a>> = <<a,a>,a>

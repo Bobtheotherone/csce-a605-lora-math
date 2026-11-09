@@ -1,0 +1,4 @@
+﻿DEEP chains (24 chains, levels 5..10): {'triples': 62832, 'xy': 6768, 'zy': 6768, 'both': 744, 'xy_phantom': 1796, 'zy_phantom': 1796, 'mid1': 0, 'mid2': 0, 'outer': 62832, 'fail': 0, 'nearmiss2': 19728, 'nearmiss3': 0}
+   max Kleene rounds on chain closures: 11  FC-vs-R agreement: True
+   max pairings in a chain tree (last seed): 1078
+   2s

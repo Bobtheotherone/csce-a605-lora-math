@@ -1,0 +1,5 @@
+﻿EXHAUSTIVE k=2 atoms, <= 4 pairings, |U|=550, y's=550: {'triples': 166375000, 'xy': 4400, 'zy': 4400, 'both': 8, 'mid1': 0, 'mid2': 0, 'outer': 166375000, 'fail': 0}  (23s)
+EXHAUSTIVE k=3 atoms, <= 3 pairings, |U|=471, y's=471: {'triples': 104487111, 'xy': 0, 'zy': 0, 'both': 0, 'mid1': 0, 'mid2': 0, 'outer': 104487111, 'fail': 0}  (12s)
+EXHAUSTIVE k=1 atoms, <= 6 pairings, |U|=197, y's=197: {'triples': 7645373, 'xy': 1773, 'zy': 1773, 'both': 9, 'mid1': 0, 'mid2': 0, 'outer': 7645373, 'fail': 0}  (1s)
+EXHAUSTIVE k=4 atoms, <= 2 pairings, |U|=148, y's=148: {'triples': 3241792, 'xy': 0, 'zy': 0, 'both': 0, 'mid1': 0, 'mid2': 0, 'outer': 3241792, 'fail': 0}  (1s)
+EXHAUSTIVE k=1 atoms, <= 7 pairings, |U|=626, y's=626: {'triples': 245314376, 'xy': 15650, 'zy': 15650, 'both': 25, 'mid1': 0, 'mid2': 0, 'outer': 245314376, 'fail': 0}  (40s)

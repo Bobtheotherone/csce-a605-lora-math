@@ -1,0 +1,2 @@
+﻿atoms=1 maxp=7: {'triples': 245314376, 'zy_exc_triples': 15650, 'xy_exc_triples': 15650, 'both_exc_triples': 25, 'any_inner_exc_triples': 31275}  time 49.7s
+fails: []

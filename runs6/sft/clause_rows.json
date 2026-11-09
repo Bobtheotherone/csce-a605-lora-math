@@ -1,0 +1,2414 @@
+[
+ {
+  "src": "dev_o6:train",
+  "law": "x = (((y*y)*(y*x))*x)*(y*z)",
+  "program": "S(y,x,h1) & S(y,z,h2) => C(<<<y,y>,h1>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o6:train",
+  "law": "x = (y*z)*(x*((x*z)*(z*z)))",
+  "program": "S(y,z,h1) & S(x,z,h2) => C(h1,<x,<h2,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o6:train",
+  "law": "x = (y*z)*(x*(z*((x*z)*z)))",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(h2,z,h3) => C(h1,<x,<z,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o6:train",
+  "law": "x = (y*((x*z)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(h1,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o6:train",
+  "law": "x = (y*(x*x))*((y*(z*x))*y)",
+  "program": "S(z,x,h1) & S(y,h1,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o6:train",
+  "law": "x = (y*((y*z)*y))*((x*x)*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o6:train",
+  "law": "x = (y*(x*x))*((y*(z*y))*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((((y*z)*z)*z)*y)*x)*x)*y",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(h2,z,h3) => C(<<<h3,y>,x>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*(z*(z*(z*y))))))",
+  "program": "S(z,y,h1) & S(z,h1,h2) & S(z,h2,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*y)*z)*x)*x)*(y*z)",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(<<<<h1,y>,z>,x>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*(y*(z*(y*z)))))",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(h1,<x,<x,<y,<z,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*(y*x))*x)*z",
+  "program": "S(y,x,h1) & S(y,x,h2) => C(<<<<h1,y>,z>,h2>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*(y*x))*x)*z",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(y,x,h3) => C(<<<h2,z>,h3>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*z)*(y*(z*(x*z)))))",
+  "program": "S(x,z,h1) & S(x,z,h2) => C(y,<x,<h1,<y,<z,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*z)*(y*(z*(x*z)))))",
+  "program": "S(x,z,h1) & S(x,z,h2) & S(z,h2,h3) => C(y,<x,<h1,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*(x*y))*x)*z",
+  "program": "S(y,x,h1) & S(x,y,h2) => C(<<<<h1,y>,z>,h2>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*(x*y))*x)*z",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(x,y,h3) => C(<<<h2,z>,h3>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((z*x)*(y*(z*(x*z)))))",
+  "program": "S(z,x,h1) & S(x,z,h2) => C(y,<x,<h1,<y,<z,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((z*x)*(y*(z*(x*z)))))",
+  "program": "S(z,x,h1) & S(x,z,h2) & S(z,h2,h3) => C(y,<x,<h1,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*(z*w))*y)*x)*x)*y",
+  "program": "S(y,z,h1) & S(z,w,h2) & S(h1,h2,h3) => C(<<<h3,y>,x>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*w)*(w*y)))))",
+  "program": "S(z,w,h1) & S(w,y,h2) & S(h1,h2,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*(z*y))*y)*x)*x)*y",
+  "program": "S(y,z,h1) & S(z,y,h2) => C(<<<<h1,h2>,y>,x>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*(z*y))*y)*x)*x)*y",
+  "program": "S(y,z,h1) & S(z,y,h2) & S(h1,h2,h3) => C(<<<h3,y>,x>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*(z*y))*y)*x)*x)*y",
+  "program": "S(y,z,h1) & S(z,y,h2) & S(<<h1,h2>,y>,x,h3) => C(<h3,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((y*z)*(z*y)))))",
+  "program": "S(y,z,h1) & S(z,y,h2) => C(y,<x,<x,<y,<h1,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((y*z)*(z*y)))))",
+  "program": "S(y,z,h1) & S(z,y,h2) & S(h1,h2,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((y*z)*(z*y)))))",
+  "program": "S(y,z,h1) & S(z,y,h2) & S(x,<y,<h1,h2>>,h3) => C(y,<x,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*(x*z))*y)*x)*x)*y",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(h1,h2,h3) => C(<<<h3,y>,x>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*x)*(z*y)))))",
+  "program": "S(z,x,h1) & S(z,y,h2) & S(h1,h2,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*(z*x))*z)*y)*x)*x)*y",
+  "program": "S(z,x,h1) & S(y,h1,h2) & S(h2,z,h3) => C(<<<h3,y>,x>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*(z*((x*z)*y)))))",
+  "program": "S(x,z,h1) & S(h1,y,h2) & S(z,h2,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*x)*x)*(z*y)",
+  "program": "S(y,x,h1) & S(z,y,h2) => C(<<<<h1,y>,z>,x>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*(z*(y*(x*y)))))",
+  "program": "S(y,z,h1) & S(x,y,h2) => C(h1,<x,<x,<z,<y,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*x)*x)*(y*z)",
+  "program": "S(y,x,h1) & S(y,z,h2) => C(<<<<h1,y>,z>,x>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*(y*(z*(x*z)))))",
+  "program": "S(y,z,h1) & S(x,z,h2) => C(h1,<x,<x,<y,<z,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*x)*(z*x))*z",
+  "program": "S(y,x,h1) & S(z,x,h2) => C(<<<<h1,y>,z>,x>,h2>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*x)*y)*z)*x)*(z*x))*z",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(z,x,h3) => C(<<<h2,z>,x>,h3>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*y)*(x*(y*(z*(x*z)))))",
+  "program": "S(x,y,h1) & S(x,z,h2) => C(y,<h1,<x,<y,<z,h2>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*y)*(x*(y*(z*(x*z)))))",
+  "program": "S(x,y,h1) & S(x,z,h2) & S(z,h2,h3) => C(y,<h1,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((z*x)*y))*z)*x)*x)*z",
+  "program": "S(z,x,h1) & S(h1,y,h2) & S(y,h2,h3) => C(<<<h3,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(x*y))*z))))",
+  "program": "S(x,y,h1) & S(z,h1,h2) & S(h2,z,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(y*(z*y)))*z)*x)*x)*z",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<<<h3,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*(((z*y)*z)*z))))",
+  "program": "S(z,y,h1) & S(h1,z,h2) & S(h2,z,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((y*z)*y))*z)*x)*x)*z",
+  "program": "S(y,z,h1) => C(<<<<y,<h1,y>>,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((y*z)*y))*z)*x)*x)*z",
+  "program": "S(y,z,h1) & S(h1,y,h2) => C(<<<<y,h2>,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((y*z)*y))*z)*x)*x)*z",
+  "program": "S(y,z,h1) & S(y,<h1,y>,h2) => C(<<<h2,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((y*z)*y))*z)*x)*x)*z",
+  "program": "S(y,z,h1) & S(<y,<h1,y>>,z,h2) => C(<<h2,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((y*z)*y))*z)*x)*x)*z",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(y,h2,h3) => C(<<<h3,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*((y*z)*y))*z)*x)*x)*z",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(<y,h2>,z,h3) => C(<<h3,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(y*z))*z))))",
+  "program": "S(y,z,h1) => C(y,<x,<x,<y,<<z,h1>,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(y*z))*z))))",
+  "program": "S(y,z,h1) & S(z,h1,h2) => C(y,<x,<x,<y,<h2,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(y*z))*z))))",
+  "program": "S(y,z,h1) & S(<z,h1>,z,h2) => C(y,<x,<x,<y,h2>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(y*z))*z))))",
+  "program": "S(y,z,h1) & S(y,<<z,h1>,z>,h2) => C(y,<x,<x,h2>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(y*z))*z))))",
+  "program": "S(y,z,h1) & S(z,h1,h2) & S(h2,z,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*((z*(y*z))*z))))",
+  "program": "S(y,z,h1) & S(z,h1,h2) & S(y,<h2,z>,h3) => C(y,<x,<x,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*z)*y)*(x*y))*x)*y",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(x,y,h3) => C(<<<h2,y>,h3>,x>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((y*x)*(y*(z*(z*y)))))",
+  "program": "S(y,x,h1) & S(z,y,h2) & S(z,h2,h3) => C(y,<x,<h1,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*z)*y)*x)*(x*z))*y",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(x,z,h3) => C(<<<h2,y>,x>,h3>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((z*x)*(x*(y*(z*(z*y)))))",
+  "program": "S(z,x,h1) & S(z,y,h2) & S(z,h2,h3) => C(y,<h1,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((((y*z)*z)*y)*x)*(z*x))*y",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(z,x,h3) => C(<<<h2,y>,x>,h3>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*z)*(x*(y*(z*(z*y)))))",
+  "program": "S(x,z,h1) & S(z,y,h2) & S(z,h2,h3) => C(y,<h1,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(z*(z*y)))*z)*x)*x)*z",
+  "program": "S(z,y,h1) & S(z,h1,h2) => C(<<<<y,h2>,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(z*(z*y)))*z)*x)*x)*z",
+  "program": "S(z,y,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<<<h3,z>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*(((z*y)*y)*z))))",
+  "program": "S(z,y,h1) & S(h1,y,h2) => C(y,<x,<x,<y,<h2,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*(y*(((z*y)*y)*z))))",
+  "program": "S(z,y,h1) & S(h1,y,h2) & S(h2,z,h3) => C(y,<x,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(y*z))*z)*x)*(x*y))*z",
+  "program": "S(y,z,h1) & S(y,h1,h2) & S(x,y,h3) => C(<<<h2,z>,x>,h3>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((z*x)*(x*(y*((y*z)*z))))",
+  "program": "S(z,x,h1) & S(y,z,h2) & S(h2,z,h3) => C(y,<h1,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(y*z))*z)*(x*y))*x)*z",
+  "program": "S(y,z,h1) & S(y,h1,h2) & S(x,y,h3) => C(<<<h2,z>,h3>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((z*x)*(y*((y*z)*z))))",
+  "program": "S(z,x,h1) & S(y,z,h2) & S(h2,z,h3) => C(y,<x,<h1,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*((z*y)*z))*x)*x)*z",
+  "program": "S(z,y,h1) => C(<<<<y,y>,<h1,z>>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*((z*y)*z))*x)*x)*z",
+  "program": "S(y,y,h1) & S(z,y,h2) => C(<<<h1,<h2,z>>,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*((z*y)*z))*x)*x)*z",
+  "program": "S(z,y,h1) & S(<y,y>,<h1,z>,h2) => C(<<h2,x>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*((z*y)*z))*x)*x)*z",
+  "program": "S(z,y,h1) & S(<<y,y>,<h1,z>>,x,h2) => C(<h2,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*((z*y)*z))*x)*x)*z",
+  "program": "S(y,y,h1) & S(z,y,h2) & S(<h1,<h2,z>>,x,h3) => C(<h3,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*((y*(z*y))*(z*z))))",
+  "program": "S(z,y,h1) => C(y,<x,<x,<<y,h1>,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*((y*(z*y))*(z*z))))",
+  "program": "S(z,y,h1) & S(z,z,h2) => C(y,<x,<x,<<y,h1>,h2>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*((y*(z*y))*(z*z))))",
+  "program": "S(z,y,h1) & S(<y,h1>,<z,z>,h2) => C(y,<x,<x,h2>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*((y*(z*y))*(z*z))))",
+  "program": "S(z,y,h1) & S(x,<<y,h1>,<z,z>>,h2) => C(y,<x,h2>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(x*((y*(z*y))*(z*z))))",
+  "program": "S(z,y,h1) & S(z,z,h2) & S(x,<<y,h1>,h2>,h3) => C(y,<x,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*(z*y))*z)*x)*(y*x))*z",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(y,x,h3) => C(<<<h2,z>,x>,h3>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*z)*(x*(y*((z*y)*z))))",
+  "program": "S(x,z,h1) & S(z,y,h2) & S(h2,z,h3) => C(y,<h1,<x,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*(y*z))*x)*x)*(y*z)",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(<<<<y,y>,h1>,x>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*(y*z))*x)*x)*(y*z)",
+  "program": "S(y,y,h1) & S(y,z,h2) & S(y,z,h3) => C(<<<h1,h2>,x>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*(y*z))*x)*x)*(y*z)",
+  "program": "S(y,z,h1) & S(<y,y>,h1,h2) & S(y,z,h3) => C(<<h2,x>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*((y*z)*(z*z))))",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(h1,<x,<x,<h2,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*((y*z)*(z*z))))",
+  "program": "S(y,z,h1) & S(y,z,h2) & S(z,z,h3) => C(h1,<x,<x,<h2,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*((y*z)*(z*z))))",
+  "program": "S(y,z,h1) & S(y,z,h2) & S(h2,<z,z>,h3) => C(h1,<x,<x,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*(x*((y*x)*(z*z))))",
+  "program": "S(y,z,h1) & S(y,x,h2) => C(h1,<x,<x,<h2,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((z*x)*y))*x)*z",
+  "program": "S(z,x,h1) & S(h1,y,h2) => C(<<<<y,y>,z>,h2>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((z*x)*y))*x)*z",
+  "program": "S(y,y,h1) & S(z,x,h2) & S(h2,y,h3) => C(<<<h1,z>,h3>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((z*(x*y))*(y*(z*z))))",
+  "program": "S(x,y,h1) & S(z,h1,h2) => C(y,<x,<h2,<y,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((z*(x*y))*(y*(z*z))))",
+  "program": "S(x,y,h1) & S(z,h1,h2) & S(z,z,h3) => C(y,<x,<h2,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((x*z)*x))*x)*z",
+  "program": "S(x,z,h1) => C(<<<<y,y>,z>,<h1,x>>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((x*z)*x))*x)*z",
+  "program": "S(y,y,h1) & S(x,z,h2) => C(<<<h1,z>,<h2,x>>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((x*z)*x))*x)*z",
+  "program": "S(<y,y>,z,h1) & S(x,z,h2) => C(<<h1,<h2,x>>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((x*z)*x))*x)*z",
+  "program": "S(x,z,h1) & S(h1,x,h2) => C(<<<<y,y>,z>,h2>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*((x*z)*x))*x)*z",
+  "program": "S(y,y,h1) & S(x,z,h2) & S(h2,x,h3) => C(<<<h1,z>,h3>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*(y*x))*(y*(z*z))))",
+  "program": "S(y,x,h1) => C(y,<x,<<x,h1>,<y,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*(y*x))*(y*(z*z))))",
+  "program": "S(y,x,h1) & S(x,h1,h2) => C(y,<x,<h2,<y,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*(y*x))*(y*(z*z))))",
+  "program": "S(y,x,h1) & S(z,z,h2) => C(y,<x,<<x,h1>,<y,h2>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*(y*x))*(y*(z*z))))",
+  "program": "S(y,x,h1) & S(y,<z,z>,h2) => C(y,<x,<<x,h1>,h2>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*((x*(y*x))*(y*(z*z))))",
+  "program": "S(y,x,h1) & S(x,h1,h2) & S(z,z,h3) => C(y,<x,<h2,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*(z*(y*x)))*x)*z",
+  "program": "S(y,x,h1) & S(z,h1,h2) => C(<<<<y,y>,z>,h2>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*(z*(y*x)))*x)*z",
+  "program": "S(y,y,h1) & S(y,x,h2) & S(z,h2,h3) => C(<<<h1,z>,h3>,x>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(((x*z)*y)*(y*(z*z))))",
+  "program": "S(x,z,h1) & S(h1,y,h2) => C(y,<x,<h2,<y,<z,z>>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(x*(((x*z)*y)*(y*(z*z))))",
+  "program": "S(x,z,h1) & S(h1,y,h2) & S(z,z,h3) => C(y,<x,<h2,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*(z*x))*(x*y))*z",
+  "program": "S(z,x,h1) & S(x,y,h2) => C(<<<<y,y>,z>,h1>,h2>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*y)*z)*(z*x))*(x*y))*z",
+  "program": "S(y,y,h1) & S(z,x,h2) & S(x,y,h3) => C(<<<h1,z>,h2>,h3>,z,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "program": "S(y,z,h1) & S(y,z,h2) & S(y,h2,h3) => C(<<<h1,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(y,z,h3) => C(h2,<x,<z,<z,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*w))",
+  "program": "S(y,z,h1) & S(y,w,h2) & S(y,h2,h3) => C(<<<h1,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*z)*(x*(z*(z*(w*z))))",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(w,z,h3) => C(h2,<x,<z,<z,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*y)*(x*(y*(y*(z*y))))",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(z,y,h3) => C(h2,<x,<y,<y,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*w)*(x*(w*(w*(z*w))))",
+  "program": "S(y,z,h1) & S(h1,w,h2) & S(z,w,h3) => C(h2,<x,<w,<w,h3>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*((y*x)*y))*x)*(y*z)",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(y,z,h3) => C(<<<y,y>,h2>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*((z*(x*z))*(z*z)))",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(z,h2,h3) => C(h1,<x,<h3,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*((y*z)*x))*x)*(y*w)",
+  "program": "S(y,z,h1) & S(h1,x,h2) & S(y,w,h3) => C(<<<y,y>,h2>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*((x*(w*z))*(z*z)))",
+  "program": "S(y,z,h1) & S(w,z,h2) & S(x,h2,h3) => C(h1,<x,<h3,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*(y*x))*x)*((y*x)*z)",
+  "program": "S(y,x,h1) & S(y,x,h2) & S(h2,z,h3) => C(<<<y,y>,h1>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*z))*(x*((x*z)*(z*z)))",
+  "program": "S(x,z,h1) & S(y,h1,h2) & S(x,z,h3) => C(h2,<x,<h3,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*((x*y)*y))*x)*(y*z)",
+  "program": "S(x,y,h1) & S(h1,y,h2) & S(y,z,h3) => C(<<<y,y>,h2>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*(x*((z*(z*x))*(z*z)))",
+  "program": "S(y,z,h1) & S(z,x,h2) & S(z,h2,h3) => C(h1,<x,<h3,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*(y*x))*x)*(y*(z*y))",
+  "program": "S(y,x,h1) & S(z,y,h2) & S(y,h2,h3) => C(<<<y,y>,h1>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*y)*(x*((x*y)*(y*y)))",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(x,y,h3) => C(h2,<x,<h3,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*((x*(x*y))*z)",
+  "program": "S(y,y,h1) & S(x,y,h2) & S(<x,h2>,z,h3) => C(<<h1,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*x)*x))*(x*(z*(z*z)))",
+  "program": "S(z,x,h1) & S(y,<h1,x>,h2) & S(z,z,h3) => C(h2,<x,<z,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*((y*x)*(y*z))",
+  "program": "S(y,x,h1) & S(y,z,h2) => C(<<<y,y>,y>,x>,<h1,h2>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*((y*x)*(y*z))",
+  "program": "S(y,y,h1) & S(y,x,h2) & S(y,z,h3) => C(<<h1,y>,x>,<h2,h3>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*((y*x)*(y*z))",
+  "program": "S(y,x,h1) & S(y,z,h2) & S(h1,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*(x*z))*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(x,z,h2) => C(<h1,h2>,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*(x*z))*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(h1,h2,h3) => C(h3,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*(x*z))*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(x,z,h2) & S(z,z,h3) => C(<h1,h2>,<x,<z,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*w))",
+  "program": "S(y,z,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*w))*w)*(x*(w*(w*w)))",
+  "program": "S(z,w,h1) & S(y,h1,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,z,h1) => C(<<<y,y>,y>,x>,<y,<h1,y>>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,y,h1) & S(y,z,h2) => C(<<h1,y>,x>,<y,<h2,y>>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(<y,y>,y,h1) & S(y,z,h2) => C(<h1,x>,<y,<h2,y>>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,z,h1) & S(h1,y,h2) => C(<<<y,y>,y>,x>,<y,h2>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,z,h1) & S(y,<h1,y>,h2) => C(<<<y,y>,y>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,y,h1) & S(h1,y,h2) & S(y,z,h3) => C(<h2,x>,<y,<h3,y>>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,y,h1) & S(y,z,h2) & S(h2,y,h3) => C(<<h1,y>,x>,<y,h3>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,y,h1) & S(y,z,h2) & S(y,<h2,y>,h3) => C(<<h1,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(<y,y>,y,h1) & S(y,z,h2) & S(h2,y,h3) => C(<h1,x>,<y,h3>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(<y,y>,y,h1) & S(y,z,h2) & S(y,<h2,y>,h3) => C(<h1,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((y*z)*y))",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) => C(<<y,h1>,y>,<x,<y,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,h1,h2) => C(<h2,y>,<x,<y,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(<y,h1>,y,h2) => C(h2,<x,<y,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,y,h2) => C(<<y,h1>,y>,<x,<y,h2>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,<y,y>,h2) => C(<<y,h1>,y>,<x,h2>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(h2,y,h3) => C(h3,<x,<y,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(y,y,h3) => C(<h2,y>,<x,<y,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(y,<y,y>,h3) => C(<h2,y>,<x,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(<y,h1>,y,h2) & S(y,y,h3) => C(h2,<x,<y,h3>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(<y,h1>,y,h2) & S(y,<y,y>,h3) => C(h2,<x,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*y)*(x*(y*(y*y)))",
+  "program": "S(z,y,h1) & S(y,y,h2) & S(y,h2,h3) => C(<<y,h1>,y>,<x,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(y*(y*z)))",
+  "program": "S(y,z,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*z)*z)*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(h2,z,h3) => C(h3,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((x*y)*z))",
+  "program": "S(x,y,h1) & S(h1,z,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*x))*z)*(x*(z*(z*z)))",
+  "program": "S(z,x,h1) & S(y,h1,h2) & S(h2,z,h3) => C(h3,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((z*y)*w))",
+  "program": "S(z,y,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*w))*z)*(x*(z*(z*z)))",
+  "program": "S(z,w,h1) & S(y,h1,h2) & S(h2,z,h3) => C(h3,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((z*y)*y))",
+  "program": "S(z,y,h1) & S(h1,y,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(y*z))*y)*(x*(y*(y*y)))",
+  "program": "S(y,z,h1) & S(y,h1,h2) & S(h2,y,h3) => C(h3,<x,<y,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((x*z)*w))",
+  "program": "S(x,z,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*x))*w)*(x*(w*(w*w)))",
+  "program": "S(z,x,h1) & S(y,h1,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((z*w)*z))",
+  "program": "S(z,w,h1) & S(h1,z,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(z*y))*w)*(x*(w*(w*w)))",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(x*(z*w)))",
+  "program": "S(z,w,h1) & S(x,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*z)*x)*w)*(x*(w*(w*w)))",
+  "program": "S(y,z,h1) & S(h1,x,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*((z*w)*w))",
+  "program": "S(z,w,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*(y*z))*w)*(x*(w*(w*w)))",
+  "program": "S(y,z,h1) & S(y,h1,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(z*(w*y)))",
+  "program": "S(w,y,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*z)*w)*y)*(x*(y*(y*y)))",
+  "program": "S(y,z,h1) & S(h1,w,h2) & S(h2,y,h3) => C(h3,<x,<y,<y,y>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(z*(z*w)))",
+  "program": "S(z,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*z)*z)*w)*(x*(w*(w*w)))",
+  "program": "S(y,z,h1) & S(h1,z,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(z*(w*z)))",
+  "program": "S(w,z,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*z)*y)*w)*(x*(w*(w*w)))",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(z*(x*w)))",
+  "program": "S(x,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*x)*z)*w)*(x*(w*(w*w)))",
+  "program": "S(y,x,h1) & S(h1,z,h2) & S(h2,w,h3) => C(h3,<x,<w,<w,w>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*y)*y)*x)*(y*(z*(y*w)))",
+  "program": "S(y,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<<<y,y>,y>,x>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (((y*z)*w)*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(h1,w,h2) & S(h2,z,h3) => C(h3,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*(((z*z)*y)*(y*x)))*y",
+  "program": "S(y,x,h1) & S(y,x,h2) => C(<h1,<<<z,z>,y>,h2>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*(((z*z)*y)*(y*x)))*y",
+  "program": "S(y,x,h1) & S(z,z,h2) & S(y,x,h3) => C(<h1,<<h2,y>,h3>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(((x*y)*(y*(z*z)))*(x*y))",
+  "program": "S(x,y,h1) & S(x,y,h2) => C(y,<<h1,<y,<z,z>>>,h2>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(((x*y)*(y*(z*z)))*(x*y))",
+  "program": "S(x,y,h1) & S(z,z,h2) & S(x,y,h3) => C(y,<<h1,<y,h2>>,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*z)*((x*x)*(y*z)))*(z*z)",
+  "program": "S(y,z,h1) & S(y,z,h2) => C(<h1,<<x,x>,h2>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*(((y*z)*(x*x))*(z*y))",
+  "program": "S(y,z,h1) & S(z,y,h2) => C(<y,y>,<<h1,<x,x>>,h2>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*y)*y))*((x*x)*(x*y))",
+  "program": "S(z,y,h1) & S(h1,y,h2) & S(x,y,h3) => C(<y,h2>,<<x,x>,h3>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*(x*x))*((y*(y*z))*y)",
+  "program": "S(y,x,h1) & S(y,z,h2) & S(y,h2,h3) => C(<h1,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*(y*(((z*y)*z)*x)))*y",
+  "program": "S(y,x,h1) & S(z,y,h2) => C(<h1,<y,<<h2,z>,x>>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*(y*(((z*y)*z)*x)))*y",
+  "program": "S(y,x,h1) & S(z,y,h2) & S(h2,z,h3) => C(<h1,<y,<h3,x>>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(((x*(z*(y*z)))*y)*(x*y))",
+  "program": "S(y,z,h1) & S(x,y,h2) => C(y,<<<x,<z,h1>>,y>,h2>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*(((x*(z*(y*z)))*y)*(x*y))",
+  "program": "S(y,z,h1) & S(z,h1,h2) & S(x,y,h3) => C(y,<<<x,h2>,y>,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*y)*x))*((y*z)*(x*y))",
+  "program": "S(x,y,h1) & S(y,z,h2) & S(x,y,h3) => C(<y,<h1,x>>,<h2,h3>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*x)*y))*(z*(x*z))",
+  "program": "S(z,x,h1) & S(x,z,h2) => C(<y,<<h1,x>,y>>,<z,h2>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = ((y*x)*y)*((z*(x*(x*y)))*z)",
+  "program": "S(y,x,h1) & S(x,y,h2) => C(<h1,y>,<<z,<x,h2>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*y)*y)*x)*y))*(z*z)",
+  "program": "S(x,y,h1) & S(h1,y,h2) => C(<y,<<h2,x>,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*(x*(z*(z*x))))*z)",
+  "program": "S(z,x,h1) & S(z,h1,h2) => C(<y,y>,<<z,<x,h2>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*y)*(z*x))*y)*x))*y",
+  "program": "S(z,y,h1) & S(z,x,h2) => C(<y,<<<h1,h2>,y>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*y)*(z*x))*y)*x))*y",
+  "program": "S(z,y,h1) & S(z,x,h2) & S(h1,h2,h3) => C(<y,<<h3,y>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*y)*(z*x))*y)*x))*y",
+  "program": "S(z,y,h1) & S(z,x,h2) & S(<h1,h2>,y,h3) => C(<y,<h3,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((x*z)*(y*z))))*y)",
+  "program": "S(x,z,h1) & S(y,z,h2) => C(y,<<x,<y,<h1,h2>>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((x*z)*(y*z))))*y)",
+  "program": "S(x,z,h1) & S(y,z,h2) & S(h1,h2,h3) => C(y,<<x,<y,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((x*z)*(y*z))))*y)",
+  "program": "S(x,z,h1) & S(y,z,h2) & S(y,<h1,h2>,h3) => C(y,<<x,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((y*z)*(z*x))*y)*x))*y",
+  "program": "S(y,z,h1) & S(z,x,h2) & S(h1,h2,h3) => C(<y,<<h3,y>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((x*z)*(z*y))))*y)",
+  "program": "S(x,z,h1) & S(z,y,h2) & S(h1,h2,h3) => C(y,<<x,<y,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*x)*z)*y)*x))*(y*z)",
+  "program": "S(z,x,h1) & S(y,z,h2) => C(<y,<<<h1,z>,y>,x>>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*z)*((x*(z*(y*(x*y))))*z)",
+  "program": "S(y,z,h1) & S(x,y,h2) => C(h1,<<x,<z,<y,h2>>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*z)*(x*z))*y)*x))*y",
+  "program": "S(x,z,h1) & S(x,z,h2) => C(<y,<<<h1,h2>,y>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*z)*(x*z))*y)*x))*y",
+  "program": "S(x,z,h1) & S(x,z,h2) & S(h1,h2,h3) => C(<y,<<h3,y>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*z)*(x*z))*y)*x))*y",
+  "program": "S(x,z,h1) & S(x,z,h2) & S(<h1,h2>,y,h3) => C(<y,<h3,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((z*x)*(z*x))))*y)",
+  "program": "S(z,x,h1) & S(z,x,h2) => C(y,<<x,<y,<h1,h2>>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((z*x)*(z*x))))*y)",
+  "program": "S(z,x,h1) & S(z,x,h2) & S(h1,h2,h3) => C(y,<<x,<y,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(y*((z*x)*(z*x))))*y)",
+  "program": "S(z,x,h1) & S(z,x,h2) & S(y,<h1,h2>,h3) => C(y,<<x,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((z*x)*z)*(x*y))*x))*y",
+  "program": "S(z,x,h1) & S(h1,z,h2) & S(x,y,h3) => C(<y,<<h2,h3>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*((y*x)*(z*(x*z))))*y)",
+  "program": "S(y,x,h1) & S(x,z,h2) & S(z,h2,h3) => C(y,<<x,<h1,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*z)*y)*y))*((x*x)*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) => C(<y,<h2,y>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*z)*y)*y))*((x*x)*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*z)*y)*y))*((x*x)*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(x,x,h3) => C(<y,<h2,y>>,<h3,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*z)*y)*y))*((x*x)*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(<x,x>,y,h3) => C(<y,<h2,y>>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(z*y)))*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) => C(<y,<x,x>>,<<y,h2>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(z*y)))*y)",
+  "program": "S(x,x,h1) & S(z,y,h2) & S(y,h2,h3) => C(<y,h1>,<<y,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(z*y)))*y)",
+  "program": "S(y,<x,x>,h1) & S(z,y,h2) & S(y,h2,h3) => C(h1,<<y,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(z*y)))*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((((x*z)*z)*x)*y))*(z*z)",
+  "program": "S(x,z,h1) & S(h1,z,h2) => C(<y,<<h2,x>,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*(x*(y*(y*x))))*z)",
+  "program": "S(y,x,h1) & S(y,h1,h2) => C(<y,y>,<<z,<x,h2>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*(y*x))*x)*y))*(z*z)",
+  "program": "S(y,x,h1) & S(y,h1,h2) => C(<y,<<h2,x>,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*(x*((x*z)*z)))*z)",
+  "program": "S(x,z,h1) & S(h1,z,h2) => C(<y,y>,<<z,<x,h2>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*(x*y))*x)*y))*(z*z)",
+  "program": "S(x,y,h1) & S(x,h1,h2) => C(<y,<<h2,x>,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*(x*((z*x)*x)))*z)",
+  "program": "S(z,x,h1) & S(h1,x,h2) => C(<y,y>,<<z,<x,h2>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*x)*z)*y))*((x*x)*y)",
+  "program": "S(y,x,h1) & S(h1,z,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(x*y)))*y)",
+  "program": "S(x,y,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((y*z)*x)*y))*((x*x)*y)",
+  "program": "S(y,z,h1) & S(h1,x,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*y)))*y)",
+  "program": "S(z,y,h1) & S(x,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*(x*z))*(z*y))*x))*y",
+  "program": "S(x,z,h1) & S(z,h1,h2) & S(z,y,h3) => C(<y,<<h2,h3>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*((y*z)*((z*x)*z)))*y)",
+  "program": "S(y,z,h1) & S(z,x,h2) & S(h2,z,h3) => C(y,<<x,<h1,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*y)*y)*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(h1,y,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(y*z)))*y)",
+  "program": "S(y,z,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*y)*z)*y))*((x*x)*y)",
+  "program": "S(x,y,h1) & S(h1,z,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(y*x)))*y)",
+  "program": "S(y,x,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*y)*w)*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(h1,w,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(y*w)))*y)",
+  "program": "S(y,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*z)*(y*(x*y)))*x))*y",
+  "program": "S(x,y,h1) & S(y,h1,h2) => C(<y,<<<z,z>,h2>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*z)*(y*(x*y)))*x))*y",
+  "program": "S(z,z,h1) & S(x,y,h2) & S(y,h2,h3) => C(<y,<<h1,h3>,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*z)*(y*(x*y)))*x))*y",
+  "program": "S(x,y,h1) & S(y,h1,h2) & S(<z,z>,h2,h3) => C(<y,<h3,x>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(((y*x)*y)*(z*z)))*y)",
+  "program": "S(y,x,h1) & S(h1,y,h2) => C(y,<<x,<h2,<z,z>>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(((y*x)*y)*(z*z)))*y)",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(z,z,h3) => C(y,<<x,<h2,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = y*((x*(((y*x)*y)*(z*z)))*y)",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(h2,<z,z>,h3) => C(y,<<x,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*z)*(y*x))*(x*y)))*y",
+  "program": "S(y,x,h1) & S(x,y,h2) => C(<y,<<<z,z>,h1>,h2>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*z)*(y*x))*(x*y)))*y",
+  "program": "S(z,z,h1) & S(y,x,h2) & S(x,y,h3) => C(<y,<<h1,h2>,h3>>,y,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*y)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(h1,y,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(z*x)))*y)",
+  "program": "S(z,x,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*w)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(h1,w,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(w*x)))*y)",
+  "program": "S(w,x,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*w)*u)*y))*((x*x)*y)",
+  "program": "S(z,w,h1) & S(h1,u,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(w*u)))*y)",
+  "program": "S(w,u,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*w)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(h1,w,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(x*w)))*y)",
+  "program": "S(x,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*w)*y)*y))*((x*x)*y)",
+  "program": "S(z,w,h1) & S(h1,y,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(z*w)))*y)",
+  "program": "S(z,w,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*y)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(h1,y,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(y*(x*z)))*y)",
+  "program": "S(x,z,h1) & S(y,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) => C(<y,<<y,h1>,y>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) => C(<y,<h2,y>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(<y,h1>,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(y,<<y,h1>,y>,h2) => C(h2,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(x,x,h2) => C(<y,<<y,h1>,y>>,<h2,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(<x,x>,y,h2) => C(<y,<<y,h1>,y>>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(x,x,h3) => C(<y,<h2,y>>,<h3,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(y,h1,h2) & S(<x,x>,y,h3) => C(<y,<h2,y>>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(<y,h1>,y,h2) & S(y,h2,h3) => C(h3,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(<y,h1>,y,h2) & S(x,x,h3) => C(<y,h2>,<h3,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,z,h1) => C(<y,<x,x>>,<<y,<h1,y>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(x,x,h1) & S(y,z,h2) => C(<y,h1>,<<y,<h2,y>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,<x,x>,h1) & S(y,z,h2) => C(h1,<<y,<h2,y>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) => C(<y,<x,x>>,<<y,h2>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,z,h1) & S(y,<h1,y>,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,z,h1) & S(<y,<h1,y>>,y,h2) => C(<y,<x,x>>,h2,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(x,x,h1) & S(y,z,h2) & S(h2,y,h3) => C(<y,h1>,<<y,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(x,x,h1) & S(y,z,h2) & S(y,<h2,y>,h3) => C(<y,h1>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,<x,x>,h1) & S(y,z,h2) & S(h2,y,h3) => C(h1,<<y,h3>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,z,h1) & S(h1,y,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "program": "S(y,z,h1) & S(y,<h1,y>,h2) & S(h2,y,h3) => C(<y,<x,x>>,h3,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*((x*((y*x)*y))*y)",
+  "program": "S(z,y,h1) & S(y,x,h2) => C(<y,h1>,<<x,<h2,y>>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*((x*((y*x)*y))*y)",
+  "program": "S(z,y,h1) & S(y,x,h2) & S(h2,y,h3) => C(<y,h1>,<<x,h3>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(x*y))*x))*((y*z)*y)",
+  "program": "S(x,y,h1) & S(y,z,h2) => C(<y,<<y,h1>,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(x*y))*x))*((y*z)*y)",
+  "program": "S(x,y,h1) & S(y,h1,h2) & S(y,z,h3) => C(<y,<h2,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) => C(<y,<<h1,x>,y>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(<h1,x>,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(x,x,h2) => C(<y,<<h1,x>,y>>,<h2,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(<x,x>,y,h2) => C(<y,<<h1,x>,y>>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(h1,x,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((x*z)*x)*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(x,x,h2) & S(h2,y,h3) => C(<y,<<h1,x>,y>>,h3,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*x)))*y)",
+  "program": "S(z,x,h1) => C(<y,<x,x>>,<<y,<x,h1>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*x)))*y)",
+  "program": "S(x,x,h1) & S(z,x,h2) => C(<y,h1>,<<y,<x,h2>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*x)))*y)",
+  "program": "S(y,<x,x>,h1) & S(z,x,h2) => C(h1,<<y,<x,h2>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*x)))*y)",
+  "program": "S(z,x,h1) & S(y,<x,h1>,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*x)))*y)",
+  "program": "S(x,x,h1) & S(y,h1,h2) & S(z,x,h3) => C(h2,<<y,<x,h3>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(z*x)))*y)",
+  "program": "S(z,x,h1) & S(x,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) => C(<y,<<h1,x>,y>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(h1,x,h2) => C(<y,<h2,y>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(<h1,x>,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(y,<<h1,x>,y>,h2) => C(h2,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(h1,x,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(x,z,h1) => C(<y,<x,x>>,<<y,<x,h1>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(x,x,h1) & S(x,z,h2) => C(<y,h1>,<<y,<x,h2>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(y,<x,x>,h1) & S(x,z,h2) => C(h1,<<y,<x,h2>>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(x,z,h1) & S(x,h1,h2) => C(<y,<x,x>>,<<y,h2>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(x,z,h1) & S(y,<x,h1>,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(x,z,h1) & S(<y,<x,h1>>,y,h2) => C(<y,<x,x>>,h2,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "program": "S(x,z,h1) & S(x,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*(x*z))*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(y,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*x)*y))*y)",
+  "program": "S(z,x,h1) & S(h1,y,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(((z*w)*w)*y))*((x*x)*y)",
+  "program": "S(z,w,h1) & S(h1,w,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*(z*(z*w)))*y)",
+  "program": "S(z,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*((y*x)*y))*y))*(z*z)",
+  "program": "S(y,x,h1) & S(h1,y,h2) => C(<y,<<x,h2>,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*((y*x)*y))*y))*(z*z)",
+  "program": "S(y,x,h1) & S(h1,y,h2) & S(x,h2,h3) => C(<y,<h3,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*((z*(x*z))*x))*z)",
+  "program": "S(x,z,h1) & S(z,h1,h2) => C(<y,y>,<<z,<h2,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((z*((z*(x*z))*x))*z)",
+  "program": "S(x,z,h1) & S(z,h1,h2) & S(h2,x,h3) => C(<y,y>,<<z,h3>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*y))*((y*(y*z))*z)",
+  "program": "S(y,z,h1) & S(y,h1,h2) => C(<y,<<x,x>,y>>,<h2,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((y*z)*z))*((z*(x*x))*z)",
+  "program": "S(y,z,h1) & S(h1,z,h2) => C(<y,h2>,<<z,<x,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(y*x))*y))*((x*x)*y)",
+  "program": "S(y,x,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((x*y)*z))*y)",
+  "program": "S(x,y,h1) & S(h1,z,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(y*w))*y))*((x*x)*y)",
+  "program": "S(y,w,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*y)*w))*y)",
+  "program": "S(z,y,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(z*x))*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(<z,h1>,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(z*x))*y))*((x*x)*y)",
+  "program": "S(z,x,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((x*z)*z))*y)",
+  "program": "S(x,z,h1) & S(y,<h1,z>,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((x*z)*z))*y)",
+  "program": "S(x,z,h1) & S(h1,z,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(x*y))*y))*((x*x)*y)",
+  "program": "S(x,y,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*x)*z))*y)",
+  "program": "S(y,x,h1) & S(h1,z,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(z*w))*y))*((x*x)*y)",
+  "program": "S(z,w,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*w)*w))*y)",
+  "program": "S(z,w,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*(z*w))*y))*((x*x)*y)",
+  "program": "S(z,w,h1) & S(x,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*w)*x))*y)",
+  "program": "S(z,w,h1) & S(h1,x,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*(z*x))*(y*z)))*(z*z)",
+  "program": "S(z,x,h1) & S(y,z,h2) => C(<y,<<x,h1>,h2>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*(((y*z)*((x*y)*x))*z)",
+  "program": "S(y,z,h1) & S(x,y,h2) => C(<y,y>,<<h1,<h2,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*(((y*z)*((x*y)*x))*z)",
+  "program": "S(y,y,h1) & S(y,z,h2) & S(x,y,h3) => C(h1,<<h2,<h3,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*y)*(y*z)))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(y,z,h2) & S(h1,h2,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*(((z*y)*(y*z))*y)",
+  "program": "S(z,y,h1) & S(y,z,h2) & S(h1,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(w*z))*y))*((x*x)*y)",
+  "program": "S(w,z,h1) & S(<z,h1>,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(w*z))*y))*((x*x)*y)",
+  "program": "S(w,z,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(w*z))*y))*((x*x)*y)",
+  "program": "S(w,z,h1) & S(<z,h1>,y,h2) & S(y,h2,h3) => C(h3,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*w)*z))*y)",
+  "program": "S(z,w,h1) & S(y,<h1,z>,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*w)*z))*y)",
+  "program": "S(z,w,h1) & S(h1,z,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*w)*z))*y)",
+  "program": "S(z,w,h1) & S(y,<h1,z>,h2) & S(h2,y,h3) => C(<y,<x,x>>,h3,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*(x*z))*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(<x,h1>,y,h2) => C(<y,h2>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*(x*z))*y))*((x*x)*y)",
+  "program": "S(x,z,h1) & S(x,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*x)*x))*y)",
+  "program": "S(z,x,h1) & S(y,<h1,x>,h2) => C(<y,<x,x>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((z*x)*x))*y)",
+  "program": "S(z,x,h1) & S(h1,x,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*y)*(w*y)))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(w,y,h2) => C(<y,<h1,h2>>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*y)*(w*y)))*((x*x)*y)",
+  "program": "S(z,y,h1) & S(w,y,h2) & S(h1,h2,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*(((y*z)*(y*w))*y)",
+  "program": "S(y,z,h1) & S(y,w,h2) => C(<y,<x,x>>,<<h1,h2>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*(((y*z)*(y*w))*y)",
+  "program": "S(y,z,h1) & S(y,w,h2) & S(h1,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((z*(w*y))*y))*((x*x)*y)",
+  "program": "S(w,y,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*x))*((y*((y*z)*w))*y)",
+  "program": "S(y,z,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*(y*(z*y))))*(z*z)",
+  "program": "S(z,y,h1) & S(y,h1,h2) => C(<y,<<x,x>,h2>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((((z*y)*z)*(x*x))*z)",
+  "program": "S(z,y,h1) & S(h1,z,h2) => C(<y,y>,<<h2,<x,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*(y*(x*z))))*(z*z)",
+  "program": "S(x,z,h1) & S(y,h1,h2) => C(<y,<<x,x>,h2>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*y)*((((y*x)*z)*(x*x))*z)",
+  "program": "S(y,x,h1) & S(h1,z,h2) => C(<y,y>,<<h2,<x,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*y))*(((y*z)*y)*z)",
+  "program": "S(y,z,h1) => C(<y,<<x,x>,y>>,<<h1,y>,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*((x*x)*y))*(((y*z)*y)*z)",
+  "program": "S(x,x,h1) & S(y,z,h2) => C(<y,<h1,y>>,<<h2,y>,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*(y*z)))*((z*(x*x))*z)",
+  "program": "S(y,z,h1) => C(<y,<z,h1>>,<<z,<x,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*(y*z)))*((z*(x*x))*z)",
+  "program": "S(y,z,h1) & S(x,x,h2) => C(<y,<z,h1>>,<<z,h2>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(((x*(y*x))*x)*y)",
+  "program": "S(z,y,h1) & S(y,x,h2) => C(<y,h1>,<<<x,h2>,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(((x*(y*x))*x)*y)",
+  "program": "S(z,y,h1) & S(y,x,h2) & S(x,h2,h3) => C(<y,h1>,<<h3,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(((x*(y*x))*x)*y)",
+  "program": "S(z,y,h1) & S(y,x,h2) & S(<x,h2>,x,h3) => C(<y,h1>,<h3,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*((x*y)*x)))*((y*z)*y)",
+  "program": "S(x,y,h1) & S(y,z,h2) => C(<y,<x,<h1,x>>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*((x*y)*x)))*((y*z)*y)",
+  "program": "S(x,y,h1) & S(h1,x,h2) & S(y,z,h3) => C(<y,<x,h2>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*((x*y)*x)))*((y*z)*y)",
+  "program": "S(x,y,h1) & S(x,<h1,x>,h2) & S(y,z,h3) => C(<y,h2>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(((x*(z*x))*x)*y)",
+  "program": "S(z,y,h1) & S(z,x,h2) => C(<y,h1>,<<<x,h2>,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(((x*(z*x))*x)*y)",
+  "program": "S(z,y,h1) & S(z,x,h2) & S(x,h2,h3) => C(<y,h1>,<<h3,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(z*y))*(((x*(z*x))*x)*y)",
+  "program": "S(z,y,h1) & S(z,x,h2) & S(<x,h2>,x,h3) => C(<y,h1>,<h3,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*((x*z)*x)))*((y*z)*y)",
+  "program": "S(x,z,h1) & S(y,z,h2) => C(<y,<x,<h1,x>>>,<h2,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*((x*z)*x)))*((y*z)*y)",
+  "program": "S(x,z,h1) & S(h1,x,h2) & S(y,z,h3) => C(<y,<x,h2>>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "dev_o7:train",
+  "law": "x = (y*(x*((x*z)*x)))*((y*z)*y)",
+  "program": "S(x,z,h1) & S(x,<h1,x>,h2) & S(y,z,h3) => C(<y,h2>,<h3,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*y)*((z*(x*x))*z)",
+  "program": "=> C(<y,y>,<<z,<x,x>>,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*y)*((z*(x*x))*z)",
+  "program": "S(x,x,h1) => C(<y,y>,<<z,h1>,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*((x*x)*y))*(z*z)",
+  "program": "=> C(<y,<<x,x>,y>>,<z,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*((x*x)*y))*(z*z)",
+  "program": "S(x,x,h1) => C(<y,<h1,y>>,<z,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) => C(h1,<x,<z,<z,z>>>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(z,z,h2) => C(h1,<x,<z,h2>>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(z,<z,z>,h2) => C(h1,<x,h2>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (((y*y)*y)*x)*(y*z)",
+  "program": "S(y,z,h1) => C(<<<y,y>,y>,x>,h1,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (((y*y)*y)*x)*(y*z)",
+  "program": "S(y,y,h1) & S(y,z,h2) => C(<<h1,y>,x>,h2,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (((y*y)*y)*x)*(y*z)",
+  "program": "S(<y,y>,y,h1) & S(y,z,h2) => C(<h1,x>,h2,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*(x*x))*((y*z)*y)",
+  "program": "S(y,z,h1) => C(<y,<x,x>>,<h1,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*(z*y))*((x*x)*y)",
+  "program": "S(z,y,h1) => C(<y,h1>,<<x,x>,y>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (((y*y)*y)*x)*(y*z)",
+  "program": "S(y,z,h1) => C(<<<y,y>,y>,x>,h1,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (((y*y)*y)*x)*(y*z)",
+  "program": "S(y,y,h1) & S(y,z,h2) => C(<<h1,y>,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (((y*y)*y)*x)*(y*z)",
+  "program": "S(<y,y>,y,h1) & S(y,z,h2) => C(<h1,x>,h2,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) => C(h1,<x,<z,<z,z>>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(z,z,h2) => C(h1,<x,<z,h2>>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*z)*(x*(z*(z*z)))",
+  "program": "S(y,z,h1) & S(z,<z,z>,h2) => C(h1,<x,h2>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*((x*x)*y))*(z*z)",
+  "program": "=> C(<y,<<x,x>,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*((x*x)*y))*(z*z)",
+  "program": "S(x,x,h1) => C(<y,<h1,y>>,<z,z>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*y)*((z*(x*x))*z)",
+  "program": "=> C(<y,y>,<<z,<x,x>>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*y)*((z*(x*x))*z)",
+  "program": "S(x,x,h1) => C(<y,y>,<<z,h1>,z>,x)",
+  "orientation": "dual"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*(z*y))*((x*x)*y)",
+  "program": "S(z,y,h1) => C(<y,h1>,<<x,x>,y>,x)",
+  "orientation": "law"
+ },
+ {
+  "src": "table20.1",
+  "law": "x = (y*(x*x))*((y*z)*y)",
+  "program": "S(y,z,h1) => C(<y,<x,x>>,<h1,y>,x)",
+  "orientation": "dual"
+ }
+]

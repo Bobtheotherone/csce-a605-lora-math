@@ -1,0 +1,4 @@
+﻿atoms=2 max_pairs=4 |B|=550 triples=166375000 (expected 166375000)
+counts: {'total': 166375000, 'e_yx': 4400, 'e_xz': 4400, 'e_both': 0, 'e_wy': 0, 'e_vu': 0, 'e_ty': 166375000, 'fail': 0}
+failures sample: []
+time 19.0s

@@ -1,0 +1,2 @@
+﻿atoms=3 maxp=3: {'triples': 104487111, 'zy_exc_triples': 0, 'xy_exc_triples': 0, 'both_exc_triples': 0, 'any_inner_exc_triples': 0}  time 18.5s
+fails: []

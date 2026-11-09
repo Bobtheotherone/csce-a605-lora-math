@@ -1,0 +1,28 @@
+﻿k=2 atoms, <= 4 pairings: |U|=550 shapes=344 FC rounds=2 FC time=0.0s total=0.0s
+   exceptional pairs (a,b) in U: 8; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=2 atoms, <= 5 pairings: |U|=3238 shapes=2136 FC rounds=2 FC time=0.0s total=0.0s
+   exceptional pairs (a,b) in U: 40; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=2 atoms, <= 6 pairings: |U|=20134 shapes=13656 FC rounds=3 FC time=0.0s total=0.0s
+   exceptional pairs (a,b) in U: 208; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=2 atoms, <= 7 pairings: |U|=129958 shapes=89688 FC rounds=3 FC time=0.2s total=0.3s
+   exceptional pairs (a,b) in U: 1136; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=3 atoms, <= 4 pairings: |U|=3873 shapes=2457 FC rounds=2 FC time=0.0s total=0.0s
+   exceptional pairs (a,b) in U: 27; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=3 atoms, <= 5 pairings: |U|=34491 shapes=22869 FC rounds=2 FC time=0.0s total=0.1s
+   exceptional pairs (a,b) in U: 189; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=4 atoms, <= 4 pairings: |U|=15764 shapes=10048 FC rounds=2 FC time=0.0s total=0.0s
+   exceptional pairs (a,b) in U: 64; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=1 atoms, <= 9 pairings: |U|=6918 shapes=4861 FC rounds=4 FC time=0.0s total=0.0s
+   exceptional pairs (a,b) in U: 217; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+k=2 atoms, <= 8 pairings: |U|=862118 shapes=602200 FC rounds=4 FC time=2.4s total=3.4s
+   exceptional pairs (a,b) in U: 6648; R/F mismatches: 0; F non-functional: 0; Lemma1 (a,o proper subtrees of b) violations: 0; stray F facts: 0; S(z,y,y) facts: 0
+   C-facts using a phantom S-fact: via w: 0, via u (no genuine z): 0, either: 0
+ALL FC CHECKS OK

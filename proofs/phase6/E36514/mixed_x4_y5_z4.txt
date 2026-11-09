@@ -1,0 +1,4 @@
+﻿2 atoms; x<= 4, y<= 5, z<= 4 pairings; triples=979495000
+counts: {'total': 979495000, 'e_yx': 13200, 'e_xz': 25904, 'e_both': 0, 'e_wy': 0, 'e_vu': 0, 'e_ty': 979495000, 'fail': 0}
+failures sample: []
+time 112.5s

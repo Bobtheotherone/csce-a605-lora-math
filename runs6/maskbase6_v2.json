@@ -1,0 +1,495 @@
+{
+ "secs": 48.7,
+ "results": [
+  {
+   "etp": 5093,
+   "law": "x = y*(y*(y*(x*(z*y))))",
+   "certified": null
+  },
+  {
+   "etp": 41179,
+   "law": "x = ((((y*z)*x)*y)*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 5107,
+   "law": "x = y*(y*(y*(z*(x*y))))",
+   "certified": null
+  },
+  {
+   "etp": 40951,
+   "law": "x = ((((y*x)*z)*y)*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 5833,
+   "law": "x = y*(x*(y*((z*x)*y)))",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     1
+    ],
+    "clause": "S(z,x,w) & S(w,y,u) => C(y,<x,<y,u>>,x)"
+   }
+  },
+  {
+   "etp": 40070,
+   "law": "x = (((y*(x*z))*y)*x)*y",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     1
+    ],
+    "clause": "S(x,z,w) & S(y,w,u) => C(<<u,y>,x>,y,x)"
+   }
+  },
+  {
+   "etp": 5834,
+   "law": "x = y*(x*(y*((z*x)*z)))",
+   "certified": null
+  },
+  {
+   "etp": 40037,
+   "law": "x = (((y*(x*y))*z)*x)*z",
+   "certified": null
+  },
+  {
+   "etp": 5837,
+   "law": "x = y*(x*(y*((z*y)*y)))",
+   "certified": null
+  },
+  {
+   "etp": 40221,
+   "law": "x = (((y*(y*z))*y)*x)*y",
+   "certified": null
+  },
+  {
+   "etp": 5947,
+   "law": "x = y*(y*(x*((z*x)*y)))",
+   "certified": null
+  },
+  {
+   "etp": 40057,
+   "law": "x = (((y*(x*z))*x)*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 5951,
+   "law": "x = y*(y*(x*((z*y)*y)))",
+   "certified": null
+  },
+  {
+   "etp": 40208,
+   "law": "x = (((y*(y*z))*x)*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 6820,
+   "law": "x = y*(y*((x*y)*(z*y)))",
+   "certified": null
+  },
+  {
+   "etp": 39485,
+   "law": "x = (((y*z)*(y*x))*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 6878,
+   "law": "x = y*(y*((z*x)*(x*y)))",
+   "certified": null
+  },
+  {
+   "etp": 39126,
+   "law": "x = (((y*x)*(x*z))*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 6895,
+   "law": "x = y*(y*((z*y)*(x*y)))",
+   "certified": null
+  },
+  {
+   "etp": 39163,
+   "law": "x = (((y*x)*(y*z))*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 6912,
+   "law": "x = y*(y*((z*z)*(x*y)))",
+   "certified": null
+  },
+  {
+   "etp": 39214,
+   "law": "x = (((y*x)*(z*z))*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 7587,
+   "law": "x = y*(x*((y*(z*x))*y))",
+   "certified": null
+  },
+  {
+   "etp": 38316,
+   "law": "x = ((y*((x*z)*y))*x)*y",
+   "certified": null
+  },
+  {
+   "etp": 7763,
+   "law": "x = y*(y*((z*(x*z))*y))",
+   "certified": null
+  },
+  {
+   "etp": 38565,
+   "law": "x = ((y*((z*x)*z))*y)*y",
+   "certified": null
+  },
+  {
+   "etp": 8485,
+   "law": "x = y*(x*(((z*x)*y)*y))",
+   "certified": null
+  },
+  {
+   "etp": 37519,
+   "law": "x = ((y*(y*(x*z)))*x)*y",
+   "certified": null
+  },
+  {
+   "etp": 9337,
+   "law": "x = y*((x*y)*(y*(z*y)))",
+   "certified": null
+  },
+  {
+   "etp": 36867,
+   "law": "x = (((y*z)*y)*(y*x))*y",
+   "certified": null
+  },
+  {
+   "etp": 9603,
+   "law": "x = y*((z*x)*(y*(x*y)))",
+   "certified": {
+    "orientation": "dual",
+    "mask": [
+     0,
+     2
+    ],
+    "clause": "S(y,x,w) & S(x,z,u) => C(<<w,y>,u>,y,x)"
+   }
+  },
+  {
+   "etp": 36514,
+   "law": "x = (((y*x)*y)*(x*z))*y",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     2
+    ],
+    "clause": "S(y,x,w) & S(x,z,u) => C(<<w,y>,u>,y,x)"
+   }
+  },
+  {
+   "etp": 9663,
+   "law": "x = y*((z*y)*(x*(x*y)))",
+   "certified": null
+  },
+  {
+   "etp": 36487,
+   "law": "x = (((y*x)*x)*(y*z))*y",
+   "certified": null
+  },
+  {
+   "etp": 10218,
+   "law": "x = y*((x*y)*((z*x)*y))",
+   "certified": null
+  },
+  {
+   "etp": 35685,
+   "law": "x = ((y*(x*z))*(y*x))*y",
+   "certified": null
+  },
+  {
+   "etp": 10222,
+   "law": "x = y*((x*y)*((z*y)*y))",
+   "certified": null
+  },
+  {
+   "etp": 35836,
+   "law": "x = ((y*(y*z))*(y*x))*y",
+   "certified": null
+  },
+  {
+   "etp": 11082,
+   "law": "x = y*((x*(y*x))*(z*z))",
+   "certified": null
+  },
+  {
+   "etp": 34889,
+   "law": "x = ((y*y)*((x*z)*x))*z",
+   "certified": null
+  },
+  {
+   "etp": 11205,
+   "law": "x = y*((y*(x*y))*(z*y))",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     2
+    ],
+    "clause": "S(x,y,w) & S(z,y,u) => C(y,<<y,w>,u>,x)"
+   }
+  },
+  {
+   "etp": 35100,
+   "law": "x = ((y*z)*((y*x)*y))*y",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     1
+    ],
+    "clause": "S(y,z,w) & S(y,x,u) => C(<w,<u,y>>,y,x)"
+   }
+  },
+  {
+   "etp": 11280,
+   "law": "x = y*((y*(z*y))*(x*y))",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     2
+    ],
+    "clause": "S(z,y,w) & S(x,y,u) => C(y,<<y,w>,u>,x)"
+   }
+  },
+  {
+   "etp": 34778,
+   "law": "x = ((y*x)*((y*z)*y))*y",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     1
+    ],
+    "clause": "S(y,x,w) & S(y,z,u) => C(<w,<u,y>>,y,x)"
+   }
+  },
+  {
+   "etp": 12073,
+   "law": "x = y*(((y*x)*x)*(z*z))",
+   "certified": null
+  },
+  {
+   "etp": 33998,
+   "law": "x = ((y*y)*(x*(x*z)))*z",
+   "certified": null
+  },
+  {
+   "etp": 12087,
+   "law": "x = y*(((y*x)*z)*(x*z))",
+   "certified": null
+  },
+  {
+   "etp": 33884,
+   "law": "x = ((y*x)*(y*(x*z)))*z",
+   "certified": null
+  },
+  {
+   "etp": 12234,
+   "law": "x = y*(((z*x)*y)*(x*y))",
+   "certified": null
+  },
+  {
+   "etp": 33883,
+   "law": "x = ((y*x)*(y*(x*z)))*y",
+   "certified": null
+  },
+  {
+   "etp": 12883,
+   "law": "x = y*((x*(z*(y*x)))*y)",
+   "certified": null
+  },
+  {
+   "etp": 33020,
+   "law": "x = (y*(((x*y)*z)*x))*y",
+   "certified": null
+  },
+  {
+   "etp": 13764,
+   "law": "x = y*((x*((z*y)*y))*y)",
+   "certified": null
+  },
+  {
+   "etp": 32294,
+   "law": "x = (y*((y*(y*z))*x))*y",
+   "certified": null
+  },
+  {
+   "etp": 13849,
+   "law": "x = y*((y*((x*z)*z))*z)",
+   "certified": null
+  },
+  {
+   "etp": 32281,
+   "law": "x = (y*((y*(y*x))*z))*z",
+   "certified": null
+  },
+  {
+   "etp": 13992,
+   "law": "x = y*((z*((x*y)*y))*y)",
+   "certified": null
+  },
+  {
+   "etp": 32280,
+   "law": "x = (y*((y*(y*x))*z))*y",
+   "certified": null
+  },
+  {
+   "etp": 18137,
+   "law": "x = (y*x)*(z*((x*z)*z))",
+   "certified": null
+  },
+  {
+   "etp": 27863,
+   "law": "x = ((y*(y*x))*y)*(x*z)",
+   "certified": null
+  },
+  {
+   "etp": 18212,
+   "law": "x = (y*y)*(x*((x*z)*z))",
+   "certified": null
+  },
+  {
+   "etp": 27859,
+   "law": "x = ((y*(y*x))*x)*(z*z)",
+   "certified": null
+  },
+  {
+   "etp": 12294,
+   "law": "x = y*(((z*y)*x)*(x*y))",
+   "certified": null
+  },
+  {
+   "etp": 33856,
+   "law": "x = ((y*x)*(x*(y*z)))*y",
+   "certified": null
+  },
+  {
+   "etp": 13102,
+   "law": "x = y*((z*(x*(x*z)))*y)",
+   "certified": null
+  },
+  {
+   "etp": 33273,
+   "law": "x = (y*(((z*x)*x)*z))*y",
+   "certified": null
+  },
+  {
+   "etp": 17286,
+   "law": "x = (y*x)*(z*(z*(x*z)))",
+   "certified": null
+  },
+  {
+   "etp": 28626,
+   "law": "x = (((y*x)*y)*y)*(x*z)",
+   "certified": null
+  },
+  {
+   "etp": 20911,
+   "law": "x = (y*y)*(((z*x)*x)*z)",
+   "certified": null
+  },
+  {
+   "etp": 25087,
+   "law": "x = (y*(x*(x*y)))*(z*z)",
+   "certified": null
+  },
+  {
+   "etp": 21714,
+   "law": "x = (y*(y*x))*(x*(x*z))",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     2
+    ],
+    "clause": "S(y,x,w) & S(x,z,u) => C(<y,w>,<x,u>,x)"
+   }
+  },
+  {
+   "etp": 24200,
+   "law": "x = ((y*x)*x)*((x*z)*z)",
+   "certified": {
+    "orientation": "law",
+    "mask": [
+     0,
+     2
+    ],
+    "clause": "S(y,x,w) & S(x,z,u) => C(<w,x>,<u,z>,x)"
+   }
+  },
+  {
+   "etp": 21864,
+   "law": "x = (y*(z*x))*(x*(x*y))",
+   "certified": null
+  },
+  {
+   "etp": 24199,
+   "law": "x = ((y*x)*x)*((x*z)*y)",
+   "certified": null
+  },
+  {
+   "etp": 21865,
+   "law": "x = (y*(z*x))*(x*(x*z))",
+   "certified": null
+  },
+  {
+   "etp": 24197,
+   "law": "x = ((y*x)*x)*((x*y)*z)",
+   "certified": null
+  },
+  {
+   "etp": 21866,
+   "law": "x = (y*(z*x))*(x*(x*w))",
+   "certified": null
+  },
+  {
+   "etp": 24201,
+   "law": "x = ((y*x)*x)*((x*z)*w)",
+   "certified": null
+  },
+  {
+   "etp": 22446,
+   "law": "x = (y*(x*x))*((x*z)*z)",
+   "certified": null
+  },
+  {
+   "etp": 22591,
+   "law": "x = (y*(y*x))*((x*x)*z)",
+   "certified": null
+  },
+  {
+   "etp": 23337,
+   "law": "x = ((y*x)*x)*(z*(x*z))",
+   "certified": null
+  },
+  {
+   "etp": 23354,
+   "law": "x = ((y*x)*y)*(x*(x*z))",
+   "certified": null
+  },
+  {
+   "etp": 23357,
+   "law": "x = ((y*x)*y)*(x*(y*z))",
+   "certified": null
+  },
+  {
+   "etp": 23653,
+   "law": "x = ((y*z)*x)*(z*(x*z))",
+   "certified": null
+  }
+ ]
+}

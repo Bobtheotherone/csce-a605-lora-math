@@ -1,0 +1,18 @@
+﻿family A pool size 37
+A done 0s
+B done 4s
+C done 8s
+D done 9s
+TOTAL counts: {'total': 194653, 'e_yx': 109524, 'e_xz': 40542, 'e_both': 21436, 'e_wy': 0, 'e_vu': 0, 'e_ty': 194653, 'fail': 0, 'naive_checked': 1912}
+   A_pool_all_triples {'total': 50653, 'e_yx': 962, 'e_xz': 962, 'e_both': 8, 'e_wy': 0, 'e_vu': 0, 'e_ty': 50653, 'fail': 0}
+   B_random_structured {'total': 60000, 'e_yx': 40168, 'e_xz': 30346, 'e_both': 20194, 'e_wy': 0, 'e_vu': 0, 'e_ty': 60000, 'fail': 0}
+   C_attack_vu {'total': 30000, 'e_yx': 30000, 'e_xz': 420, 'e_both': 420, 'e_wy': 0, 'e_vu': 0, 'e_ty': 30000, 'fail': 0}
+   C_attack_wy {'total': 30000, 'e_yx': 30000, 'e_xz': 420, 'e_both': 420, 'e_wy': 0, 'e_vu': 0, 'e_ty': 30000, 'fail': 0}
+   D_deep_chain {'total': 8000, 'e_yx': 8000, 'e_xz': 394, 'e_both': 394, 'e_wy': 0, 'e_vu': 0, 'e_ty': 8000, 'fail': 0}
+   D_deep_chain_perm {'total': 16000, 'e_yx': 394, 'e_xz': 8000, 'e_both': 0, 'e_wy': 0, 'e_vu': 0, 'e_ty': 16000, 'fail': 0}
+exception nesting levels: {'t.y level 1': 66023, 't.y level 2': 90246, 't.y level 3': 38051, 't.y level 4': 328, 't.y level 5': 5, 'x.z level 1': 31409, 'x.z level 2': 9124, 'x.z level 3': 9, 'y.x level 1': 80104, 'y.x level 2': 29092, 'y.x level 3': 323, 'y.x level 4': 5}
+near-miss shapes: {'w=<_,u> (shape needed for v.u exceptional)': 30619}
+failures: []
+mixed free/exc candidates: 0
+LFP on closure |U|=21642: C-facts=8484 rounds=2 nonfunctional=0 mismatches-vs-prod=0 max-nesting-level=4
+time 10s

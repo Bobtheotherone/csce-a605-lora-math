@@ -1051,7 +1051,52 @@ and s = x.r are always free, t is exceptional with output x; C is functional sin
 decision procedure by recursion on proper subtrees, checked against Kleene iteration on universes up to 862,118 trees
 (0 mismatches); 415,541,159 law tests (exhaustive small trees + 16M adversarial with nested exceptions), 0 failures;
 COMPLETE Lean 4 proof (core Lean 4.35.0, no Mathlib, no sorry/native_decide): theorem Tree.E5833 (x y z : Tree) :
-x = op y (op x (op y (op (op z x) y))), axioms [propext, Quot.sound]; re-compiled by me 10:15 (exit 0, 3 s).
+x = op y (op x (op y (op (op z x) y))), axioms [propext, Quot.sound]; re-compiled by me ~10:12 (exit 0, 3 s).
 Files: proofs/phase6/E5833/ (E5833Trace.lean sha256 8deb127f...).  RESULT: E5833 (and its dual E40070, by the opposite
 magma) has a nontrivial infinite model; with the ETP's finite-triviality entry it is an Austin law.  ATTRIBUTION:
 the symbolic arm S-mask (Trace-Tree's published mask method, re-implemented, with our checker) -- NOT the LoRA.
+10:28 Research agent (induction): a refutation goal may be closed by a BACK-LINK to any ancestor goal of which it
+contains an instance -- sound by well-founded induction on the multiset of least-fixed-point derivation ranks (Raw
+removes an atom; a clause inversion replaces it by premises of strictly smaller rank; a satisfiable bud would give
+the ancestor a satisfying instance of strictly smaller measure).  Re-derived and accepted; implemented in _possible.
+10:31 Back-links alone changed nothing on calibration.  Diagnosis on Trace-Tree's published E5141 clause: an inner
+exceptional choice's premises became impossible only after LATER choices bound more variables, but premises were
+checked once, at the moment of the choice.  Fix: every branch carries the premises of all its exceptional choices and
+re-checks them JOINTLY at each new choice (sound: they must all hold).  Result: Trace-Tree's published clauses for
+E5141, E5295, E7755, E9345, E9384, E9680 now certified; mask search certifies 22/32 calibration laws (11/14 classes;
+before: 10/32); every certified program passes the concrete test; negative controls still rejected.
+10:35 S-mask v2 (improved checker) on the 84 open laws, 49 s: 10 laws certified = 5 classes: E5833/E40070,
+E9603/E36514, E11205/E35100, E11280/E34778, E21714/E24200 (the last pair is Table 20.3: finite side unknown).
+All SYMBOLIC credit.  Caution: Trace-Tree's search (stronger checker) reported "no candidate" for its 65 -- so either
+its time/compile limits rejected valid masks, or our new reasoning is unsound.  10:36 four independent verification
+agents launched (one per new class; own code, Lean attempt), as for E5833.
+10:40 Clause training data (non-open laws only) regenerated with the improved checker: 225/593 laws certified, 402
+rows (old checker: 175 laws, 295 rows).
+10:43 Symbolic S-gen (masks of up to 40 generalisations per orientation) + S-patch (greedy 2-extra-clause patching) on
+the 72 open laws S-mask v2 did not certify, 67 s: S-patch certified E5837/E40221 (Table 20.2 pair) with 2-clause
+programs (a main mask clause + a patch clause with self-referential premises); S-gen 0.  SYMBOLIC credit; fifth
+verification agent launched (E5837; its clause-2 text was corrected by message after a copy error in the prompt).
+10:52 8B hint LoRA (L2h-8B, same 141 certified rows as the 4B L2): 300 steps in 2,051 s, loss 0.90 -> 0.11, peak
+17.0 GB; A_L2_8B running on the 42 classes.  Queued (chain6c): L0c-8B clause arm on the open laws, then the clause
+LoRA L2c-8B (certified masks + patches of non-open laws), then L2c-8B on the open laws and on calibration.
+Clause-arm shots (archive, non-open): E25964, E20034, E28770 with their certified programs.
+11:01 A_L2_8B (8B hint LoRA, k 256, 42 classes): 0/42 (764 calls, 14.3 distinct hints/law, parse 0.997).  The hint
+channel is closed for this phase: 0/42 for every arm (S0, S1, L0-4B, L2-4B, L0-8B, L2-8B) and for deep completion.
+10:55-11:06 INDEPENDENT VERIFICATION of the five newer classes (one agent each, own code, did not read the lab):
+all VALID, each with a COMPLETE core-Lean-4.35.0 proof (no sorry / native_decide; re-compiled by me at 11:03-11:06,
+exit 0, axioms propext / Classical.choice / Quot.sound only -- Choice only to build the operation):
+  E36514/E9603  (S-mask)  exhaustive 2-atom/4-pair + 3-atom/3-pair + mixed-size sweeps + adversarial: 0 failures.
+  E11205/E35100 (S-mask)  closed form vs literal fixpoint, exhaustive + adversarial + a second Lean case file: 0.
+  E11280/E34778 (S-mask)  lfp/exhaustive (1x7, 2x4, 3x3) + adversarial: 0 failures.
+  E21714/E24200 (S-mask)  exhaustive + adversarial + mutation check (mutated clauses fail): 0 failures.
+  E5837/E40221  (S-patch, 2 clauses) 166,375,000 exhaustive triples + 271,432 adversarial: 0 failures; control
+    (clause 2 removed) fails 3,749 adversarial triples, all with y of >= 16 pairings -- the exhaustive range cannot
+    see clause 2, so the adversarial suite and the Lean proof carry that case.  Lean: C_fun, exists_op, op_unique,
+    E5837, clause2_fires, Ctl.fails (the clause-1-only model violates the law).
+Files: proofs/phase6/{E36514,E11205,E11280,E21714,E5837}/ (sha256 prefixes in protected/phase6/record6.py).
+RESULT (as of this record): with E5833, SIX duality classes = 12 laws of the 84 now have verified nontrivial infinite
+models: E5833/E40070, E36514/E9603, E11205/E35100, E11280/E34778, E5837/E40221 (Table 20.2 -> Austin with the ETP's
+finite triviality) and E21714/E24200 (Table 20.3: nontrivial infinite model; finite side still open).
+ATTRIBUTION: ALL SYMBOLIC (S-mask / S-patch, Trace-Tree's published method re-implemented with our checker).  None is
+a LoRA discovery; the LoRA-attributable target set is now the 30 remaining classes.  Record check for the five newer
+classes: pending (web agent).

@@ -1,0 +1,7 @@
+﻿variant R3 trees with <=4 pairings over 2 atoms: 550 triples: 166375000
+triples checked: 166375000 failures: 0 time 76.2s
+  h1=z*y   free=166370600 clause1=4400 clause2=0
+  h2=h1*y  free=166372800 clause1=2200 clause2=0
+  h3=y*h2  free=166375000 clause1=0 clause2=0
+  h4=x*h3  free=166375000 clause1=0 clause2=0
+  r=y*h4   free=0 clause1=166375000 clause2=0

@@ -1,0 +1,6 @@
+﻿
+TOTAL triples 271432 failures 3749
+cross-validation pairs 74208 mismatches 0 fast tags free/c1/c2 [54830, 19378, 0] generic clause-2 firings 0 0.9s
+literal-LFP law checks 3013 failures 13
+
+
