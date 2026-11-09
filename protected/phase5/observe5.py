@@ -26,7 +26,7 @@ from pathlib import Path
 from . import record5
 from .terms5 import parse_law
 from .finite5 import holds
-from .rewrite5 import Rewriter, ORDERS
+from .rewrite5 import Rewriter, ORDERS, RewriteLimit
 
 LEDGER = Path(__file__).resolve().parent / "ledger5" / "o_hits.bin"
 _STAGE_TOKEN = "phase5-open-O-ledger"
@@ -63,8 +63,11 @@ def check_trs(rules, eqs, order: str):
     for name, (tier, law) in _olaws().items():
         if tier == "V1c":
             continue  # infinite models of E17260/E28740 are already known
-        if rw.nf(law[0]) == rw.nf(law[1]):
-            hits.append((name, tier, "nontrivial model (TRS normal forms)"))
+        try:
+            if rw.nf(law[0]) == rw.nf(law[1]):
+                hits.append((name, tier, "nontrivial model (TRS normal forms)"))
+        except (RewriteLimit, RecursionError):
+            continue
     return hits
 
 

@@ -32,7 +32,7 @@ def accept_law(job):
     out = {"key": key, "n_hints": len(hints), "calls": 0, "status": {}, "first": None, "models": []}
     sealed = []
     for i, h in enumerate(hints):
-        st, rec = run_proposal(law, [h], {"arm": arm, "law": key, "hint": show_law(h), "i": i})
+        st, rec = run_proposal(law, [h], {"arm": arm, "law": key, "law_text": law_text, "hint": show_law(h), "i": i})
         out["calls"] += rec["calls"]
         out["status"][st] = out["status"].get(st, 0) + 1
         if st == "MODEL":

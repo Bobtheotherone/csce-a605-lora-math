@@ -204,11 +204,17 @@ ORDERS = {
 
 # ---------------------------------------------------------------- rewriting
 
+class RewriteLimit(Exception):
+    """A single normalisation exceeded its deterministic step or depth cap (treated as failure, never as success)."""
+
+
 class Rewriter:
     """Innermost normalisation by rules R (always applicable) and equations E (ordered: an orientation s -> t is
-    applied to an instance only when s.sigma > t.sigma and vars(t) is contained in vars(s)).  Memoised."""
+    applied to an instance only when s.sigma > t.sigma and vars(t) is contained in vars(s)).  Memoised.  Root
+    rewriting is iterative; each top-level nf call is capped at max_steps rewrite steps and max_depth nesting
+    (02:47: a long rewrite chain exceeded Python's recursion limit in the first harvest run)."""
 
-    def __init__(self, rules, eqs=(), gt=None):
+    def __init__(self, rules, eqs=(), gt=None, max_steps: int = 50_000, max_depth: int = 1500):
         self.rules = list(rules)
         self.oeqs = []
         for s, t in eqs:
@@ -219,6 +225,9 @@ class Rewriter:
         self.gt = gt
         self.cache: dict = {}
         self.matches = 0
+        self.max_steps, self.max_depth = max_steps, max_depth
+        self._depth = 0
+        self._count = 0
 
     def _root(self, u):
         for l, r in self.rules:
@@ -241,11 +250,29 @@ class Rewriter:
         c = self.cache.get(t)
         if c is not None:
             return c
-        u = t if is_const(t) else (self.nf(t[0]), self.nf(t[1]))
-        v = self._root(u)
-        res = u if v is None else self.nf(v)
-        self.cache[t] = res
-        return res
+        if self._depth == 0:
+            self._count = 0
+        self._depth += 1
+        try:
+            if self._depth > self.max_depth:
+                raise RewriteLimit("depth")
+            cur = t
+            while True:
+                if is_var(cur):
+                    u = cur
+                    break
+                u = cur if is_const(cur) else (self.nf(cur[0]), self.nf(cur[1]))
+                v = self._root(u)
+                if v is None:
+                    break
+                self._count += 1
+                if self._count > self.max_steps:
+                    raise RewriteLimit("steps")
+                cur = v
+        finally:
+            self._depth -= 1
+        self.cache[t] = u
+        return u
 
     def reducible(self, t) -> bool:
         if is_var(t):
@@ -371,6 +398,13 @@ def complete(eqs, order: str = "kbo_lr", max_rules: int = 60, max_steps: int = 2
              max_matches: int = 3_000_000, unfailing: bool = True, consts: bool = True, max_consts: int = 4) -> Result:
     """(Unfailing) Knuth-Bendix completion.  Status: CONVERGENT (rules/eqs = ground-convergent system), TRIVIAL
     (a collapsing consequence was derived; witness), UNORIENTABLE (unfailing=False only), LIMIT.  Deterministic."""
+    try:
+        return _complete(eqs, order, max_rules, max_steps, max_size, max_matches, unfailing, consts, max_consts)
+    except (RewriteLimit, RecursionError):
+        return Result("LIMIT", [], [], 0, order)
+
+
+def _complete(eqs, order, max_rules, max_steps, max_size, max_matches, unfailing, consts, max_consts) -> Result:
     gt = ORDERS[order]
     R: list = []
     E: list = []
@@ -457,6 +491,13 @@ def complete(eqs, order: str = "kbo_lr", max_rules: int = 60, max_steps: int = 2
 
 def check_convergent(rules, eqs, order: str):
     """Re-check a claimed ground-convergent system: rule orientation + every critical pair joinable."""
+    try:
+        return _check_convergent(rules, eqs, order)
+    except (RewriteLimit, RecursionError) as e:
+        return False, f"rewrite limit ({e!r})"
+
+
+def _check_convergent(rules, eqs, order: str):
     gt = ORDERS[order]
     for l, r in rules:
         if is_var(l) or not gt(l, r):
@@ -476,4 +517,7 @@ def check_convergent(rules, eqs, order: str):
 
 def joinable(rules, eqs, law, order: str) -> bool:
     rw = Rewriter(rules, eqs, ORDERS[order])
-    return rw.nf(law[0]) == rw.nf(law[1])
+    try:
+        return rw.nf(law[0]) == rw.nf(law[1])
+    except (RewriteLimit, RecursionError):
+        return False

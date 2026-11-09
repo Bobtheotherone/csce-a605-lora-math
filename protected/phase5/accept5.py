@@ -15,11 +15,20 @@ from .rewrite5 import complete, check_convergent, joinable
 from .observe5 import check_trs, check_table, seal, record_hits
 
 ORDERINGS = ("kbo_lr", "kbo_rl", "lpo_lr", "lpo_rl")
-LIMITS = dict(max_rules=60, max_steps=1500, max_size=40, max_matches=600_000, max_consts=4)
+# 02:33 (dev, search split): the tighter limits keep both dev settlements (steps 11, 15) at 3x lower cost; the 14
+# published completion models need <= 121 steps and <= 9 rules
+LIMITS = dict(max_rules=40, max_steps=400, max_size=40, max_matches=200_000, max_consts=4)
 
 
 def run_proposal(law, hints, provenance: dict, orderings=ORDERINGS, limits=None):
     """Returns (status, record).  status in {MODEL, TRIVIAL, TOO_STRONG, NONE}.  One checker call per ordering tried."""
+    try:
+        return _run_proposal(law, hints, provenance, orderings, limits)
+    except RecursionError:
+        return "NONE", {"calls": len(orderings), "error": "recursion"}
+
+
+def _run_proposal(law, hints, provenance, orderings, limits):
     lim = dict(LIMITS if limits is None else limits)
     calls = 0
     strong = False

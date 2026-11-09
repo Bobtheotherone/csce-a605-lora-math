@@ -77,6 +77,12 @@ HARD tier only, at most 300 laws, generated after the freeze. H2: L2 vs the stro
 split; discordant units scored by the one-sided exact sign test and the betting e-value with factor (1 ± 0.6); reject
 at e ≥ 20 (product over at most 3 pools). Thresholds never move.
 
+## 4b. If K1 triggers: exploration loop (descriptive only)
+The rest of the night runs an exploration loop: the arms (L2 first, then the others at equal budget) work on fresh
+generator laws (order 7 and 8, new salts, HARD tier), every certified structure sealed against O. Nothing from it is
+confirmatory; it is reported as the H3 descriptive list. An O-hit found there goes to a future H1 shortlist (fresh
+seeds and matched controls), and any replication run tonight is labelled as exploratory.
+
 ## 5. The O-ledger and serendipity
 The ledger is decoded exactly once, at the end of the night's runs (after K1 and, if run, Stage 2), with the time
 logged in NOTEBOOK. Every hit is reported with provenance (arm, target law, proposal, sampling index) whatever the

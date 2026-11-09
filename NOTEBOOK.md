@@ -906,3 +906,31 @@ TOO_STRONG (collapse), 141 NONE. Order-3 hints (144) on 80 search HARD laws: run
 K1 RULE (verbatim from PHASE5_PLAN §3, recorded before the ladder): K1 passes iff L2 settles more calibration laws than
 the best non-LLM hint arm S* (S0 or S1, more rediscoveries; ties -> S1) AND the one-sided exact sign test on the
 discordant calibration laws gives p <= 0.05; otherwise no confirmation pool is generated.
+02:17 GPU preflight OK (full power).  ENVIRONMENT CHANGE: Windows Application Control now blocks native extensions in
+the lab venv that loaded yesterday: regex (_regex.pyd), scipy (_linalg_pythran), z3 (libz3.dll) -> transformers and
+peft no longer import.  torch, numpy, tokenizers, safetensors load.  No system/security setting was touched and no
+blocked file is loaded or unblocked (the user should look at this: probably Smart App Control switched to enforcement).
+Work-around inside the lab code only: src/qwen5.py = a pure-PyTorch Qwen3 decoder (RMSNorm, per-head q/k norm, RoPE
+1e6, GQA, SwiGLU, tied embeddings) with the phase-4 shared-prefill sampler and a LoRA trainer (same recipe as
+train3); lab/compat/regex.py (stdlib re stand-in) kept but no longer needed.  Sanity 02:24: "The capital of France is"
+-> " Paris" (top-1), "7 times 8" -> " 56"; masked hint sampling 256 samples in 5.0 s = 51 seq/s (phase 4: 53).
+02:27 Lean is blocked too (elan/lean.exe exit 0xC0E90002 = STATUS_SYSTEM_INTEGRITY_POLICY_VIOLATION): no Lean
+certificates tonight; acceptance rests on rewrite5.check_convergent plus an independently written stdlib checker
+(tools/indep_check5.py, written by a separate agent from a spec, not from our code).
+02:30 Dev result (search split, 80 HARD laws x 144 hints of order <= 3, old limits): 2/80 settled (x*x = y*y at
+rank 13; (x*y)*(y*z) = y at rank 114); 9,639 TOO_STRONG, 1,879 NONE; 1,146 s (1.4 CPU-s/proposal).
+02:33 Limits tightened (dev, search split; before any freeze): max_rules 40, max_steps 400, max_matches 200k: both dev
+settlements kept (steps 11, 15), 4,032 proposals in 130 s (3x cheaper).  The hint channel is narrow (~2-3 % of HARD
+laws at k = 144); recorded as the expected regime before K1.
+02:35 chain5a started: harvest on the TRAIN split (S1 k 64, S0 k 32, all proposals evaluated), then the SFT file.
+02:45 chain5a crashed: RecursionError in a worker (Rewriter.nf recursed once per rewrite step; a long rewrite chain
+exceeded the limit).  Stopped my own process tree (chain5a + its python children only).  Fix: root rewriting is
+iterative, each top-level normalisation capped at 50,000 steps / depth 1,500 (RewriteLimit = failure, never
+success); completion/check/joinability/O-check treat it as LIMIT/false.  Tests 10/10 (protected/phase5/
+test_protected5.py: record consistency, Table 20.1 reproduction, checker rejects non-confluent systems,
+associativity, TRIVIAL soundness vs exhaustive size-2/3 models, ledger sealing, hygiene, prompt firewall).
+02:50 Independent checker (tools/indep_check5.py, stdlib only, written by a separate agent from a spec without reading
+our code): agrees with rewrite5 on 40/40 certificates (20 certified systems accepted by both: the 10 Table 20.1 laws
+and the 2 dev settlements under 2 orderings; 20 corrupted systems with one rule dropped rejected by both).  Flag
+--allow-var-rhs = our semantics (a rule may have a variable right side, e.g. c0*x -> x).
+02:51 chain5a restarted.

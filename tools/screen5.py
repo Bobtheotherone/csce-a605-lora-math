@@ -39,6 +39,9 @@ def main():
     ap.add_argument("--from_pool", default=None)
     ap.add_argument("--from_status", default="MODEL")
     ap.add_argument("--procs", type=int, default=14)
+    ap.add_argument("--sample", type=int, default=0, help="keep N laws, lowest salted hash first")
+    ap.add_argument("--salt", default="explore-0|")
+    ap.add_argument("--split_salt", default=None, help="salt for the split column (default: dev salt)")
     a = ap.parse_args()
     base = None
     if a.from_pool:
@@ -46,6 +49,10 @@ def main():
         keep = set(a.from_status.split(","))
         base = {r["key"]: parse_law(r["law"]) for r in rows if r["status"] in keep}
     laws = generate(a.steps, base)
+    if a.sample and len(laws) > a.sample:
+        import hashlib
+        order_ = sorted(laws, key=lambda k: hashlib.sha256((a.salt + k).encode()).hexdigest())
+        laws = {k: laws[k] for k in order_[:a.sample]}
     items = sorted(laws.items())
     print(f"{len(items)} laws to screen", flush=True)
     t0 = time.time()
@@ -54,8 +61,9 @@ def main():
         for i, (key, st, info, dt, sealed) in enumerate(p.imap_unordered(screen, items, chunksize=4)):
             append_sealed([sealed])
             law = laws[key]
+            sp = split_of(key) if a.split_salt is None else split_of(key, a.split_salt, (("explore", 1.0),))
             rows.append({"key": key, "law": show_law(law), "order": order(law[0]) + order(law[1]),
-                         "status": st, "split": split_of(key), "info": info, "secs": round(dt, 3)})
+                         "status": st, "split": sp, "info": info, "secs": round(dt, 3)})
             if (i + 1) % 200 == 0:
                 print(f"  {i+1}/{len(items)} {time.time()-t0:.0f}s", flush=True)
     rows.sort(key=lambda r: r["key"])

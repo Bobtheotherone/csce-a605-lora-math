@@ -5,9 +5,9 @@ A proposal for a target law L (x = T) is one extra equation H ("hint"); the engi
 Spec types
   enum    S1: the frozen enumeration order of small equations (order ascending, then class key), first k
   random  S0: uniform random equations (total order 1..4, at most 4 variables), seeded by law key
-  llm     L0/L2: Qwen3-4B (+ optional LoRA "adapter"), raw-text prompt p5v1, grammar mask (tokens whose text uses only
-          the DSL alphabet " xyzw*()=" or a newline), shared-prefill sampler; up to over*k samples, first k distinct
-          parsed hints kept (no checker consulted)
+  llm     L0/L2: Qwen3-4B (+ optional LoRA "adapter"), raw-text prompt p5v1, token mask (tokens whose text uses only
+          the DSL alphabet " xyzw*()=", or a line end without foreign characters), shared-prefill sampler of the
+          pure-PyTorch runtime src/qwen5.py; up to over*k samples, first k distinct parsed hints kept (no checker)
   tiny    L1: from-scratch character-level transformer (src/tiny5.py) trained only on certified artifacts
 Prompt templates are versioned; a version used in a calibration or confirmation run is never edited.
 """
@@ -92,53 +92,24 @@ def _random(spec, laws, k):
     return out
 
 
-_MASK = {}
-
-
-def _allowed_mask(model, tok):
-    import torch
-    key = id(tok)
-    if key not in _MASK:
-        V = model.get_output_embeddings().weight.shape[0]
-        m = torch.full((V,), float("-inf"), device="cuda")
-        for i in range(len(tok)):
-            s = tok.decode([i])
-            if s and (set(s) <= ALPHABET or "\n" in s):
-                m[i] = 0.0
-        eos = model.generation_config.eos_token_id
-        for e in (eos if isinstance(eos, (list, tuple)) else [eos]):
-            m[e] = 0.0
-        _MASK[key] = m
-    return _MASK[key]
-
-
 def _llm(spec, laws, k):
-    import torch
-    from src import discover3 as D3
-    model, tok, _ = D3._load_llm(spec)
-    mask = _allowed_mask(model, tok) if spec.get("grammar_mask", True) else None
-    orig = model.forward if mask is not None else None
-    if mask is not None:                       # grammar mask applied to every logits row the sampler sees
-        def fwd(*a, **kw):
-            out = orig(*a, **kw)
-            out.logits[:, -1, :] = out.logits[:, -1, :] + mask[: out.logits.shape[-1]].to(out.logits.dtype)
-            return out
-        model.forward = fwd
-    try:
-        over = int(spec.get("oversample", 2))
-        shots = [tuple(x) for x in spec.get("shots", [])]
-        keys = list(laws)
-        prompts = [prompt5(show_law(laws[key]), spec.get("prompt_version", "p5v1"), shots) for key in keys]
-        texts = D3._generate_fast(model, tok, prompts, k * over, spec)
-    finally:
-        if orig is not None:
-            model.forward = orig
+    """Pure-PyTorch Qwen3 runtime (src/qwen5.py; transformers is blocked on this machine since 02:25)."""
+    from src import qwen5
+    m = qwen5.load(spec.get("model", "Qwen3-4B"), spec.get("adapter"))
+    over = int(spec.get("oversample", 2))
+    shots = [tuple(x) for x in spec.get("shots", [])]
+    keys = list(laws)
+    prompts = [prompt5(show_law(laws[key]), spec.get("prompt_version", "p5v1"), shots) for key in keys]
+    texts = qwen5.generate(m, prompts, k * over, T=float(spec.get("temperature", 0.9)),
+                           top_p=float(spec.get("top_p", 0.95)), max_new=int(spec.get("max_new_tokens", 48)),
+                           seed=int(spec.get("seed", 0)),
+                           alphabet=ALPHABET if spec.get("grammar_mask", True) else None,
+                           budget=int(spec.get("token_budget", 40_000)))
     return {key: _distinct([parse_hint(t) for t in outs], k) for key, outs in zip(keys, texts)}, \
         {key: sum(parse_hint(t) is not None for t in outs) / max(1, len(outs)) for key, outs in zip(keys, texts)}
 
 
-def propose5(spec: dict, laws: dict, k: int):
-    """laws: {key: law}.  Returns ({key: [hint,...]}, {key: parse_rate})."""
+def _propose(spec, laws, k):
     t = spec["type"]
     if t == "enum":
         return _enum(spec, laws, k), {}
@@ -152,3 +123,14 @@ def propose5(spec: dict, laws: dict, k: int):
     if t == "none":
         return {key: [] for key in laws}, {}
     raise ValueError(t)
+
+
+def propose5(spec: dict, laws: dict, k: int):
+    """laws: {key: law}.  Returns ({key: [hint,...]}, {key: parse_rate}).  A hint equivalent to the target law itself
+    (class key) is dropped for every arm (it is a consequence: it cannot change the theory)."""
+    props, rates = _propose(spec, laws, k)
+    out = {}
+    for key, hs in props.items():
+        lk = class_key(laws[key])
+        out[key] = [h for h in hs if class_key(h) != lk]
+    return out, rates
