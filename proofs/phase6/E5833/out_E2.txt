@@ -1,0 +1,2 @@
+﻿atoms=3 maxpairs=3 zmode=all: |T|=471 triples=104487111 failures=0 (45s)
+   exceptional set ----t: 104487111

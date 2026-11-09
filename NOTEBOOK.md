@@ -1041,3 +1041,17 @@ re-check; status PROVISIONAL.  (Clock times in this phase-6 block were corrected
 10/32 calibration, 6/10 Table 20.1): the checker's reasoning, not the program space, is the bottleneck -- the missed
 Trace-Tree clauses need induction on tree size (an infinite descent of premise goals), which Trace-Tree's checker has.
 09:52 Stage A LLM hint arms: A_L0 (Qwen3-4B) 0/42, A_L2 (phase-5 LoRA) 0/42 (21 distinct hints/law); A_L0_8B running.
+10:05 Record check (web agent, public pages only): E5833/E40070 OPEN in every source (blueprint Table 20.2; Trace-Tree
+v3 has no v4, names neither law, does not name its 3 memory-limit laws; Trace-Tree repo web UI; ALPS; web; Zulip archive
+to Feb 2026 -- only Tsyrklevich 2024 listing it as "only trivial finite models, infinite unknown").  Side finding:
+the Trace-Tree repo's ATP-baseline README says Twee proved E5834/E40037 force x = y (record6.RESOLVED_TRIVIAL_TWEE).
+10:06 A_L0_8B (Qwen3-8B base, hint channel, k 256): 0/42 (207 distinct hints/law).  8B hint LoRA training (chain6b).
+10:12 INDEPENDENT VERIFICATION of E5833 (separate agent, own code, did not read the lab): VALID.  Hand proof (r = y.q
+and s = x.r are always free, t is exceptional with output x; C is functional since the output is left(b)); explicit
+decision procedure by recursion on proper subtrees, checked against Kleene iteration on universes up to 862,118 trees
+(0 mismatches); 415,541,159 law tests (exhaustive small trees + 16M adversarial with nested exceptions), 0 failures;
+COMPLETE Lean 4 proof (core Lean 4.35.0, no Mathlib, no sorry/native_decide): theorem Tree.E5833 (x y z : Tree) :
+x = op y (op x (op y (op (op z x) y))), axioms [propext, Quot.sound]; re-compiled by me 10:15 (exit 0, 3 s).
+Files: proofs/phase6/E5833/ (E5833Trace.lean sha256 8deb127f...).  RESULT: E5833 (and its dual E40070, by the opposite
+magma) has a nontrivial infinite model; with the ETP's finite-triviality entry it is an Austin law.  ATTRIBUTION:
+the symbolic arm S-mask (Trace-Tree's published mask method, re-implemented, with our checker) -- NOT the LoRA.
