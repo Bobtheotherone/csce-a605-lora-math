@@ -1132,3 +1132,17 @@ ultracode) that continues the project as phase 7 on a GENUINELY open problem, wi
 structure proposer inside exact search.  Old frontier archived unchanged as archive/frontier_v1.md.  Memory notes
 copied to handoff/memory/.  The side session's draft ../FABLE_HANDOFF_PLAN.md (11:00, written before the record
 check) was read; its lessons and planted-law gate are folded into the charter.
+~13:50 Workspace moved by the app to D:\Claude\Project_LoRA (1,761 files, 2.0 GB copied).  NOT copied: lab/.git
+(history; branch agent/f5ce81ed, last commit 7c96332), lab/artifacts/ (phase-5/6 adapters), lab/archive/ (restored
+14:00 from the original folder: frontier_v1.md, 50,123 bytes), the phase-4 target cache, ~12 GB of phase 1-2 run
+outputs.  The originals stay in the previous session's folder for about a week.  No git in this folder yet, so
+nothing below is committed.
+14:00 frontier.md v3 moved to the project root (../frontier.md; root-relative paths; power rule; R0 research phase);
+lab/frontier.md is now a pointer.  ../PROMPT_FABLE_R0.md written: the prompt for a fresh Fable 5.2 session to run
+research phase R0 on battery (paper-grounded design + DRAFT PHASE7_PLAN + RUNBOOK; no runs).  Battery 41 % at 13:55.
+14:21-14:30 Git history restored at the user's request: lab/.git copied from the original folder (2,324 files, 12.7 MB;
+branch agent/f5ce81ed, HEAD 7c96332).  git then showed 317 committed files missing (all of lab/bursts/: plans,
+specs, results) and 3 files whose line endings the app's copy had changed (protected/MANIFEST.sha256,
+runs/B001/spec.json, runs/B001/train_cfg.json; identical ignoring CR at EOL).  All 320 restored from git; every
+tracked file now matches HEAD byte-for-byte.  Charter (../frontier.md v3) and prompt (../PROMPT_FABLE_R0.md)
+updated for the restored git and snapshotted into handoff/ (frontier_v3_snapshot.md, PROMPT_FABLE_R0_snapshot.md).
