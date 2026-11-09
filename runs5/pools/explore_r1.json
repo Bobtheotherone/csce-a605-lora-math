@@ -1,0 +1,4422 @@
+{
+ "steps": 1,
+ "from": "runs5/pools/dev_o7.json",
+ "n": 400,
+ "secs": 19.6,
+ "counts": {
+  "explore/FIN": 91,
+  "explore/HARD": 212,
+  "explore/MODEL": 2,
+  "explore/TRIVIAL": 95
+ },
+ "laws": [
+  {
+   "key": "((((((x*y)*(x*z))*x)*y)*z)*z)*y = z",
+   "law": "x = ((((((y*z)*(y*x))*y)*z)*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((((x*y)*z)*(z*w))*y)*u)*u)*y = u",
+   "law": "x = ((((((y*z)*w)*(w*u))*z)*x)*x)*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((((((x*y)*z)*(z*w))*y)*w)*w)*y = w",
+   "law": "x = ((((((y*z)*w)*(w*x))*z)*x)*x)*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(((((x*((y*z)*x))*z)*x)*w)*w)*x = w",
+   "law": "x = (((((y*((z*w)*y))*w)*y)*x)*x)*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.065
+  },
+  {
+   "key": "(((((x*(x*y))*(z*y))*x)*z)*z)*x = z",
+   "law": "x = (((((y*(y*z))*(x*z))*y)*x)*x)*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((((x*y)*((z*x)*y))*y)*z)*z)*y = z",
+   "law": "x = (((((y*z)*((x*y)*z))*z)*x)*x)*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*(x*(y*z)))*x)*z)*z)*x = z",
+   "law": "x = (((((y*z)*(y*(z*x)))*y)*x)*x)*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*(y*(z*w)))*x)*z)*z)*x = z",
+   "law": "x = (((((y*z)*(z*(x*w)))*y)*x)*x)*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(((((x*y)*(z*x))*w)*(x*z))*z)*w = z",
+   "law": "x = (((((y*z)*(x*y))*w)*(y*x))*x)*w",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((((x*y)*(z*x))*z)*y)*(x*y))*z = y",
+   "law": "x = (((((y*x)*(z*y))*z)*x)*(y*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((((x*y)*x)*((y*z)*x))*z)*z)*y = z",
+   "law": "x = (((((y*z)*y)*((z*x)*y))*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(((((x*y)*x)*(x*y))*z)*(z*x))*y = z",
+   "law": "x = (((((y*z)*y)*(y*z))*x)*(x*y))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(((((x*y)*x)*(z*w))*(x*z))*z)*w = z",
+   "law": "x = (((((y*z)*y)*(x*w))*(y*x))*x)*w",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((((x*y)*x)*y)*y)*x)*(y*(z*w)) = x",
+   "law": "x = (((((x*y)*x)*y)*y)*x)*(y*(z*w))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((((x*y)*x)*y)*z)*z)*((w*x)*y) = z",
+   "law": "x = (((((y*z)*y)*z)*x)*x)*((w*y)*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((((x*y)*x)*z)*(x*y))*(x*y))*z = y",
+   "law": "x = (((((y*x)*y)*z)*(y*x))*(y*x))*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*x)*z)*(y*w))*(z*y))*z = y",
+   "law": "x = (((((y*x)*y)*z)*(x*w))*(z*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(((((x*y)*x)*z)*w)*(z*w))*(z*y) = w",
+   "law": "x = (((((y*z)*y)*w)*x)*(w*x))*(w*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.155
+  },
+  {
+   "key": "(((((x*y)*y)*((y*z)*z))*x)*x)*z = x",
+   "law": "x = (((((x*y)*y)*((y*z)*z))*x)*x)*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*y)*(x*z))*(y*z))*z)*x = z",
+   "law": "x = (((((y*z)*z)*(y*x))*(z*x))*x)*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "(((((x*y)*y)*(x*z))*z)*z)*(y*x) = z",
+   "law": "x = (((((y*z)*z)*(y*x))*x)*x)*(z*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((((x*y)*y)*x)*(y*(z*y)))*z)*x = z",
+   "law": "x = (((((y*z)*z)*y)*(z*(x*z)))*x)*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(((((x*y)*y)*x)*(z*w))*(w*y))*x = w",
+   "law": "x = (((((y*z)*z)*y)*(w*x))*(x*z))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((((x*y)*y)*x)*(z*x))*(z*x))*x = z",
+   "law": "x = (((((y*z)*z)*y)*(x*y))*(x*y))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.037
+  },
+  {
+   "key": "(((((x*y)*y)*x)*(z*x))*z)*(z*x) = z",
+   "law": "x = (((((y*z)*z)*y)*(x*y))*x)*(x*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((((x*y)*y)*z)*x)*x)*((x*z)*y) = x",
+   "law": "x = (((((x*y)*y)*z)*x)*x)*((x*z)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((((x*y)*z)*y)*(x*y))*x)*(y*w) = x",
+   "law": "x = (((((x*y)*z)*y)*(x*y))*x)*(y*w)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((((x*((y*x)*z))*w)*(z*x))*z)*w = z",
+   "law": "x = ((((y*((z*y)*x))*w)*(x*y))*x)*w",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "((((x*(x*((y*x)*y)))*y)*z)*z)*y = z",
+   "law": "x = ((((y*(y*((z*y)*z)))*z)*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*(x*(x*y)))*(y*z))*w)*w)*y = w",
+   "law": "x = ((((y*(y*(y*z)))*(z*w))*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(x*(y*(z*w))))*z)*y)*y)*z = y",
+   "law": "x = ((((y*(y*(x*(z*w))))*z)*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.224
+  },
+  {
+   "key": "((((x*(x*(y*z)))*z)*(x*w))*w)*z = w",
+   "law": "x = ((((y*(y*(z*w)))*w)*(y*x))*x)*w",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.729
+  },
+  {
+   "key": "((((x*(x*y))*((x*z)*y))*z)*z)*y = z",
+   "law": "x = ((((y*(y*z))*((y*x)*z))*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((((x*(x*y))*(z*(x*y)))*y)*y)*z = y",
+   "law": "x = ((((y*(y*x))*(z*(y*x)))*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 4.135
+  },
+  {
+   "key": "((((x*(x*y))*y)*(y*z))*(z*x))*y = z",
+   "law": "x = ((((y*(y*z))*z)*(z*x))*(x*y))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*(x*y))*y)*(z*(z*x)))*z)*y = z",
+   "law": "x = ((((y*(y*z))*z)*(x*(x*y)))*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*(x*y))*y)*z)*z)*((w*y)*x) = z",
+   "law": "x = ((((y*(y*z))*z)*x)*x)*((w*z)*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((((x*(x*y))*z)*(x*y))*(y*x))*z = y",
+   "law": "x = ((((y*(y*x))*z)*(y*x))*(x*y))*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*(x*y))*z)*(z*w))*(w*x))*z = w",
+   "law": "x = ((((y*(y*z))*w)*(w*x))*(x*y))*w",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(y*(x*z)))*y)*(w*z))*z)*y = z",
+   "law": "x = ((((y*(z*(y*x)))*z)*(w*x))*x)*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(y*(x*z)))*y)*(z*y))*z)*y = z",
+   "law": "x = ((((y*(z*(y*x)))*z)*(x*z))*x)*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*(y*(x*z)))*y)*z)*(y*z))*y = z",
+   "law": "x = ((((y*(z*(y*x)))*z)*x)*(z*x))*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*(y*(x*z)))*z)*(y*x))*y)*z = y",
+   "law": "x = ((((y*(x*(y*z)))*z)*(x*y))*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(y*x))*((z*w)*x))*y)*y)*w = y",
+   "law": "x = ((((y*(x*y))*((z*w)*y))*x)*x)*w",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*(y*x))*(y*z))*y)*(y*z))*z = y",
+   "law": "x = ((((y*(x*y))*(x*z))*x)*(x*z))*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*(y*x))*(z*(x*w)))*y)*y)*z = y",
+   "law": "x = ((((y*(x*y))*(z*(y*w)))*x)*x)*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 14.477
+  },
+  {
+   "key": "((((x*(y*x))*y)*z)*((y*z)*y))*y = z",
+   "law": "x = ((((y*(z*y))*z)*x)*((z*x)*z))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.003
+  },
+  {
+   "key": "((((x*(y*x))*y)*z)*(x*z))*(w*y) = z",
+   "law": "x = ((((y*(z*y))*z)*x)*(y*x))*(w*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((((x*(y*x))*y)*z)*(x*z))*(z*y) = z",
+   "law": "x = ((((y*(z*y))*z)*x)*(y*x))*(x*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*(y*x))*z)*y)*(z*(y*x)))*z = y",
+   "law": "x = ((((y*(x*y))*z)*x)*(z*(x*y)))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((((x*(y*x))*z)*y)*(z*(z*y)))*z = y",
+   "law": "x = ((((y*(x*y))*z)*x)*(z*(z*x)))*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*(y*z))*(w*x))*x)*u)*(x*y) = u",
+   "law": "x = ((((y*(z*w))*(u*y))*y)*x)*(y*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.027
+  },
+  {
+   "key": "((((x*(y*z))*(y*z))*y)*z)*(y*x) = z",
+   "law": "x = ((((y*(z*x))*(z*x))*z)*x)*(z*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*(y*z))*(z*x))*x)*z)*(x*y) = z",
+   "law": "x = ((((y*(z*x))*(x*y))*y)*x)*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*(y*z))*z)*z)*y)*(z*(x*z)) = y",
+   "law": "x = ((((y*(x*z))*z)*z)*x)*(z*(y*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "((((x*x)*(x*y))*((z*y)*w))*w)*y = w",
+   "law": "x = ((((y*y)*(y*z))*((w*z)*x))*x)*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*x)*(y*x))*z)*(x*z))*(y*x) = z",
+   "law": "x = ((((y*y)*(z*y))*x)*(y*x))*(z*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*x)*(y*z))*y)*(y*(z*x)))*z = y",
+   "law": "x = ((((y*y)*(x*z))*x)*(x*(z*y)))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((((x*x)*y)*((z*x)*x))*(z*w))*y = z",
+   "law": "x = ((((y*y)*z)*((x*y)*y))*(x*w))*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.258
+  },
+  {
+   "key": "((((x*x)*y)*(y*(z*w)))*(x*z))*y = z",
+   "law": "x = ((((y*y)*z)*(z*(x*w)))*(y*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((((x*x)*y)*(y*z))*(y*(z*y)))*y = z",
+   "law": "x = ((((y*y)*z)*(z*x))*(z*(x*z)))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*((x*w)*y))*y = w",
+   "law": "x = ((((y*y)*z)*(w*x))*((y*x)*z))*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*(y*z))*(y*u) = z",
+   "law": "x = ((((y*y)*z)*(x*w))*(z*x))*(z*u)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "((((x*x)*y)*(z*w))*z)*(y*(y*x)) = z",
+   "law": "x = ((((y*y)*z)*(x*w))*x)*(z*(z*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 2.731
+  },
+  {
+   "key": "((((x*x)*y)*z)*((x*(y*z))*z))*y = z",
+   "law": "x = ((((y*y)*z)*x)*((y*(z*x))*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*x)*y)*z)*(w*z))*(y*(z*x)) = z",
+   "law": "x = ((((y*y)*z)*x)*(w*x))*(z*(x*y))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.021
+  },
+  {
+   "key": "((((x*x)*y)*z)*(x*z))*(x*(z*y)) = z",
+   "law": "x = ((((y*y)*z)*x)*(y*x))*(y*(x*z))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*x)*y)*z)*(y*((y*z)*z)))*y = z",
+   "law": "x = ((((y*y)*z)*x)*(z*((z*x)*x)))*z",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*x)*y)*z)*(y*((z*w)*y)))*y = z",
+   "law": "x = ((((y*y)*z)*x)*(z*((x*w)*z)))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.022
+  },
+  {
+   "key": "((((x*x)*y)*z)*(y*(x*(z*y))))*y = z",
+   "law": "x = ((((y*y)*z)*x)*(z*(y*(x*z))))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "((((x*x)*y)*z)*(z*y))*((w*y)*w) = z",
+   "law": "x = ((((y*y)*z)*x)*(x*z))*((w*z)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 6.094
+  },
+  {
+   "key": "((((x*x)*y)*z)*z)*(((y*z)*x)*y) = z",
+   "law": "x = ((((y*y)*z)*x)*x)*(((z*x)*y)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.003
+  },
+  {
+   "key": "((((x*x)*y)*z)*z)*((w*y)*(x*y)) = z",
+   "law": "x = ((((y*y)*z)*x)*x)*((w*z)*(y*z))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((((x*x)*y)*z)*z)*((x*z)*(y*z)) = z",
+   "law": "x = ((((y*y)*z)*x)*x)*((y*x)*(z*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*x)*y)*z)*z)*(y*(y*(x*z))) = z",
+   "law": "x = ((((y*y)*z)*x)*x)*(z*(z*(y*x)))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*y)*(x*y))*x)*y)*((z*x)*z) = y",
+   "law": "x = ((((y*x)*(y*x))*y)*x)*((z*y)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*y)*(x*z))*x)*w)*((w*x)*z) = w",
+   "law": "x = ((((y*z)*(y*w))*y)*x)*((x*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.043
+  },
+  {
+   "key": "((((x*y)*(x*z))*x)*z)*((x*y)*w) = z",
+   "law": "x = ((((y*z)*(y*x))*y)*x)*((y*z)*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.068
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*(x*w))*(x*y) = w",
+   "law": "x = ((((y*z)*(w*y))*y)*(y*x))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.04
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*(y*x))*(x*w) = y",
+   "law": "x = ((((y*x)*(z*y))*y)*(x*y))*(y*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.028
+  },
+  {
+   "key": "((((x*y)*(z*x))*x)*z)*((y*x)*w) = z",
+   "law": "x = ((((y*z)*(x*y))*y)*x)*((z*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.153
+  },
+  {
+   "key": "((((x*y)*x)*((z*x)*z))*y)*(x*z) = y",
+   "law": "x = ((((y*x)*y)*((z*y)*z))*x)*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*y)*((z*x)*w) = y",
+   "law": "x = ((((y*x)*y)*(y*z))*x)*((z*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.359
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*z)*((x*y)*w) = z",
+   "law": "x = ((((y*z)*y)*(y*x))*x)*((y*z)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.251
+  },
+  {
+   "key": "((((x*y)*x)*(x*z))*z)*(x*(w*u)) = z",
+   "law": "x = ((((y*z)*y)*(y*x))*x)*(y*(w*u))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "((((x*y)*x)*(z*x))*y)*(x*(y*w)) = y",
+   "law": "x = ((((y*x)*y)*(z*y))*x)*(y*(x*w))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "((((x*y)*x)*x)*(x*(y*z)))*(x*w) = y",
+   "law": "x = ((((y*x)*y)*y)*(y*(x*z)))*(y*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "((((x*y)*x)*x)*y)*((x*y)*(z*x)) = y",
+   "law": "x = ((((y*x)*y)*y)*x)*((y*x)*(z*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.083
+  },
+  {
+   "key": "((((x*y)*x)*x)*y)*(x*((z*x)*z)) = y",
+   "law": "x = ((((y*x)*y)*y)*x)*(y*((z*y)*z))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*((w*x)*(x*y)) = z",
+   "law": "x = ((((y*z)*y)*y)*x)*((w*y)*(y*z))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*(x*((z*y)*x)) = z",
+   "law": "x = ((((y*z)*y)*y)*x)*(y*((x*z)*y))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*(x*(w*(u*v))) = z",
+   "law": "x = ((((y*z)*y)*y)*x)*(y*(w*(u*v)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.071
+  },
+  {
+   "key": "((((x*y)*y)*(y*z))*w)*(y*(y*u)) = w",
+   "law": "x = ((((y*z)*z)*(z*w))*x)*(z*(z*u))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "((((x*y)*y)*(z*y))*w)*(y*(y*u)) = w",
+   "law": "x = ((((y*z)*z)*(w*z))*x)*(z*(z*u))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.085
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*(y*(x*(y*x))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*(z*(y*(z*y)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((((x*y)*y)*y)*z)*(y*(z*(x*y))) = z",
+   "law": "x = ((((y*z)*z)*z)*x)*(z*(x*(y*z)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.064
+  },
+  {
+   "key": "((((x*y)*z)*w)*(((y*y)*z)*w))*z = w",
+   "law": "x = ((((y*z)*w)*x)*(((z*z)*w)*x))*w",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(((x*(((y*x)*z)*w))*x)*w)*(x*z) = w",
+   "law": "x = (((y*(((z*y)*w)*x))*y)*x)*(y*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.044
+  },
+  {
+   "key": "(((x*((x*(y*z))*w))*x)*w)*(x*y) = w",
+   "law": "x = (((y*((y*(z*w))*x))*y)*x)*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(((x*((x*y)*(x*z)))*x)*z)*(x*w) = z",
+   "law": "x = (((y*((y*z)*(y*x)))*y)*x)*(y*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((x*((x*y)*y))*x)*z)*(x*(y*x)) = z",
+   "law": "x = (((y*((y*z)*z))*y)*x)*(y*(z*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*((x*y)*z))*x)*(x*y))*(x*z) = y",
+   "law": "x = (((y*((y*x)*z))*y)*(y*x))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*((x*y)*z))*x)*w)*(x*(z*x)) = w",
+   "law": "x = (((y*((y*z)*w))*y)*x)*(y*(w*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((x*((y*(x*z))*x))*x)*z)*(x*y) = z",
+   "law": "x = (((y*((z*(y*x))*y))*y)*x)*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.045
+  },
+  {
+   "key": "(((x*((y*x)*y))*(y*x))*y)*(x*z) = y",
+   "law": "x = (((y*((x*y)*x))*(x*y))*x)*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*((y*x)*y))*(z*x))*y)*(x*z) = y",
+   "law": "x = (((y*((x*y)*x))*(z*y))*x)*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*((y*x)*z))*x)*(x*y))*(x*z) = y",
+   "law": "x = (((y*((x*y)*z))*y)*(y*x))*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(((x*((y*z)*(x*w)))*x)*z)*(x*u) = z",
+   "law": "x = (((y*((z*x)*(y*w)))*y)*x)*(y*u)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.031
+  },
+  {
+   "key": "(((x*(x*(y*z)))*(x*w))*z)*(x*u) = z",
+   "law": "x = (((y*(y*(z*x)))*(y*w))*x)*(y*u)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(((x*(x*(y*z)))*x)*w)*(x*(x*u)) = w",
+   "law": "x = (((y*(y*(z*w)))*y)*x)*(y*(y*u))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(((x*(x*y))*(x*(x*z)))*z)*(x*y) = z",
+   "law": "x = (((y*(y*z))*(y*(y*x)))*x)*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*(x*y))*(x*z))*z)*((x*y)*w) = z",
+   "law": "x = (((y*(y*z))*(y*x))*x)*((y*z)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.705
+  },
+  {
+   "key": "(((x*(x*y))*(z*x))*y)*(x*(w*z)) = y",
+   "law": "x = (((y*(y*x))*(z*y))*x)*(y*(w*z))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(((x*(x*y))*x)*(y*z))*(x*(w*y)) = y",
+   "law": "x = (((y*(y*x))*y)*(x*z))*(y*(w*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*(x*y))*x)*(y*z))*(x*(x*z)) = y",
+   "law": "x = (((y*(y*x))*y)*(x*z))*(y*(y*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*(x*((w*u)*w)) = z",
+   "law": "x = (((y*(y*z))*y)*x)*(y*((w*u)*w))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.103
+  },
+  {
+   "key": "(((x*(y*((z*y)*x)))*x)*y)*(x*z) = y",
+   "law": "x = (((y*(x*((z*x)*y)))*y)*x)*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*(y*(x*y)))*x)*z)*((x*z)*y) = z",
+   "law": "x = (((y*(z*(y*z)))*y)*x)*((y*x)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*(y*x))*((x*z)*x))*z)*(x*w) = z",
+   "law": "x = (((y*(z*y))*((y*x)*y))*x)*(y*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.147
+  },
+  {
+   "key": "(((x*(y*x))*(x*y))*y)*(x*(z*w)) = y",
+   "law": "x = (((y*(x*y))*(y*x))*x)*(y*(z*w))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.184
+  },
+  {
+   "key": "(((x*(y*x))*(z*x))*(y*z))*(x*z) = y",
+   "law": "x = (((y*(x*y))*(z*y))*(x*z))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.466
+  },
+  {
+   "key": "(((x*(y*x))*(z*x))*y)*((y*x)*w) = y",
+   "law": "x = (((y*(x*y))*(z*y))*x)*((x*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 3.232
+  },
+  {
+   "key": "(((x*(y*x))*x)*(z*y))*((x*w)*w) = y",
+   "law": "x = (((y*(x*y))*y)*(z*x))*((y*w)*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.089
+  },
+  {
+   "key": "(((x*(y*x))*x)*y)*(((x*z)*y)*w) = y",
+   "law": "x = (((y*(x*y))*y)*x)*(((y*z)*x)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.213
+  },
+  {
+   "key": "(((x*(y*x))*z)*(x*((w*w)*z)))*x = z",
+   "law": "x = (((y*(z*y))*x)*(y*((w*w)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 5.899
+  },
+  {
+   "key": "(((x*x)*(((y*z)*z)*x))*z)*(x*y) = z",
+   "law": "x = (((y*y)*(((z*x)*x)*y))*x)*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*x)*((x*y)*z))*z)*((w*x)*u) = z",
+   "law": "x = (((y*y)*((y*z)*x))*x)*((w*y)*u)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "(((x*x)*((y*x)*x))*(y*x))*(x*z) = y",
+   "law": "x = (((y*y)*((x*y)*y))*(x*y))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 7.617
+  },
+  {
+   "key": "(((x*x)*((y*x)*y))*z)*(x*(z*y)) = z",
+   "law": "x = (((y*y)*((z*y)*z))*x)*(y*(x*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(((x*x)*(x*(y*(x*z))))*y)*(x*z) = y",
+   "law": "x = (((y*y)*(y*(x*(y*z))))*x)*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "(((x*x)*(x*(y*x)))*(y*x))*(x*z) = y",
+   "law": "x = (((y*y)*(y*(x*y)))*(x*y))*(y*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 1.295
+  },
+  {
+   "key": "(((x*x)*(x*(y*z)))*(y*w))*(x*u) = y",
+   "law": "x = (((y*y)*(y*(x*z)))*(x*w))*(y*u)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.083
+  },
+  {
+   "key": "(((x*x)*(x*(y*z)))*(y*z))*(x*w) = y",
+   "law": "x = (((y*y)*(y*(x*z)))*(x*z))*(y*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.077
+  },
+  {
+   "key": "(((x*x)*(x*y))*((y*z)*y))*(x*z) = y",
+   "law": "x = (((y*y)*(y*x))*((x*z)*x))*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*x)*(x*y))*(x*z))*((w*x)*u) = z",
+   "law": "x = (((y*y)*(y*z))*(y*x))*((w*y)*u)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.063
+  },
+  {
+   "key": "(((x*x)*(x*y))*(x*z))*((z*x)*w) = z",
+   "law": "x = (((y*y)*(y*z))*(y*x))*((x*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.167
+  },
+  {
+   "key": "(((x*x)*(x*y))*y)*(x*((z*x)*x)) = y",
+   "law": "x = (((y*y)*(y*x))*x)*(y*((z*y)*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((x*x)*(x*y))*z)*(((z*w)*x)*w) = z",
+   "law": "x = (((y*y)*(y*z))*x)*(((x*w)*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.438
+  },
+  {
+   "key": "(((x*x)*(x*y))*z)*(((z*w)*x)*y) = z",
+   "law": "x = (((y*y)*(y*z))*x)*(((x*w)*y)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 2.512
+  },
+  {
+   "key": "(((x*x)*(x*y))*z)*((w*x)*(y*w)) = z",
+   "law": "x = (((y*y)*(y*z))*x)*((w*y)*(z*w))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(((x*x)*(y*(z*x)))*(y*w))*(x*w) = y",
+   "law": "x = (((y*y)*(x*(z*y)))*(x*w))*(y*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.199
+  },
+  {
+   "key": "(((x*x)*(y*x))*z)*(((x*z)*z)*w) = z",
+   "law": "x = (((y*y)*(z*y))*x)*(((y*x)*x)*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.178
+  },
+  {
+   "key": "(((x*x)*(y*x))*z)*((z*x)*(w*x)) = z",
+   "law": "x = (((y*y)*(z*y))*x)*((x*y)*(w*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 7.108
+  },
+  {
+   "key": "(((x*x)*x)*((x*y)*z))*((z*x)*y) = z",
+   "law": "x = (((y*y)*y)*((y*z)*x))*((x*y)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.252
+  },
+  {
+   "key": "(((x*x)*x)*(x*y))*((x*y)*(z*x)) = y",
+   "law": "x = (((y*y)*y)*(y*x))*((y*x)*(z*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.07
+  },
+  {
+   "key": "(((x*x)*x)*(y*x))*((x*(y*z))*w) = y",
+   "law": "x = (((y*y)*y)*(x*y))*((y*(x*z))*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.996
+  },
+  {
+   "key": "(((x*x)*x)*(y*z))*(x*((x*w)*u)) = y",
+   "law": "x = (((y*y)*y)*(x*z))*(y*((y*w)*u))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "(((x*x)*x)*y)*((x*((z*y)*z))*z) = y",
+   "law": "x = (((y*y)*y)*x)*((y*((z*x)*z))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.025
+  },
+  {
+   "key": "(((x*x)*x)*y)*((x*y)*((z*w)*x)) = y",
+   "law": "x = (((y*y)*y)*x)*((y*x)*((z*w)*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.791
+  },
+  {
+   "key": "(((x*x)*x)*y)*((x*y)*((z*x)*z)) = y",
+   "law": "x = (((y*y)*y)*x)*((y*x)*((z*y)*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(((x*x)*x)*y)*((y*x)*(y*(y*z))) = y",
+   "law": "x = (((y*y)*y)*x)*((x*y)*(x*(x*z)))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*(((y*x)*y)*z)) = y",
+   "law": "x = (((y*y)*y)*x)*(y*(((x*y)*x)*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*(((z*y)*w)*z)) = y",
+   "law": "x = (((y*y)*y)*x)*(y*(((z*x)*w)*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 3.863
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*((x*(y*z))*w)) = y",
+   "law": "x = (((y*y)*y)*x)*(y*((y*(x*z))*w))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.331
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*((y*(z*y))*z)) = y",
+   "law": "x = (((y*y)*y)*x)*(y*((x*(z*x))*z))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.003
+  },
+  {
+   "key": "(((x*x)*x)*y)*(x*((y*z)*(w*z))) = y",
+   "law": "x = (((y*y)*y)*x)*(y*((x*z)*(w*z)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.158
+  },
+  {
+   "key": "(((x*y)*(x*z))*z)*((x*(w*w))*x) = w",
+   "law": "x = (y*((x*x)*y))*(z*((z*y)*(w*y)))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(((x*y)*(z*w))*(y*((x*x)*z)))*y = z",
+   "law": "x = (((y*z)*(x*w))*(z*((y*y)*x)))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((x*y)*(z*x))*(((y*y)*x)*z))*x = z",
+   "law": "x = (((y*z)*(x*y))*(((z*z)*y)*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "(((x*y)*(z*y))*(z*z))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*((x*x)*((z*x)*(z*y)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.14
+  },
+  {
+   "key": "(((x*y)*x)*(((y*(z*y))*x)*z))*x = z",
+   "law": "x = (((y*z)*y)*(((z*(x*z))*y)*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.031
+  },
+  {
+   "key": "(((x*y)*x)*((x*z)*z))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*((x*(x*y))*(y*(z*y)))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(((x*y)*x)*((y*x)*((z*z)*x)))*y = x",
+   "law": "x = (((x*y)*x)*((y*x)*((z*z)*x)))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*y)*x)*(y*x))*((y*(z*z))*y) = z",
+   "law": "x = (y*((x*x)*y))*((z*y)*(z*(y*z)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(((x*y)*y)*(x*((z*z)*(y*z))))*x = y",
+   "law": "x = (((y*x)*x)*(y*((z*z)*(x*z))))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*y)*y)*x)*((y*((x*z)*z))*y) = z",
+   "law": "x = (y*((x*(x*z))*y))*(z*(y*(y*z)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(((x*y)*z)*((((y*x)*x)*y)*z))*y = z",
+   "law": "x = (((y*z)*x)*((((z*y)*y)*z)*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(((x*y)*z)*((((z*x)*x)*y)*z))*y = z",
+   "law": "x = (((y*z)*x)*((((x*y)*y)*z)*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.024
+  },
+  {
+   "key": "(((x*y)*z)*(((w*w)*(z*y))*z))*y = z",
+   "law": "x = (((y*z)*x)*(((w*w)*(x*z))*x))*z",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(((x*y)*z)*(((y*(y*w))*x)*z))*x = z",
+   "law": "x = (((y*z)*x)*(((z*(z*w))*y)*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.057
+  },
+  {
+   "key": "(((x*y)*z)*(((z*(y*z))*x)*y))*x = y",
+   "law": "x = (((y*x)*z)*(((z*(x*z))*y)*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(((x*y)*z)*((w*(y*w))*y))*(z*z) = w",
+   "law": "x = (((y*z)*w)*((x*(z*x))*z))*(w*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.025
+  },
+  {
+   "key": "(((x*y)*z)*((w*w)*y))*((y*z)*z) = w",
+   "law": "x = (((y*z)*w)*((x*x)*z))*((z*w)*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "(((x*y)*z)*((w*w)*z))*((z*x)*x) = w",
+   "law": "x = (((y*z)*w)*((x*x)*w))*((w*y)*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(((x*y)*z)*((w*y)*x))*((z*z)*x) = z",
+   "law": "x = (((y*z)*x)*((w*z)*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 6.201
+  },
+  {
+   "key": "(((x*y)*z)*((x*y)*y))*((z*z)*y) = z",
+   "law": "x = (((y*z)*x)*((y*z)*z))*((x*x)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*y)*z)*((x*z)*((y*y)*z)))*x = z",
+   "law": "x = (((y*z)*x)*((y*x)*((z*z)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(((x*y)*z)*((y*y)*x))*((y*z)*z) = y",
+   "law": "x = (((y*x)*z)*((x*x)*y))*((x*z)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.112
+  },
+  {
+   "key": "(((x*y)*z)*(y*x))*((z*z)*(w*x)) = z",
+   "law": "x = (((y*z)*x)*(z*y))*((x*x)*(w*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 13.285
+  },
+  {
+   "key": "(((x*y)*z)*(z*(x*z)))*((x*w)*x) = z",
+   "law": "x = (y*(z*y))*(((x*y)*x)*(x*(w*y)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 4.096
+  },
+  {
+   "key": "(((x*y)*z)*(z*x))*(((z*w)*w)*x) = w",
+   "law": "x = (((y*z)*w)*(w*y))*(((w*x)*x)*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.155
+  },
+  {
+   "key": "(((x*y)*z)*(z*z))*(((x*y)*x)*y) = z",
+   "law": "x = (y*(z*(y*z)))*((x*x)*(x*(y*z)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.212
+  },
+  {
+   "key": "(((x*y)*z)*z)*((x*((y*z)*y))*x) = y",
+   "law": "x = (y*((x*(z*x))*y))*(z*(z*(x*y)))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.041
+  },
+  {
+   "key": "((x*((y*z)*w))*(x*((z*z)*w)))*x = w",
+   "law": "x = ((y*((z*w)*x))*(y*((w*w)*x)))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((x*((y*z)*x))*z)*((x*(y*y))*x) = y",
+   "law": "x = (y*((x*x)*y))*(z*((y*(z*x))*y))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*((y*z)*y))*(z*x))*((y*y)*x) = y",
+   "law": "x = ((y*((x*z)*x))*(z*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.028
+  },
+  {
+   "key": "((x*(x*y))*((((z*y)*z)*x)*y))*x = y",
+   "law": "x = ((y*(y*x))*((((z*x)*z)*y)*x))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*(x*y))*(((z*z)*x)*(w*y)))*x = y",
+   "law": "x = ((y*(y*x))*(((z*z)*y)*(w*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((x*(x*y))*((z*(z*w))*x))*(y*y) = z",
+   "law": "x = ((y*(y*z))*((x*(x*w))*y))*(z*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.022
+  },
+  {
+   "key": "((x*(x*y))*(y*y))*(((x*y)*z)*x) = y",
+   "law": "x = (y*(z*(x*y)))*((x*x)*((x*y)*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "((x*(x*y))*x)*(((x*y)*(z*z))*y) = z",
+   "law": "x = (y*((x*x)*(y*z)))*(z*((y*z)*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.014
+  },
+  {
+   "key": "((x*(x*y))*x)*((z*(y*(y*x)))*z) = y",
+   "law": "x = (y*(((z*x)*x)*y))*(z*((x*z)*z))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*(y*(x*z)))*(w*x))*((y*y)*x) = y",
+   "law": "x = ((y*(x*(y*z)))*(w*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*(y*x))*(z*(x*y)))*((y*y)*x) = y",
+   "law": "x = ((y*(x*y))*(z*(y*x)))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "((x*(y*z))*((((z*w)*z)*x)*w))*x = w",
+   "law": "x = ((y*(z*w))*((((w*x)*w)*y)*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "((x*(y*z))*(((z*z)*x)*(z*y)))*x = y",
+   "law": "x = ((y*(x*z))*(((z*z)*y)*(z*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((x*(y*z))*((x*z)*((y*y)*z)))*x = z",
+   "law": "x = ((y*(z*x))*((y*x)*((z*z)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((x*(y*z))*(x*y))*((y*(z*z))*y) = z",
+   "law": "x = (y*((x*x)*y))*((y*z)*((x*y)*z))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*(y*z))*(y*(x*y)))*((w*w)*x) = w",
+   "law": "x = ((y*(z*w))*(z*(y*z)))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.482
+  },
+  {
+   "key": "((x*(y*z))*(y*x))*((z*z)*(y*x)) = z",
+   "law": "x = ((y*(z*x))*(z*y))*((x*x)*(z*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.061
+  },
+  {
+   "key": "((x*(y*z))*(z*z))*(((w*x)*y)*x) = z",
+   "law": "x = (y*(z*(y*w)))*((x*x)*((x*z)*y))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((x*(y*z))*y)*((x*(z*z))*(y*x)) = z",
+   "law": "x = ((y*z)*((x*x)*y))*(z*((x*z)*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.02
+  },
+  {
+   "key": "((x*y)*((((x*y)*y)*x)*y))*(z*z) = x",
+   "law": "x = ((x*y)*((((x*y)*y)*x)*y))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((((x*z)*x)*(y*w))*z))*y = z",
+   "law": "x = ((y*z)*((((y*x)*y)*(z*w))*x))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((x*y)*((((y*z)*z)*x)*(x*y)))*x = y",
+   "law": "x = ((y*x)*((((x*z)*z)*y)*(y*x)))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((((y*z)*z)*y)*x))*(z*z) = y",
+   "law": "x = ((y*x)*((((x*z)*z)*x)*y))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((((z*x)*z)*x)*y))*(z*z) = x",
+   "law": "x = ((x*y)*((((z*x)*z)*x)*y))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(((x*(z*y))*y)*x))*(w*w) = y",
+   "law": "x = ((y*x)*(((y*(z*x))*x)*y))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "((x*y)*(((x*y)*z)*((y*y)*z)))*x = z",
+   "law": "x = ((y*z)*(((y*z)*x)*((z*z)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 5.911
+  },
+  {
+   "key": "((x*y)*(((x*z)*x)*x))*((y*y)*x) = y",
+   "law": "x = ((y*x)*(((y*z)*y)*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "((x*y)*(((x*z)*x)*y))*(z*(z*y)) = x",
+   "law": "x = ((x*y)*(((x*z)*x)*y))*(z*(z*y))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(((y*x)*x)*((z*z)*y)))*x = y",
+   "law": "x = ((y*x)*(((x*y)*y)*((z*z)*x)))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(((y*z)*y)*(w*x)))*(z*z) = y",
+   "law": "x = ((y*x)*(((x*z)*x)*(w*y)))*(z*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.157
+  },
+  {
+   "key": "((x*y)*(((y*z)*y)*(x*w)))*(z*z) = y",
+   "law": "x = ((y*x)*(((x*z)*x)*(y*w)))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 9.064
+  },
+  {
+   "key": "((x*y)*(((z*((x*z)*x))*y)*x))*y = x",
+   "law": "x = ((x*y)*(((z*((x*z)*x))*y)*x))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(((z*(x*z))*y)*(z*x)))*y = x",
+   "law": "x = ((x*y)*(((z*(x*z))*y)*(z*x)))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(((z*(y*z))*y)*x))*(z*z) = y",
+   "law": "x = ((y*x)*(((z*(x*z))*x)*y))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*(((z*w)*w)*x))*(y*(w*y)) = w",
+   "law": "x = ((y*z)*(((w*x)*x)*y))*(z*(x*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.407
+  },
+  {
+   "key": "((x*y)*(((z*z)*(y*x))*x))*(y*z) = x",
+   "law": "x = ((x*y)*(((z*z)*(y*x))*x))*(y*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(((z*z)*x)*(x*y)))*(w*x) = y",
+   "law": "x = ((y*x)*(((z*z)*y)*(y*x)))*(w*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((x*y)*(((z*z)*x)*y))*((y*x)*w) = y",
+   "law": "x = ((y*x)*(((z*z)*y)*x))*((x*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 9.309
+  },
+  {
+   "key": "((x*y)*((x*(x*y))*y))*(z*(x*z)) = x",
+   "law": "x = ((x*y)*((x*(x*y))*y))*(z*(x*z))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "((x*y)*((x*x)*((y*z)*y)))*(z*z) = x",
+   "law": "x = ((x*y)*((x*x)*((y*z)*y)))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "((x*y)*((x*x)*(x*y)))*((z*y)*z) = x",
+   "law": "x = ((x*y)*((x*x)*(x*y)))*((z*y)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "((x*y)*((x*x)*y))*(((y*z)*z)*z) = x",
+   "law": "x = ((x*y)*((x*x)*y))*(((y*z)*z)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((x*x)*y))*((y*(z*y))*z) = x",
+   "law": "x = ((x*y)*((x*x)*y))*((y*(z*y))*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((x*z)*(((y*w)*y)*z)))*x = z",
+   "law": "x = ((y*z)*((y*x)*(((z*w)*z)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "((x*y)*((x*z)*((w*(x*w))*z)))*x = z",
+   "law": "x = ((y*z)*((y*x)*((w*(y*w))*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "((x*y)*((x*z)*((w*w)*y)))*(w*x) = y",
+   "law": "x = ((y*x)*((y*z)*((w*w)*x)))*(w*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((x*z)*y))*((z*z)*(x*y)) = z",
+   "law": "x = ((y*z)*((y*x)*z))*((x*x)*(y*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.07
+  },
+  {
+   "key": "((x*y)*((y*(y*x))*x))*(z*(w*z)) = y",
+   "law": "x = ((y*x)*((x*(x*y))*y))*(z*(w*z))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "((x*y)*((y*(y*z))*((x*x)*z)))*y = z",
+   "law": "x = ((y*z)*((z*(z*x))*((y*y)*x)))*z",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((x*y)*((y*(z*x))*y))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*((x*((y*w)*x))*(x*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 7.823
+  },
+  {
+   "key": "((x*y)*((y*x)*(x*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*y)*(y*x))*(x*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((x*y)*((y*z)*y))*((x*z)*(x*y)) = y",
+   "law": "x = ((x*y)*(z*y))*((x*(z*x))*(x*y))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*((z*((z*y)*y))*x))*(y*y) = z",
+   "law": "x = ((y*z)*((x*((x*z)*z))*y))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((x*y)*((z*(w*z))*(x*y)))*(y*y) = z",
+   "law": "x = ((y*z)*((x*(w*x))*(y*z)))*(z*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.022
+  },
+  {
+   "key": "((x*y)*((z*(z*(w*x)))*x))*(w*w) = z",
+   "law": "x = ((y*z)*((x*(x*(w*y)))*y))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "((x*y)*((z*(z*y))*y))*(w*(z*w)) = z",
+   "law": "x = ((y*z)*((x*(x*z))*z))*(w*(x*w))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.156
+  },
+  {
+   "key": "((x*y)*((z*x)*((w*w)*(x*y))))*x = y",
+   "law": "x = ((y*x)*((z*y)*((w*w)*(y*x))))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*((z*x)*z))*((y*(x*z))*y) = z",
+   "law": "x = (y*((x*z)*y))*((x*(z*x))*(y*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.044
+  },
+  {
+   "key": "((x*y)*((z*z)*(x*z)))*((w*y)*y) = z",
+   "law": "x = ((y*z)*((x*x)*(y*x)))*((w*z)*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "((x*y)*((z*z)*(z*(x*z))))*(y*y) = z",
+   "law": "x = ((y*z)*((x*x)*(x*(y*x))))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.071
+  },
+  {
+   "key": "((x*y)*((z*z)*x))*((w*x)*(z*w)) = z",
+   "law": "x = ((y*z)*((x*x)*y))*((w*y)*(x*w))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.325
+  },
+  {
+   "key": "((x*y)*((z*z)*x))*((y*(y*z))*y) = z",
+   "law": "x = ((y*z)*((x*x)*y))*((z*(z*x))*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(x*((((z*y)*z)*z)*y)))*x = y",
+   "law": "x = ((y*x)*(y*((((z*x)*z)*z)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((x*y)*(x*(((z*w)*z)*(z*y))))*x = y",
+   "law": "x = ((y*x)*(y*(((z*w)*z)*(z*x))))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "((x*y)*(x*((z*(x*z))*y)))*(x*z) = y",
+   "law": "x = ((y*x)*(y*((z*(y*z))*x)))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((x*y)*(x*((z*(z*x))*y)))*(x*z) = y",
+   "law": "x = ((y*x)*(y*((z*(z*y))*x)))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((x*y)*(x*((z*w)*y)))*((z*z)*y) = z",
+   "law": "x = ((y*z)*(y*((x*w)*z)))*((x*x)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 1.546
+  },
+  {
+   "key": "((x*y)*(x*(x*y)))*((y*(y*z))*y) = x",
+   "law": "x = (y*((z*y)*y))*(((y*x)*x)*(y*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(x*(z*y)))*((y*(w*w))*y) = w",
+   "law": "x = (y*((x*x)*y))*(((y*z)*w)*(y*w))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 2.012
+  },
+  {
+   "key": "((x*y)*(x*(z*y)))*((z*z)*(y*z)) = z",
+   "law": "x = ((y*z)*(y*(x*z)))*((x*x)*(z*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((x*y)*(x*x))*(((x*y)*z)*(z*y)) = x",
+   "law": "x = ((y*z)*(z*(y*x)))*((x*x)*(y*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.003
+  },
+  {
+   "key": "((x*y)*(x*x))*(((y*x)*z)*(z*y)) = x",
+   "law": "x = ((y*z)*(z*(x*y)))*((x*x)*(y*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "((x*y)*(x*x))*((y*(z*(x*w)))*y) = x",
+   "law": "x = (y*(((z*x)*w)*y))*((x*x)*(y*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "((x*y)*(x*y))*(((z*x)*(w*z))*y) = z",
+   "law": "x = ((y*z)*(y*z))*(((x*y)*(w*x))*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.132
+  },
+  {
+   "key": "((x*y)*(x*z))*((z*(w*(x*w)))*z) = w",
+   "law": "x = (y*(((x*z)*x)*y))*((y*z)*(w*z))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.142
+  },
+  {
+   "key": "((x*y)*(y*((y*z)*z)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((z*(z*x))*x)*(x*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.059
+  },
+  {
+   "key": "((x*y)*(y*(z*(x*y))))*((z*z)*x) = z",
+   "law": "x = ((y*z)*(z*(x*(y*z))))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.38
+  },
+  {
+   "key": "((x*y)*(y*x))*((z*((y*x)*x))*z) = x",
+   "law": "x = (y*((x*(x*z))*y))*((x*z)*(z*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(z*(x*(w*x))))*((y*y)*x) = y",
+   "law": "x = ((y*x)*(z*(y*(w*y))))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "((x*y)*(z*(x*w)))*(((x*y)*y)*x) = y",
+   "law": "x = ((y*x)*(z*(y*w)))*(((y*x)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.189
+  },
+  {
+   "key": "((x*y)*(z*(x*y)))*((y*y)*(w*x)) = y",
+   "law": "x = ((y*x)*(z*(y*x)))*((x*x)*(w*y))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.157
+  },
+  {
+   "key": "((x*y)*(z*(z*(y*w))))*((y*x)*y) = z",
+   "law": "x = (y*(z*y))*((((w*y)*x)*x)*(y*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.132
+  },
+  {
+   "key": "((x*y)*(z*(z*x)))*((y*(y*w))*x) = y",
+   "law": "x = ((y*x)*(z*(z*y)))*((x*(x*w))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.451
+  },
+  {
+   "key": "((x*y)*(z*x))*(((z*y)*(x*y))*x) = y",
+   "law": "x = ((y*x)*(z*y))*(((z*x)*(y*x))*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*(z*x))*((y*(w*(w*y)))*x) = y",
+   "law": "x = ((y*x)*(z*y))*((x*(w*(w*x)))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.093
+  },
+  {
+   "key": "((x*y)*(z*y))*((((x*z)*y)*x)*y) = x",
+   "law": "x = ((x*y)*(z*y))*((((x*z)*y)*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "((x*y)*(z*y))*(((z*w)*(w*y))*y) = w",
+   "law": "x = ((y*z)*(w*z))*(((w*x)*(x*z))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.317
+  },
+  {
+   "key": "((x*y)*(z*y))*((w*(w*(y*z)))*y) = w",
+   "law": "x = ((y*z)*(w*z))*((x*(x*(z*w)))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.04
+  },
+  {
+   "key": "((x*y)*(z*z))*(((z*y)*(z*x))*y) = z",
+   "law": "x = (y*((z*x)*(y*x)))*((x*x)*(y*z))",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "((x*y)*y)*(((z*(x*y))*(x*x))*z) = x",
+   "law": "x = (y*((x*x)*((z*x)*y)))*(z*(z*x))",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "((x*y)*z)*((w*(x*((w*z)*z)))*x) = w",
+   "law": "x = (y*(((z*(z*x))*y)*x))*(z*(w*y))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.028
+  },
+  {
+   "key": "((x*y)*z)*((w*(y*((z*w)*z)))*y) = w",
+   "law": "x = (y*(((z*(x*z))*y)*x))*(z*(y*w))",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.037
+  },
+  {
+   "key": "(x*((((((x*y)*z)*w)*z)*x)*w))*x = w",
+   "law": "x = (y*((((((y*z)*w)*x)*w)*y)*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(x*((((x*(y*z))*x)*z)*x))*(w*w) = z",
+   "law": "x = (y*((((y*(z*x))*y)*x)*y))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*((((x*y)*((z*y)*z))*x)*z))*x = z",
+   "law": "x = (y*((((y*z)*((x*z)*x))*y)*x))*y",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((((x*y)*y)*y)*x))*((z*w)*w) = y",
+   "law": "x = (y*((((y*x)*x)*x)*y))*((z*w)*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((((y*(z*w))*(y*x))*x)*w))*x = w",
+   "law": "x = (y*((((z*(w*x))*(z*y))*y)*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.106
+  },
+  {
+   "key": "(x*((((y*x)*(z*y))*x)*(x*z)))*x = z",
+   "law": "x = (y*((((z*y)*(x*z))*y)*(y*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(x*((((y*x)*x)*y)*x))*((z*y)*z) = y",
+   "law": "x = (y*((((x*y)*y)*x)*y))*((z*x)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((((y*x)*y)*(x*(y*z)))*z))*x = z",
+   "law": "x = (y*((((z*y)*z)*(y*(z*x)))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*((((y*x)*z)*y)*(z*x)))*(z*z) = y",
+   "law": "x = (y*((((x*y)*z)*x)*(z*y)))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.045
+  },
+  {
+   "key": "(x*((((y*z)*(w*y))*x)*(w*y)))*x = w",
+   "law": "x = (y*((((z*w)*(x*z))*y)*(x*z)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.025
+  },
+  {
+   "key": "(x*((((y*z)*(w*y))*x)*w))*(x*y) = w",
+   "law": "x = (y*((((z*w)*(x*z))*y)*x))*(y*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(x*((((y*z)*(z*y))*x)*z))*(x*w) = z",
+   "law": "x = (y*((((z*x)*(x*z))*y)*x))*(y*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*((((y*z)*w)*w)*x))*((w*z)*z) = w",
+   "law": "x = (y*((((z*w)*x)*x)*y))*((x*w)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.159
+  },
+  {
+   "key": "(x*((((y*z)*x)*(x*y))*x))*(w*w) = y",
+   "law": "x = (y*((((x*z)*y)*(y*x))*y))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*((((y*z)*x)*(z*x))*x))*(y*y) = z",
+   "law": "x = (y*((((z*x)*y)*(x*y))*y))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((((y*z)*x)*z)*(w*x)))*(w*w) = z",
+   "law": "x = (y*((((z*x)*y)*x)*(w*y)))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((((y*z)*y)*((z*x)*z))*z))*x = z",
+   "law": "x = (y*((((z*x)*z)*((x*y)*x))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "(x*((((y*z)*y)*(x*(x*y)))*z))*x = z",
+   "law": "x = (y*((((z*x)*z)*(y*(y*z)))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((((y*z)*y)*x)*(y*z)))*(x*z) = z",
+   "law": "x = (y*((((z*x)*z)*y)*(z*x)))*(y*x)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((((y*z)*y)*x)*(z*y)))*(x*y) = z",
+   "law": "x = (y*((((z*x)*z)*y)*(x*z)))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(x*((((y*z)*z)*((x*w)*w))*w))*x = w",
+   "law": "x = (y*((((z*w)*w)*((y*x)*x))*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((((y*z)*z)*(x*w))*(x*w)))*x = w",
+   "law": "x = (y*((((z*w)*w)*(y*x))*(y*x)))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*(((x*(x*y))*x)*x))*((z*z)*x) = z",
+   "law": "x = (y*(((y*(y*z))*y)*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(x*(((x*(x*y))*y)*(y*x)))*(z*z) = y",
+   "law": "x = (y*(((y*(y*x))*x)*(x*y)))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(((x*(y*x))*y)*x))*((z*y)*z) = y",
+   "law": "x = (y*(((y*(x*y))*x)*y))*((z*x)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(((x*(y*z))*y)*(x*w)))*(u*u) = y",
+   "law": "x = (y*(((y*(x*z))*x)*(y*w)))*(u*u)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.115
+  },
+  {
+   "key": "(x*(((x*y)*y)*x))*((z*(z*x))*z) = y",
+   "law": "x = (y*(((y*x)*x)*y))*((z*(z*y))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(x*(((x*y)*z)*((w*(w*x))*z)))*x = z",
+   "law": "x = (y*(((y*z)*x)*((w*(w*y))*x)))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*(((x*y)*z)*(x*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*y)*(z*(x*y)))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*(((x*y)*z)*x))*(((w*x)*w)*x) = w",
+   "law": "x = (y*(((y*z)*w)*y))*(((x*y)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.048
+  },
+  {
+   "key": "(x*(((y*((x*(y*z))*w))*x)*w))*x = w",
+   "law": "x = (y*(((z*((y*(z*w))*x))*y)*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*(((y*((y*x)*z))*(w*x))*z))*x = z",
+   "law": "x = (y*(((z*((z*y)*x))*(w*y))*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(x*(((y*((y*x)*z))*(x*w))*z))*x = z",
+   "law": "x = (y*(((z*((z*y)*x))*(y*w))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.032
+  },
+  {
+   "key": "(x*(((y*((z*w)*(y*z)))*x)*z))*x = z",
+   "law": "x = (y*(((z*((x*w)*(z*x)))*y)*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.058
+  },
+  {
+   "key": "(x*(((y*(x*y))*(x*(z*y)))*z))*x = z",
+   "law": "x = (y*(((z*(y*z))*(y*(x*z)))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.018
+  },
+  {
+   "key": "(x*(((y*(x*z))*z)*x))*((y*w)*y) = z",
+   "law": "x = (y*(((z*(y*x))*x)*y))*((z*w)*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*(((y*(y*(y*z)))*(y*x))*z))*x = z",
+   "law": "x = (y*(((z*(z*(z*x)))*(z*y))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*(((y*(y*z))*((w*x)*w))*w))*x = w",
+   "law": "x = (y*(((z*(z*w))*((x*y)*x))*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(x*(((y*(y*z))*((y*x)*z))*z))*x = z",
+   "law": "x = (y*(((z*(z*x))*((z*y)*x))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(x*(((y*(y*z))*(x*(x*w)))*w))*x = w",
+   "law": "x = (y*(((z*(z*w))*(y*(y*x)))*x))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*(((y*(y*z))*(x*w))*(w*y)))*x = w",
+   "law": "x = (y*(((z*(z*w))*(y*x))*(x*z)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(x*(((y*(y*z))*(z*x))*z))*(x*z) = z",
+   "law": "x = (y*(((z*(z*x))*(x*y))*x))*(y*x)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(((y*(y*z))*w)*x))*((u*u)*x) = u",
+   "law": "x = (y*(((z*(z*w))*u)*y))*((x*x)*y)",
+   "order": 8,
+   "status": "MODEL",
+   "split": "explore",
+   "info": {
+    "calls": 1,
+    "order": "kbo_lr",
+    "nrules": 2,
+    "neqs": 0,
+    "nconst": 0
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(x*(((y*(y*z))*x)*((z*x)*y)))*x = z",
+   "law": "x = (y*(((z*(z*x))*y)*((x*y)*z)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(x*(((y*(z*w))*(y*x))*x))*(w*w) = y",
+   "law": "x = (y*(((x*(z*w))*(x*y))*y))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(x*(((y*(z*x))*y)*y))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*((x*(x*((y*w)*x)))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.042
+  },
+  {
+   "key": "(x*(((y*(z*y))*(x*w))*(y*z)))*x = z",
+   "law": "x = (y*(((z*(x*z))*(y*w))*(z*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.038
+  },
+  {
+   "key": "(x*(((y*(z*y))*y)*(z*x)))*(z*z) = y",
+   "law": "x = (y*(((x*(z*x))*x)*(z*y)))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(((y*(z*y))*z)*(z*x)))*(y*y) = z",
+   "law": "x = (y*(((z*(x*z))*x)*(x*y)))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(((y*x)*(z*x))*((y*y)*z)))*x = z",
+   "law": "x = (y*(((z*y)*(x*y))*((z*z)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.003
+  },
+  {
+   "key": "(x*(((y*x)*x)*x))*((z*(z*x))*x) = z",
+   "law": "x = (y*(((z*y)*y)*y))*((x*(x*y))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*(((y*x)*y)*((x*z)*y)))*(z*z) = y",
+   "law": "x = (y*(((x*y)*x)*((y*z)*x)))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(x*(((y*x)*y)*((z*x)*w)))*(z*z) = y",
+   "law": "x = (y*(((x*y)*x)*((z*y)*w)))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.023
+  },
+  {
+   "key": "(x*(((y*x)*y)*(x*z)))*((w*x)*w) = y",
+   "law": "x = (y*(((x*y)*x)*(y*z)))*((w*y)*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*(((y*y)*(((z*x)*y)*z))*z))*x = z",
+   "law": "x = (y*(((z*z)*(((x*y)*z)*x))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.016
+  },
+  {
+   "key": "(x*(((y*y)*((x*z)*(z*w)))*z))*x = z",
+   "law": "x = (y*(((z*z)*((y*x)*(x*w)))*x))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*(((y*y)*(x*z))*(z*(y*z))))*x = z",
+   "law": "x = (y*(((z*z)*(y*x))*(x*(z*x))))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*(((y*y)*(x*z))*z))*((x*y)*y) = z",
+   "law": "x = (y*(((z*z)*(y*x))*x))*((y*z)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.025
+  },
+  {
+   "key": "(x*(((y*z)*(y*x))*x))*((x*w)*w) = y",
+   "law": "x = (y*(((x*z)*(x*y))*y))*((y*w)*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.026
+  },
+  {
+   "key": "(x*(((y*z)*w)*x))*(((y*x)*y)*x) = y",
+   "law": "x = (y*(((x*z)*w)*y))*(((x*y)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.032
+  },
+  {
+   "key": "(x*(((y*z)*x)*(z*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*z)*(y*(z*x)))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(x*(((y*z)*x)*x))*(((z*x)*z)*x) = z",
+   "law": "x = (y*(((z*x)*y)*y))*(((x*y)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*(((y*z)*y)*(x*w)))*((z*y)*z) = y",
+   "law": "x = (y*(((x*z)*x)*(y*w)))*((z*x)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 4.234
+  },
+  {
+   "key": "(x*(((y*z)*y)*x))*((w*(w*x))*w) = y",
+   "law": "x = (y*(((x*z)*x)*y))*((w*(w*y))*w)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.263
+  },
+  {
+   "key": "(x*(((y*z)*z)*((x*w)*z)))*(y*y) = z",
+   "law": "x = (y*(((z*x)*x)*((y*w)*x)))*(z*z)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.076
+  },
+  {
+   "key": "(x*(((y*z)*z)*x))*((z*(y*w))*y) = z",
+   "law": "x = (y*(((z*x)*x)*y))*((x*(z*w))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.093
+  },
+  {
+   "key": "(x*(((y*z)*z)*y))*((x*(x*z))*x) = y",
+   "law": "x = (y*((z*y)*y))*((x*(z*(z*x)))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.151
+  },
+  {
+   "key": "(x*((x*((y*z)*w))*y))*((x*u)*x) = y",
+   "law": "x = (y*(z*y))*((x*((w*(u*x))*y))*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.215
+  },
+  {
+   "key": "(x*((x*(y*z))*(((w*x)*w)*y)))*x = y",
+   "law": "x = (y*((y*(x*z))*(((w*y)*w)*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.173
+  },
+  {
+   "key": "(x*((x*y)*((z*z)*(x*(y*x)))))*x = y",
+   "law": "x = (y*((y*x)*((z*z)*(y*(x*y)))))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.015
+  },
+  {
+   "key": "(x*((x*y)*((z*z)*(y*z))))*(x*y) = y",
+   "law": "x = (y*((y*x)*((z*z)*(x*z))))*(y*x)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((x*y)*(z*y)))*((x*(y*w))*x) = y",
+   "law": "x = (y*((z*x)*y))*(((x*w)*(x*y))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.405
+  },
+  {
+   "key": "(x*((x*y)*y))*((x*((x*z)*z))*x) = y",
+   "law": "x = (y*((z*(z*y))*y))*((x*(x*y))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.043
+  },
+  {
+   "key": "(x*((x*y)*y))*((x*((z*y)*z))*x) = y",
+   "law": "x = (y*((z*(x*z))*y))*((x*(x*y))*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((y*((x*y)*(z*x)))*x))*(z*z) = y",
+   "law": "x = (y*((x*((y*x)*(z*y)))*y))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.009
+  },
+  {
+   "key": "(x*((y*((y*(z*w))*x))*x))*(w*w) = y",
+   "law": "x = (y*((x*((x*(z*w))*y))*y))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.027
+  },
+  {
+   "key": "(x*((y*(x*y))*((z*x)*x)))*(z*z) = y",
+   "law": "x = (y*((x*(y*x))*((z*y)*y)))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.032
+  },
+  {
+   "key": "(x*((y*(x*y))*(x*y)))*((x*z)*z) = y",
+   "law": "x = (y*((x*(y*x))*(y*x)))*((y*z)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((y*(x*y))*x))*(((y*x)*z)*z) = y",
+   "law": "x = (y*((x*(y*x))*y))*(((x*y)*z)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "(x*((y*(x*z))*x))*((y*(z*y))*x) = y",
+   "law": "x = (y*((x*(y*z))*y))*((x*(z*x))*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "(x*((y*(y*((z*w)*z)))*x))*(z*z) = y",
+   "law": "x = (y*((x*(x*((z*w)*z)))*y))*(z*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 3.327
+  },
+  {
+   "key": "(x*((y*(y*(y*z)))*(z*x)))*(z*z) = y",
+   "law": "x = (y*((x*(x*(x*z)))*(z*y)))*(z*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.002
+  },
+  {
+   "key": "(x*((y*(y*z))*x))*((x*(z*w))*z) = y",
+   "law": "x = (y*((x*(x*z))*y))*((y*(z*w))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.608
+  },
+  {
+   "key": "(x*((y*(z*(w*x)))*x))*((w*w)*x) = w",
+   "law": "x = (y*((z*(w*(x*y)))*y))*((x*x)*y)",
+   "order": 8,
+   "status": "MODEL",
+   "split": "explore",
+   "info": {
+    "calls": 1,
+    "order": "kbo_lr",
+    "nrules": 2,
+    "neqs": 0,
+    "nconst": 0
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*((y*(z*(y*w)))*x))*((y*y)*x) = y",
+   "law": "x = (y*((x*(z*(x*w)))*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*((y*(z*(z*w)))*x))*((z*z)*x) = z",
+   "law": "x = (y*((z*(x*(x*w)))*y))*((x*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.466
+  },
+  {
+   "key": "(x*((y*(z*w))*x))*((y*(w*y))*x) = y",
+   "law": "x = (y*((x*(z*w))*y))*((x*(w*x))*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*((y*(z*w))*x))*((z*(w*z))*x) = z",
+   "law": "x = (y*((z*(x*w))*y))*((x*(w*x))*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.019
+  },
+  {
+   "key": "(x*((y*(z*x))*(y*z)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((z*x)*((y*z)*x))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.035
+  },
+  {
+   "key": "(x*((y*x)*(((y*z)*z)*(y*w))))*x = y",
+   "law": "x = (y*((x*y)*(((x*z)*z)*(x*w))))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.008
+  },
+  {
+   "key": "(x*((y*x)*(((z*w)*w)*(w*z))))*x = z",
+   "law": "x = (y*((z*y)*(((x*w)*w)*(w*x))))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*((y*x)*(x*y)))*((x*(z*y))*x) = y",
+   "law": "x = (y*((x*z)*y))*(((x*y)*(y*x))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.041
+  },
+  {
+   "key": "(x*((y*x)*(y*x)))*((z*(x*z))*x) = z",
+   "law": "x = (y*((z*y)*(z*y)))*((x*(y*x))*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(x*((y*x)*(z*x)))*(((z*y)*z)*x) = z",
+   "law": "x = (y*((z*y)*(x*y)))*(((x*z)*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((y*x)*x))*(((y*z)*(z*w))*x) = z",
+   "law": "x = (y*((z*y)*y))*(((z*x)*(x*w))*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.096
+  },
+  {
+   "key": "(x*((y*x)*y))*(((x*(y*z))*z)*x) = y",
+   "law": "x = (y*(z*((z*x)*y)))*((x*(y*x))*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((y*x)*z))*(((x*z)*(y*y))*z) = y",
+   "law": "x = (y*((x*x)*(y*z)))*((y*(z*x))*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.012
+  },
+  {
+   "key": "(x*((y*y)*((z*x)*z)))*((y*z)*z) = y",
+   "law": "x = (y*((x*x)*((z*y)*z)))*((x*z)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((y*y)*(x*((x*z)*w))))*(w*w) = y",
+   "law": "x = (y*((x*x)*(y*((y*z)*w))))*(w*w)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.022
+  },
+  {
+   "key": "(x*((y*y)*(x*y)))*(((x*y)*z)*z) = y",
+   "law": "x = (y*((x*x)*(y*x)))*(((y*x)*z)*z)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.005
+  },
+  {
+   "key": "(x*((y*y)*x))*((((x*y)*z)*z)*z) = y",
+   "law": "x = (y*((x*x)*y))*((((y*x)*z)*z)*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.013
+  },
+  {
+   "key": "(x*((y*z)*((y*x)*x)))*((z*z)*x) = z",
+   "law": "x = (y*((z*x)*((z*y)*y)))*((x*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(x*((y*z)*((z*y)*x)))*((z*z)*x) = z",
+   "law": "x = (y*((z*x)*((x*z)*y)))*((x*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 3
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((y*z)*((z*y)*y)))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*(((z*(z*x))*(x*z))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((y*z)*((z*y)*z)))*((x*y)*x) = z",
+   "law": "x = (y*(z*y))*(((x*(z*x))*(x*z))*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*((y*z)*(z*w)))*(((x*w)*w)*x) = z",
+   "law": "x = (y*(z*(z*y)))*(((z*x)*(x*w))*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.017
+  },
+  {
+   "key": "(x*((y*z)*x))*(((y*(y*z))*z)*x) = z",
+   "law": "x = (y*((z*x)*y))*(((z*(z*x))*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.037
+  },
+  {
+   "key": "(x*((y*z)*x))*(((z*(w*z))*z)*x) = z",
+   "law": "x = (y*((z*x)*y))*(((x*(w*x))*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.011
+  },
+  {
+   "key": "(x*((y*z)*x))*(((z*(y*z))*z)*x) = z",
+   "law": "x = (y*((z*x)*y))*(((x*(z*x))*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.006
+  },
+  {
+   "key": "(x*(x*((((x*y)*z)*z)*y)))*(x*z) = y",
+   "law": "x = (y*(y*((((y*x)*z)*z)*x)))*(y*z)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.01
+  },
+  {
+   "key": "(x*(x*((((y*z)*w)*w)*(x*y))))*x = y",
+   "law": "x = (y*(y*((((x*z)*w)*w)*(y*x))))*y",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.007
+  },
+  {
+   "key": "(x*(x*(((y*(x*z))*z)*y)))*(x*y) = y",
+   "law": "x = (y*(y*(((x*(y*z))*z)*x)))*(y*x)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(x*(((y*z)*((x*z)*w))*y)))*x = y",
+   "law": "x = (y*(y*(((x*z)*((y*z)*w))*x)))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.151
+  },
+  {
+   "key": "(x*(x*(((y*z)*z)*((x*y)*x))))*x = y",
+   "law": "x = (y*(y*(((x*z)*z)*((y*x)*y))))*y",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.029
+  },
+  {
+   "key": "(x*(y*(((z*y)*w)*y)))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*(((x*(z*(x*w)))*x)*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.103
+  },
+  {
+   "key": "(x*(y*((y*(z*x))*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*((y*z)*x))*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(y*((y*z)*x)))*(((x*y)*z)*x) = y",
+   "law": "x = (y*(z*(x*y)))*(((y*(z*x))*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.0
+  },
+  {
+   "key": "(x*(y*((z*(y*x))*y)))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*(((x*((y*x)*z))*x)*y)",
+   "order": 8,
+   "status": "FIN",
+   "split": "explore",
+   "info": {
+    "size": 2
+   },
+   "secs": 0.001
+  },
+  {
+   "key": "(x*(y*((z*w)*y)))*(((x*z)*z)*x) = y",
+   "law": "x = (y*(z*(z*y)))*(((x*(w*z))*x)*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.067
+  },
+  {
+   "key": "(x*(y*((z*y)*(w*y))))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*((((x*w)*(x*z))*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.425
+  },
+  {
+   "key": "(x*(y*((z*y)*(y*w))))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*((((w*x)*(x*z))*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.06
+  },
+  {
+   "key": "(x*(y*((z*y)*w)))*(((x*y)*u)*x) = y",
+   "law": "x = (y*(z*(x*y)))*(((w*(x*u))*x)*y)",
+   "order": 8,
+   "status": "TRIVIAL",
+   "split": "explore",
+   "info": {
+    "calls": 1
+   },
+   "secs": 0.063
+  },
+  {
+   "key": "(x*(y*(x*((z*y)*w))))*((x*w)*x) = y",
+   "law": "x = (y*(z*y))*((((z*(x*w))*y)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.147
+  },
+  {
+   "key": "(x*(y*(y*((y*z)*z))))*((x*z)*x) = y",
+   "law": "x = (y*(z*y))*((((z*(z*x))*x)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  },
+  {
+   "key": "(x*(y*(y*x)))*((((y*x)*y)*z)*x) = y",
+   "law": "x = (y*(z*(x*(y*x))))*(((y*x)*x)*y)",
+   "order": 8,
+   "status": "HARD",
+   "split": "explore",
+   "info": {
+    "calls": 4
+   },
+   "secs": 0.004
+  }
+ ]
+}

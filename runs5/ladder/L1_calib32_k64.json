@@ -1,0 +1,181 @@
+{
+ "spec": {
+  "id": "L1",
+  "type": "tiny",
+  "path": "artifacts/phase5/L1-tiny",
+  "oversample": 2,
+  "temperature": 1.0,
+  "seed": 0
+ },
+ "pool": "runs5\\pools\\calib32.json",
+ "split": "calib",
+ "status": "CALIB",
+ "k": 64,
+ "n_laws": 16,
+ "solved": 0,
+ "calls": 77,
+ "secs_propose": 11.0,
+ "secs_total": 12.2,
+ "mean_hints": 4.6875,
+ "parse_rate": 0.0791015625,
+ "laws": [
+  {
+   "key": "((((x*y)*x)*x)*z)*x = y",
+   "n_hints": 2,
+   "calls": 2,
+   "status": {
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*x = z",
+   "n_hints": 9,
+   "calls": 9,
+   "status": {
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*y = z",
+   "n_hints": 4,
+   "calls": 4,
+   "status": {
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = y",
+   "n_hints": 2,
+   "calls": 2,
+   "status": {
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = z",
+   "n_hints": 9,
+   "calls": 9,
+   "status": {
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*z)*y)*z = y",
+   "n_hints": 3,
+   "calls": 3,
+   "status": {
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = y",
+   "n_hints": 3,
+   "calls": 3,
+   "status": {
+    "TOO_STRONG": 3
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = z",
+   "n_hints": 4,
+   "calls": 4,
+   "status": {
+    "TOO_STRONG": 4
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*y = z",
+   "n_hints": 2,
+   "calls": 2,
+   "status": {
+    "TOO_STRONG": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = y",
+   "n_hints": 5,
+   "calls": 5,
+   "status": {
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*y)*z))*x)*x = y",
+   "n_hints": 7,
+   "calls": 7,
+   "status": {
+    "TOO_STRONG": 7
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = y",
+   "n_hints": 1,
+   "calls": 1,
+   "status": {
+    "TOO_STRONG": 1
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*x = y",
+   "n_hints": 10,
+   "calls": 12,
+   "status": {
+    "TOO_STRONG": 10
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*x)*z))*x = z",
+   "n_hints": 5,
+   "calls": 5,
+   "status": {
+    "TOO_STRONG": 5
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((x*y)*y))*(z*z) = y",
+   "n_hints": 0,
+   "calls": 0,
+   "status": {},
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*(x*x))*((y*z)*z) = y",
+   "n_hints": 9,
+   "calls": 9,
+   "status": {
+    "TOO_STRONG": 9
+   },
+   "first": null,
+   "models": []
+  }
+ ]
+}

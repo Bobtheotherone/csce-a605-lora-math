@@ -1,0 +1,260 @@
+{
+ "laws": [
+  {
+   "key": "((((x*y)*x)*x)*z)*x = z",
+   "law": "x = y*(x*(y*(y*(z*y))))",
+   "etp": 4952,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*x = z",
+   "law": "x = ((((y*z)*y)*y)*x)*y",
+   "etp": 41252,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*z)*y)*z = y",
+   "law": "x = ((((y*x)*y)*z)*x)*z",
+   "etp": 40914,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*z)*y)*z = y",
+   "law": "x = y*(x*(y*(z*(x*z))))",
+   "etp": 4957,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*y = z",
+   "law": "x = y*(x*(z*(z*(y*z))))",
+   "etp": 5012,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*y = z",
+   "law": "x = ((((y*z)*y)*y)*x)*z",
+   "etp": 41253,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = z",
+   "law": "x = y*(y*(x*(y*(z*y))))",
+   "etp": 5066,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = z",
+   "law": "x = ((((y*z)*y)*x)*y)*y",
+   "etp": 41239,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = y",
+   "law": "x = y*(y*(z*(y*(x*y))))",
+   "etp": 5141,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = y",
+   "law": "x = ((((y*x)*y)*z)*y)*y",
+   "etp": 40917,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*x = y",
+   "law": "x = y*(z*(y*(y*(x*y))))",
+   "etp": 5295,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*x = y",
+   "law": "x = ((((y*x)*y)*y)*z)*y",
+   "etp": 40909,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = y",
+   "law": "x = ((y*((x*z)*x))*y)*y",
+   "etp": 38303,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = y",
+   "law": "x = y*(y*((x*(z*x))*y))",
+   "etp": 7701,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*((y*y)*z))*x)*x = y",
+   "law": "x = y*(y*((z*(x*x))*y))",
+   "etp": 7755,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*((y*y)*z))*x)*x = y",
+   "law": "x = ((y*((x*x)*z))*y)*y",
+   "etp": 38249,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = z",
+   "law": "x = y*((x*y)*(z*(y*y)))",
+   "etp": 9345,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = z",
+   "law": "x = (((y*y)*z)*(y*x))*y",
+   "etp": 36713,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*y = z",
+   "law": "x = y*((x*z)*(y*(z*z)))",
+   "etp": 9384,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*y = z",
+   "law": "x = (((y*y)*z)*(y*x))*z",
+   "etp": 36714,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = y",
+   "law": "x = y*((z*y)*(y*(x*y)))",
+   "etp": 9680,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = y",
+   "law": "x = (((y*x)*y)*(y*z))*y",
+   "etp": 36524,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = y",
+   "law": "x = y*((z*y)*(x*(y*y)))",
+   "etp": 9667,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = y",
+   "law": "x = (((y*y)*x)*(y*z))*y",
+   "etp": 36638,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*y)*((z*x)*z))*x = z",
+   "law": "x = ((y*z)*((x*y)*x))*y",
+   "etp": 35036,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*y)*((z*x)*z))*x = z",
+   "law": "x = y*((x*(y*x))*(z*y))",
+   "etp": 11081,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*x = y",
+   "law": "x = y*((x*(z*x))*(y*y))",
+   "etp": 11116,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*x = y",
+   "law": "x = ((y*y)*((x*z)*x))*y",
+   "etp": 34888,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(x*((x*y)*y))*(z*z) = y",
+   "law": "x = (y*y)*((x*(x*z))*z)",
+   "etp": 19966,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(x*((x*y)*y))*(z*z) = y",
+   "law": "x = (y*((y*x)*x))*(z*z)",
+   "etp": 26105,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(x*(x*x))*((y*z)*z) = y",
+   "law": "x = (y*(y*x))*((z*z)*z)",
+   "etp": 22619,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  },
+  {
+   "key": "(x*(x*x))*((y*z)*z) = y",
+   "law": "x = (y*(y*y))*((x*z)*z)",
+   "etp": 22634,
+   "order": 5,
+   "split": "calib",
+   "status": "CALIB"
+  }
+ ]
+}

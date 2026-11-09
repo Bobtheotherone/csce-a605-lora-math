@@ -956,3 +956,16 @@ a6d6a5063d2ae6e73b272568c1d04f37259d740aab3a757223e08d2e24f17423.  (A first mani
 20 s later because one test iterated specs5/shots.json as a dict; the test was fixed (10/10) and the layer re-frozen;
 the first manifest is kept as MANIFEST5.sha256.v0.  Nothing had run against the frozen layer in between.)
 03:41 chain5d: verify manifest -> K1 ladder (S0, S1, L0, L1, L2 on the 32 calibration laws, k 64) -> exploration.
+03:43 K1 RESULT (runs5/ladder/k1.json): units are the 16 duality classes of the 32 laws (dual laws share a class key;
+the burst runs one representative per class).  Settled classes: S0 2, S1 2, L0 2, L1 2, L2 2 -- in every arm the same
+two classes, the ALPS-known pairs E19966/E26105 and E22619/E22634, which the shared base step (completion of the law
+alone) already settles; hint settlements (S0 2, S1 1, L2 2) fall on those same classes.  None of the 14 Trace-Tree-new
+classes is settled by any arm.  S* = S1 (tie), D = 0, D' = 0, sign-test p = 1.0 -> K1 TRIGGERED: no confirmation
+pool; "the LoRA adds no search power here (at matched budget, on the calibration set)".  Diagnostics: parse rate L0
+0.89 (35.4 distinct hints/law), L2 0.98 (9.3 distinct: low diversity), L1 0.08 (4.7 distinct: the from-scratch model
+does not generalise from its order-6/7 training laws to order 5).  Checker calls: S1 992, S0 671, L0 585, L2 154, L1 77.
+Per PHASE5_PLAN 4b the night continues with exploration rounds (descriptive; ledger sealed until the end).
+03:44 Exploration round 1 pool (runs5/pools/explore_r1.json): 400 order-8 laws (salted sample of one-step extensions
+of the dev order-7 HARD+MODEL laws): HARD 212, MODEL 2, TRIVIAL 95, rest FIN.
+03:55 Round 1, L2: 2/212 HARD laws settled (hints are law-shaped variants, e.g. (x*((y*z)*y))*(x*x) = z), 13.5
+distinct hints/law, parse 0.96, 487 s generation (27k samples) + 236 s acceptance.

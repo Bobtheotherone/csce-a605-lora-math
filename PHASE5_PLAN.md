@@ -103,4 +103,9 @@ read, certificate failing re-check) voids the affected runs; K6 (throttling or W
 - [x] 01:45–02:00 record R0 transcribed from the ETP blueprint ch. 20, Trace-Tree v3, ALPS, ETP v2 (web pages read)
 - [x] 02:00–02:15 engine (terms5, rewrite5, finite5, enum5, pools5, observe5, accept5); reproduction check above
 - [x] 02:10–02:14 dev pools: order 6 (214 laws) and order 7 (2,182 laws; HARD 1,120: train 538, search 295, reserve 287)
-- [ ] SFT harvest (train split) → L1, L2 training → freeze MANIFEST5 → K1 calibration ladder → (Stage 2) → ledger opening
+- [x] 02:47–03:23 SFT harvest (train split; S1 6/538 + 1/25, S0 4/538 + 1/25) → runs5/sft/sft5.json (144 rows)
+- [x] 03:27–03:38 L2 (LoRA r32, 300 steps) and L1 (tiny, 800 steps) trained
+- [x] 03:40 freeze MANIFEST5 (sha256 36b4413e…); plan sha256 at freeze a6d6a506…
+- [x] 03:43 K1 ladder: every arm settles the same 2 of 16 calibration classes (the ALPS-known pairs, via the base
+  step); D = D' = 0, p = 1.0 → **K1 TRIGGERED**; no confirmation pool
+- [ ] exploration rounds (4b) → ledger opening (§5) → vetting → SESSION_REPORT_PHASE5.md

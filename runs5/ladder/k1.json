@@ -1,0 +1,185 @@
+{
+ "k": 64,
+ "base_settled": 2,
+ "counts": {
+  "S0": 2,
+  "S1": 2,
+  "L0": 2,
+  "L1": 2,
+  "L2": 2
+ },
+ "meta": {
+  "S0": {
+   "solved_by_hints": 2,
+   "calls": 671,
+   "parse_rate": null,
+   "secs": 2.9,
+   "mean_hints": 42.1875
+  },
+  "S1": {
+   "solved_by_hints": 1,
+   "calls": 992,
+   "parse_rate": null,
+   "secs": 0.6,
+   "mean_hints": 64.0
+  },
+  "L0": {
+   "solved_by_hints": 0,
+   "calls": 585,
+   "parse_rate": 0.89306640625,
+   "secs": 38.2,
+   "mean_hints": 35.4375
+  },
+  "L1": {
+   "solved_by_hints": 0,
+   "calls": 77,
+   "parse_rate": 0.0791015625,
+   "secs": 12.2,
+   "mean_hints": 4.6875
+  },
+  "L2": {
+   "solved_by_hints": 2,
+   "calls": 154,
+   "parse_rate": 0.982421875,
+   "secs": 30.5,
+   "mean_hints": 9.3125
+  }
+ },
+ "K1": {
+  "S_star": "S1",
+  "D": 0,
+  "D_prime": 0,
+  "p": 1.0,
+  "passes": false
+ },
+ "per_law": {
+  "((((x*y)*x)*x)*z)*x = z": {
+   "etp": 41252,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((((x*y)*x)*z)*y)*z = y": {
+   "etp": 4957,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((((x*y)*x)*x)*z)*y = z": {
+   "etp": 41253,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((((x*y)*x)*z)*x)*x = z": {
+   "etp": 41239,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((((x*y)*x)*z)*x)*x = y": {
+   "etp": 40917,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((((x*y)*x)*x)*z)*x = y": {
+   "etp": 40909,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((x*((y*z)*y))*x)*x = y": {
+   "etp": 7701,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((x*((y*y)*z))*x)*x = y": {
+   "etp": 38249,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "(((x*x)*y)*(x*z))*x = z": {
+   "etp": 36713,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "(((x*x)*y)*(x*z))*y = z": {
+   "etp": 36714,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "(((x*y)*x)*(x*z))*x = y": {
+   "etp": 36524,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "(((x*x)*y)*(x*z))*x = y": {
+   "etp": 36638,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((x*y)*((z*x)*z))*x = z": {
+   "etp": 11081,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "((x*x)*((y*z)*y))*x = y": {
+   "etp": 34888,
+   "S0": false,
+   "S1": false,
+   "L0": false,
+   "L1": false,
+   "L2": false
+  },
+  "(x*((x*y)*y))*(z*z) = y": {
+   "etp": 26105,
+   "S0": true,
+   "S1": true,
+   "L0": true,
+   "L1": true,
+   "L2": true
+  },
+  "(x*(x*x))*((y*z)*z) = y": {
+   "etp": 22634,
+   "S0": true,
+   "S1": true,
+   "L0": true,
+   "L1": true,
+   "L2": true
+  }
+ }
+}

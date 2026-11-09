@@ -1,0 +1,195 @@
+{
+ "spec": {
+  "id": "S1",
+  "type": "enum",
+  "max_order": 4,
+  "max_vars": 3
+ },
+ "pool": "runs5\\pools\\calib32.json",
+ "split": "calib",
+ "status": "CALIB",
+ "k": 64,
+ "n_laws": 16,
+ "solved": 1,
+ "calls": 992,
+ "secs_propose": 0.0,
+ "secs_total": 0.6,
+ "mean_hints": 64.0,
+ "parse_rate": null,
+ "laws": [
+  {
+   "key": "((((x*y)*x)*x)*z)*x = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*x = z",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*x)*z)*y = z",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*z)*x)*x = z",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((((x*y)*x)*z)*y)*z = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*x = z",
+   "n_hints": 64,
+   "calls": 70,
+   "status": {
+    "TOO_STRONG": 62,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*x)*y)*(x*z))*y = z",
+   "n_hints": 64,
+   "calls": 70,
+   "status": {
+    "TOO_STRONG": 62,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*y)*z))*x)*x = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*x = y",
+   "n_hints": 64,
+   "calls": 70,
+   "status": {
+    "TOO_STRONG": 62,
+    "NONE": 2
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "((x*y)*((z*x)*z))*x = z",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  },
+  {
+   "key": "(x*((x*y)*y))*(z*z) = y",
+   "n_hints": 64,
+   "calls": 14,
+   "status": {
+    "TOO_STRONG": 13,
+    "MODEL": 1
+   },
+   "first": 13,
+   "models": [
+    {
+     "i": 13,
+     "hint": "x*x = y*y",
+     "order": "kbo_lr",
+     "nrules": 9,
+     "neqs": 0,
+     "nconst": 1,
+     "rules_noconst": []
+    }
+   ]
+  },
+  {
+   "key": "(x*(x*x))*((y*z)*z) = y",
+   "n_hints": 64,
+   "calls": 64,
+   "status": {
+    "TOO_STRONG": 64
+   },
+   "first": null,
+   "models": []
+  }
+ ]
+}
