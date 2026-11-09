@@ -1009,3 +1009,35 @@ n_hits 0.  Exploration totals rounds 1-4 (1,157 HARD laws, k 64): L0 9 (5 unique
 L1 1 (0); checker calls L0 109,901, S1 111,230, L2 50,289, L1 5,278.  Positive control re-run: 114 certified
 structures, 45 hit a known law, every one its own seed (E28770 15, E22818 22, E41082 3) or calibration target
 (E26105 3, E22634 2).  PHASE 5 CLOSED: no serendipitous settlement of any open record entry; K1 triggered.
+
+## 2026-11-09 — PHASE 6 (user present: push to settle an open order-5 law; LoRA must be the discoverer)
+09:00 User: Smart App Control turned off (z3, scipy, transformers, peft, Lean load again -- checked).  Push hard to
+settle at least one of the 84 open laws; strongest reasonable model; "Be careful not to solve it yourself"; research
+phase if failing.  PHASE6_PLAN.md written 09:05 (targets declared, firewall, attribution rule: LoRA credit only if
+L2 finds it and L0 + symbolic controls at matched budget (and symbolic at 10x) do not).
+09:01-09:04 Stage A (hint channel on the 42 open classes, k 256): S1 0/42, S0 0/42; LLM arms OOM (1,024 samples for
+one prompt) -> qwen5.generate now splits a prompt's samples into budget-sized units; relaunched 09:20.
+09:03-09:05 Qwen3-8B downloaded with the user's approval (huggingface.co/Qwen/Qwen3-8B, 16.4 GB, 122 s); runs in
+qwen5 (15.3 GB VRAM; " Paris" top-1).
+09:05-09:20 C3 integer channel (Presburger ops, z3 proof, Lean omega): positive controls proved (ETP's E1648 model);
+S-GP 2,400 programs/law and Qwen3-8B FunSearch 480 samples/law on the 10 Table-20.1 Austin laws: no model (best
+violation rate ~0.5).  Research agent (~09:33): no Presburger map Z^2 -> Z is injective, so integer models cannot meet
+the joint-cancellation Austin laws need; the only family with results on these laws is Trace-Tree's clause models.
+09:21-09:42 Deep completion (10-30x limits) on the 42 classes: 168/168 LIMIT (symbolic reach audit: no settlement).
+09:34-09:46 C5 clause models (protected/phase6/clause6.py): sound case-analysis checker (functionality by premise
+inversion; law by symbolic evaluation with case splits, unification + occurs check, premise feasibility to depth 2).
+Bug caught ~09:44: check_F compared a clause with an un-renamed copy (clauses not normalised) and briefly passed bogus
+full-mask programs; fixed (normalise first) -- after the fix only visible-output clauses pass.  Validation:
+Trace-Tree's published clause for E4952 certified; mask search certifies 10/32 calibration laws (5/14 classes, the
+same clauses as Trace-Tree Table 1) and 6/10 Table-20.1 laws; every certified program passes 300 random concrete
+tests (the concrete test is a weak refuter: two uncertified programs also pass).
+09:47 SYMBOLIC BASELINE S-mask (single-clause masks, law and dual, our checker) on the 84 open laws, 61 s:
+CERTIFIED E5833 (x = y*(x*(y*((z*x)*y))), Table 20.2, open) with mask [0,1]:
+S(z,x,w) & S(w,y,u) => C(y,<x,<y,u>>,x), and its dual E40070.  Credited to the SYMBOLIC engine (Trace-Tree's
+method re-implemented), NOT to the LoRA.  Probably one of Trace-Tree's 3 "memory limit" laws (candidate found, Lean
+compilation exceeded 2 GB) -- to be checked.  Vetting started: independent checker, adversarial concrete tests, record
+re-check; status PROVISIONAL.  (Clock times in this phase-6 block were corrected at 09:53 from file timestamps.)
+09:50 Symbolic generalisations (up to 20 per law/orientation) and greedy patching add nothing on the known laws (still
+10/32 calibration, 6/10 Table 20.1): the checker's reasoning, not the program space, is the bottleneck -- the missed
+Trace-Tree clauses need induction on tree size (an infinite descent of premise goals), which Trace-Tree's checker has.
+09:52 Stage A LLM hint arms: A_L0 (Qwen3-4B) 0/42, A_L2 (phase-5 LoRA) 0/42 (21 distinct hints/law); A_L0_8B running.

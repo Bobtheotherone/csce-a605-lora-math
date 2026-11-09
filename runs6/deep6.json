@@ -1,0 +1,1523 @@
+{
+ "limits": {
+  "max_rules": 200,
+  "max_steps": 6000,
+  "max_size": 60,
+  "max_matches": 6000000,
+  "max_consts": 6
+ },
+ "results": [
+  {
+   "key": "((((x*y)*z)*x)*x)*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.2
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.2
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.2
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.2
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 9,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*(y*z))*x)*y)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.2
+  },
+  {
+   "key": "(((x*(y*z))*x)*y)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*(y*z))*x)*y)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*(y*z))*x)*y)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 16,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 5,
+   "eqs": 0,
+   "steps": 6,
+   "secs": 0.0
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 5,
+   "eqs": 0,
+   "steps": 6,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 5,
+   "eqs": 0,
+   "steps": 6,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 5,
+   "eqs": 0,
+   "steps": 6,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*(y*z))*y)*x)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.6
+  },
+  {
+   "key": "(((x*(y*z))*y)*x)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.8
+  },
+  {
+   "key": "(((x*(y*z))*y)*x)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.8
+  },
+  {
+   "key": "(((x*(y*z))*y)*x)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.9
+  },
+  {
+   "key": "(((x*(x*y))*z)*x)*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*(x*y))*z)*x)*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*(x*y))*z)*x)*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*(x*y))*z)*x)*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.6
+  },
+  {
+   "key": "(((x*y)*(y*z))*x)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.6
+  },
+  {
+   "key": "(((x*y)*(y*z))*x)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.6
+  },
+  {
+   "key": "(((x*y)*(y*z))*x)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.6
+  },
+  {
+   "key": "(((x*y)*(y*z))*x)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 13,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.7
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 12,
+   "secs": 0.4
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 16,
+   "eqs": 0,
+   "steps": 26,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*(y*x))*z)*y)*z = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 49,
+   "eqs": 0,
+   "steps": 53,
+   "secs": 13.3
+  },
+  {
+   "key": "(((x*(y*x))*z)*y)*z = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 49,
+   "eqs": 0,
+   "steps": 53,
+   "secs": 13.3
+  },
+  {
+   "key": "(((x*(y*x))*z)*y)*z = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 49,
+   "eqs": 0,
+   "steps": 53,
+   "secs": 13.5
+  },
+  {
+   "key": "(((x*(y*x))*z)*y)*z = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 49,
+   "eqs": 0,
+   "steps": 53,
+   "secs": 13.6
+  },
+  {
+   "key": "(((x*y)*(z*z))*x)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 45,
+   "eqs": 0,
+   "steps": 1124,
+   "secs": 0.7
+  },
+  {
+   "key": "(((x*y)*(z*z))*x)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 45,
+   "eqs": 0,
+   "steps": 1124,
+   "secs": 0.7
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 20,
+   "eqs": 0,
+   "steps": 23,
+   "secs": 1.4
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 20,
+   "eqs": 0,
+   "steps": 23,
+   "secs": 1.6
+  },
+  {
+   "key": "(((x*y)*(z*z))*x)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 100,
+   "eqs": 0,
+   "steps": 2314,
+   "secs": 4.1
+  },
+  {
+   "key": "(((x*y)*(z*z))*x)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 101,
+   "eqs": 0,
+   "steps": 2631,
+   "secs": 4.7
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 20,
+   "eqs": 0,
+   "steps": 23,
+   "secs": 1.4
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 20,
+   "eqs": 0,
+   "steps": 23,
+   "secs": 1.4
+  },
+  {
+   "key": "((x*(x*(y*z)))*y)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 77,
+   "eqs": 0,
+   "steps": 150,
+   "secs": 38.1
+  },
+  {
+   "key": "((x*(x*(y*z)))*y)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 77,
+   "eqs": 0,
+   "steps": 150,
+   "secs": 38.2
+  },
+  {
+   "key": "((x*(x*(y*z)))*y)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 77,
+   "eqs": 0,
+   "steps": 150,
+   "secs": 37.7
+  },
+  {
+   "key": "((x*(x*(y*z)))*y)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 77,
+   "eqs": 0,
+   "steps": 150,
+   "secs": 38.0
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 14,
+   "eqs": 0,
+   "steps": 29,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 14,
+   "eqs": 0,
+   "steps": 29,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*x)*(y*z))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 20,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*y)*x)*(y*z))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 20,
+   "secs": 0.4
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 14,
+   "eqs": 0,
+   "steps": 29,
+   "secs": 0.4
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 14,
+   "eqs": 0,
+   "steps": 29,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*x)*(y*z))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 20,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*y)*x)*(y*z))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 20,
+   "secs": 0.3
+  },
+  {
+   "key": "(((x*y)*y)*(x*z))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 60,
+   "eqs": 0,
+   "steps": 190,
+   "secs": 18.2
+  },
+  {
+   "key": "(((x*y)*y)*(x*z))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 60,
+   "eqs": 0,
+   "steps": 190,
+   "secs": 18.3
+  },
+  {
+   "key": "(((x*y)*y)*(x*z))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 60,
+   "eqs": 0,
+   "steps": 190,
+   "secs": 19.4
+  },
+  {
+   "key": "(((x*y)*y)*(x*z))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 60,
+   "eqs": 0,
+   "steps": 190,
+   "secs": 19.9
+  },
+  {
+   "key": "((x*(y*z))*(x*y))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 24,
+   "eqs": 0,
+   "steps": 39,
+   "secs": 2.7
+  },
+  {
+   "key": "((x*(y*z))*(x*y))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 24,
+   "eqs": 0,
+   "steps": 39,
+   "secs": 2.9
+  },
+  {
+   "key": "((x*(y*z))*(x*y))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 24,
+   "eqs": 0,
+   "steps": 39,
+   "secs": 2.9
+  },
+  {
+   "key": "((x*(y*z))*(x*y))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 24,
+   "eqs": 0,
+   "steps": 39,
+   "secs": 2.9
+  },
+  {
+   "key": "((x*(x*y))*(x*z))*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 42,
+   "eqs": 2,
+   "steps": 122,
+   "secs": 4.9
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*z = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 23,
+   "eqs": 0,
+   "steps": 168,
+   "secs": 0.4
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*z = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 23,
+   "eqs": 0,
+   "steps": 168,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*z = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 23,
+   "eqs": 0,
+   "steps": 168,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*z = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 23,
+   "eqs": 0,
+   "steps": 168,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 7,
+   "eqs": 0,
+   "steps": 8,
+   "secs": 0.1
+  },
+  {
+   "key": "((x*x)*(y*(y*z)))*z = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 123,
+   "eqs": 78,
+   "steps": 1153,
+   "secs": 19.5
+  },
+  {
+   "key": "((x*x)*(y*(y*z)))*z = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 21,
+   "eqs": 0,
+   "steps": 238,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*x)*(y*(y*z)))*z = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 59,
+   "eqs": 0,
+   "steps": 653,
+   "secs": 1.1
+  },
+  {
+   "key": "((x*x)*(y*(y*z)))*z = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 21,
+   "eqs": 0,
+   "steps": 240,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*z = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 202,
+   "secs": 194.1
+  },
+  {
+   "key": "((x*((y*z)*x))*y)*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 374,
+   "secs": 344.0
+  },
+  {
+   "key": "((x*((y*z)*x))*y)*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 374,
+   "secs": 345.0
+  },
+  {
+   "key": "((x*((y*z)*x))*y)*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 374,
+   "secs": 345.3
+  },
+  {
+   "key": "((x*((y*z)*x))*y)*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 374,
+   "secs": 345.7
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 47,
+   "secs": 6.6
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 47,
+   "secs": 6.8
+  },
+  {
+   "key": "((x*(x*y))*(x*z))*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 116,
+   "eqs": 85,
+   "steps": 1009,
+   "secs": 285.7
+  },
+  {
+   "key": "((x*(x*y))*(x*z))*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 116,
+   "eqs": 85,
+   "steps": 1009,
+   "secs": 286.5
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 47,
+   "secs": 5.9
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 47,
+   "secs": 6.0
+  },
+  {
+   "key": "(x*(((y*x)*z)*y))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 56,
+   "secs": 2.9
+  },
+  {
+   "key": "(x*(((y*x)*z)*y))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 56,
+   "secs": 2.9
+  },
+  {
+   "key": "(x*(((y*x)*z)*y))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 56,
+   "secs": 3.0
+  },
+  {
+   "key": "(x*(((y*x)*z)*y))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 29,
+   "eqs": 0,
+   "steps": 56,
+   "secs": 3.6
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 6,
+   "eqs": 0,
+   "steps": 7,
+   "secs": 0.1
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*z = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 41,
+   "eqs": 0,
+   "steps": 46,
+   "secs": 4.3
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*z = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 41,
+   "eqs": 0,
+   "steps": 46,
+   "secs": 4.3
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*z = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 41,
+   "eqs": 0,
+   "steps": 46,
+   "secs": 4.6
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*z = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 41,
+   "eqs": 0,
+   "steps": 46,
+   "secs": 4.8
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 4,
+   "eqs": 0,
+   "steps": 5,
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 4,
+   "eqs": 0,
+   "steps": 5,
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 4,
+   "eqs": 0,
+   "steps": 5,
+   "secs": 0.0
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 4,
+   "eqs": 0,
+   "steps": 5,
+   "secs": 0.0
+  },
+  {
+   "key": "((x*(x*y))*x)*(y*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.2
+  },
+  {
+   "key": "((x*(x*y))*x)*(y*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.2
+  },
+  {
+   "key": "((x*(x*y))*x)*(y*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*(x*y))*x)*(y*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 22,
+   "secs": 0.2
+  },
+  {
+   "key": "((x*(x*y))*y)*(z*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 39,
+   "eqs": 0,
+   "steps": 333,
+   "secs": 2.0
+  },
+  {
+   "key": "((x*(x*y))*y)*(z*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 39,
+   "eqs": 0,
+   "steps": 333,
+   "secs": 2.2
+  },
+  {
+   "key": "((x*(x*y))*y)*(z*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 39,
+   "eqs": 0,
+   "steps": 333,
+   "secs": 2.4
+  },
+  {
+   "key": "((x*(x*y))*y)*(z*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 39,
+   "eqs": 0,
+   "steps": 333,
+   "secs": 2.4
+  },
+  {
+   "key": "((x*(x*y))*(x*z))*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 116,
+   "eqs": 85,
+   "steps": 1009,
+   "secs": 314.4
+  },
+  {
+   "key": "(x*(((y*z)*z)*y))*x = z",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 137,
+   "eqs": 64,
+   "steps": 1171,
+   "secs": 61.4
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*z = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 202,
+   "secs": 193.4
+  },
+  {
+   "key": "(x*(((y*z)*z)*y))*x = z",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 137,
+   "eqs": 64,
+   "steps": 1170,
+   "secs": 64.6
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*z = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 202,
+   "secs": 192.4
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*z = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 202,
+   "secs": 192.5
+  },
+  {
+   "key": "(((x*y)*x)*x)*(y*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 1,
+   "steps": 21,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*x)*x)*(y*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 1,
+   "steps": 21,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*x)*x)*(y*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 0,
+   "steps": 20,
+   "secs": 0.5
+  },
+  {
+   "key": "(((x*y)*x)*x)*(y*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 1,
+   "steps": 21,
+   "secs": 0.5
+  },
+  {
+   "key": "((x*y)*(y*(x*z)))*x = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 190,
+   "steps": 534,
+   "secs": 199.6
+  },
+  {
+   "key": "(x*(((y*z)*z)*y))*x = z",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 64,
+   "eqs": 137,
+   "steps": 1999,
+   "secs": 56.4
+  },
+  {
+   "key": "((x*y)*(y*(x*z)))*x = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 190,
+   "steps": 534,
+   "secs": 201.3
+  },
+  {
+   "key": "(x*(((y*z)*z)*y))*x = z",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 110,
+   "eqs": 91,
+   "steps": 746,
+   "secs": 59.6
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 31,
+   "eqs": 0,
+   "steps": 65,
+   "secs": 4.3
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 31,
+   "eqs": 0,
+   "steps": 65,
+   "secs": 4.4
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 31,
+   "eqs": 0,
+   "steps": 65,
+   "secs": 4.2
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 31,
+   "eqs": 0,
+   "steps": 65,
+   "secs": 4.4
+  },
+  {
+   "key": "((x*y)*(y*(x*z)))*x = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 190,
+   "steps": 534,
+   "secs": 363.7
+  },
+  {
+   "key": "((x*y)*(y*(x*z)))*x = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 11,
+   "eqs": 190,
+   "steps": 534,
+   "secs": 365.8
+  },
+  {
+   "key": "(x*(y*(y*x)))*(z*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 2694,
+   "secs": 236.4
+  },
+  {
+   "key": "(x*(y*(y*x)))*(z*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 2694,
+   "secs": 236.9
+  },
+  {
+   "key": "(x*(y*(y*x)))*(z*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 2690,
+   "secs": 219.5
+  },
+  {
+   "key": "(x*(y*(y*x)))*(z*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 2694,
+   "secs": 219.6
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*x) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 477,
+   "secs": 226.3
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*x) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 477,
+   "secs": 227.0
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*x) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 477,
+   "secs": 207.9
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*x) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 477,
+   "secs": 208.1
+  },
+  {
+   "key": "((x*y)*y)*((y*x)*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 711,
+   "secs": 221.3
+  },
+  {
+   "key": "((x*y)*y)*((y*x)*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 711,
+   "secs": 221.6
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*w) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 166,
+   "eqs": 0,
+   "steps": 5134,
+   "secs": 216.8
+  },
+  {
+   "key": "((x*y)*y)*((y*x)*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 711,
+   "secs": 241.7
+  },
+  {
+   "key": "((x*y)*y)*((y*x)*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 201,
+   "eqs": 0,
+   "steps": 711,
+   "secs": 245.3
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*w) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 166,
+   "eqs": 0,
+   "steps": 5134,
+   "secs": 222.5
+  },
+  {
+   "key": "((x*y)*x)*(y*(y*z)) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.2
+  },
+  {
+   "key": "((x*y)*x)*(y*(y*z)) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.2
+  },
+  {
+   "key": "((x*y)*x)*(y*(y*z)) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.3
+  },
+  {
+   "key": "((x*y)*x)*(y*(y*z)) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 10,
+   "eqs": 0,
+   "steps": 18,
+   "secs": 0.3
+  },
+  {
+   "key": "(x*(x*y))*((y*y)*z) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 96,
+   "eqs": 105,
+   "steps": 1026,
+   "secs": 101.4
+  },
+  {
+   "key": "(x*(x*y))*((y*y)*z) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 96,
+   "eqs": 105,
+   "steps": 1026,
+   "secs": 102.3
+  },
+  {
+   "key": "((x*y)*x)*(y*(x*z)) = y",
+   "order": "kbo_rl",
+   "status": "LIMIT",
+   "rules": 104,
+   "eqs": 0,
+   "steps": 241,
+   "secs": 70.0
+  },
+  {
+   "key": "((x*y)*x)*(y*(x*z)) = y",
+   "order": "kbo_lr",
+   "status": "LIMIT",
+   "rules": 104,
+   "eqs": 0,
+   "steps": 241,
+   "secs": 70.6
+  },
+  {
+   "key": "(x*(x*y))*((y*y)*z) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 101,
+   "eqs": 100,
+   "steps": 608,
+   "secs": 80.2
+  },
+  {
+   "key": "(x*(x*y))*((y*y)*z) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 71,
+   "eqs": 130,
+   "steps": 1094,
+   "secs": 108.4
+  },
+  {
+   "key": "((x*y)*x)*(y*(x*z)) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 104,
+   "eqs": 0,
+   "steps": 241,
+   "secs": 61.8
+  },
+  {
+   "key": "((x*y)*x)*(y*(x*z)) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 104,
+   "eqs": 0,
+   "steps": 241,
+   "secs": 62.2
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*w) = y",
+   "order": "lpo_lr",
+   "status": "LIMIT",
+   "rules": 166,
+   "eqs": 0,
+   "steps": 5134,
+   "secs": 232.6
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*w) = y",
+   "order": "lpo_rl",
+   "status": "LIMIT",
+   "rules": 166,
+   "eqs": 0,
+   "steps": 5134,
+   "secs": 233.4
+  }
+ ]
+}

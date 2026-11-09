@@ -1,0 +1,29 @@
+{
+    "id":  "A_L0_8B",
+    "type":  "llm",
+    "model":  "Qwen3-8B",
+    "precision":  "fp16",
+    "temperature":  1.0,
+    "top_p":  0.95,
+    "max_new_tokens":  48,
+    "oversample":  4,
+    "seed":  6,
+    "prompt_version":  "p5v1",
+    "shots":  [
+                  [
+                      "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+                      "x = x*(y*(x*y))"
+                  ],
+                  [
+                      "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+                      "x = y*((y*x)*x)"
+                  ],
+                  [
+                      "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+                      "x = y*(x*y)"
+                  ]
+              ],
+    "grammar_mask":  true,
+    "token_budget":  20000,
+    "adapter":  null
+}

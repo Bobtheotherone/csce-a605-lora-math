@@ -1,0 +1,340 @@
+{
+ "laws": [
+  {
+   "key": "((((x*y)*z)*x)*x)*x = z",
+   "law": "x = y*(y*(y*(x*(z*y))))",
+   "etp": 5093,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((((x*y)*z)*x)*x)*x = y",
+   "law": "x = y*(y*(y*(z*(x*y))))",
+   "etp": 5107,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*(y*z))*x)*y)*x = y",
+   "law": "x = y*(x*(y*((z*x)*y)))",
+   "etp": 5833,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*(y*x))*z)*y)*z = y",
+   "law": "x = y*(x*(y*((z*x)*z)))",
+   "etp": 5834,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*(x*y))*x)*z)*x = z",
+   "law": "x = y*(x*(y*((z*y)*y)))",
+   "etp": 5837,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*(y*z))*y)*x)*x = y",
+   "law": "x = y*(y*(x*((z*x)*y)))",
+   "etp": 5947,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*(x*y))*z)*x)*x = z",
+   "law": "x = y*(y*(x*((z*y)*y)))",
+   "etp": 5951,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = z",
+   "law": "x = y*(y*((x*y)*(z*y)))",
+   "etp": 6820,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*(y*z))*x)*x = y",
+   "law": "x = y*(y*((z*x)*(x*y)))",
+   "etp": 6878,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*(x*z))*x)*x = y",
+   "law": "x = y*(y*((z*y)*(x*y)))",
+   "etp": 6895,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*(z*z))*x)*x = y",
+   "law": "x = y*(y*((z*z)*(x*y)))",
+   "etp": 6912,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*((y*z)*x))*y)*x = y",
+   "law": "x = y*(x*((y*(z*x))*y))",
+   "etp": 7587,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*((y*z)*y))*x)*x = z",
+   "law": "x = y*(y*((z*(x*z))*y))",
+   "etp": 7763,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*(x*(y*z)))*y)*x = y",
+   "law": "x = y*(x*(((z*x)*y)*y))",
+   "etp": 8485,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*x)*(x*z))*x = z",
+   "law": "x = y*((x*y)*(y*(z*y)))",
+   "etp": 9337,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*x)*(y*z))*x = y",
+   "law": "x = y*((z*x)*(y*(x*y)))",
+   "etp": 9603,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*y)*(x*z))*x = y",
+   "law": "x = y*((z*y)*(x*(x*y)))",
+   "etp": 9663,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*(y*z))*(x*y))*x = y",
+   "law": "x = y*((x*y)*((z*x)*y))",
+   "etp": 10218,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*(x*y))*(x*z))*x = z",
+   "law": "x = y*((x*y)*((z*y)*y))",
+   "etp": 10222,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*x)*((y*z)*y))*z = y",
+   "law": "x = y*((x*(y*x))*(z*z))",
+   "etp": 11082,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = z",
+   "law": "x = y*((y*(x*y))*(z*y))",
+   "etp": 11205,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*((x*z)*x))*x = y",
+   "law": "x = y*((y*(z*y))*(x*y))",
+   "etp": 11280,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*x)*(y*(y*z)))*z = y",
+   "law": "x = y*(((y*x)*x)*(z*z))",
+   "etp": 12073,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*z = y",
+   "law": "x = y*(((y*x)*z)*(x*z))",
+   "etp": 12087,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*(x*(y*z)))*x = y",
+   "law": "x = y*(((z*x)*y)*(x*y))",
+   "etp": 12234,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*(((y*x)*z)*y))*x = y",
+   "law": "x = y*((x*(z*(y*x)))*y)",
+   "etp": 12883,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = z",
+   "law": "x = y*((x*((z*y)*y))*y)",
+   "etp": 13764,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*z = y",
+   "law": "x = y*((y*((x*z)*z))*z)",
+   "etp": 13849,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*((x*(x*y))*z))*x = y",
+   "law": "x = y*((z*((x*y)*y))*y)",
+   "etp": 13992,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*(x*y))*x)*(y*z) = y",
+   "law": "x = (y*x)*(z*((x*z)*z))",
+   "etp": 18137,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*(x*y))*y)*(z*z) = y",
+   "law": "x = (y*y)*(x*((x*z)*z))",
+   "etp": 18212,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*(y*(x*z)))*x = y",
+   "law": "x = y*(((z*y)*x)*(x*y))",
+   "etp": 12294,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*(((y*z)*z)*y))*x = z",
+   "law": "x = y*((z*(x*(x*z)))*y)",
+   "etp": 13102,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(((x*y)*x)*x)*(y*z) = y",
+   "law": "x = (y*x)*(z*(z*(x*z)))",
+   "etp": 17286,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*(y*(y*x)))*(z*z) = y",
+   "law": "x = (y*y)*(((z*x)*x)*z)",
+   "etp": 20911,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*z) = y",
+   "law": "x = (y*(y*x))*(x*(x*z))",
+   "etp": 21714,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*x) = y",
+   "law": "x = (y*(z*x))*(x*(x*y))",
+   "etp": 21864,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*y)*((y*x)*z) = y",
+   "law": "x = (y*(z*x))*(x*(x*z))",
+   "etp": 21865,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*y)*((y*z)*w) = y",
+   "law": "x = (y*(z*x))*(x*(x*w))",
+   "etp": 21866,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "(x*(x*y))*((y*y)*z) = y",
+   "law": "x = (y*(x*x))*((x*z)*z)",
+   "etp": 22446,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*x)*(y*(y*z)) = y",
+   "law": "x = ((y*x)*x)*(z*(x*z))",
+   "etp": 23337,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  },
+  {
+   "key": "((x*y)*x)*(y*(x*z)) = y",
+   "law": "x = ((y*x)*y)*(x*(y*z))",
+   "etp": 23357,
+   "order": 5,
+   "split": "target",
+   "status": "TARGET"
+  }
+ ]
+}

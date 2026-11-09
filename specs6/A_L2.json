@@ -1,0 +1,29 @@
+{
+ "id": "A_L2",
+ "type": "llm",
+ "model": "Qwen3-4B",
+ "precision": "fp16",
+ "temperature": 1.0,
+ "top_p": 0.95,
+ "max_new_tokens": 48,
+ "oversample": 4,
+ "seed": 6,
+ "prompt_version": "p5v1",
+ "shots": [
+  [
+   "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+   "x = x*(y*(x*y))"
+  ],
+  [
+   "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+   "x = y*((y*x)*x)"
+  ],
+  [
+   "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+   "x = y*(x*y)"
+  ]
+ ],
+ "grammar_mask": true,
+ "token_budget": 40000,
+ "adapter": "artifacts/phase5/L2-r32"
+}

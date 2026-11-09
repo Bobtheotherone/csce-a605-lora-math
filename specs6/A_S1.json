@@ -1,0 +1,6 @@
+{
+ "id": "A_S1",
+ "type": "enum",
+ "max_order": 4,
+ "max_vars": 3
+}

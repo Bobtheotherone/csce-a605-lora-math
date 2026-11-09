@@ -223,14 +223,25 @@ def generate(m: Qwen3, prompts, n, T=0.9, top_p=0.95, max_new=48, seed=0, alphab
     if alphabet is None:
         allow = torch.zeros_like(allow)
     enc = [m.encode(p) for p in prompts]
-    outs = []
+    # 09:10 (phase 6): work units = (prompt, number of samples); a prompt whose n samples exceed the token budget is
+    # split into several units (each re-prefills the prompt), so any n fits in memory (n = 1024 ran out of memory).
+    units = []
+    for i, x in enumerate(enc):
+        cap = max(1, budget // (len(x) + max_new))
+        left = n
+        while left > 0:
+            units.append((i, min(cap, left)))
+            left -= min(cap, left)
+    results = [[] for _ in prompts]
     s = 0
-    while s < len(prompts):
+    while s < len(units):
         e = s + 1
-        while e < len(prompts) and (max_prompts is None or e - s < max_prompts) and \
-                n * (max(len(x) for x in enc[s:e + 1]) + max_new) * (e + 1 - s) <= budget:
+        while e < len(units) and (max_prompts is None or e - s < max_prompts) and \
+                sum(c for _, c in units[s:e + 1]) * (max(len(enc[i]) for i, _ in units[s:e + 1]) + max_new) <= budget:
             e += 1
-        chunk = enc[s:e]
+        cu = units[s:e]
+        chunk = [enc[i] for i, _ in cu]
+        counts = torch.tensor([c for _, c in cu], device="cuda")
         P, Lp = len(chunk), max(len(x) for x in chunk)
         ids = torch.full((P, Lp), m.pad, dtype=torch.long, device="cuda")
         att = torch.zeros((P, Lp), dtype=torch.bool, device="cuda")
@@ -245,12 +256,12 @@ def generate(m: Qwen3, prompts, n, T=0.9, top_p=0.95, max_new=48, seed=0, alphab
                    torch.empty(P, nkv, Ltot, hd, dtype=m.dt, device="cuda")) for _ in m.layers]
         h = m.hidden(ids, pos, mask[:, None], caches, 0)
         logits = m.logits(h[:, -1]).float()
-        B = P * n
-        caches = [(K.repeat_interleave(n, 0), V.repeat_interleave(n, 0)) for K, V in caches]
+        B = int(counts.sum())
+        caches = [(K.repeat_interleave(counts, 0), V.repeat_interleave(counts, 0)) for K, V in caches]
         keymask = torch.zeros((B, Ltot), dtype=torch.bool, device="cuda")
-        keymask[:, :Lp] = att.repeat_interleave(n, 0)
-        logits = logits.repeat_interleave(n, 0)
-        last = pos[:, -1:].repeat_interleave(n, 0)
+        keymask[:, :Lp] = att.repeat_interleave(counts, 0)
+        logits = logits.repeat_interleave(counts, 0)
+        last = pos[:, -1:].repeat_interleave(counts, 0)
         gen = torch.Generator(device="cuda").manual_seed(int(seed) * 1_000_003 + s)
         done = torch.zeros(B, dtype=torch.bool, device="cuda")
         toks = []
@@ -273,14 +284,16 @@ def generate(m: Qwen3, prompts, n, T=0.9, top_p=0.95, max_new=48, seed=0, alphab
             h = m.hidden(nxt[:, None], last, keymask[:, None, None, :Lp + t + 1], caches, Lp + t)
             logits = m.logits(h[:, -1]).float()
         tk = torch.stack(toks, 1).tolist()
-        for j in range(P):
-            outs.append([m.tok.decode([x for x in tk[j * n + r] if x != m.pad], skip_special_tokens=True)
-                         for r in range(n)])
+        row = 0
+        for (pi, c) in cu:
+            for r in range(c):
+                results[pi].append(m.tok.decode([x for x in tk[row + r] if x != m.pad], skip_special_tokens=True))
+            row += c
         del caches, h, logits, keymask
         if torch.cuda.memory_reserved() > 0.70 * torch.cuda.get_device_properties(0).total_memory:
             torch.cuda.empty_cache()
         s = e
-    return outs
+    return results
 
 
 # ------------------------------------------------------------------ LoRA SFT
