@@ -71,5 +71,8 @@ record re-checked on the day (blueprint ch. 20, Trace-Tree repo/abstract, ALPS, 
 - [x] 10:35 S-mask v2 on the 84: 5 classes certified (E5833, E36514, E11205, E11280, E21714 + duals); 10:43 S-patch:
       E5837/E40221 (2 clauses).  10:12-11:06 all six independently VERIFIED (Lean 4, re-compiled).  SYMBOLIC credit.
 - [x] 10:52-11:01 8B hint LoRA (L2h-8B) on the 42 classes: 0/42
-- [ ] clause arms L0c-8B / L2c-8B on the open laws and calibration (chain6c, running from 11:01)
-- [ ] record check of the five new classes; attribution table; Stage R if no LoRA-unique settlement
+- [ ] clause arms L0c-8B / L2c-8B: NOT RUN TO COMPLETION -- the PC rebooted at 12:55 during L0c-8B (no output)
+- [x] 11:25-11:30 record check: all six classes already claimed in an unrefereed Sep-2026 repository (status only read);
+      open everywhere: E9663/E36487, E23357/E23653 (infinite side) + finite side of five Table-20.3 pairs
+- [x] ~13:15 PHASE 6 CLOSED, INCONCLUSIVE (user's decision; no re-run). Report: SESSION_REPORT_PHASE6.md.
+      Continuation: frontier.md (Phase 7 charter for a fresh Fable 5.2 session).

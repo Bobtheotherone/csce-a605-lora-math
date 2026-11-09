@@ -1122,3 +1122,13 @@ The running chain6c (L0c-8B, then L2c-8B) covers all 84 laws, including the two 
 patching, <= 2 extra clauses; 120 s per law): 469 laws tried, 28 certified, 49 rows (3,000 s) -> runs6/sft/
 clause_rows_patch.json.  chain6c adds them to the L2c-8B training set (firewall re-asserted at training) once the
 L0c-8B run on the 84 laws finishes (running since 11:01).
+13:08 chain6c found dead: no lab python process, GPU idle, runs6/clause/ never created.  Cause: the PC rebooted at
+12:55:13 (Win32_OperatingSystem.LastBootUpTime) while L0c-8B was running (started 11:01; it writes only at the end).
+~13:12 User: "It's okay for Phase 6 to be inconclusive because we should assume it would have had similar results
+without a major paradigm shift and we haven't shifted to a genuinely open problem that isn't solved."
+=> PHASE 6 CLOSED, INCONCLUSIVE (no re-run of L0c/L2c).  SESSION_REPORT_PHASE6.md written.
+13:16 frontier.md rewritten for a new purpose: the operating charter of a fresh Claude Fable 5.2 session (ultrathink, no
+ultracode) that continues the project as phase 7 on a GENUINELY open problem, with the LoRA as a test-time-trained
+structure proposer inside exact search.  Old frontier archived unchanged as archive/frontier_v1.md.  Memory notes
+copied to handoff/memory/.  The side session's draft ../FABLE_HANDOFF_PLAN.md (11:00, written before the record
+check) was read; its lessons and planted-law gate are folded into the charter.

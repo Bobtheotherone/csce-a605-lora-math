@@ -1,0 +1,7 @@
+﻿- [Paper is the main guide](paper-main-guide.md) — reload blueprint/PAPER_DIGEST after every compaction before research work
+- [Burst-loop lab](burst-loop-lab.md) — GPU research loop: venv, models, lab/ state files, protocol rules
+- [Phase 3 plan](phase3-plan.md) — serendipitous-discovery loop + paper v2; re-read lab/PHASE3_PLAN.md after every compaction
+- [Lab GPU](gpu-laptop.md) — power-cap history (sleep setting), WDDM shared-memory spill, thermal throttling, run tools/gpu_preflight first
+- [Phase 4 plan](phase4-plan.md) — LoRA discovery push; gate 2/8 FAIL, D4 INCONCLUSIVE; re-read lab/PHASE4_PLAN.md after compaction
+- [Phase 5 plan](phase5-plan.md) — night 2026-11-09: open ETP Austin laws, sealed O-ledger, App Control blocks transformers/Lean; re-read lab/PHASE5_PLAN.md
+- [Phase 6 plan](phase6-plan.md) — CLOSED INCONCLUSIVE 13:12 by the user; 6 classes verified (symbolic, already claimed); lab/frontier.md is now the Phase 7 charter for a fresh Fable 5.2 session
