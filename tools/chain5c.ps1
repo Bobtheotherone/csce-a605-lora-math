@@ -1,7 +1,7 @@
 # Phase 5 chain C: exploration rounds (PHASE5_PLAN 4b; descriptive only).  Each round: a fresh sample of generator
 # laws one extension step beyond the previous pool's HARD+MODEL laws (new salt), screened; then every arm on the
 # round's HARD laws at k = 64.  All certified structures are sealed into the O-ledger by the acceptor.
-param([int]$Rounds = 3, [int]$Sample = 400, [string]$Arms = "L2,S1,L0,L1,S0", [string]$Start = "runs5/pools/dev_o7.json")
+param([int]$Rounds = 5, [int]$Sample = 400, [string]$Arms = "L2,S1,L0,L1", [string]$Start = "runs5/pools/dev_o7.json")
 $ErrorActionPreference = "Stop"
 $lab = Split-Path -Parent $PSScriptRoot
 Set-Location $lab

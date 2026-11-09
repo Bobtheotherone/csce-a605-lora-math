@@ -1,0 +1,8 @@
+{
+ "steps": 800,
+ "n_rows": 144,
+ "data_sha256": "783df20cdb7e578a94856036ac7295a139567dd26d8be46d2854ce333086a5cc",
+ "params": 4790272,
+ "loss_last100": 0.05865963950753212,
+ "seconds": 41.1
+}

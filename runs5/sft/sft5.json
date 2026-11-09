@@ -1,0 +1,722 @@
+[
+ {
+  "law": "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+  "hint": "x = y*(x*y)",
+  "src": "hint"
+ },
+ {
+  "law": "x = y*(x*(x*((x*y)*((z*y)*z))))",
+  "hint": "x = (y*x)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+  "hint": "x = x*(y*(x*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = y*(x*(x*((x*y)*((z*y)*z))))",
+  "hint": "x = ((y*x)*y)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*(z*y))*(z*x))*x)*x)*z",
+  "hint": "x = y*((y*x)*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = y*(x*(x*((x*y)*((z*y)*z))))",
+  "hint": "x = (x*(x*y))*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*y)*(y*z))*x)*x)*(y*z)",
+  "hint": "x*x = y*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*z)*(x*(x*((y*z)*(z*z))))",
+  "hint": "x*x = y*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = x*(x*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = (x*x)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = y*(x*y)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = (y*x)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = x*(y*(x*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = ((y*x)*y)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = y*(y*(y*x))",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = ((x*y)*y)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = x*((x*x)*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = (x*(x*x))*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x = y*((y*x)*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x = (x*(x*y))*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x = y*(x*y)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x = (y*x)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x = x*(y*(x*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x = ((y*x)*y)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x = y*((y*x)*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x = (x*(x*y))*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*(((z*(x*z))*y)*(y*x)))*y",
+  "hint": "x = y*(x*y)",
+  "src": "hint"
+ },
+ {
+  "law": "x = y*(((x*y)*(y*((z*x)*z)))*y)",
+  "hint": "x = (y*x)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*(((z*(x*z))*y)*(y*x)))*y",
+  "hint": "x = x*(y*(x*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = y*(((x*y)*(y*((z*x)*z)))*y)",
+  "hint": "x = ((y*x)*y)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x*(y*(x*y)) = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "((x*y)*x)*y = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "(x*y)*x = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x*(y*x) = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "((x*y)*y)*x = x*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x*(y*(y*x)) = y*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "(x*x)*x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x*(x*x) = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*z)*y)*y)*x)*(y*(y*z))",
+  "hint": "x*y = ((y*x)*y)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*z)*(x*(z*(z*(y*z))))",
+  "hint": "x*y = x*(x*(y*x))",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "(x*x)*x = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x*(x*x) = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x = ((y*x)*y)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x = x*(y*(x*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x*x = x*(x*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x*x = (x*x)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "x*x = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "x*x = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*((y*z)*(z*y))",
+  "hint": "(x*x)*(y*(x*y)) = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((y*z)*(z*y))*(x*(y*(y*y)))",
+  "hint": "((x*y)*x)*(y*y) = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*(((z*(x*z))*y)*(y*x)))*y",
+  "hint": "(x*y)*x = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = y*(((x*y)*(y*((z*x)*z)))*y)",
+  "hint": "x*(y*x) = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = x*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = x*(x*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = (x*x)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = y*(x*y)",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = (y*x)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = y*(x*(y*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = ((y*y)*x)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = x*(y*(x*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = ((y*x)*y)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = y*(y*(y*x))",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = ((x*y)*y)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = y*((y*x)*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = (x*(x*y))*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x*(x*x) = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "(x*x)*x = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "(x*y)*x = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x*(y*x) = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x*x = x*(x*x)",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x*x = (x*x)*x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "((x*y)*x)*y = y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x*(y*(x*y)) = x",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x*(y*y) = x*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "(x*x)*y = x*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*((x*(x*z))*y))*(z*z)",
+  "hint": "x = ((y*(y*x))*y)*y",
+  "src": "hint"
+ },
+ {
+  "law": "x = (y*y)*((z*((y*x)*x))*z)",
+  "hint": "x = y*(y*((x*y)*y))",
+  "src": "hint"
+ },
+ {
+  "law": "x = ((((y*y)*(z*y))*x)*x)*(z*y)",
+  "hint": "(x*x)*(x*x) = x*x",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*z)*(x*(x*((y*z)*(y*y))))",
+  "hint": "(x*x)*(x*x) = x*x",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((((y*y)*(z*y))*x)*x)*(z*y)",
+  "hint": "(((x*x)*y)*y)*(x*x) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*z)*(x*(x*((y*z)*(y*y))))",
+  "hint": "(x*x)*(y*(y*(x*x))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((((y*y)*(z*y))*x)*x)*(z*y)",
+  "hint": "(((x*x)*y)*y)*((x*x)*y) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*z)*(x*(x*((y*z)*(y*y))))",
+  "hint": "(x*(y*y))*(x*(x*(y*y))) = x",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*((z*w)*w))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((y*(y*z))*w)*(x*(w*(w*w)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*((z*y)*w))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((y*(z*w))*z)*(x*(z*(z*z)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*(z*(w*y)))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*z)*w)*y)*(x*(y*(y*y)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*(z*(w*z)))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*z)*y)*w)*(x*(w*(w*w)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*(z*(y*w)))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*z)*w)*z)*(x*(z*(z*z)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*(z*(x*w)))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*x)*z)*w)*(x*(w*(w*w)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*y)*y)*x)*(y*(z*(z*w)))",
+  "hint": "((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (((y*z)*z)*w)*(x*(w*(w*w)))",
+  "hint": "x*(y*((x*(z*(z*z)))*((x*(z*(z*z)))*(x*(z*(z*z)))))) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((y*z)*((x*x)*(y*z)))*(z*z)",
+  "hint": "((x*y)*((z*z)*(x*y)))*(y*y) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*y)*(((y*z)*(x*x))*(y*z))",
+  "hint": "(x*x)*(((x*y)*(z*z))*(x*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((y*z)*((x*x)*(y*z)))*(z*z)",
+  "hint": "(x*((y*y)*x))*((z*z)*(z*z)) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*y)*(((y*z)*(x*x))*(y*z))",
+  "hint": "((x*x)*(x*x))*((y*(z*z))*y) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((x*x)*y))*((y*z)*(y*z))",
+  "hint": "(x*((y*y)*x))*((x*z)*(x*z)) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((y*z)*(y*z))*((z*(x*x))*z)",
+  "hint": "((x*y)*(x*y))*((y*(z*z))*y) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((x*x)*y))*((y*z)*(y*z))",
+  "hint": "((x*((y*y)*x))*((z*z)*(x*((y*y)*x))))*(y*y) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = ((y*z)*(y*z))*((z*(x*x))*z)",
+  "hint": "(x*x)*((((y*(x*x))*y)*(z*z))*((y*(x*x))*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(((z*y)*w)*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*(z*(y*w)))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(((z*w)*u)*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*(z*(w*u)))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(((x*z)*w)*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*(z*(w*x)))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(((z*x)*w)*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*(z*(x*w)))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "hint": "(x*(((y*z)*z)*x))*((z*z)*x) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "hint": "(x*(y*y))*((x*(y*(y*z)))*x) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(((z*x)*x)*y))*((x*x)*y)",
+  "hint": "(x*((y*((y*y)*z))*x))*((((y*y)*z)*((y*y)*z))*x) = (y*y)*z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*(x*(x*z)))*y)",
+  "hint": "(x*((y*(z*z))*(y*(z*z))))*((x*((y*(z*z))*z))*x) = y*(z*z)",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "hint": "(x*((x*(y*x))*x))*((z*z)*x) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "hint": "(x*(y*y))*((x*((x*z)*x))*x) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((y*(z*y))*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*((((x*x)*y)*x)*((x*x)*y)))*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((y*z)*y))*y)",
+  "hint": "((x*(y*y))*(z*z))*(((x*(y*y))*(y*(x*(y*y))))*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*(z*w))*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((z*w)*w))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*(w*y))*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((y*z)*w))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*(w*z))*y))*((x*x)*y)",
+  "hint": "(x*((y*(z*y))*x))*((w*w)*x) = w",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((z*w)*z))*y)",
+  "hint": "(x*(y*y))*((x*((z*w)*z))*x) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*(w*z))*y))*((x*x)*y)",
+  "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((z*w)*z))*y)",
+  "hint": "((x*(y*y))*(z*z))*(y*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*(w*z))*y))*((x*x)*y)",
+  "hint": "(x*((((y*y)*z)*y)*x))*((w*w)*x) = w",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*((y*((z*w)*z))*y)",
+  "hint": "(x*(y*y))*((x*(z*(w*(z*z))))*x) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*y)*(w*y)))*((x*x)*y)",
+  "hint": "(x*((y*x)*(z*x)))*((w*w)*x) = w",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*(((y*z)*(y*w))*y)",
+  "hint": "(x*(y*y))*(((x*z)*(x*w))*x) = y",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*y)*(w*y)))*((x*x)*y)",
+  "hint": "(((x*x)*y)*(x*x))*((z*z)*((x*x)*y)) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*(((y*z)*(y*w))*y)",
+  "hint": "((x*(y*y))*(z*z))*((y*y)*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*y)*(w*y)))*((x*x)*y)",
+  "hint": "(((x*x)*y)*((z*((x*x)*y))*x))*((w*w)*((x*x)*y)) = w",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*(((y*z)*(y*w))*y)",
+  "hint": "((x*(y*y))*(z*z))*((y*((x*(y*y))*w))*(x*(y*y))) = z",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*((z*y)*(w*y)))*((x*x)*y)",
+  "hint": "(((x*x)*y)*(x*(z*((x*x)*y))))*((w*w)*((x*x)*y)) = w",
+  "src": "rule"
+ },
+ {
+  "law": "x = (y*(x*x))*(((y*z)*(y*w))*y)",
+  "hint": "((x*(y*y))*(z*z))*((((x*(y*y))*w)*y)*(x*(y*y))) = z",
+  "src": "rule"
+ }
+]

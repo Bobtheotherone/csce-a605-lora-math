@@ -65,10 +65,16 @@ def main():
             for l, r in rules[:8]:                     # at most 8 (smallest) rules per law
                 pairs.append((lawtext[key], f"{show(l)} = {show(r)}", "rule"))
     rows, seen = [], set()
+    dropped = 0
     for law_t, hint_t, src in pairs:
         L, H = parse_law(law_t), parse_law(hint_t)
         for LL, HH in ((L, H), (dual(L), dual(H))):
-            assert class_key(LL) not in bad and class_key(HH) not in bad, "calibration/O law in training data"
+            # 03:25: a convergent-system rule can be equivalent to a listed order-5 law (all 130 listed laws are
+            # forbidden: Table 20.1/ALPS seeds, calibration, O).  Such rows are DROPPED (count only; which law is not
+            # printed, so nothing about O is revealed).
+            if class_key(LL) in bad or class_key(HH) in bad:
+                dropped += 1
+                continue
             k = (show_law(LL), show_law(HH))
             if k not in seen and HH[0] != HH[1]:
                 seen.add(k)
@@ -77,7 +83,10 @@ def main():
     data = json.dumps(rows, indent=1)
     Path(a.out).write_text(data)
     sha = hashlib.sha256(Path(a.out).read_bytes()).hexdigest()
-    print(json.dumps({"rows": len(rows), "from_hint_pairs": n_hint, "laws": len({r['law'] for r in rows}),
+    for r in rows:   # the exclusion is re-asserted on the final file
+        assert class_key(parse_law(r["law"])) not in bad and class_key(parse_law(r["hint"])) not in bad
+    print(json.dumps({"rows": len(rows), "dropped_record_equivalent": dropped, "from_hint_pairs": n_hint,
+                      "laws": len({r['law'] for r in rows}),
                       "src": {s: sum(1 for r in rows if r["src"] == s) for s in ("hint", "rule")}, "sha256": sha}))
 
 

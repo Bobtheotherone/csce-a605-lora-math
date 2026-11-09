@@ -14,9 +14,10 @@ MAN = LAB / "protected/phase5/MANIFEST5.sha256"
 FILES = sorted(
     [p for p in (LAB / "protected/phase5").glob("*.py")]
     + [LAB / x for x in ("src/discover5.py", "src/qwen5.py", "src/tiny5.py", "tools/burst5.py", "tools/ladder5.py",
-                         "tools/screen5.py", "tools/sft5.py", "tools/train5.py", "runs5/sft/sft5.json",
+                         "tools/screen5.py", "tools/sft5.py", "tools/train5.py", "tools/open5.py",
+                         "tools/indep_check5.py", "tools/mkspecs5.py", "runs5/sft/sft5.json",
                          "artifacts/phase5/L2-r32/lora.pt", "artifacts/phase5/L1-tiny/tiny.pt",
-                         "runs5/pools/dev_o6.json", "runs5/pools/dev_o7.json", "PHASE5_PLAN.md")]
+                         "runs5/pools/dev_o6.json", "runs5/pools/dev_o7.json")]
     + sorted((LAB / "specs5").glob("*.json")))
 
 

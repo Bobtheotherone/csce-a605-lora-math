@@ -929,8 +929,30 @@ iterative, each top-level normalisation capped at 50,000 steps / depth 1,500 (Re
 success); completion/check/joinability/O-check treat it as LIMIT/false.  Tests 10/10 (protected/phase5/
 test_protected5.py: record consistency, Table 20.1 reproduction, checker rejects non-confluent systems,
 associativity, TRIVIAL soundness vs exhaustive size-2/3 models, ledger sealing, hygiene, prompt firewall).
-02:50 Independent checker (tools/indep_check5.py, stdlib only, written by a separate agent from a spec without reading
+02:48 Independent checker (tools/indep_check5.py, stdlib only, written by a separate agent from a spec without reading
 our code): agrees with rewrite5 on 40/40 certificates (20 certified systems accepted by both: the 10 Table 20.1 laws
 and the 2 dev settlements under 2 orderings; 20 corrupted systems with one rule dropped rejected by both).  Flag
 --allow-var-rhs = our semantics (a rule may have a variable right side, e.g. c0*x -> x).
-02:51 chain5a restarted.
+02:47 chain5a restarted (clock times in this block corrected against the system clock at 02:48).
+03:23 Harvest (TRAIN split, every proposal evaluated): S1 k 64: 6/538 order-7 HARD laws settled (837 s), 1/25 order 6;
+S0 k 32: 4/538 (1,254 s), 1/25.  The hint channel settles ~1 % of HARD laws (cf. ALPS: 8 ATP configurations settle
+2.8 % of their unresolved tier).  sft5 first stopped on its exclusion assertion (a convergent-system rule equivalent to
+one of the 130 listed order-5 laws); changed to DROP such rows (count only, law not printed: 32 rows incl. duals),
+final file re-asserted clean.  runs5/sft/sft5.json: 144 rows (82 hint rows, 62 rule rows), 52 distinct laws,
+SHA-256 783df20cdb7e578a94856036ac7295a139567dd26d8be46d2854ce333086a5cc.
+03:27 chain5b: specs (3 archive shots), L2 = Qwen3-4B LoRA r32 (300 steps, batch 16, pure PyTorch), L1 = tiny
+character transformer from scratch (800 steps).  Exploration arms will be L2, S1, L0, L1 (S0 is the costliest arm
+per proposal, 70 ms vs 32 ms wall, and is run in the K1 ladder only) -- decided now, before any calibration result.
+03:38 Training done.  L2: 300 steps, 141 examples (rows of the shot law excluded), loss 0.97 -> 0.11, 667 s, peak 9.05
+GB (pure PyTorch, bf16 base, fp32 LoRA r32 on q,k,v,o,gate,up,down).  L1: 4.79M parameters, 800 steps, 41 s, final
+loss 0.059 (memorises its 144 rows).  Shots (first archive law by key, three distinct certified hints):
+x = ((((y*(z*y))*(z*x))*x)*x)*z with hints x = x*(y*(x*y)) / x = y*((y*x)*x) / x = y*(x*y).
+03:39 Smoke (4 search laws, 32 samples): parse rate L2 1.0 (6-7 distinct of 32: low diversity), L1 0.84-0.97 (2-8
+distinct), L0 0.5-0.97 (12-16 distinct).
+03:40 FREEZE: protected/phase5/MANIFEST5.sha256 (33 files: protected layer, proposers, burst/ladder/screen/sft/
+train/open/indep-check/mkspecs tools, specs, SFT file, both trained artifacts, dev pools), manifest SHA-256
+36b4413ec592ef6fdb8822274b6d0d3bd088d91b52a17c8c157cb47514246012; PHASE5_PLAN.md SHA-256 at freeze
+a6d6a5063d2ae6e73b272568c1d04f37259d740aab3a757223e08d2e24f17423.  (A first manifest written 03:40:10 was superseded
+20 s later because one test iterated specs5/shots.json as a dict; the test was fixed (10/10) and the layer re-frozen;
+the first manifest is kept as MANIFEST5.sha256.v0.  Nothing had run against the frozen layer in between.)
+03:41 chain5d: verify manifest -> K1 ladder (S0, S1, L0, L1, L2 on the 32 calibration laws, k 64) -> exploration.

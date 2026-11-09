@@ -1,0 +1,8 @@
+{
+ "id": "L1",
+ "type": "tiny",
+ "path": "artifacts/phase5/L1-tiny",
+ "oversample": 2,
+ "temperature": 1.0,
+ "seed": 0
+}

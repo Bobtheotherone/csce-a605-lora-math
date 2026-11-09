@@ -94,8 +94,12 @@ def test_prompts_never_contain_o_or_calibration_laws():
     import json
     for spec in (LAB / "specs5").glob("*.json"):
         d = json.loads(spec.read_text())
-        for a, b in d.get("shots", []):
+        shots = d if isinstance(d, list) else d.get("shots", [])      # specs5/shots.json is the bare list
+        for a, b in shots:
             assert class_key(parse_law(a)) not in bad and class_key(parse_law(b)) not in bad, spec
+    # and the SFT file
+    for r in json.loads((LAB / "runs5/sft/sft5.json").read_text()):
+        assert class_key(parse_law(r["law"])) not in bad and class_key(parse_law(r["hint"])) not in bad
 
 
 if __name__ == "__main__":
