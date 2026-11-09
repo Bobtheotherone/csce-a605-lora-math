@@ -1146,3 +1146,4 @@ specs, results) and 3 files whose line endings the app's copy had changed (prote
 runs/B001/spec.json, runs/B001/train_cfg.json; identical ignoring CR at EOL).  All 320 restored from git; every
 tracked file now matches HEAD byte-for-byte.  Charter (../frontier.md v3) and prompt (../PROMPT_FABLE_R0.md)
 updated for the restored git and snapshotted into handoff/ (frontier_v3_snapshot.md, PROMPT_FABLE_R0_snapshot.md).
+14:41-15:00 PHASE 7, R0 (Claude Fable 5.2; no runs, no web, no subagent; PowerOnline True, 40 % -> 60 %): research/PHASE7_R0.md (memo), PHASE7_PLAN.md (DRAFT - NOT FROZEN), RUNBOOK_PHASE7.md; numbers from research/r0_numbers.py -> r0_numbers.json (reach rule 65.8x = 4.19 nats vs 10x controls; sign test n 80 needs 51 wins; phase-6 SFT = 34 passes). Branch agent/phase7-20261109.
