@@ -853,3 +853,28 @@ chunks prompts by a token budget (default 40k KV positions; n samples x (longest
 p3v1 observe/imply; T 0.9, top-p 0.95; distinct oversampling x2; fp16acc). Reason: best simulated pass rate among the
 LoRA systems; 4 useful reserved discoveries on the free split. Known risk: with <= 2 LOOP clusters in W-select no
 LOOP-only system can pass; the discoveries are marginal (~5 % explained).
+**16:22–16:47 Gate query 1 (protected.phase4.gate4): S-4B-r32-L-o2 -> FAIL** (budget 7/8 left). Only PASS/FAIL is
+printed. Reading (descriptive, from the free-split gate simulator): P(PASS) was 0.00 / 0.54 / 0.68 for 2 / 3 / 4 LOOP
+clusters in W-select; with a prior of ~0.43 / 0.22 / 0.35 for <= 2 / 3 / >= 4 LOOP clusters (W-select = 7.5 % of
+clusters, W-search had 8 LOOP clusters at 20 %), the posterior after FAIL puts ~2/3 on "<= 2 LOOP clusters", where no
+LOOP-only system can pass. The agent does not compute W-select's composition (that would read a gated pool's structure).
+Pre-vetting (descriptive): x = y*x -> x = y*(x*y) and x = y*x -> (y*y)*x = x pass the independent re-check over all
+9,474 normalised loops of order <= 6 and are proved in Lean 4 for ALL loops (runs4/vetting/pre_*.json); literature:
+both are immediate consequences of the uniqueness of local identities in a loop (y*x = x = e*x forces y = e; Belousov's
+local identities; Pflugfelder 1990) — mathematically elementary.
+**16:49 Gate query 2 launched: B-4B-uni-L** (uniform mixture of the 5 training-class adapters, LOOP tasks only, p3v1; most certified records, two discoveries re-proposed in all 8 free LOOP clusters; gatesim 0.59 at 3 clusters).
+**16:49–17:14 Gate query 2: B-4B-uni-L -> FAIL** (budget 6/8 left). Posterior (free-split gate simulator, prior as for query 1, failures treated as positively correlated): ~0.75–0.8 that W-select holds <= 2 LOOP clusters, where no LOOP-only system can pass (Pr[>0] <= 0.87). **Decision (17:19):** no further gate queries with near-duplicate LoRA candidates (expected pass rate <= ~0.1 each); the bar is not moved. Descriptive follow-up: Lean Tier A (all loops) of every certified LOOP law of the LoRA bursts, to separate loop theorems from small-loop phenomena.
+**17:19–17:25 Close-out (descriptive analyses of the free split; decisions by protected.phase4.decide4).**
+Lean Tier A (corrected LOOP portfolio, tools/lean_ext3 -> runs3/analysis/lean_ext_p4_lora_free.json): 69/69 certified
+laws of the six LoRA bursts are proved for ALL loops (any cardinality) — none is a small-loop-only phenomenon.
+Usefulness of the LoRA's useful reserved laws (tools/usefulness4 -> runs4/analysis/usefulness4.json; T-search, 600):
+x = y*x -> x = y*(x*y) — 5 systems, 68 finder tasks, newly explains 31/600 (LCB 0.0287–0.0298, D 122–218, break-even
+horizon 4,271–7,297 theorems; e.g. it lets the engine prove x = y*x -> x*y = y*x and x = y*x -> (y*x)*y = y*x);
+x = y*x -> x = y*((y*x)*y) 31/600; x = y*x -> (x*y)*y = x*y 31/600; x = y*x -> (y*y)*x = x 27/600 (5 systems);
+x = y*x -> (y*y)*x = y*(y*x) 27/600; x = y*x -> x = y*(y*(x*y)) 25/600.
+Vetting (agent): valid (independent re-check over 9,474 normalised loops of order <= 6; Lean proof for all loops);
+novelty: each is the two-step consequence "y*x = x = e*x forces y = e (unique right division), then substitute" — the
+classical fact that a loop's local identities coincide with its identity (Belousov's local identities; Pflugfelder,
+Quasigroups and Loops: Introduction, 1990). Label: REDISCOVERED (elementary; new only to this system's knowledge base,
+which lacks the identity constant). Not new to mathematics.
+Decisions: D4 INCONCLUSIVE (fresh pair 1 not run), Y4 INCONCLUSIVE. W1/W2, T1/T2 unused (still fresh).

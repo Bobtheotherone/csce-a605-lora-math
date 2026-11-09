@@ -1,0 +1,84 @@
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:17: warning: This simp argument is unused:
+  lc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [rc, hel, her, lx, lx', rx, rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:21: warning: This simp argument is unused:
+  rc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, hel, her, lx, lx', rx, rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:25: warning: This simp argument is unused:
+  hel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, rc, her, lx, lx', rx, rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:30: warning: This simp argument is unused:
+  her
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, rc, hel, lx, lx', rx, rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:35: warning: This simp argument is unused:
+  lx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, rc, hel, her, lx', rx, rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:39: warning: This simp argument is unused:
+  lx'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, rc, hel, her, lx, rx, rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:44: warning: This simp argument is unused:
+  rx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, rc, hel, her, lx, lx', rx']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:48: warning: This simp argument is unused:
+  rx'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [lc, rc, hel, her, lx, lx', rx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:23:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:24:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:25:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:26:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:22:54: warning: Unused tactic linter: `done` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:23:6: warning: Unused tactic linter: `(simp_all [lc, rc, hel, her, lx, lx', rx, rx']; grind)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:24:6: warning: Unused tactic linter: `(subst_vars; simp_all [lc, rc, hel, her, lx, lx', rx, rx']; done)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:25:6: warning: Unused tactic linter: `grind [lc, rc, hel, her, lx, lx', rx, rx']` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\runs4\vetting\lean_pre_yyx\Vet4.lean:26:6: warning: Unused tactic linter: `(aesop; done)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MDLab.Vet4.pre_yyx' depends on axioms: [propext]

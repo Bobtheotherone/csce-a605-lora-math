@@ -1,0 +1,231 @@
+{
+ "x = y*x -> (y*y)*x = x": {
+  "class": "LOOP",
+  "systems": [
+   "S-4B-r32-L",
+   "B-4B-uni-L",
+   "S-4B-r32-L-o2",
+   "B-4B-uni-L-o2",
+   "M-4B-sb-L"
+  ],
+  "explained": 27,
+  "n": 600,
+  "lcb": [
+   0.0248,
+   0.024,
+   0.0248,
+   0.0238,
+   0.0242
+  ],
+  "m": [
+   19,
+   29,
+   19,
+   34,
+   26
+  ],
+  "D": [
+   217.6,
+   143.2,
+   217.6,
+   122.5,
+   159.5
+  ],
+  "horizon": [
+   8773,
+   5958,
+   8773,
+   5153,
+   6583
+  ],
+  "finders": 204,
+  "lean_all_loops": true,
+  "examples": [
+   "x*(y*x) = x*x -> y = y*y",
+   "x*(y*z) = y*z -> x = x*(x*x)",
+   "x*(y*y) = y*y -> x = x*x",
+   "(x*y)*y = y*y -> x = x*x",
+   "x = y*x -> (y*y)*y = y*y"
+  ]
+ },
+ "x = y*x -> x = y*((y*x)*y)": {
+  "class": "LOOP",
+  "systems": [
+   "S-4B-r32-L",
+   "S-4B-r32-L-o2"
+  ],
+  "explained": 31,
+  "n": 600,
+  "lcb": [
+   0.0298,
+   0.0298
+  ],
+  "m": [
+   19,
+   19
+  ],
+  "D": [
+   217.6,
+   217.6
+  ],
+  "horizon": [
+   7297,
+   7297
+  ],
+  "finders": 3,
+  "lean_all_loops": true,
+  "examples": [
+   "x = y*x -> y*(x*y) = y*x",
+   "x = y*x -> (x*y)*x = (y*(y*x))*x",
+   "x = y*x -> (x*y)*y = (y*x)*y",
+   "x = y*x -> (y*x)*y = y*x",
+   "x = y*x -> x*y = y*x"
+  ]
+ },
+ "x = y*x -> x = y*(x*y)": {
+  "class": "LOOP",
+  "systems": [
+   "S-4B-r32-L",
+   "B-4B-uni-L",
+   "S-4B-r32-L-o2",
+   "B-4B-uni-L-o2",
+   "M-4B-sb-L"
+  ],
+  "explained": 31,
+  "n": 600,
+  "lcb": [
+   0.0298,
+   0.029,
+   0.0298,
+   0.0287,
+   0.0292
+  ],
+  "m": [
+   19,
+   29,
+   19,
+   34,
+   26
+  ],
+  "D": [
+   217.6,
+   143.2,
+   217.6,
+   122.5,
+   159.5
+  ],
+  "horizon": [
+   7297,
+   4943,
+   7297,
+   4271,
+   5465
+  ],
+  "finders": 68,
+  "lean_all_loops": true,
+  "examples": [
+   "x = y*x -> y*(x*y) = y*x",
+   "x = y*x -> (x*y)*x = (y*(y*x))*x",
+   "x = y*x -> (x*y)*y = (y*x)*y",
+   "x = y*x -> (y*x)*y = y*x",
+   "x = y*x -> x*y = y*x"
+  ]
+ },
+ "x = y*x -> x = y*(y*(x*y))": {
+  "class": "LOOP",
+  "systems": [
+   "S-4B-r32-L",
+   "S-4B-r32-L-o2"
+  ],
+  "explained": 25,
+  "n": 600,
+  "lcb": [
+   0.0223,
+   0.0223
+  ],
+  "m": [
+   19,
+   19
+  ],
+  "D": [
+   217.6,
+   217.6
+  ],
+  "horizon": [
+   9738,
+   9738
+  ],
+  "finders": 3,
+  "lean_all_loops": true,
+  "examples": [
+   "x = y*x -> y*(x*y) = y*x",
+   "x = y*x -> (x*y)*x = (y*(y*x))*x",
+   "x = y*x -> (x*y)*y = (y*x)*y",
+   "x = y*x -> (y*x)*y = y*x",
+   "x = y*x -> x*y = y*x"
+  ]
+ },
+ "x = y*x -> (y*y)*x = y*(y*x)": {
+  "class": "LOOP",
+  "systems": [
+   "B-4B-uni-L",
+   "B-4B-uni-L-o2"
+  ],
+  "explained": 27,
+  "n": 600,
+  "lcb": [
+   0.024,
+   0.0238
+  ],
+  "m": [
+   29,
+   34
+  ],
+  "D": [
+   143.2,
+   122.5
+  ],
+  "horizon": [
+   5958,
+   5153
+  ],
+  "finders": 3,
+  "lean_all_loops": true,
+  "examples": [
+   "x*(y*x) = x*x -> y = y*y",
+   "x*(y*z) = y*z -> x = x*(x*x)",
+   "x*(y*y) = y*y -> x = x*x",
+   "(x*y)*y = y*y -> x = x*x",
+   "x = y*x -> (y*y)*y = y*y"
+  ]
+ },
+ "x = y*x -> (x*y)*y = x*y": {
+  "class": "LOOP",
+  "systems": [
+   "B-4B-uni-L"
+  ],
+  "explained": 31,
+  "n": 600,
+  "lcb": [
+   0.029
+  ],
+  "m": [
+   29
+  ],
+  "D": [
+   143.2
+  ],
+  "horizon": [
+   4943
+  ],
+  "finders": 1,
+  "lean_all_loops": true,
+  "examples": [
+   "x = y*x -> y*(x*y) = y*x",
+   "x = y*x -> (x*y)*x = (y*(y*x))*x",
+   "x = y*x -> (x*y)*y = (y*x)*y",
+   "x = y*x -> (y*x)*y = y*x",
+   "x = y*x -> x*y = y*x"
+  ]
+ }
+}

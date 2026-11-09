@@ -2097,7 +2097,35 @@
                 "burst": 10
             }
         ],
-        "gate4": [],
-        "decisions": {}
+        "gate4": [
+            {
+                "time": "2026-11-08 16:47",
+                "candidate": "S-4B-r32-L-o2",
+                "result": "FAIL",
+                "budget_left": 7
+            },
+            {
+                "time": "2026-11-08 17:14",
+                "candidate": "B-4B-uni-L",
+                "result": "FAIL",
+                "budget_left": 6
+            }
+        ],
+        "decisions": {
+            "D4": "INCONCLUSIVE (fresh pair 1 not run)",
+            "Y4": "INCONCLUSIVE (fresh pair 1 not run)",
+            "time": "2026-11-08 17:20"
+        },
+        "vetting": {
+            "lean_all_loops": "69/69 certified LoRA free-split laws",
+            "label": "rediscovered (elementary local-identity consequences)",
+            "usefulness": "runs4/analysis/usefulness4.json"
+        },
+        "fresh_unused": [
+            "W1",
+            "W2",
+            "T1",
+            "T2"
+        ]
     }
 }

@@ -1,0 +1,48 @@
+{
+ "law": "x = y*x -> x = y*(x*y)",
+ "kind": "IMP",
+ "independent_recheck": {
+  "1": {
+   "squares": 1,
+   "violations": 0,
+   "hypothesis_satisfiable_in": 1
+  },
+  "2": {
+   "squares": 1,
+   "violations": 0,
+   "hypothesis_satisfiable_in": 1
+  },
+  "3": {
+   "squares": 1,
+   "violations": 0,
+   "hypothesis_satisfiable_in": 1
+  },
+  "4": {
+   "squares": 4,
+   "violations": 0,
+   "hypothesis_satisfiable_in": 4
+  },
+  "5": {
+   "squares": 56,
+   "violations": 0,
+   "hypothesis_satisfiable_in": 56
+  },
+  "6": {
+   "squares": 9408,
+   "violations": 0,
+   "hypothesis_satisfiable_in": 9408
+  }
+ },
+ "lean_tier_a": {
+  "lifted": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "seconds": 602.9,
+  "file": "runs4\\vetting\\lean_pre_xyxy\\Vet4.lean",
+  "statement": "set_option maxHeartbeats 400000 in\ntheorem pre_xyxy {M : Type*} [Mul M] (e : M) (he : \u2200 a : M, e * a = a \u2227 a * e = a) (hl : \u2200 a b : M, \u2203! x : M, a * x = b) (hr : \u2200 a b : M, \u2203! y : M, y * a = b) (x y : M) (h : x = (y * x)) : x = (y * (x * y)) := by\n  have lc : \u2200 a b c : M, a * b = a * c \u2194 b = c := fun a b c =>\n    \u27e8fun h => (hl a (a * b)).unique rfl h.symm, fun h => congrArg (a * \u00b7) h\u27e9\n  have rc : \u2200 a b c : M, b * a = c * a \u2194 b = c := fun a b c =>\n    \u27e8fun h => (hr a (b * a)).unique rfl h.symm, fun h => congrArg (\u00b7 * a) h\u27e9\n  have hel : \u2200 a : M, e * a = a := fun a => (he a).1\n  have her : \u2200 a : M, a * e = a := fun a => (he a).2\n  have lx : \u2200 a b : M, a * b = a \u2194 b = e := fun a b =>\n    \u27e8fun h => (lc a b e).1 (h.trans (her a).symm), fun h => by rw [h]; exact her a\u27e9\n  have lx' : \u2200 a b : M, a = a * b \u2194 b = e := fun a b =>\n    \u27e8fun h => (lx a b).1 h.symm, fun h => by rw [h]; exact (her a).symm\u27e9\n  have rx : \u2200 a b : M, a * b = b \u2194 a = e := fun a b =>\n    \u27e8fun h => (rc b a e).1 (h.trans (hel b).symm), fun h => by rw [h]; exact hel b\u27e9\n  have rx' : \u2200 a b : M, b = a * b \u2194 a = e := fun a b =>\n    \u27e8fun h => (rx a b).1 h.symm, fun h => by rw [h]; exact (hel b).symm\u27e9\n  first\n    | (simp_all [lc, rc, hel, her, lx, lx', rx, rx']; done)\n    | (simp_all [lc, rc, hel, her, lx, lx', rx, rx']; grind)\n    | (subst_vars; simp_all [lc, rc, hel, her, lx, lx', rx, rx']; done)\n    | grind [lc, rc, hel, her, lx, lx', rx, rx']\n    | (aesop; done)\n"
+ },
+ "valid_all_orders_le_6": true
+}

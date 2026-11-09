@@ -82,7 +82,11 @@ before every GPU chain; sealed pools never generated or read; no installs; downl
 - [x] 13:14 protected/phase4 (targets4, engine4, utility4, pipeline4, run4, gate4, confirm4, decide4, make_sealed4,
   tests 16/16) frozen in MANIFEST4 (incl. the target cache); refinements r1–r4 logged in NOTEBOOK before the pilot
 - [x] 13:10–13:13 pilot (attainability): LOOP 10/68 phase-3 laws useful on T-search, AFF 0/5 (NOTEBOOK)
-- [ ] 13:05 GPU power cap back (33 W, P5) — user informed; training continues slowly
-- [ ] search bursts → gate4 → confirm4 → replicate → D4/Y4
-- [ ] vetting of the discovery (Lean, literature, usefulness)
-- [ ] SESSION_REPORT_PHASE4.md
+- [x] 13:05 GPU power cap back (33 W, P5) — cause found by the user (sleep after 15 min idle), fixed ~13:20
+- [x] 13:17–16:06 free-split bursts: 10 systems (controls, untrained 4B, 4B single/bank LoRA, prompt and decoding
+  variants); LoRA systems Y = 4 (marginal lemmas); NOTEBOOK and SESSION_REPORT_PHASE4 §3
+- [x] gate4: query 1 S-4B-r32-L-o2 FAIL (16:47); query 2 B-4B-uni-L FAIL (17:14); budget 6/8 left; no further
+  near-duplicate queries (likely <= 2 LOOP clusters in W-select). confirm4/replicate not reached.
+- [x] 17:20 decide4: D4 INCONCLUSIVE, Y4 INCONCLUSIVE (fresh pair 1 not run; W1/W2/T1/T2 still fresh)
+- [x] vetting (descriptive, free-split LoRA discoveries): Lean all loops 69/69; rediscovered (elementary)
+- [x] SESSION_REPORT_PHASE4.md
