@@ -1,0 +1,23 @@
+﻿{"spec": {"id": "S1", "type": "enum", "max_order": 4, "max_vars": 3}, "pool": "runs5/pools/dev_o7.json", "split": "train", "status": "HARD", "k": 64, "n_laws": 538, "solved": 6, "calls": 46023, "secs_propose": 0.1, "secs_total": 837.4, "mean_hints": 64.0, "parse_rate": null}
+{"spec": {"id": "S0", "type": "random", "max_order": 4, "salt": "S0"}, "pool": "runs5/pools/dev_o7.json", "split": "train", "status": "HARD", "k": 32, "n_laws": 538, "solved": 4, "calls": 25042, "secs_propose": 0.1, "secs_total": 1253.6, "mean_hints": 24.102230483271377, "parse_rate": null}
+{"spec": {"id": "S1", "type": "enum", "max_order": 4, "max_vars": 3}, "pool": "runs5/pools/dev_o6.json", "split": "train", "status": "HARD", "k": 64, "n_laws": 25, "solved": 1, "calls": 1900, "secs_propose": 0.0, "secs_total": 15.7, "mean_hints": 64.0, "parse_rate": null}
+{"spec": {"id": "S0", "type": "random", "max_order": 4, "salt": "S0"}, "pool": "runs5/pools/dev_o6.json", "split": "train", "status": "HARD", "k": 64, "n_laws": 25, "solved": 1, "calls": 1655, "secs_propose": 0.0, "secs_total": 31.9, "mean_hints": 42.92, "parse_rate": null}
+powershell : Traceback (most recent call last):
+At line:1 char:503
++ ... 90d53\lab"; powershell -NoProfile -ExecutionPolicy Bypass -File tools ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd
+21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\sft5.py", line 85, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\dimen\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\64f30796-ea5c-4027-907e-8980dd
+21f543\e2591232-178f-4f50-8328-b234919d5763\scratch-2026-11-08-c90d53\lab\tools\sft5.py", line 71, in main
+    assert class_key(LL) not in bad and class_key(HH) not in bad, "calibration/O law in training data"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: calibration/O law in training data
+HARVEST DONE 03:23

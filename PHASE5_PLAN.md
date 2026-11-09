@@ -111,4 +111,5 @@ read, certificate failing re-check) voids the affected runs; K6 (throttling or W
 - [x] 03:44–06:46 exploration rounds 1–3 (802 HARD laws of orders 8–10, k 64): settled L0 8, L2 7, S1 4, L1 1
 - [x] 06:47 ledger opening (§5): 0 lines, 0 hits — no O-entry settled
 - [x] 06:47 positive control on known laws: 43/112 structures hit a known law, all seeds or targets
-- [ ] round 4 (second block, second opening) → SESSION_REPORT_PHASE5.md
+- [x] 06:47–08:04 round 4 (second block; 355 order-11 laws): L0 1, S1 1, L2 0, L1 0; second opening 08:04: 0 hits
+- [x] 08:05 SESSION_REPORT_PHASE5.md — phase 5 CLOSED: K1 triggered, no O-entry settled, no discovery claimed

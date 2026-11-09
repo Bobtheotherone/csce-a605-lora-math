@@ -32,11 +32,21 @@ they start with `../` (the workspace root that contains `lab/`).
 7. Untouched fresh data remains: phase-4 fresh pairs (W1, T1) and (W2, T2); phase-3 U1/U2. Sealed pools exist only as
    human-only exporters and were never generated or read.
 
+**UPDATE 2026-11-09 07:00 (phase 5, written after this file):** the report `Routes to legitimate serendipitous
+discovery.md` (deep research, route 1 = open order-5 "Austin" magma laws of the ETP/ALPS/Trace-Tree record) was
+implemented and run overnight: `PHASE5_PLAN.md`, `SESSION_REPORT_PHASE5.md`, `protected/phase5/` (MANIFEST5).
+Result: no discovery — the pre-registered go/stop K1 triggered (the LoRA settles only the 2 calibration classes plain
+completion settles) and the sealed O-ledger held 0 hits. **Environment change:** since 2026-11-09 ~02:25 Windows
+Application Control blocks regex/scipy/z3/Lean, so `transformers`, `peft` and Lean do not load; LLM work runs through
+the pure-PyTorch runtime `src/qwen5.py` with `PYTHONPATH=lab\compat;lab`. Read `SESSION_REPORT_PHASE5.md` first.
+
 ---
 
 ## 1. Cold-start checklist for a fresh instance
 
-Read in this order: this file → `PHASE4_PLAN.md` (pre-registration + Progress) → `SESSION_REPORT_PHASE4.md` → tail of
+Read in this order: this file → `SESSION_REPORT_PHASE5.md` and `PHASE5_PLAN.md` (latest phase) → `Routes to
+legitimate serendipitous discovery.md` (the research report behind phase 5) → `PHASE4_PLAN.md` (pre-registration +
+Progress) → `SESSION_REPORT_PHASE4.md` → tail of
 `NOTEBOOK.md` (clock-timed log, ~81 KB) → `state.json` (`phase3`, `phase4` keys) → `PHASE3_PLAN.md` →
 `SESSION_REPORT_PHASE3.md` → `SESSION_REPORT.md` (phases 1–2) → `README.md` → `PAPER_DIGEST.md` → `../work/blueprint.md`
 (the paper's theorem blueprint; the paper is the main guide).

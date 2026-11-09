@@ -1,0 +1,89 @@
+﻿manifest OK
+{"spec": {"id": "S0", "type": "random", "max_order": 4, "salt": "S0"}, "pool": "runs5\\pools\\calib32.json", "split": "calib", "status": "CALIB", "k": 64, "n_laws": 16, "solved": 2, "calls": 671, "secs_propose": 0.0, "secs_total": 2.9, "mean_hints": 42.1875, "parse_rate": null}
+{"spec": {"id": "S1", "type": "enum", "max_order": 4, "max_vars": 3}, "pool": "runs5\\pools\\calib32.json", "split": "calib", "status": "CALIB", "k": 64, "n_laws": 16, "solved": 1, "calls": 992, "secs_propose": 0.0, "secs_total": 0.6, "mean_hints": 64.0, "parse_rate": null}
+{"spec": {"id": "L0", "type": "llm", "model": "Qwen3-4B", "precision": "fp16", "temperature": 0.9, "top_p": 0.95, "max_new_tokens": 48, "oversample": 2, "seed": 0, "prompt_version": "p5v1", "shots": [["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = x*(y*(x*y))"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*((y*x)*x)"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*(x*y)"]], "grammar_mask": true, "token_budget": 40000, "adapter": null}, "pool": "runs5\\pools\\calib32.json", "split": "calib", "status": "CALIB", "k": 64, "n_laws": 16, "solved": 0, "calls": 585, "secs_propose": 34.2, "secs_total": 38.2, "mean_hints": 35.4375, "parse_rate": 0.89306640625}
+{"spec": {"id": "L1", "type": "tiny", "path": "artifacts/phase5/L1-tiny", "oversample": 2, "temperature": 1.0, "seed": 0}, "pool": "runs5\\pools\\calib32.json", "split": "calib", "status": "CALIB", "k": 64, "n_laws": 16, "solved": 0, "calls": 77, "secs_propose": 11.0, "secs_total": 12.2, "mean_hints": 4.6875, "parse_rate": 0.0791015625}
+{"spec": {"id": "L2", "type": "llm", "model": "Qwen3-4B", "precision": "fp16", "temperature": 0.9, "top_p": 0.95, "max_new_tokens": 48, "oversample": 2, "seed": 0, "prompt_version": "p5v1", "shots": [["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = x*(y*(x*y))"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*((y*x)*x)"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*(x*y)"]], "grammar_mask": true, "token_budget": 40000, "adapter": "artifacts/phase5/L2-r32"}, "pool": "runs5\\pools\\calib32.json", "split": "calib", "status": "CALIB", "k": 64, "n_laws": 16, "solved": 2, "calls": 154, "secs_propose": 29.5, "secs_total": 30.5, "mean_hints": 9.3125, "parse_rate": 0.982421875}
+{
+ "k": 64,
+ "base_settled": 2,
+ "counts": {
+  "S0": 2,
+  "S1": 2,
+  "L0": 2,
+  "L1": 2,
+  "L2": 2
+ },
+ "meta": {
+  "S0": {
+   "solved_by_hints": 2,
+   "calls": 671,
+   "parse_rate": null,
+   "secs": 2.9,
+   "mean_hints": 42.1875
+  },
+  "S1": {
+   "solved_by_hints": 1,
+   "calls": 992,
+   "parse_rate": null,
+   "secs": 0.6,
+   "mean_hints": 64.0
+  },
+  "L0": {
+   "solved_by_hints": 0,
+   "calls": 585,
+   "parse_rate": 0.89306640625,
+   "secs": 38.2,
+   "mean_hints": 35.4375
+  },
+  "L1": {
+   "solved_by_hints": 0,
+   "calls": 77,
+   "parse_rate": 0.0791015625,
+   "secs": 12.2,
+   "mean_hints": 4.6875
+  },
+  "L2": {
+   "solved_by_hints": 2,
+   "calls": 154,
+   "parse_rate": 0.982421875,
+   "secs": 30.5,
+   "mean_hints": 9.3125
+  }
+ },
+ "K1": {
+  "S_star": "S1",
+  "D": 0,
+  "D_prime": 0,
+  "p": 1.0,
+  "passes": false
+ }
+}
+LADDER DONE 03:42
+400 laws to screen
+  200/400 5s
+  400/400 20s
+{
+ "explore/FIN": 91,
+ "explore/HARD": 212,
+ "explore/MODEL": 2,
+ "explore/TRIVIAL": 95
+} 19.6s
+{"spec": {"id": "L2", "type": "llm", "model": "Qwen3-4B", "precision": "fp16", "temperature": 0.9, "top_p": 0.95, "max_new_tokens": 48, "oversample": 2, "seed": 0, "prompt_version": "p5v1", "shots": [["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = x*(y*(x*y))"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*((y*x)*x)"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*(x*y)"]], "grammar_mask": true, "token_budget": 40000, "adapter": "artifacts/phase5/L2-r32"}, "pool": "runs5/pools/explore_r1.json", "split": "explore", "status": "HARD", "k": 64, "n_laws": 212, "solved": 2, "calls": 6597, "secs_propose": 486.7, "secs_total": 722.5, "mean_hints": 13.462264150943396, "parse_rate": 0.9609375}
+round 1 arm L2 done 03:55
+{"spec": {"id": "S1", "type": "enum", "max_order": 4, "max_vars": 3}, "pool": "runs5/pools/explore_r1.json", "split": "explore", "status": "HARD", "k": 64, "n_laws": 212, "solved": 1, "calls": 19431, "secs_propose": 0.0, "secs_total": 356.1, "mean_hints": 64.0, "parse_rate": null}
+round 1 arm S1 done 04:01
+{"spec": {"id": "L0", "type": "llm", "model": "Qwen3-4B", "precision": "fp16", "temperature": 0.9, "top_p": 0.95, "max_new_tokens": 48, "oversample": 2, "seed": 0, "prompt_version": "p5v1", "shots": [["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = x*(y*(x*y))"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*((y*x)*x)"], ["x = ((((y*(z*y))*(z*x))*x)*x)*z", "x = y*(x*y)"]], "grammar_mask": true, "token_budget": 40000, "adapter": null}, "pool": "runs5/pools/explore_r1.json", "split": "explore", "status": "HARD", "k": 64, "n_laws": 212, "solved": 1, "calls": 16997, "secs_propose": 283.2, "secs_total": 915.0, "mean_hints": 51.2122641509434, "parse_rate": 0.9105247641509434}
+round 1 arm L0 done 04:17
+{"spec": {"id": "L1", "type": "tiny", "path": "artifacts/phase5/L1-tiny", "oversample": 2, "temperature": 1.0, "seed": 0}, "pool": "runs5/pools/explore_r1.json", "split": "explore", "status": "HARD", "k": 64, "n_laws": 212, "solved": 1, "calls": 1448, "secs_propose": 127.4, "secs_total": 189.5, "mean_hints": 3.5, "parse_rate": 0.3176960495283019}
+round 1 arm L1 done 04:21
+400 laws to screen
+  200/400 2s
+  400/400 21s
+{
+ "explore/FIN": 50,
+ "explore/HARD": 290,
+ "explore/MODEL": 1,
+ "explore/TRIVIAL": 59
+} 21.0s
+round 2 arm L2 done 05:00

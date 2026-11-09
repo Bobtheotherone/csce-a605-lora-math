@@ -1,6 +1,6 @@
 {
- "structures": 112,
- "with_known_hit": 43,
+ "structures": 114,
+ "with_known_hit": 45,
  "hits": [
   {
    "src": "pools/dev_o6:base",
@@ -331,6 +331,14 @@
    ]
   },
   {
+   "src": "explore/L0_r4",
+   "law": "x = (((y*y)*y)*x)*(y*(((y*z)*((w*x)*(u*v)))*a))",
+   "hint": "x = (((y*y)*y)*x)*(y*z)",
+   "known": [
+    "E28770"
+   ]
+  },
+  {
    "src": "explore/L2_r3",
    "law": "x = (y*((z*(((w*u)*w)*(x*y)))*y))*((x*x)*y)",
    "hint": "(((x*x)*y)*x)*((z*z)*((x*x)*y)) = z",
@@ -341,6 +349,14 @@
   {
    "src": "explore/S1_r3",
    "law": "x = (y*((z*(((w*u)*w)*(x*y)))*y))*((x*x)*y)",
+   "hint": "x = x*(x*(x*x))",
+   "known": [
+    "E22818"
+   ]
+  },
+  {
+   "src": "explore/S1_r4",
+   "law": "x = (y*((z*((((w*u)*u)*w)*(x*y)))*y))*((x*x)*y)",
    "hint": "x = x*(x*(x*x))",
    "known": [
     "E22818"

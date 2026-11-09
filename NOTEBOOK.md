@@ -1003,3 +1003,9 @@ on O, whose laws are never seeds.  Observation: L0 often proposes the T-law's se
 the extension back to its parent), e.g. x = (((y*y)*y)*x)*(y*z) = E28770.
 06:47:45 Second exploration block started (round 4 only, same runner); its structures go to the same ledger file
 (empty at the first opening, so every line in it is post-opening); second opening at the end of the block.
+08:04 Round 4 done (355 HARD order-11 laws): L0 1 (39,436 calls), S1 1 (36,171), L2 0 (18,263), L1 0 (919); one
+240 s timeout each for L0, S1, L2.  SECOND LEDGER OPENING 08:04:35: o_hits.bin still does not exist -> n_lines 0,
+n_hits 0.  Exploration totals rounds 1-4 (1,157 HARD laws, k 64): L0 9 (5 unique), L2 7 (3 unique), S1 5 (1 unique),
+L1 1 (0); checker calls L0 109,901, S1 111,230, L2 50,289, L1 5,278.  Positive control re-run: 114 certified
+structures, 45 hit a known law, every one its own seed (E28770 15, E22818 22, E41082 3) or calibration target
+(E26105 3, E22634 2).  PHASE 5 CLOSED: no serendipitous settlement of any open record entry; K1 triggered.

@@ -1,10 +1,10 @@
 # Session report — phase 5 (open ETP magma laws; serendipity against a dated public record)
 
-Status: ROUNDS 1–3 CLOSED 06:47 (ledger opened once: no hit). A fourth exploration round runs as a separate block with
-its own opening (§6). Every number below is copied from the file named.
+Status: CLOSED 08:05 (ledger opened at 06:47 for rounds 1–3 and at 08:04 for round 4; no hit either time). Every
+number below is copied from the file named.
 
 **Bottom line.** The report's route 1 was implemented locally and run all night. No serendipitous discovery was made:
-none of the 112 certified structures produced tonight settles any of the 84 open order-5 laws (or the E677/E255 and
+none of the 114 certified structures produced tonight settles any of the 84 open order-5 laws (or the E677/E255 and
 E854/E10 entries), and the pre-registered go/stop test K1 triggered — on Trace-Tree's 32 published classifications
 the LoRA proposer settles exactly what plain completion settles and nothing more. No claim of new mathematics is made.
 
@@ -57,16 +57,17 @@ confirmation pool; at matched budget the LoRA adds no search power on the calibr
 L2 0.98, L1 0.08; distinct hints per law L0 35.4, L2 9.3, L1 4.7.
 
 ## 5. Exploration (descriptive; K1 had triggered)
-Rounds 1–3: 802 hard laws of orders 8–10, k = 64 (`runs5/explore/`, `tools/report5`).
+Rounds 1–4: 1,157 hard laws of orders 8–11, k = 64 (`runs5/explore/`, `tools/report5`).
 
 | arm | laws settled | unique to the arm | checker calls | parse rate |
 |---|---|---|---|---|
-| L0 untrained Qwen3-4B | 8 | 4 | 70,465 | 0.91 |
-| L2 LoRA | 7 | 3 | 32,026 | 0.94 |
-| S1 enumeration | 4 | 0 | 75,059 | — |
-| L1 from scratch | 1 | 0 | 4,359 | 0.16 |
+| L0 untrained Qwen3-4B | 9 | 5 | 109,901 | 0.91 |
+| L2 LoRA | 7 | 3 | 50,289 | 0.93 |
+| S1 enumeration | 5 | 1 | 111,230 | — |
+| L1 from scratch | 1 | 0 | 5,278 | 0.13 |
 
-Eleven distinct laws were settled. The LLM arms' unique settlements have plain explanations:
+Rounds 1–3 settled eleven distinct laws. Round 4 (355 order-11 laws) added one settlement each for L0 and S1, and
+none for L2 or L1. The LLM arms' unique settlements in rounds 1–3 have plain explanations:
 - L2's three come from one memorised training artifact. The hint
   `((((((x*x)*x)*y)*(((x*x)*x)*y))*(((x*x)*x)*y))*z)*y = z` is a rule of the certified systems of 7 training laws,
   all extensions of E28770. L2 transferred it to three new extensions of the same seed.
@@ -80,13 +81,14 @@ not proven.
 - **First (pre-registered) opening, 06:47.** It covers every structure produced by the screening, base completions,
   harvest, calibration ladder and exploration rounds 1–3. The ledger file did not exist, because the acceptor writes
   only when a structure satisfies an O-entry. So 0 lines and **0 hits** (`runs5/oledger_opened.json`).
-- **Positive control** (`runs5/analysis/known5.json`): 43 of the 112 certified structures satisfy at least one of
-  the 44 laws whose answer is public. Each of those structures satisfies its generator seed (E28770, E22818, E41082)
-  or its calibration target (E26105, E22634). None satisfies a known law that is neither its seed nor its target,
-  and none satisfies a Trace-Tree-new law.
+- **Second opening, 08:04** (round 4, run as a separate block from 06:47:45): the ledger file still did not exist,
+  so 0 lines and **0 hits**.
+- **Positive control** (`runs5/analysis/known5.json`, all four rounds): 45 of the 114 certified structures satisfy at
+  least one of the 44 laws whose answer is public. Each of those structures satisfies its generator seed (E28770,
+  E22818, E41082) or its calibration target (E26105, E22634). None satisfies a known law that is neither its seed nor
+  its target, and none satisfies a Trace-Tree-new law.
   - So the channel works, but tonight it only ever met structural relatives of the target. The O-laws are never
     seeds, by design.
-- **Round 4** (second block, started 06:47:45): its outcome and second opening are added below when it ends.
 
 ## 7. What this means, and what would change it
 - Measured on calibration at matched budget, the hint DSL plus completion cannot reach the models that make the

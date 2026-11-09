@@ -71,47 +71,47 @@
  "explore": {
   "rows": {
    "L0": {
-    "laws": 802,
-    "solved": 8,
-    "calls": 70465,
-    "secs": 3279.7,
-    "proposals": 42814,
-    "parse": 0.906,
-    "unique": 4
+    "laws": 1157,
+    "solved": 9,
+    "calls": 109901,
+    "secs": 5301.6,
+    "proposals": 63240,
+    "parse": 0.908,
+    "unique": 5
    },
    "L1": {
-    "laws": 802,
+    "laws": 1157,
     "solved": 1,
-    "calls": 4359,
-    "secs": 679.4,
-    "proposals": 2137,
-    "parse": 0.159,
+    "calls": 5278,
+    "secs": 954.9,
+    "proposals": 2594,
+    "parse": 0.132,
     "unique": 0
    },
    "L2": {
-    "laws": 802,
+    "laws": 1157,
     "solved": 7,
-    "calls": 32026,
-    "secs": 3017.6,
-    "proposals": 12421,
-    "parse": 0.938,
+    "calls": 50289,
+    "secs": 4450.6,
+    "proposals": 18987,
+    "parse": 0.932,
     "unique": 3
    },
    "S1": {
-    "laws": 802,
-    "solved": 4,
-    "calls": 75059,
-    "secs": 1295.8000000000002,
-    "proposals": 51328,
+    "laws": 1157,
+    "solved": 5,
+    "calls": 111230,
+    "secs": 2058.2000000000003,
+    "proposals": 74048,
     "parse": null,
-    "unique": 0
+    "unique": 1
    }
   },
   "settled": {
-   "L0": 8,
+   "L0": 9,
    "L1": 1,
    "L2": 7,
-   "S1": 4
+   "S1": 5
   }
  }
 }
