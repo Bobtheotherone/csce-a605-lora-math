@@ -373,9 +373,20 @@ def _generate_fast(model, tok, prompts, n, spec):
     stop = _stop_ids(model, tok)
     pad = tok.pad_token_id
     bp = int(spec["batch_prompts"]) if "batch_prompts" in spec else max(1, int(spec.get("max_seqs_per_call", 128)) // max(1, n))
+    # chunks of at most bp prompts and at most token_budget KV positions (n samples x (longest prompt + max_new)):
+    # long prompts (AFF tables up to 12 x 12) get fewer prompts per call, so the KV cache stays well inside VRAM
+    budget = int(spec.get("token_budget", 40_000))       # 48k let two 12x12-table AFF prompts spill (16:10)
+    lens = [len(x) for x in tok(prompts)["input_ids"]]
+    chunks, s = [], 0
+    while s < len(prompts):
+        e = s + 1
+        while e < len(prompts) and e - s < bp and n * (max(lens[s:e + 1]) + max_new) * (e + 1 - s) <= budget:
+            e += 1
+        chunks.append((s, e))
+        s = e
     outs = []
-    for i in range(0, len(prompts), bp):
-        chunk = prompts[i:i + bp]
+    for i, e in chunks:
+        chunk = prompts[i:e]
         enc = tok(chunk, return_tensors="pt", padding=True).to("cuda")
         gen = torch.Generator(device="cuda")
         gen.manual_seed(int(spec.get("seed", 0)) * 1_000_003 + i)
@@ -415,6 +426,11 @@ def _generate_fast(model, tok, prompts, n, spec):
                 logits = out.logits[:, -1, :].float()
         texts = tok.batch_decode(torch.stack(toks, 1), skip_special_tokens=True)
         outs += [texts[j * n:(j + 1) * n] for j in range(len(chunk))]
+        del out, cache, logits, scores, att, toks
+        # the growing KV cache fragments the allocator; on Windows (WDDM) reserved memory beyond VRAM silently spills
+        # into shared system memory (15:36), so release cached blocks once reservation passes 70 % of the device
+        if torch.cuda.memory_reserved() > 0.70 * torch.cuda.get_device_properties(0).total_memory:
+            torch.cuda.empty_cache()
     return outs
 
 

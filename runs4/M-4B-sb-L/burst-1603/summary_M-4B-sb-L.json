@@ -1,0 +1,90 @@
+{
+ "system": "M-4B-sb-L",
+ "type": "byclass",
+ "control": null,
+ "model": null,
+ "proposals": 4096,
+ "parsed": 3624,
+ "reserved_parsed": 1635,
+ "certified_i_iv": 26,
+ "discoveries": [
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = x"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> x = y*(x*y)"
+  ]
+ ],
+ "yield": 2,
+ "status_counts": {
+  "invalid": 505,
+  "certified": 26,
+  "trivial": 11,
+  "not_novel": 21,
+  "reducible": 2
+ },
+ "best": [
+  [
+   "LOOP",
+   "x = y*x -> x = y*(x*y)",
+   31,
+   0.0292
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = x",
+   27,
+   0.0242
+  ],
+  [
+   "LOOP",
+   "x = x*y -> x = y*(x*y)",
+   20,
+   0.0159
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (y*x)*y = x",
+   20,
+   0.0159
+  ],
+  [
+   "LOOP",
+   "x = y*x -> y = y*(y*y)",
+   4,
+   0.0009
+  ],
+  [
+   "LOOP",
+   "x*(y*x) = x*y -> (x*y)*x = y",
+   3,
+   0.0004
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (x*y)*y = x",
+   2,
+   0.0001
+  ],
+  [
+   "LOOP",
+   "x = y*x -> x = y*((x*y)*y)",
+   2,
+   0.0001
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (x*y)*y = y*(y*x)",
+   2,
+   0.0001
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (x*y)*y = y*x",
+   2,
+   0.0001
+  ]
+ ]
+}

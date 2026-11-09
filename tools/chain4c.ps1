@@ -4,6 +4,7 @@ param([string[]]$Specs = @("specs4\S-4B-r32-L-p4ol.json", "specs4\S-4B-r32-L-p4l
       [string]$Hypothesis = "generic lemma prompt (p4v1) / distinct oversampling raise the number of useful reserved LOOP laws")
 $py = "C:\Users\dimen\mdtools\venv-lab\Scripts\python.exe"
 Set-Location $PSScriptRoot\..
+$Specs = @($Specs | ForEach-Object { $_ -split "," } | Where-Object { $_ })
 function Log($m) { Add-Content -Path runs4\chain4c.log -Value ("{0} {1}" -f (Get-Date -Format "HH:mm:ss"), $m) -Encoding utf8 }
 Log "chain4c start (waits for chain4b end)"
 # (no wait: chain4b was stopped by the agent at 15:07)

@@ -1,0 +1,23 @@
+{
+ "id": "S-4B-r32-L-p4l",
+ "type": "byclass",
+ "by_class": {
+  "LOOP": {
+   "type": "llm",
+   "model": "Qwen3-4B",
+   "adapter": "runs3/S-4B-r32/adapter",
+   "prompt_version": "p4v1",
+   "kinds": [
+    "lemma"
+   ],
+   "temperature": 0.9,
+   "top_p": 0.95,
+   "max_new_tokens": 40,
+   "seed": 0,
+   "precision": "fp16acc"
+  },
+  "default": {
+   "type": "none"
+  }
+ }
+}

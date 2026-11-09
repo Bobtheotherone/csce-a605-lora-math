@@ -826,3 +826,30 @@ random stream of phase-4 specs changes, not their sampling distribution.
 S-4B-r32-L mean 3.49, Pr[>0] 1.00; B-4B-uni-L 3.49, 1.00; C-stat4 4.49, 0.99; C-brute4 5.09, 0.87 (single-finder
 laws). The real gate has ~3 LOOP clusters and N = 298 targets, where these marginal lemmas are fragile (power check).
 **15:23 chain4c** (fast generation): S-4B-r32-L-p4ol, -p4l, -o2, B-4B-uni-L-p4ol on the free split.
+**15:24–15:27 S-4B-r32-L-p4ol** (p4v1: observe + generic "lemma" kind): parse 0.974, Y_iv 16, **Y = 0**. The lemma kind
+mostly returns KB cancellation laws and semigroup laws invalid in loops; x = y*x -> (y*y)*x = x (27/600, 312 finders)
+misses the break-even horizon with n_LOOP = 16 (D = 258, horizon 10,157 > 10,000). Negative result for the lemma prompt.
+**15:27–15:36 lemma-only burst stopped**: the process spilled 10.9 GB into shared memory (previous call's KV cache still
+alive during the next prefill). Fix in _generate_fast: free the call's tensors, empty the allocator cache when
+reservation passes 70 % of VRAM; check: reservation stable at ~8.2 GB over 20 calls (lemma prompts ~18 seq/s: their
+outputs rarely stop early).
+**15:40 Free-split analyses.** (a) Three-variable implications are frequent in 4B proposals (S-4B-r32-L 1439/4096) but
+almost all are KB cancellation laws or invalid; 1 certified per system: the strong lemma family of the controls
+(x = y*x -> (y*y)*z = z, ...) is not produced. (b) tools/gatesim4 (simulated W-select: c LOOP clusters of 45, 298
+targets, gate rule and bootstrap exact; incumbent Y = 0): P(PASS) for c = 2/3/4 LOOP clusters — S-4B-r32-L 0.00/0.53/
+0.65, B-4B-uni-L 0.003/0.59/0.52, C-stat4 0.00/0.08/0.24. With 2 LOOP clusters no LOOP-only system can pass
+(Pr[>0] <= 0.87 < 0.90) — a structural property of the pre-registered rule, stated before any gate query.
+(c) Thinking mode (chat template, Qwen3-4B with/without LoRA, 2 tasks x 6 samples, 1200 tokens): every sample ran out
+of tokens while hand-checking the countermodel table; no law produced; ~55 s per 6 samples — not viable (negative).
+**15:47 chain4c**: S-4B-r32-L-o2, B-4B-uni-L-o2 (distinct oversampling x2), M-4B-sb-L (32 slots single LoRA + 32 slots bank).
+**15:47–16:06 Last free-split variants.** S-4B-r32-L-o2 (distinct oversampling x2): parse 0.92, Y_iv 19, Y = 4
+(x = y*x -> x = y*(x*y) now in 6/8 clusters); gatesim 0.00/0.54/0.68 (c = 2/3/4). B-4B-uni-L-o2: Y = 3, Y_iv 34 (more
+records -> larger m), gatesim 0.00/0.35/0.35. M-4B-sb-L (32 single + 32 bank slots): Y = 2, gatesim 0.00/0.34/0.26.
+**16:06–16:15 Generation memory/speed for the incumbent's long prompts.** AFF prompts with 12 x 12 tables (~700 tokens):
+3.6 proposals/s at a 48k-token call (fragmented growing KV cache spills); 7.9/s at 24k; 9.2/s at 12k. _generate_fast now
+chunks prompts by a token budget (default 40k KV positions; n samples x (longest prompt + 40)): LOOP calls unchanged
+(128 sequences), the longest AFF prompts one per call. Distribution unchanged (only call boundaries / seeds).
+**Candidate for gate query 1: S-4B-r32-L-o2** (Qwen3-4B + single LoRA trained on training classes only; LOOP tasks only;
+p3v1 observe/imply; T 0.9, top-p 0.95; distinct oversampling x2; fp16acc). Reason: best simulated pass rate among the
+LoRA systems; 4 useful reserved discoveries on the free split. Known risk: with <= 2 LOOP clusters in W-select no
+LOOP-only system can pass; the discoveries are marginal (~5 % explained).

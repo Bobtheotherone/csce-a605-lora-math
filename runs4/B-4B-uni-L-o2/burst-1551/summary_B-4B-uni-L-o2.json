@@ -1,0 +1,94 @@
+{
+ "system": "B-4B-uni-L-o2",
+ "type": "byclass",
+ "control": null,
+ "model": null,
+ "proposals": 4096,
+ "parsed": 4092,
+ "reserved_parsed": 2029,
+ "certified_i_iv": 34,
+ "discoveries": [
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = x"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = y*(y*x)"
+  ],
+  [
+   "LOOP",
+   "x = y*x -> x = y*(x*y)"
+  ]
+ ],
+ "yield": 3,
+ "status_counts": {
+  "invalid": 499,
+  "certified": 34,
+  "trivial": 12,
+  "not_novel": 20,
+  "reducible": 5
+ },
+ "best": [
+  [
+   "LOOP",
+   "x = y*x -> x = y*(x*y)",
+   31,
+   0.0287
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = x",
+   27,
+   0.0238
+  ],
+  [
+   "LOOP",
+   "x = y*x -> (y*y)*x = y*(y*x)",
+   27,
+   0.0238
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (x*y)*y = x*(y*y)",
+   23,
+   0.019
+  ],
+  [
+   "LOOP",
+   "x = x*y -> x = y*(x*y)",
+   20,
+   0.0156
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (y*x)*y = x",
+   20,
+   0.0156
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (y*x)*y = x*y",
+   20,
+   0.0156
+  ],
+  [
+   "LOOP",
+   "x = x*y -> (x*y)*y = y*x",
+   20,
+   0.0156
+  ],
+  [
+   "LOOP",
+   "x*(y*z) = x*y -> x*(y*z) = x*(z*y)",
+   9,
+   0.0043
+  ],
+  [
+   "LOOP",
+   "x = y*x -> y = y*(y*y)",
+   4,
+   0.0008
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "burst": "C:\\Users\\dimen\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\64f30796-ea5c-4027-907e-8980dd21f543\\e2591232-178f-4f50-8328-b234919d5763\\scratch-2026-11-08-c90d53\\lab\\runs4\\M-4B-sb-L\\burst-1603",
+ "n_loop_records": 26,
+ "other_records": 0,
+ "n_targets": 298,
+ "n_clusters": 45,
+ "p_pass": {
+  "2": 0.0,
+  "3": 0.3433333333333333,
+  "4": 0.2633333333333333
+ },
+ "mean_Y": {
+  "2": 1.2733333333333334,
+  "3": 1.2466666666666666,
+  "4": 1.0633333333333332
+ }
+}
