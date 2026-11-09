@@ -1,0 +1,43 @@
+{
+ "n": 273,
+ "m": 8,
+ "alpha_each": 0.00625,
+ "explained_needed": 13,
+ "laws": {
+  "x = y*x -> (y*y)*x = x": {
+   "explained_T_search": 27,
+   "rate": 0.045,
+   "p_useful_fresh": 0.45375
+  },
+  "x = y*x -> x = y*(x*y)": {
+   "explained_T_search": 31,
+   "rate": 0.051666666666666666,
+   "p_useful_fresh": 0.71975
+  },
+  "x = y*x -> x = y*((y*x)*y)": {
+   "explained_T_search": 31,
+   "rate": 0.051666666666666666,
+   "p_useful_fresh": 0.72
+  },
+  "x = y*x -> x = y*(y*(x*y))": {
+   "explained_T_search": 25,
+   "rate": 0.041666666666666664,
+   "p_useful_fresh": 0.3195
+  },
+  "x = y*x -> (y*y)*z = z": {
+   "explained_T_search": 110,
+   "rate": 0.18333333333333332,
+   "p_useful_fresh": 1.0
+  },
+  "x = x*y -> z = z*(y*y)": {
+   "explained_T_search": 94,
+   "rate": 0.15666666666666668,
+   "p_useful_fresh": 1.0
+  },
+  "x = y*x -> y*z = z*y": {
+   "explained_T_search": 44,
+   "rate": 0.07333333333333333,
+   "p_useful_fresh": 0.99
+  }
+ }
+}

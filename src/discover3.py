@@ -45,8 +45,19 @@ def table_text(tab) -> str:
 
 
 def prompt(task: dict, kind: str, version: str = "p3v1") -> str:
-    assert version == "p3v1", version
+    """p3v1: kinds observe / imply.  p4v1 (phase 4): the same two texts unchanged plus kind "lemma" (a generic request
+    for a law that helps to derive many other laws of the class; no law family is suggested)."""
+    assert version in ("p3v1", "p4v1"), version
     c = task["class"]
+    if kind == "lemma":
+        assert version == "p4v1", "kind lemma needs prompt_version p4v1"
+        cm = task["countermodel"]["table"]
+        head = (f"Structures: {DESCRIPTION[c]}.\n"
+                f"Repair task: the goal Q: {task['Q']} does not follow from the premise P: {task['P'] or 'none'}.\n"
+                f"Countermodel (row x lists x*y for y = 0..{len(cm) - 1}):\n{table_text(cm)}\n")
+        return head + (f"Lemma: one law in the variables x, y, z, w (an identity s = t or an implication s = t -> u = v) "
+                       f"that holds in every {NAME[c]} and would help to derive many other laws about {NAME[c]}s, with "
+                       f"at least three occurrences of *.\nLaw:")
     cm = task["countermodel"]["table"]
     head = (f"Structures: {DESCRIPTION[c]}.\n"
             f"Repair task: the goal Q: {task['Q']} does not follow from the premise P: {task['P'] or 'none'}.\n"
@@ -335,8 +346,82 @@ def route(router: dict, feats: np.ndarray, top: int = 2):
     return out
 
 
+_STOP_IDS = {}
+
+
+def _stop_ids(model, tok):
+    """token ids whose text contains a newline, plus the EOS ids (cached per tokenizer)."""
+    import torch
+    key = id(tok)
+    if key not in _STOP_IDS:
+        ids = [i for i in range(len(tok)) if "\n" in tok.decode([i])]
+        eos = model.generation_config.eos_token_id
+        ids += list(eos) if isinstance(eos, (list, tuple)) else [eos]
+        _STOP_IDS[key] = torch.tensor(sorted(set(ids)), device="cuda")
+    return _STOP_IDS[key]
+
+
+def _generate_fast(model, tok, prompts, n, spec):
+    """phase 4 (fp16acc specs): the same sampling distribution as HF generate with our arguments (measured 14:40: warpers
+    = Temperature(T) then TopP(top_p), no top-k; float32 logits; first line only), but each prompt is prefilled ONCE and
+    its KV cache shared by its n samples (HF's num_return_sequences re-prefills the prompt n times: ~15 seq/s on
+    Qwen3-4B).  Sequences stop at a token containing a newline or at EOS; finished sequences emit padding."""
+    import torch
+    T = float(spec.get("temperature", 0.9))
+    top_p = float(spec.get("top_p", 0.95))
+    max_new = int(spec.get("max_new_tokens", 40))
+    stop = _stop_ids(model, tok)
+    pad = tok.pad_token_id
+    bp = int(spec["batch_prompts"]) if "batch_prompts" in spec else max(1, int(spec.get("max_seqs_per_call", 128)) // max(1, n))
+    outs = []
+    for i in range(0, len(prompts), bp):
+        chunk = prompts[i:i + bp]
+        enc = tok(chunk, return_tensors="pt", padding=True).to("cuda")
+        gen = torch.Generator(device="cuda")
+        gen.manual_seed(int(spec.get("seed", 0)) * 1_000_003 + i)
+        with torch.no_grad():
+            att = enc["attention_mask"]
+            pos = (att.long().cumsum(-1) - 1).masked_fill(att == 0, 1)
+            out = model(input_ids=enc["input_ids"], attention_mask=att, position_ids=pos, use_cache=True)
+            cache = out.past_key_values
+            cache.batch_repeat_interleave(n)
+            att = att.repeat_interleave(n, 0)
+            last = pos[:, -1:].repeat_interleave(n, 0)
+            logits = out.logits[:, -1, :].float().repeat_interleave(n, 0)
+            B = logits.shape[0]
+            done = torch.zeros(B, dtype=torch.bool, device="cuda")
+            toks = []
+            for _ in range(max_new):
+                scores = logits / T if T > 0 else logits
+                if T > 0 and top_p < 1.0:                                  # HF TopPLogitsWarper (min_tokens_to_keep 1)
+                    sl, si = torch.sort(scores, descending=False)
+                    cp = sl.softmax(dim=-1).cumsum(dim=-1)
+                    rm = cp <= (1 - top_p)
+                    rm[..., -1:] = False
+                    scores = scores.masked_fill(rm.scatter(1, si, rm), float("-inf"))
+                if T > 0:
+                    nxt = torch.multinomial(scores.softmax(dim=-1), 1, generator=gen).squeeze(1)
+                else:
+                    nxt = scores.argmax(dim=-1)
+                nxt = torch.where(done, torch.full_like(nxt, pad), nxt)
+                toks.append(nxt)
+                done |= torch.isin(nxt, stop)
+                if bool(done.all()):
+                    break
+                att = torch.cat([att, torch.ones_like(att[:, :1])], dim=1)
+                last = last + 1
+                out = model(input_ids=nxt[:, None], attention_mask=att, position_ids=last, past_key_values=cache,
+                            use_cache=True)
+                logits = out.logits[:, -1, :].float()
+        texts = tok.batch_decode(torch.stack(toks, 1), skip_special_tokens=True)
+        outs += [texts[j * n:(j + 1) * n] for j in range(len(chunk))]
+    return outs
+
+
 def _generate(model, tok, prompts, n, spec):
     import torch
+    if spec.get("precision") == "fp16acc" and spec.get("fastgen", True):
+        return _generate_fast(model, tok, prompts, n, spec)
     T = float(spec.get("temperature", 0.9))
     outs = []
     bp = int(spec.get("batch_prompts", 16))
@@ -358,7 +443,45 @@ def _generate(model, tok, prompts, n, spec):
     return outs
 
 
+def _distinct(outs, n):
+    """phase 4 "oversample": keep the first n outputs with distinct parsed laws (unparsed or repeated ones only fill
+    remaining slots, in order).  No checker is consulted: deduplication only."""
+    seen, first, rest = set(), [], []
+    for raw in outs:
+        key = repair_text(raw)
+        if key is not None and key not in seen:
+            seen.add(key)
+            first.append(raw)
+        else:
+            rest.append(raw)
+    return (first + rest)[:n]
+
+
 def _llm(spec, tasks, k):
+    over = int(spec.get("oversample", 1))
+    if over > 1:                                                # sample over*n per (task, kind), keep n distinct
+        inner = {**spec, "oversample": 1}
+        base = _llm_core(inner, tasks, k * over)
+        by = {}
+        for p in base:
+            by.setdefault((p["task_id"], p["kind"]), []).append(p)
+        kinds = spec.get("kinds", ["observe"])
+        per = [k // len(kinds) + (1 if i < k % len(kinds) else 0) for i in range(len(kinds))]
+        out = []
+        for t in tasks:
+            off = 0
+            for kind, n in zip(kinds, per):
+                ps = sorted(by.get((t["id"], kind), []), key=lambda p: p["slot"])
+                keep = _distinct([p["text"] for p in ps], n)
+                gen = ps[0]["generator"] if ps else f"llm:{spec['id']}:{kind}"
+                out += [{"task_id": t["id"], "slot": off + s, "kind": kind, "text": x, "generator": gen + f":over{over}"}
+                        for s, x in enumerate(keep)]
+                off += n
+        return out
+    return _llm_core(spec, tasks, k)
+
+
+def _llm_core(spec, tasks, k):
     model, tok, router = _load_llm(spec)
     kinds = spec.get("kinds", ["observe"])
     per = [k // len(kinds) + (1 if i < k % len(kinds) else 0) for i in range(len(kinds))]

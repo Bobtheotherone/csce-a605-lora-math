@@ -1281,6 +1281,315 @@
                     "seconds": 27.3
                 },
                 "burst": 3
+            },
+            {
+                "time": "2026-11-08 13:40",
+                "spec": "C-base-4B-L",
+                "direction": "focus",
+                "hypothesis": "untrained Qwen3-4B on LOOP tasks only (fp16acc): base rate of useful reserved LOOP laws",
+                "clusters": "LOOP=0,QND=1,AFF=1",
+                "work_tasks": 80,
+                "work_by_class": {
+                    "LOOP": 64,
+                    "QND": 8,
+                    "AFF": 8
+                },
+                "proposals": 4096,
+                "parse_rate": 0.428,
+                "reserved_parsed": 701,
+                "Y": 0,
+                "Y_iv": 1,
+                "Y_iv_by_class": {
+                    "LOOP": 1
+                },
+                "status_counts": {
+                    "invalid": 123,
+                    "certified": 1,
+                    "trivial": 3,
+                    "not_novel": 4
+                },
+                "discoveries": [],
+                "best": [
+                    [
+                        "LOOP",
+                        "x*(y*x) = x*y -> x*y = y",
+                        3,
+                        0.0014
+                    ]
+                ],
+                "seconds": 617.3,
+                "out": "runs4\\C-base-4B-L\\burst-1340",
+                "shadow": {
+                    "certified": 5,
+                    "useful": [],
+                    "seconds": 2.1
+                },
+                "burst": 4
+            },
+            {
+                "time": "2026-11-08 13:51",
+                "spec": "S-4B-r32-L",
+                "direction": "lora-single",
+                "hypothesis": "4B single LoRA (training classes) on LOOP tasks: more useful reserved laws than the untrained 4B",
+                "clusters": "LOOP=0,QND=1,AFF=1",
+                "work_tasks": 80,
+                "work_by_class": {
+                    "LOOP": 64,
+                    "QND": 8,
+                    "AFF": 8
+                },
+                "proposals": 4096,
+                "parse_rate": 0.831,
+                "reserved_parsed": 1649,
+                "Y": 4,
+                "Y_iv": 19,
+                "Y_iv_by_class": {
+                    "LOOP": 19
+                },
+                "status_counts": {
+                    "invalid": 480,
+                    "certified": 19,
+                    "trivial": 4,
+                    "not_novel": 22
+                },
+                "discoveries": [
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x = y*((y*x)*y)",
+                        "explained": 31,
+                        "lcb": 0.0298,
+                        "finders": 2,
+                        "finder_clusters": 2
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x = y*(x*y)",
+                        "explained": 31,
+                        "lcb": 0.0298,
+                        "finders": 11,
+                        "finder_clusters": 4
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (y*y)*x = x",
+                        "explained": 27,
+                        "lcb": 0.0248,
+                        "finders": 204,
+                        "finder_clusters": 8
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x = y*(y*(x*y))",
+                        "explained": 25,
+                        "lcb": 0.0223,
+                        "finders": 3,
+                        "finder_clusters": 1
+                    }
+                ],
+                "best": [
+                    [
+                        "LOOP",
+                        "x = y*x -> x = y*((y*x)*y)",
+                        31,
+                        0.0298
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> x = y*(x*y)",
+                        31,
+                        0.0298
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> (y*y)*x = x",
+                        27,
+                        0.0248
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> x = y*(y*(x*y))",
+                        25,
+                        0.0223
+                    ],
+                    [
+                        "LOOP",
+                        "x = x*y -> x = y*(x*y)",
+                        20,
+                        0.0164
+                    ]
+                ],
+                "seconds": 433.7,
+                "out": "runs4\\S-4B-r32-L\\burst-1351",
+                "shadow": {
+                    "certified": 20,
+                    "useful": [
+                        [
+                            "LOOP",
+                            "x = y*x -> (y*x)*y = x",
+                            31,
+                            0.0297
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*y = y*(y*x)",
+                            31,
+                            0.0297
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*y = y*x",
+                            31,
+                            0.0297
+                        ],
+                        [
+                            "LOOP",
+                            "x = x*y -> (z*x)*y = z*x",
+                            25,
+                            0.0223
+                        ]
+                    ],
+                    "seconds": 25.6
+                },
+                "burst": 5
+            },
+            {
+                "time": "2026-11-08 14:05",
+                "spec": "B-4B-uni-L",
+                "direction": "lora-bank-uniform",
+                "hypothesis": "4B uniform adapter mixture on LOOP tasks: phase-3's best family scaled to 4B",
+                "clusters": "LOOP=0,QND=1,AFF=1",
+                "work_tasks": 80,
+                "work_by_class": {
+                    "LOOP": 64,
+                    "QND": 8,
+                    "AFF": 8
+                },
+                "proposals": 4096,
+                "parse_rate": 0.931,
+                "reserved_parsed": 1633,
+                "Y": 4,
+                "Y_iv": 29,
+                "Y_iv_by_class": {
+                    "LOOP": 29
+                },
+                "status_counts": {
+                    "trivial": 8,
+                    "invalid": 360,
+                    "certified": 29,
+                    "not_novel": 20,
+                    "reducible": 2
+                },
+                "discoveries": [
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> x = y*(x*y)",
+                        "explained": 31,
+                        "lcb": 0.029,
+                        "finders": 57,
+                        "finder_clusters": 8
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (x*y)*y = x*y",
+                        "explained": 31,
+                        "lcb": 0.029,
+                        "finders": 1,
+                        "finder_clusters": 1
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (y*y)*x = x",
+                        "explained": 27,
+                        "lcb": 0.024,
+                        "finders": 87,
+                        "finder_clusters": 8
+                    },
+                    {
+                        "class": "LOOP",
+                        "law": "x = y*x -> (y*y)*x = y*(y*x)",
+                        "explained": 27,
+                        "lcb": 0.024,
+                        "finders": 2,
+                        "finder_clusters": 2
+                    }
+                ],
+                "best": [
+                    [
+                        "LOOP",
+                        "x = y*x -> x = y*(x*y)",
+                        31,
+                        0.029
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> (x*y)*y = x*y",
+                        31,
+                        0.029
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> (y*y)*x = x",
+                        27,
+                        0.024
+                    ],
+                    [
+                        "LOOP",
+                        "x = y*x -> (y*y)*x = y*(y*x)",
+                        27,
+                        0.024
+                    ],
+                    [
+                        "LOOP",
+                        "x = x*y -> (x*y)*y = x*(y*y)",
+                        23,
+                        0.0193
+                    ]
+                ],
+                "seconds": 425.0,
+                "out": "runs4\\B-4B-uni-L\\burst-1405",
+                "shadow": {
+                    "certified": 30,
+                    "useful": [
+                        [
+                            "LOOP",
+                            "x = y*x -> (y*x)*y = x",
+                            31,
+                            0.0289
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*y = y*x",
+                            31,
+                            0.0289
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*y = y*(y*x)",
+                            31,
+                            0.0289
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> y*(x*y) = y*x",
+                            31,
+                            0.0289
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> x*(y*y) = x*y",
+                            27,
+                            0.024
+                        ],
+                        [
+                            "LOOP",
+                            "x = y*x -> (y*y)*x = y*x",
+                            27,
+                            0.024
+                        ]
+                    ],
+                    "seconds": 14.9
+                },
+                "burst": 6
             }
         ],
         "gate4": [],

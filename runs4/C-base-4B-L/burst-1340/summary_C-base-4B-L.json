@@ -1,0 +1,26 @@
+{
+ "system": "C-base-4B-L",
+ "type": "byclass",
+ "control": "base-focused",
+ "model": null,
+ "proposals": 4096,
+ "parsed": 1754,
+ "reserved_parsed": 701,
+ "certified_i_iv": 1,
+ "discoveries": [],
+ "yield": 0,
+ "status_counts": {
+  "invalid": 123,
+  "certified": 1,
+  "trivial": 3,
+  "not_novel": 4
+ },
+ "best": [
+  [
+   "LOOP",
+   "x*(y*x) = x*y -> x*y = y",
+   3,
+   0.0014
+  ]
+ ]
+}

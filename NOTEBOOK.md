@@ -793,3 +793,36 @@ No system setting was changed by the agent.
 (Y_iv LOOP 20; best x = y*x -> (y*y)*z = z newly explains 110/600). Controls are strong: the secondary Y4 claim will
 be hard; the primary D4 only asks for >= 1 LoRA discovery on each fresh pair.
 **13:23 chain4a restarted** (preflight, S-4B-r32, B-4B; micro_batch 4).
+**13:29 Candidate-side prep.** src/discover3: prompt_version p4v1 = p3v1 texts unchanged + kind "lemma" (generic: a law that "would help to derive many other laws" of the class, >= 3 occurrences of *; no law family suggested); byclass systems; specs4/ (C-base-4B-L, S-4B-r32-L, B-4B-uni-L: LLM on LOOP tasks only — the pilot shows (v4) is attainable only in LOOP, and fewer records in other classes keep alpha/m larger); tools/vet4 validated on a control law (independent re-check over 9,474 normalised loops of order <= 6; Lean Tier A lifted). chain4b (bursts) waits for chain4a.
+**13:36 chain4b started** (waits for the S-4B-r32 adapter; overlaps the B-4B training: LOOP specs cap 64 sequences per generate call; the frozen incumbent spec runs last, alone). Bursts: C-base-4B-L, S-4B-r32-L (with --shadow), then B-4B-uni-L, then the incumbent C-base-4B on all of W-search (gate rehearsal, tools/rehearse4). src/discover3 gained an optional "oversample" (draw m*n, keep the first n distinct parsed laws; no checker) — not used yet.
+**13:40–13:59 First 4B bursts (free split, LOOP tasks only, k = 64, overlapping the B-4B training).**
+S-4B-r32 trained 13:23–13:40 (400 steps, 952 s, loss 0.89 -> 0.28, peak 9.0 GB, no spill).
+C-base-4B-L (untrained Qwen3-4B, fp16acc): 4096 proposals, parse 0.428, Y = 0, Y_iv = 1 (617 s, GPU shared).
+S-4B-r32-L (4B + single LoRA): parse 0.831, Y_iv = 19 (LOOP), **Y = 4 useful reserved discoveries**:
+x = y*x -> x = y*(x*y) (31/600, LCB 0.0298, 11 finders, 4 clusters); x = y*x -> x = y*((y*x)*y) (31/600, 2 clusters);
+x = y*x -> (y*y)*x = x (27/600, LCB 0.0248, 204 finders, all 8 LOOP clusters); x = y*x -> x = y*(y*(x*y)) (25/600).
+Mostly two-variable laws; the strong lemmas of the controls have a free third variable in the conclusion.
+**14:05 Power check (tools/power4.py; T-search subsampled to N = 273, m = 8, alpha/m = 0.00625, needs >= 13):**
+P(useful on a fresh pool) = 0.45 / 0.72 / 0.72 / 0.32 for the four LoRA discoveries vs 1.00 / 1.00 / 0.99 for the
+control laws x = y*x -> (y*y)*z = z (110/600), x = x*y -> z = z*(y*y) (94), x = y*x -> y*z = z*y (44).
+Decision: no gate query yet; first try generic decoding/prompt variants on the free split (chain4c: p4v1 observe+lemma,
+lemma only, distinct oversampling x2).
+**14:05–14:12 B-4B-uni-L burst** (bank trained 13:40–14:05; router acc 0.996): parse 0.931, Y_iv 29, **Y = 4**
+(x = y*x -> x = y*(x*y) 31/600 with 57 finders in all 8 LOOP clusters; x = y*x -> (y*y)*x = x 27/600, 87 finders, 8
+clusters; two more single-cluster laws) — the same two-variable family as S-4B-r32-L, more robustly re-proposed.
+**14:12–15:07 Incumbent rehearsal burst (C-base-4B on all 968 W-search tasks) stopped by the agent after 53 min**
+(GPU thermally throttled: 87–88 C, "SW thermal slowdown" active, SM 0.5–1.0 GHz at times; no output written). Not
+needed: the incumbent's LOOP behaviour is that of C-base-4B-L (Y = 0) and its AFF/QND records only raise its own m.
+**15:08–15:20 Generation throughput.** HF generate with num_return_sequences re-prefills every prompt per sample:
+~15 seq/s for Qwen3-4B regardless of batch (compute-bound; prefill 64 x 215 tokens = 1.7 s). HF's effective warpers for
+our arguments were measured: Temperature(0.9) -> TopP(0.95), no top-k. New src/discover3._generate_fast (default for
+fp16acc specs; "fastgen": false restores HF): prefill once per prompt, KV cache shared by its n samples
+(DynamicCache.batch_repeat_interleave), same warper chain in float32, stop at a newline-containing token or EOS.
+Check (4 LOOP prompts x 256 samples, same seeds): parse rates and distinct-law counts equal, chi-square p >= 0.996 on all
+4 prompts (the shared seeds reproduce HF's samples almost exactly); 57.6 vs 19.3 seq/s; 128 sequences per call is the
+fastest stable setting (~53 seq/s; 192 per call collapses to 1.4 seq/s). No phase-4 gate/confirm has run, so only the
+random stream of phase-4 specs changes, not their sampling distribution.
+**15:21 Free-split gate rehearsal** (tools/rehearse4; incumbent proxy C-base-4B-L, Y = 0; 121 W-search clusters):
+S-4B-r32-L mean 3.49, Pr[>0] 1.00; B-4B-uni-L 3.49, 1.00; C-stat4 4.49, 0.99; C-brute4 5.09, 0.87 (single-finder
+laws). The real gate has ~3 LOOP clusters and N = 298 targets, where these marginal lemmas are fragile (power check).
+**15:23 chain4c** (fast generation): S-4B-r32-L-p4ol, -p4l, -o2, B-4B-uni-L-p4ol on the free split.

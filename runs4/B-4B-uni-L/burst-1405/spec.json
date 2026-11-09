@@ -1,0 +1,36 @@
+{
+ "id": "B-4B-uni-L",
+ "type": "byclass",
+ "by_class": {
+  "LOOP": {
+   "type": "llm",
+   "model": "Qwen3-4B",
+   "prompt_version": "p3v1",
+   "kinds": [
+    "observe",
+    "imply"
+   ],
+   "temperature": 0.9,
+   "top_p": 0.95,
+   "max_new_tokens": 40,
+   "seed": 0,
+   "precision": "fp16acc",
+   "bank": {
+    "adapters": {
+     "SG": "runs3/B-4B/bank/SG",
+     "CSG": "runs3/B-4B/bank/CSG",
+     "MON": "runs3/B-4B/bank/MON",
+     "BAND": "runs3/B-4B/bank/BAND",
+     "QG": "runs3/B-4B/bank/QG"
+    },
+    "router": "runs3/B-4B/router.json",
+    "top": 2,
+    "route": "uniform"
+   },
+   "max_seqs_per_call": 64
+  },
+  "default": {
+   "type": "none"
+  }
+ }
+}
