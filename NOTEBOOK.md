@@ -878,3 +878,31 @@ classical fact that a loop's local identities coincide with its identity (Belous
 Quasigroups and Loops: Introduction, 1990). Label: REDISCOVERED (elementary; new only to this system's knowledge base,
 which lacks the identity constant). Not new to mathematics.
 Decisions: D4 INCONCLUSIVE (fresh pair 1 not run), Y4 INCONCLUSIVE. W1/W2, T1/T2 unused (still fresh).
+
+## 2026-11-09 — PHASE 5 (night run; user AFK)
+
+01:40 User: implement the deep-research report's suggestions (lab/Routes to legitimate serendipitous discovery.md,
+route 1: the ETP/ALPS/Trace-Tree open tail of order-5+ "Austin" magma laws) and run all night for one non-trivial
+serendipitous discovery not in the training data. Conservative choices (no questions while AFK): no downloads or
+installs (every item in the report's table needs the user's explicit OK with filename/source/size; WSL2 is a Windows
+feature change); the record is transcribed from public pages instead.
+01:45-02:00 R0 read with web-fetch agents (pages only, nothing downloaded): ETP blueprint ch. 20 (Tables 20.1 10 Austin,
+20.2 96 candidates, 20.3 24 unknown-finite), Trace-Tree v3 (Table 7: 32 certified = 28 new + 4 ALPS-known; 65 no
+candidate, 3 memory limit; E17260/E28740 infinite models), ALPS (generator, judge, E12857/E33436 resolved), ETP v2
+(E677=>E255 finite open; E1518 !=> E47 minimal size 15 is KNOWN, so not an O-entry). Transcription checked: all 130
+laws parse with order 5; every listed dual pair is dual-equivalent (48+5+12 classes of size 2). Trace-Tree's Twee run
+(18 counter-satisfiable classes on the 130 laws) = exactly the 16 known (10 Table 20.1 + ALPS pair + 4 ALPS-known)
++ E17260/E28740, so Twee settles none of the 62 open laws. O = 62 (V1a) + 22 (V1b) + 2 (V1c) + E677/E255 + E854/E10.
+02:00-02:15 Engine: protected/phase5/{terms5,rewrite5,finite5,enum5,pools5,observe5,accept5,record5}. Unfailing
+Knuth-Bendix completion (KBO/LPO, LR/RL lex; definitional constants for variable-disjoint equations); certificate =
+ground-convergent system re-checked (orientation + all critical pairs joinable) with the law joinable. Reproduction
+(no proposer, law alone): converges on 10/10 Table 20.1 and on the 4 ALPS-known Table-7 laws (1 constant each), on
+none of the 28 Trace-Tree-new laws (as Twee); not on E12857/E33436 (Twee needs 55 rules). Not run again on C before K1.
+02:10-02:14 Dev pools (tools/screen5): order 6 = 214 laws (FIN 75, TRIVIAL 80, MODEL 3, HARD 56); order 7 (extensions
+of order-6 HARD+MODEL) = 2,182 (FIN 302, TRIVIAL 726, MODEL 34, HARD 1,120; HARD train 538 / search 295 / reserve 287).
+Dev check (search split, 60 HARD laws, the 18 hints of order <= 2): 1/60 settled (hint x*x = y*y); 938/1080 hint runs
+TOO_STRONG (collapse), 141 NONE. Order-3 hints (144) on 80 search HARD laws: running.
+02:20 PHASE5_PLAN.md written (pre-registration: arms, k = 64, K1 rule, Stage 2, ledger opening rule, deviations).
+K1 RULE (verbatim from PHASE5_PLAN §3, recorded before the ladder): K1 passes iff L2 settles more calibration laws than
+the best non-LLM hint arm S* (S0 or S1, more rediscoveries; ties -> S1) AND the one-sided exact sign test on the
+discordant calibration laws gives p <= 0.05; otherwise no confirmation pool is generated.
