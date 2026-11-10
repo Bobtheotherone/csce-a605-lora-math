@@ -152,6 +152,22 @@ adapters; ε = 0.05; seed 0. Files: `research/r2_certset_dev.json`, `research/v7
   statements about logit shifts and hold for any architecture, but C3's convex step is then no longer convex in the
   weights.
 
+## 4b. Likely prior art, from memory only [J] — not checked, no source opened in this session
+
+No literature subagent was used for R2 (R1 used the one the charter allows). Before any of this is described as new,
+these neighbours need to be read:
+- **Regression-free or backward-compatible model updates** ("negative flips", positive-congruent training, focal
+  distillation, around 2021): they penalise an update only where the old model was right. That is the same idea as
+  protecting the certified set rather than the whole distribution. I do not recall an odds-form certificate, the
+  one-sidedness statement C4 or the Farkas criterion C5 there, but I have not looked.
+- **Projection and preconditioning by old-task activations** (orthogonal weight modification, gradient projection
+  memory, null-space continual learning, 2019–2021; natural-gradient and Fisher-based variants): the whitening used
+  in OSC-W and CERT-W is a soft form of these. The NULL arm is the hard form and is the paper's own T11.7.
+- **Convex–concave procedure / majorise–minimise** and the Gibbs variational formula: textbook; C2–C3 apply them.
+- **Differential privacy and the exponential mechanism**: the source of R1's inequality A1 (R1, §5).
+What may be specific here is the combination: an exact per-prompt certificate in odds form tied to T12.3's effort,
+the one-sided LP frontier, and the measured gap between the two floors. That is a judgement, not a finding.
+
 ## 5. Tests this suggests (not run; they would need their own pre-registration)
 
 1. On the phase-1 benchmark, shrink every arm of V3/V5 to the *certified-set* floor instead of the every-event
