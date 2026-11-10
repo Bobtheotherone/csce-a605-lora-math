@@ -1,0 +1,4 @@
+﻿'MDLab.CertSet.tilt_mass_ge_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDLab.CertSet.certset_cross_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDLab.CertSet.odds_ge_of_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 seconds=35

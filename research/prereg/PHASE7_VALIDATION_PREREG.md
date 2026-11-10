@@ -1,6 +1,8 @@
 # Phase 7 — pre-registration of the validation V0–V5 of the retention–plasticity duality
 
-**Stage 1 written 2026-11-09 19:30–19:45, before any dev or confirmation run.** Stage 2 (numeric thresholds and the
+**Stage 1 written 2026-11-09 19:22–19:29 and committed at 19:29:25 (commit 34c7680), before any dev or confirmation
+run.** (The first committed text gave the times as "19:30–19:45"; that was written ahead of the clock and is
+corrected here. Later edits to this file are visible in git.) Stage 2 (numeric thresholds and the
 selected knob values, both produced by the rules below, plus code hashes) is appended in §9 and frozen in
 `research/prereg/V7_FREEZE2.json` before any confirmation datum is loaded. `src/ret7.py` refuses to load the
 confirmation setting until that file exists and the frozen code is unchanged.
@@ -162,4 +164,56 @@ It is not part of this pre-registration and decides no verdict here.
 
 ## 9. Stage 2 (appended before any confirmation datum is loaded)
 
-*To be filled from the dev outputs by the rules of §3 and §4, with any amendment and its reason.*
+### 9.1 Amendments made before stage 2, with reasons
+
+- **A1 (19:33, before any run).** Theorem B needs one fixed index set, but the certificate of §2 uses each prompt's
+  own K_j letters and K varies between 20 and 22. A head adapter certified that way may move the rows of letters 21
+  and 22 freely at prompts that have only 20 options, so the bound osc(M·a) ≤ εγ(a) is guaranteed only on an index
+  set common to all prompts. Therefore **V1(d) and the frontier ratio of §6 are evaluated on the law restricted to
+  the first 20 letters** (K ≥ 20 in every pool, `research/v7_counts.json`). The certificate, the shrink and the
+  verdicts of V3 and V5 are unchanged. V1(b) and V1(c) use rank-one adapters φ(·)·1_V, for which the certificate
+  holds on any index set.
+- **A2 (19:33, before any run).** Deep training runs in fp32 throughout, not in bf16 autocast. Reason: bf16 hidden
+  states carry logit noise of the order of ε = 0.05, which would corrupt the oscillation penalty and the KL anchor.
+
+- **A3 (19:40, after the dev θ₀ training showed 0.55 s per step at batch 8 in fp32; before any arm was trained).**
+  Deep arms use 8 new tasks and 8 protected prompts per step instead of 16 and 16; steps stay at 300. Reason: at
+  16 + 16 the dev grid and the confirmation runs together would take about 5 hours. The change applies to every arm.
+
+- **A4 (19:52, after the dev head grid; edge rule, applied to every arm, head and deep).** If the selected value
+  of an arm lies at an edge of its grid, the grid is extended once by one point beyond that edge (factor 10 for λ, β,
+  δ and tol; factor 2 for the step fraction, never above 1) and the selection is repeated. Reason: on the dev head
+  grid OSC was selected at λ = 1 and PLAIN at 0.25, both lower edges.
+- **A5 (19:52, after the dev head grid; one added arm with its own, separate verdict).**
+  - *What the dev head grid showed* (seed 0, ε = 0.05, gain after shrink on GRAPH5 fold B): OSC 0.011 (λ = 1),
+    KL 0.003, PLAIN 0.002, NULL 0.064 at tol 10⁻³ (418 free directions) and 0.001 at tol 10⁻⁴ (3 free directions).
+    Unshrunk gains were 0.5–0.8 for KL, PLAIN and NULL. So on dev the relaxed null-space arm beats the registered
+    OSC arm at the head.
+  - *Reading.* Theorem B puts the optimum in directions where the protected activations vary little. A penalty on a
+    raw-coordinate adapter does not find those directions; a projection does.
+  - *Added arm OSC-W.* The OSC objective with the adapter input multiplied by P = (C/c̄ + δI)^{−1/2}, where C is the
+    second-moment matrix of the protected activations (head: final hidden states of P; deep: inputs of the adapted
+    modules at all token positions of P, per layer) and c̄ = tr(C)/d. λ is the value selected for OSC.
+    Knob δ ∈ {10⁻⁵, 10⁻³, 10⁻¹}. This is the soft form of the NULL arm's projection plus the oscillation penalty.
+  - *Status.* H3 and H5 keep the **registered OSC arm** and their verdict rules unchanged. OSC-W gets separate
+    hypotheses **H3′ and H5′** with the same verdict rule (OSC-W against KL, NULL and PLAIN, Holm over three).
+    Both are reported with equal prominence, and OSC-W is always labelled as an arm added after seeing dev data.
+
+- **A6 (20:02, after the first deep dev run; compute and scale).**
+  - *What was seen.* Deep OSC at λ = 1, 300 steps: training 387 s, certificate and evaluation 189 s. The penalty
+    ended at 53.6 against a task loss of 4.6 (4.0 at the start): the penalty dominated and nothing was learned.
+    Gain 0.037 unshrunk, −0.0001 after shrink (s* = 0.021). That run is set aside (`runs7v/dev/deep/superseded/`).
+  - *Changes, all arms alike.* Deep training uses **150 steps** (not 300). The shrink uses 8 bisection steps on the
+    128 worst protected prompts (not 10 on 256); the final check on all of P is unchanged. Reason: at 9.6 minutes a
+    run, the dev grid and the confirmation runs would take about five hours.
+  - *Change for one arm.* The deep OSC grid becomes λ ∈ {0.01, 0.1, 1} (the registered grid {1, 10, 100} starts
+    where the penalty already dominates). The edge rule A4 still applies once. This helps the registered arm; it is
+    made on dev data, before any confirmation datum exists.
+  - *Consistency.* OSC-W always uses the λ finally selected for OSC (head: 0.1 after the edge extension; the three
+    head OSC-W dev runs made with λ = 1 before that extension are discarded and rerun).
+  - *Order of the confirmation runs.* Seeds 0, 1, 2 at ε = 0.05 first; the two extra ε = 0.2 trainings last. If the
+    evening runs out, the deep ε = 0.2 results (secondary) are reported as not run.
+
+### 9.2 Values produced by the rules of §3 and §4
+
+*To be filled from the dev outputs.*

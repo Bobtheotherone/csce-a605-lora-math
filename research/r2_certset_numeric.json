@@ -1,0 +1,45 @@
+{
+ "N1_free_cone": {
+  "cases": 20000,
+  "violations": 0,
+  "min_L": 0.0
+ },
+ "N2_one_sided_family": {
+  "cases": 20000,
+  "two_sided": 0,
+  "unconstrained": 2282,
+  "lower_only": 8142,
+  "upper_only": 9576,
+  "monotone_fail": 0,
+  "endpoint_err_max": 2.831068712794149e-15,
+  "contains_eps_ball_fail": 0,
+  "grid_fail": 0,
+  "kappa_formula_err": 2.706168622523819e-16
+ },
+ "N3_N4_one_sided_gauge_binary": {
+  "instances": 300,
+  "unbounded": 53,
+  "max_gap": 9.126237102302332e-14,
+  "attain_err": 1.1102230246251565e-15,
+  "random_feasible_exceed": 0,
+  "random_tested": 0,
+  "binary_random_exceed": 0,
+  "binary_random_tested": 3085,
+  "ratio_to_two_sided_median": 1.5174830428101034,
+  "ratio_to_two_sided_min": 1.0000000000000004
+ },
+ "N5_mm_algorithm": {
+  "instances": 60,
+  "solver_failures": 27,
+  "feasibility_violations": 0,
+  "monotone_violations": 0,
+  "first_step_below_every_event": 0,
+  "final_gain_over_every_event_optimum": {
+   "median": 2.8604489251997074,
+   "min": 1.79238969489706,
+   "max": 5.466033767231207,
+   "n": 58
+  }
+ },
+ "seconds": 129.5
+}

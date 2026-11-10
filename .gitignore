@@ -7,3 +7,4 @@ runs/*/opt.pt
 *.safetensors
 *.pt
 *.bin
+runs7v/

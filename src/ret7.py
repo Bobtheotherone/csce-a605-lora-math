@@ -33,7 +33,7 @@ N_LET = 22
 M_PROT = 1536
 MODEL = "Qwen3-0.6B"
 MAX_TOK = 8000            # fp32 batches: token cap per batch (src/lm.py uses the same cap for fp32)
-DEEP = dict(r=8, alpha=16, targets=["q_proj", "v_proj"], batch=16, pbatch=16, warmup=10)
+DEEP = dict(r=8, alpha=16, targets=["q_proj", "v_proj"], batch=8, pbatch=8, warmup=10)      # amendment A3
 STAGE0 = dict(r=16, alpha=32, targets=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
               steps=600, lr=2e-4, batch=8, warmup=10, seed=0)
 
@@ -235,14 +235,13 @@ def _lr_at(step, steps, lr, warmup=10):
 
 
 # ------------------------------------------------------------------ head adapters (exact linear readout model)
-def train_head(X_new, Z0_new, KM_new, VM_new, X_P, KM_P, arm, knob, eps, seed, steps, lr, Qnull=None, batch=256):
+def train_head(X_new, Z0_new, KM_new, VM_new, X_P, Z0_P, KM_P, arm, knob, eps, seed, steps, lr, Qnull=None, batch=256):
     """X_*: scaled activations (float64, cuda); returns dW [22, d] float64 (cuda), unshrunk.
     arm: plain (knob = step fraction) | osc (knob = lambda) | kl (knob = beta) | null (Qnull given)."""
     g = torch.Generator(device="cpu").manual_seed(1000 + seed)
     dW = torch.zeros((N_LET, X_new.shape[1]), dtype=torch.float64, device="cuda", requires_grad=True)
     opt = torch.optim.Adam([dW], lr=lr)
     n_steps = int(round(steps * knob)) if arm == "plain" else steps
-    Z0_P = None
     for step in range(n_steps):
         for gp in opt.param_groups:
             gp["lr"] = _lr_at(step, n_steps, lr)
@@ -255,8 +254,6 @@ def train_head(X_new, Z0_new, KM_new, VM_new, X_P, KM_P, arm, knob, eps, seed, s
             if arm == "osc":
                 loss = loss + knob * osc_penalty(D, KM_P[j], eps)
             else:
-                if Z0_P is None:
-                    Z0_P = train_head.Z0_P
                 loss = loss + knob * kl_anchor(Z0_P[j], Z0_P[j] + D, KM_P[j])
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -270,6 +267,15 @@ def head_null_basis(X_P, tol):
     _, S, Vh = torch.linalg.svd(X_P, full_matrices=False)
     k = int((S > tol * S[0]).sum())
     return Vh[:k].T.contiguous(), k
+
+
+def head_whitener(X_P, delta):
+    """P = (C / cbar + delta I)^(-1/2), C = second-moment matrix of the protected activations, cbar = tr(C) / d
+    (arm OSC-W, amendment A5). Symmetric [d, d]."""
+    C = X_P.T @ X_P / X_P.shape[0]
+    cbar = torch.trace(C) / C.shape[0]
+    ev, V = torch.linalg.eigh(C)
+    return (V * (ev.clamp(min=0) / cbar + delta).rsqrt()) @ V.T
 
 
 def head_shrink(dW, X_P, KM_P, eps):
@@ -364,6 +370,36 @@ class NullProj:
         self.hooks = []
 
 
+class WhitenProj:
+    """A_eff = A P at every LoRA module, P = (C / cbar + delta I)^(-1/2) from the same per-layer Gram matrices as
+    NullProj (arm OSC-W, amendment A5): the soft form of the null-space projection."""
+
+    def __init__(self, pm, eigs, delta):
+        self.mods, self.P, self.hooks = lora_layers(pm), {}, []
+        cache = {}
+        for n, m in self.mods.items():
+            l = layer_index(n)
+            if l not in cache:
+                ev, V = eigs[l]
+                Vd = V.double()
+                cache[l] = ((Vd * (ev / (ev.sum() / len(ev)) + delta).rsqrt()) @ Vd.T).float().cuda().contiguous()
+            P = cache[l]
+            self.P[n] = P
+
+            def pre(mod, args, P=P):
+                return (args[0] @ P,) + tuple(args[1:])
+            self.hooks.append(m.lora_A["default"].register_forward_pre_hook(pre))
+
+    @torch.no_grad()
+    def fold(self):
+        for n, m in self.mods.items():
+            a = m.lora_A["default"].weight
+            a.copy_(a @ self.P[n])
+        for h in self.hooks:
+            h.remove()
+        self.hooks = []
+
+
 def make_lora(model, r, alpha, targets, seed):
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(seed)
@@ -372,7 +408,12 @@ def make_lora(model, r, alpha, targets, seed):
 
 
 def _grad_logits(pm, tok, ids, rows):
-    return lm.option_logits(pm, tok, ids, N_LET, rows)          # float32, with grad
+    """letter logits with grad, fp32 throughout (bf16 would add logit noise of the order of eps = 0.05)."""
+    backbone, head = lm.parts(pm)
+    W = head.weight[torch.tensor(lm.letter_ids(tok, N_LET), device="cuda")].float()
+    x, m, lens = _pad(ids, rows, tok.pad_token_id if tok.pad_token_id is not None else 0)
+    h = backbone(input_ids=x, attention_mask=m).last_hidden_state
+    return h[torch.arange(len(rows), device="cuda"), lens - 1].float() @ W.T
 
 
 def train_deep(pm, tok, new_tasks, P_ids, Z0_P, KM_P, arm, knob, eps, seed, steps, lr, batch, pbatch=16, warmup=10,
@@ -395,13 +436,14 @@ def train_deep(pm, tok, new_tasks, P_ids, Z0_P, KM_P, arm, knob, eps, seed, step
         loss = validset_loss(_grad_logits(pm, tok, ids, rows), KM[rows], VM[rows])
         rec = {"step": step, "task": round(float(loss), 4)}
         if arm in ("osc", "kl"):
+            loss.backward()                              # two backward passes: halves the peak memory
             pr = rng.sample(range(len(P_ids)), pbatch)
             zp = _grad_logits(pm, tok, P_ids, pr)
             if arm == "osc":
                 pen = osc_penalty(zp - Z0_P[pr], KM_P[pr], eps)
             else:
                 pen = kl_anchor(Z0_P[pr], zp, KM_P[pr])
-            loss = loss + knob * pen
+            loss = knob * pen
             rec["pen"] = round(float(pen), 6)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -414,22 +456,25 @@ def train_deep(pm, tok, new_tasks, P_ids, Z0_P, KM_P, arm, knob, eps, seed, step
     return hist
 
 
-def deep_shrink(pm, tok, P_ids, Z0_P_np, KM_P_np, eps, log=print):
+def deep_shrink(pm, tok, sc, P_ids, Z0_P_np, KM_P_np, eps, o1=None, log=print):
     """largest scale s in [0, 1] found by bisection (on the 256 worst protected prompts, then verified on ALL of P)
-    with max_j osc_j(s) <= eps. Returns (s, osc over P at s, osc over P at s = 1, number of full passes)."""
-    sc = Scaler(pm)
+    with max_j osc_j(s) <= eps. sc: the run's Scaler (left at s on return). Z0_P_np: logits of the same wrapped
+    model at s = 0 with the same batches. Returns (s, osc over P at s, osc over P at s = 1, number of full passes)."""
     full = lambda: osc(forward(pm, tok, None, ids=P_ids) - Z0_P_np, KM_P_np)
-    o1 = full()
-    n_full = 1
+    n_full = 0
+    if o1 is None:
+        sc.set(1.0)
+        o1 = full()
+        n_full = 1
     if o1.max() <= eps:
+        sc.set(1.0)
         return 1.0, o1, o1, n_full
-    idx = np.argsort(o1)[-256:]
+    idx = np.argsort(o1)[-128:]                       # amendment A6: 8 bisection steps on the 128 worst prompts
     sub_ids = [P_ids[i] for i in idx]
-    Zs = forward(pm, tok, None, ids=sub_ids)          # base logits for the screen set come from the s = 0 pass below
     sc.set(0.0)
-    Z0_sub = forward(pm, tok, None, ids=sub_ids)
+    Z0_sub = forward(pm, tok, None, ids=sub_ids)      # the screen set is batched differently, so it gets its own base
     lo, hi = 0.0, 1.0
-    for _ in range(14):
+    for _ in range(8):
         mid = 0.5 * (lo + hi)
         sc.set(mid)
         ok = osc(forward(pm, tok, None, ids=sub_ids) - Z0_sub, KM_P_np[idx]).max() <= eps
