@@ -1,0 +1,214 @@
+{
+ "p1_search": {
+  "ENDO24|A": {
+   "tasks": 515,
+   "clusters": 56,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "ENDO24|B": {
+   "tasks": 409,
+   "clusters": 46,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "FUN4|A": {
+   "tasks": 301,
+   "clusters": 48,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "FUN4|B": {
+   "tasks": 285,
+   "clusters": 40,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "GRAPH5|A": {
+   "tasks": 471,
+   "clusters": 45,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "GRAPH5|B": {
+   "tasks": 539,
+   "clusters": 53,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "REL3|A": {
+   "tasks": 786,
+   "clusters": 63,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "REL3|B": {
+   "tasks": 746,
+   "clusters": 58,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  }
+ },
+ "p1_t_search": {
+  "WORD8|A": {
+   "tasks": 466,
+   "clusters": 47,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "WORD8|B": {
+   "tasks": 540,
+   "clusters": 56,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  }
+ },
+ "p2_search": {
+  "BOOL3|A": {
+   "tasks": 778,
+   "clusters": 62,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "BOOL3|B": {
+   "tasks": 795,
+   "clusters": 55,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "MAT2F3|A": {
+   "tasks": 756,
+   "clusters": 52,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "MAT2F3|B": {
+   "tasks": 938,
+   "clusters": 68,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "PERM5|A": {
+   "tasks": 492,
+   "clusters": 48,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "PERM5|B": {
+   "tasks": 601,
+   "clusters": 62,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "SET12|A": {
+   "tasks": 839,
+   "clusters": 67,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "SET12|B": {
+   "tasks": 637,
+   "clusters": 51,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  }
+ },
+ "p2_t_search": {
+  "PART16|A": {
+   "tasks": 924,
+   "clusters": 54,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "PART16|B": {
+   "tasks": 1219,
+   "clusters": 79,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  },
+  "TERN5|A": {
+   "tasks": 744,
+   "clusters": 71,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 1.0,
+   "V_max": 4
+  },
+  "TERN5|B": {
+   "tasks": 636,
+   "clusters": 60,
+   "K_min": 20,
+   "K_max": 22,
+   "K_med": 20.0,
+   "V_med": 2.0,
+   "V_max": 4
+  }
+ },
+ "fde_search": {
+  "entail|A": 2688,
+  "entail|B": 2623,
+  "eval|A": 5064,
+  "eval|B": 5060
+ }
+}

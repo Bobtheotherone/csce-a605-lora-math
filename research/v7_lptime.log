@@ -1,0 +1,20 @@
+﻿python.exe : 
+At line:1 char:413
++ ... _LoRA\lab"; & C:\Users\dimen\mdtools\venv-lab\Scripts\python.exe -u r ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:  16%|█▌        | 49/311 [00:00<00:00, 477.59it/s]
+Loading weights:  31%|███       | 97/311 [00:00<00:00, 454.22it/s]
+Loading weights:  46%|████▌     | 143/311 [00:00<00:00, 420.32it/s]
+Loading weights:  60%|█████▉    | 186/311 [00:00<00:00, 404.35it/s]
+Loading weights:  73%|███████▎  | 227/311 [00:00<00:00, 402.00it/s]
+Loading weights:  86%|████████▌ | 268/311 [00:00<00:00, 387.16it/s]
+Loading weights:  99%|█████████▊| 307/311 [00:00<00:00, 386.12it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 406.87it/s]
+forward_s 35.0 prompts 1540 median_tokens 297 max_tokens 367 peak_gb 9.33
+sv ratio s_k/s_0 at k=1,10,100,500,1000,1023: [0.0734, 0.0155, 0.00208, 0.000223, 2.51e-05, 2.93e-06]
+{'method': 'highs-ds', 'primal_status': 0, 'primal': 40.582035819685714, 'primal_s': 28.6, 'dual_status': 0, 'dual': 40.582035819683476, 'dual_s': 68.7, 'phi_norm': 20695.001701225112, 'max_constraint': 1.000000000003098}
+{'method': 'highs-ds', 'primal_status': 0, 'primal': 44.370202117377325, 'primal_s': 23.7, 'dual_status': 0, 'dual': 44.370202117374845, 'dual_s': 64.2, 'phi_norm': 35668.31257213095, 'max_constraint': 1.0000000000036593}
