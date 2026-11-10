@@ -1,0 +1,95 @@
+{
+ "note": "exploratory, free search split, no training, CPU fp32",
+ "model": "Qwen3-0.6B",
+ "box": 1000.0,
+ "counts": {
+  "search_A": 2073,
+  "search_B": 1979,
+  "t_search": 1006,
+  "load_s": 3.1
+ },
+ "setup_s": 4.1,
+ "forward_s": 1076.5,
+ "protected_prompts_done": 136,
+ "dims": {
+  "hidden": 1024,
+  "m_max": 136,
+  "median_norm_before_scaling": 132.14509650789012,
+  "numerical_rank_1e-6": 136,
+  "numerical_rank_1e-3": 125,
+  "participation_ratio": 1.0319690739158376
+ },
+ "median_max_cosine_to_protected": {
+  "T1_same_family_new_cluster": 0.9976056711821453,
+  "T2_transfer_family_WORD8": 0.9908796707954115,
+  "T3_FDE": 0.9007316920310344
+ },
+ "median_relative_residual_to_span": {
+  "16": {
+   "T1_same_family_new_cluster": 0.07041799815044464,
+   "T2_transfer_family_WORD8": 0.12343329394191696,
+   "T3_FDE": 0.4263627227961866
+  },
+  "64": {
+   "T1_same_family_new_cluster": 0.03696463522123017,
+   "T2_transfer_family_WORD8": 0.08059425756806435,
+   "T3_FDE": 0.3561398649107038
+  },
+  "136": {
+   "T1_same_family_new_cluster": 0.022784274037445998,
+   "T2_transfer_family_WORD8": 0.05968313838417809,
+   "T3_FDE": 0.29648442977197537
+  }
+ },
+ "gauge_boxed_lp": {
+  "m136|T1_same_family_new_cluster": {
+   "n": 3,
+   "median": 627.4264411312591,
+   "min": 570.3955378929492,
+   "max": 747.1122224887315,
+   "box_active": 3,
+   "lp_s_median": 0.2655797004699707
+  },
+  "m136|T2_transfer_family_WORD8": {
+   "n": 3,
+   "median": 1391.6756290859464,
+   "min": 1377.566707452312,
+   "max": 1759.8884079243344,
+   "box_active": 3,
+   "lp_s_median": 0.22569942474365234
+  },
+  "m136|T3_FDE": {
+   "n": 3,
+   "median": 6669.929998367573,
+   "min": 6388.092137599223,
+   "max": 8264.540557213346,
+   "box_active": 3,
+   "lp_s_median": 0.39009714126586914
+  },
+  "m64|T1_same_family_new_cluster": {
+   "n": 3,
+   "median": 963.9672939463114,
+   "min": 959.1064490890946,
+   "max": 1107.6945944825875,
+   "box_active": 3,
+   "lp_s_median": 0.07792806625366211
+  },
+  "m64|T2_transfer_family_WORD8": {
+   "n": 3,
+   "median": 1959.6433902752601,
+   "min": 1942.6377043379973,
+   "max": 2166.1473535786863,
+   "box_active": 3,
+   "lp_s_median": 0.10316729545593262
+  },
+  "m64|T3_FDE": {
+   "n": 3,
+   "median": 8066.005982765127,
+   "min": 7562.238109791524,
+   "max": 10089.574674775029,
+   "box_active": 3,
+   "lp_s_median": 0.09734082221984863
+  }
+ },
+ "total_s": 1100.2
+}

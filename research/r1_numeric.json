@@ -1,0 +1,86 @@
+{
+ "A_osc": {
+  "cases": 20000,
+  "max(|ln ratio| - osc)": 0.0,
+  "max(|d logodds| - osc)": 4.440892098500626e-15,
+  "max |d logodds|/osc seen": 1.0000000000003963
+ },
+ "A_odds_effort_exact_max_rel_err": 9.285399581153541e-12,
+ "B_duality": {
+  "instances": 300,
+  "max rel |LP primal - gauge|": 7.21324542332274e-15,
+  "max(osc(M a) - gauge) over 12000 random feasible M": 0.0,
+  "rank-one attainment rel err": 7.21324542332274e-15,
+  "ln(excess-effort ratio) + gauge, rel err": 3.5225178857998753e-14
+ },
+ "B_eps0": {
+  "gauge(a in span)": 0.0,
+  "gauge(a outside span)": Infinity
+ },
+ "Bprime_budget": {
+  "instances solved": 60,
+  "median rel gap": 3.787344260067498e-08,
+  "max rel gap": 0.9998839016581579,
+  "share with rel gap < 1e-5": 0.9333333333333333,
+  "max (primal - dual)/dual (weak duality: must be <= ~0)": 1.117173086377849e-06,
+  "eps=0: |U^T w| max, w.a / (rho*dist(a, span U))": [
+   7.382983113757291e-15,
+   0.9999999999999968
+  ]
+ },
+ "Bpp_gauge_gaussian_median (eps=1)": {
+  "n32_m32": 38.28,
+  "n32_m64": 6.9,
+  "n32_m128": 3.43,
+  "n32_m512": 2.39,
+  "n64_m64": 95.15,
+  "n64_m128": 7.79,
+  "n64_m256": 5.19,
+  "n64_m1024": 3.56
+ },
+ "CD": {
+  "max |Q'/Q - E_{q|V}[q'/q]|": 5.684341886080802e-14,
+  "max |ln(Q/Q') - (D - KL_V)|": 2.55351295663786e-15,
+  "max violation of rho*p_B <= p'_B": 5.551115123125783e-17
+ },
+ "P13_5_under_sampling": {
+  "greedy acc old/new": [
+   1.0,
+   0.5
+  ],
+  "mean success prob old/new (1 draw)": [
+   0.6,
+   0.72
+  ],
+  "geo-mean success old/new": [
+   0.6,
+   0.6674578638386096
+  ],
+  "mean expected draws old/new": [
+   1.6666666666666667,
+   1.6161616161616164
+  ]
+ },
+ "CE_down_mean_effort_up": {
+  "mean CE old/new": [
+   0.6931471805599453,
+   0.6740370741500964
+  ],
+  "mean expected draws old/new": [
+   2.0,
+   2.4235774235774237
+  ]
+ },
+ "sample_sizes": {
+  "paper C14.4 (range 2, w 0.025, alpha/4)": 14023,
+  "truncated IS (range 1, one-sided, w 0.025, alpha/4)": 3506,
+  "truncated IS (range 1, one-sided, w 0.025, alpha 0.05)": 2397
+ },
+ "C6_occam": {
+  "layers": 28,
+  "hidden": 1024,
+  "lora_r8_params": 917504,
+  "sqrt term at 1 bit/param, delta 0.05": 10.200608127248978,
+  "max bits for sqrt term 0.1": 83.8555928042461
+ }
+}

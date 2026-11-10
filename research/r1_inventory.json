@@ -1,0 +1,1233 @@
+[
+ {
+  "id": "D11.1",
+  "kind": "Definition",
+  "status": "D",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T11.2",
+  "kind": "Theorem",
+  "status": "K",
+  "lean": [
+   {
+    "declaration": "MD.LoRA.rank_lora_le",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.rank_sum_le",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.rank_sum_le_sum_ranks",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.rank_sum_le_of_card_le",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T11.3",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.LoRA.block_factorization",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.fixed_gates_single_lora",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.param_count_eq",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_lora_numeric.py",
+    "log": "proofs/logs/check_lora_numeric.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "P11.4",
+  "kind": "Proposition",
+  "status": "P",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "P11.5",
+  "kind": "Proposition",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.LoRA.bridge_is_augmented",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.bridge_attention_eq_standard",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.bridgeScore_eq_dotScore",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.maskedSoftmax_of_no_key",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.maskedSoftmax_row_sum",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T11.6",
+  "kind": "Theorem",
+  "status": "S+P",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T11.7",
+  "kind": "Theorem",
+  "status": "K+P+H",
+  "lean": [
+   {
+    "declaration": "MD.LoRA.exact_retention",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.exact_retention_lora",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.lora_annihilates_of_mul_eq_zero",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.zero_plasticity",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.lora_annihilates",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.projected_adapter_mul_eq_zero",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.mul_eq_zero_iff_rows_admissible",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.admissible_rows_finrank",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_lora_numeric.py",
+    "log": "proofs/logs/check_lora_numeric.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "C11.8",
+  "kind": "Corollary",
+  "status": "K+P+H",
+  "lean": [
+   {
+    "declaration": "MD.LoRA.greedy_stable",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T11.9",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.LoRA.argmax_stable",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.argmax_stable_supNorm",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.LoRA.greedy_stable",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_lora_numeric.py",
+    "log": "proofs/logs/check_lora_numeric.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "D12.1",
+  "kind": "Definition",
+  "status": "D",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T12.2",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.Search.accept_sound",
+    "found": true,
+    "axioms": [],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.kernelSearch_sound",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.reachable_verified_needs_cert",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T12.3",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.Search.rank_le_inv_prob",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.log_rank_le_ce",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.inv_mass_le_exp_ce",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.rank_first_valid_le_max",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.expected_log_rank_le_ce",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.budget_from_mass",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_random_falsification.py",
+    "log": "proofs/logs/check_random_falsification.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "T12.4",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.Stats.pair_acc_bound",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.pair_acc_bound_real",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.pair_acc_insensitive",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_random_falsification.py",
+    "log": "proofs/logs/check_random_falsification.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "T12.5",
+  "kind": "Theorem",
+  "status": "K+P+H",
+  "lean": [
+   {
+    "declaration": "MD.Stats.symmetrize_invariant",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.symmetrize_normalized",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.canon_invariant",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.symmetrize_policy",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "D12.6",
+  "kind": "Definition",
+  "status": "D",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "P12.7",
+  "kind": "Proposition",
+  "status": "P+H",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "D12.8",
+  "kind": "Definition",
+  "status": "D+S",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "P12.9",
+  "kind": "Proposition",
+  "status": "P",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "L12.10",
+  "kind": "Lemma",
+  "status": "P",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T13.1",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.Stats.proj_orth",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.proj_descent",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T13.2",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.Stats.drift_exact",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.proj_descent",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T13.3",
+  "kind": "Theorem",
+  "status": "K+P",
+  "lean": [
+   {
+    "declaration": "MD.Stats.drift_noisy",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T13.4",
+  "kind": "Theorem",
+  "status": "K+E+P+S+H",
+  "lean": [
+   {
+    "declaration": "MD.Stats.l2_le_sqrt_card_mul_sup",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.coord_bound_to_norm",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.radius_le_of_sample_size",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_sampling_statistics.py",
+    "log": "proofs/logs/check_sampling_statistics.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "P13.5",
+  "kind": "Proposition",
+  "status": "K+E+P",
+  "lean": [
+   {
+    "declaration": "MD.Stats.ce_decrease_acc_drop",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.ce_decrease_acc_drop'",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_sampling_statistics.py",
+    "log": "proofs/logs/check_sampling_statistics.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "D14.1",
+  "kind": "Definition",
+  "status": "D",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T14.2",
+  "kind": "Theorem",
+  "status": "K+P+H",
+  "lean": [
+   {
+    "declaration": "MD.Ledger.reachable_preserves_inv",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.verified_needs_cert",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.reachable_verified_needs_cert",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.inv_sound",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.ledger_promotion_composite",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.cyclic_ledger_unsound",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.memory_certified",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.memory_sound",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.opExpireBudget_status",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Ledger.opAggregate_status",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Transport.eq_transport",
+    "found": true,
+    "axioms": [
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.accept_sound",
+    "found": true,
+    "axioms": [],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.kernelSearch_sound",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Encoding.adequacy",
+    "found": true,
+    "axioms": [],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Encoding.validity_transfer_range",
+    "found": true,
+    "axioms": [],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Encoding.valid_iff_of_range_eq",
+    "found": true,
+    "axioms": [],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Encoding.counterexample_transfer",
+    "found": true,
+    "axioms": [],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "T14.3",
+  "kind": "Theorem",
+  "status": "K+E+P+S+H",
+  "lean": [
+   {
+    "declaration": "MD.Search.exact_simulation_tau",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.exact_simulation_delta_invalid",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.sim5_needed",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Search.overhead_delta_invalid",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Info.gini_inversion",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Info.sharpSAT_gini",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Obstruction.otp_leak",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Obstruction.xor_mask_sufficient",
+    "found": true,
+    "axioms": [
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.pair_acc_bound",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.pair_acc_insensitive",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.l2_le_sqrt_card_mul_sup",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.coord_bound_to_norm",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Stats.radius_le_of_sample_size",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Bounded.bounded_not_full",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_sampling_statistics.py",
+    "log": "proofs/logs/check_sampling_statistics.log",
+    "passed": true
+   },
+   {
+    "script": "proofs/python/check_obstructions.py",
+    "log": "proofs/logs/check_obstructions.log",
+    "passed": true
+   },
+   {
+    "script": "proofs/python/check_groups_smt.py",
+    "log": "proofs/logs/check_groups_smt.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ },
+ {
+  "id": "C14.1",
+  "kind": "Conjecture",
+  "status": "C",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "C14.2",
+  "kind": "Conjecture",
+  "status": "C",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "C14.3",
+  "kind": "Conjecture",
+  "status": "C",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "C14.4",
+  "kind": "Conjecture",
+  "status": "C",
+  "lean": [],
+  "scripts": [],
+  "limits": ""
+ },
+ {
+  "id": "E14.8",
+  "kind": "Example",
+  "status": "K+E+P+H",
+  "lean": [
+   {
+    "declaration": "MD.Hom.zmod12_countermodel",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.zmod12_counts",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.zmod12_ker",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.countermodel_prunes_H1",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.repair_sufficient_H1",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.repair_sufficient_add",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.repair_model_id",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.repair_nontrivial",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.repair_nontrivial_implication",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.repair_necessary_H1",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.hom_law",
+    "found": true,
+    "axioms": [
+     "propext"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.f2_law",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.f2_ker",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.target_goal",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   },
+   {
+    "declaration": "MD.Hom.target_goal_by_decide",
+    "found": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "standard_axioms_only": true
+   }
+  ],
+  "scripts": [
+   {
+    "script": "proofs/python/check_obstructions.py",
+    "log": "proofs/logs/check_obstructions.log",
+    "passed": true
+   }
+  ],
+  "limits": ""
+ }
+]
