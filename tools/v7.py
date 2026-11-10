@@ -456,7 +456,10 @@ def cmd_freeze2(a):
     for kind in ("head", "deep"):
         if sel[kind]["edge_extension_needed"] or any(arm not in sel[kind]["choice"] for arm in ARMS):
             sys.exit(f"{kind}: selection incomplete (pending edge extension or missing arm); not frozen")
-    choices = {"head": sel["head"]["choice"], "deep": sel["deep"]["choice"],
+    cs = json.loads((rdir("dev") / "certset_select.json").read_text())
+    if cs["choice"]["certw_delta"] != sel["head"]["choice"]["oscw"]:
+        sys.exit("certset selection was made with a different OSC-W delta; rerun tools.v7_certset on dev")
+    choices = {"head": sel["head"]["choice"], "deep": sel["deep"]["choice"], "certset": cs["choice"],
                "V2": {k: sel["V0"][k] for k in ("tau_near", "tau_far", "threshold_prediction_formed")}}
     files = R.FROZEN_CODE + ["research/prereg/PHASE7_VALIDATION_PREREG.md"]
     fz = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "choices": choices, "sha256": {f: R.sha256_file(R.LAB / f) for f in files}}

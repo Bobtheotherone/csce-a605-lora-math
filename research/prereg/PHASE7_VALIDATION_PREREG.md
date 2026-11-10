@@ -214,6 +214,26 @@ It is not part of this pre-registration and decides no verdict here.
   - *Order of the confirmation runs.* Seeds 0, 1, 2 at ε = 0.05 first; the two extra ε = 0.2 trainings last. If the
     evening runs out, the deep ε = 0.2 results (secondary) are reported as not run.
 
+- **A7 (20:14; added analysis V6, head adapters only, separate verdict; no GPU training of the backbone).**
+  - *What was seen* (exploratory, dev, seed 0, `research/r2_certset_dev.py`, written for the mathematics session
+    R2): a head adapter trained with a penalty on the loss of *certified* log-odds, in the whitened coordinates of
+    OSC-W, gained 0.95–0.99 nats on GRAPH5 fold B with every protected prompt keeping the log-odds of its certified
+    set within 0.027 (tolerance 0.05). The best arm at the every-event floor gained 0.15; PLAIN unshrunk 0.81.
+  - *Certified-set floor.* L_j = change of the log-odds of the certified set V_j at protected prompt j, over the
+    prompt's own letters. An adapter is certified iff min_{j∈P} L_j ≥ −ε. By R1-A3 this bounds the growth of the
+    expected number of failed draws by e^{ε}. It is weaker than the certificate of §2: other events may move.
+  - *Rescaling.* For a head adapter ΔW, s_c = the largest s on the grid 10^{−4+4k/79}, k = 0…79, with sΔW
+    certified (0 if none).
+  - *Arms.* The five head arms of V3 (same trained ΔW, rescaled to s_c), plus CERT (ℓ_V + λ·mean_j
+    (relu(−L_j − ε/2)/ε)², raw coordinates) and CERT-W (the same in the whitened coordinates, δ = the value selected
+    for OSC-W). Knob λ ∈ {0.1, 1, 10}, selected on dev by the gain at the certified-set floor, edge rule A4.
+  - *Hypothesis H6.* At equal certified-set floor (ε = 0.05), CERT-W has a larger held-out gain than each of KL,
+    NULL and PLAIN. Same statistic, seeds 0–4, bootstrap, Holm and verdict rule as V3. The comparisons with OSC,
+    OSC-W and CERT are reported.
+  - *Reported with it.* On the old held-out tasks (not protected): ΔMLR, exact ρ_ret(B) for B ∈ {1, 8, 64}, and the
+    share of tasks whose certified log-odds fall by more than ε.
+  - *Not done here.* The same for deep LoRA. It needs its own pre-registration and about 1.5 GPU hours.
+
 ### 9.2 Values produced by the rules of §3 and §4
 
 *To be filled from the dev outputs.*

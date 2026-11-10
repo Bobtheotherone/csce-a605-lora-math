@@ -26,6 +26,11 @@ $g = Start-Process -FilePath $py -ArgumentList @("-u", "-m", "tools.v7", "gauge"
     -RedirectStandardOutput "$logs\${setting}_gauge.log" -RedirectStandardError "$logs\${setting}_gauge.err"
 $mode = if ($setting -eq "dev") { "grid" } else { "final" }
 Step "head" @("head", "--setting", $setting, "--mode", $mode) | Out-Null
+if ($setting -eq "confirm") {
+    "$(Get-Date -Format 'HH:mm:ss') START certset" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"
+    & $py -u -m tools.v7_certset --setting confirm --mode final *>> "$logs\${setting}_certset.log"
+    "$(Get-Date -Format 'HH:mm:ss') END   certset exit=$LASTEXITCODE" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"
+}
 Step "deep" @("deep", "--setting", $setting, "--mode", $mode) | Out-Null
 Wait-Process -Id $g.Id -ErrorAction SilentlyContinue
 "$(Get-Date -Format 'HH:mm:ss') gauge process ended" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"
