@@ -34,5 +34,9 @@ if ($setting -eq "confirm") {
 Step "deep" @("deep", "--setting", $setting, "--mode", $mode) | Out-Null
 Wait-Process -Id $g.Id -ErrorAction SilentlyContinue
 "$(Get-Date -Format 'HH:mm:ss') gauge process ended" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"
-if ($setting -eq "dev") { Step "select" @("select") | Out-Null } else { Step "report" @("report", "--setting", "confirm") | Out-Null }
+if ($setting -eq "dev") { Step "select" @("select") | Out-Null } else {
+    "$(Get-Date -Format 'HH:mm:ss') START report" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"
+    & $py -u -m tools.v7_report --setting confirm *>> "$logs\${setting}_report.log"
+    "$(Get-Date -Format 'HH:mm:ss') END   report exit=$LASTEXITCODE" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"
+}
 "$(Get-Date -Format 'HH:mm:ss') CHAIN DONE" | Out-File -Append -Encoding utf8 "$logs\${setting}_chain.log"

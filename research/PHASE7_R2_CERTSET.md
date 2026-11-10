@@ -105,6 +105,36 @@ Caveat on N5: in 27 of 60 instances the SLSQP solver ended some step without dec
 then keeps the last accepted, certified iterate. The guarantees of C3 are about exact solves; the table reports what
 the solver actually returned.
 
+## 3b. Exploratory illustration on real activations (dev setting only; not evidence, decides no verdict)
+
+Dev setting of the validation: θ₀ trained on REL3, FUN4, ENDO24; 1,536 protected prompts; new family GRAPH5; head
+adapters; ε = 0.05; seed 0. Files: `research/r2_certset_dev.json`, `research/v7_dev_certset_select.json`.
+
+- **One-sided gauge (C5).** For 12 new-family targets, with W = the target's certified letters: the LP is
+  **unbounded for 12 of 12**. Per target, 54–350 protected prompts constrain from below, 1,164–1,433 from above and
+  11–74 not at all; the median end point β is 0.85, seventeen times ε. So for these targets the Farkas condition
+  holds: some direction helps the target without moving any protected prompt's certified odds the wrong way.
+  Under every-event protection the same targets have a finite frontier, εγ between 4.2 and 8.9 nats.
+- **Adapters at the two floors** (gain on GRAPH5 fold B, nats of MLR; PLAIN unshrunk gains 0.81):
+
+  | head adapter | every-event floor | certified-set floor |
+  |---|---|---|
+  | PLAIN | 0.002 | 0.003 |
+  | KL anchor | 0.003 | 0.010 |
+  | OSC (registered) | 0.015 | 0.030 |
+  | NULL (tol 10⁻³) | 0.064 | 0.123 |
+  | OSC-W | 0.152 | 0.210 |
+  | plain objective in whitened coordinates (no retention term) | 0.038 | 0.071 |
+  | CERT: certified-set penalty, raw coordinates (λ = 1) | — | 0.393 |
+  | **CERT-W: certified-set penalty, whitened coordinates (λ = 0.01)** | — | **0.988** |
+
+  CERT-W is certified at full scale (worst protected prompt: −0.040 against a tolerance of −0.05) and reaches the
+  gain of the unconstrained whitened adapter (0.988), whose worst protected prompt loses 1.34 nats of certified
+  log-odds. On this dev split, protecting the certified set cost nothing in new-task gain, while protecting every
+  event cost 85 % of it.
+- **What is not shown.** One seed, one family, the split used for selection. Retention on *unprotected* old tasks
+  is not measured here; the confirmation analysis V6 (pre-registration, amendment A7) measures it.
+
 ## 4. What it means for the program [J]
 
 - **"Without forgetting" has two readings and they cost differently.** Keeping every event (R1) is what a deployment
