@@ -8,7 +8,66 @@ Labels: **[D]** derived here, **[S]** standard theorem quoted from memory (not r
 **[J]** judgement. Nothing is machine-checked and nothing is called new: the neighbours listed in §7 have not been
 read. This is the agent's mathematics about adapters, not a LoRA-made discovery.
 
-## 0. The result in one page
+## AUDIT of this memo (2026-11-11, same day, by hand; the only tool use was reading two saved dev files)
+
+The audit found one factual error about the lab's own data, three statements that are weaker than written, and one
+that should be withdrawn. Sections below are marked where they are corrected. The strengthened statements are in §9.
+
+**E1 — factual error, now corrected (§0 item 4 and §4).** I wrote that every deep arm kept nothing on dev and that
+the null-space arm "leaves no free directions". The saved dev table says otherwise
+(`research/v7_dev_select.json`, deep grid; `runs7v/logs/dev_deep.log`):
+
+| deep arm (dev, seed 0, ε = 0.05) | max oscillation at full scale | scale s* | gain after shrink |
+|---|---|---|---|
+| NULL, tol 10⁻⁴ (paper T11.7) | 0.0007 | 1.00 | **0.370** |
+| NULL, tol 10⁻³ | 0.063 | 0.79 | **0.392** |
+| NULL, tol 10⁻² | 1.90 | 0.023 | 0.022 |
+| OSC-W, best of four | 2.87 | 0.016 | 0.013 |
+| KL, best of three | 5.15 | 0.008 | 0.003 |
+| OSC (registered), best of four | 2.99 | 0.012 | 0.0005 |
+| PLAIN, four step fractions | 8.2–10.7 | 0–0.004 | 0.000 |
+
+So on dev the paper's own null-space adapter keeps 0.37–0.39 nats at the every-event floor and beats every other
+deep arm, including both of mine. I had read only the tail of a log and never opened the null-space rows. I also told
+the user on 2026-11-09 at 21:07 that every deep arm was at or near zero; that was false when I said it.
+- The log explains the mechanism only partly: at tol 10⁻⁴ the free input dimensions per adapted module are
+  min 0, median 0, max 791. Most modules are forced to zero, as R1's corollary 3 predicts; at least one has 791 free
+  directions. **Hypothesis [J], not checked:** that module is in layer 0, whose input is one fixed vector per token
+  type, so its span has the dimension of the protected prompts' vocabulary (1,024 − 791 = 233 types), and the new
+  family is learned through tokens that never occur in a protected prompt. If so, this is *lexical routing*:
+  exact, but available only to new tasks with new vocabulary.
+- Consequence for §4: the "√ε law" and the tangent-projection procedure are not needed to explain dev, and
+  prediction P5 is already exceeded by an existing arm. They remain untested mathematics about a different regime
+  (new tasks with no new vocabulary).
+
+**E2 — the hull law is a yes/no statement at unbounded norm (§1).** "Free" there means "unbounded with an
+unbounded adapter". With near-degenerate activations (singular values down to 3·10⁻⁶ of the largest, R1 build log)
+that is not a usable quantity. The usable one is a margin; see §9.1–9.2.
+
+**E3 — the capacity law counts existence, and the same count destroys transfer (§3).** When m < 2n the
+constraints can be met for almost any labels. Meeting them then says nothing about *unprotected* old prompts: the
+class has VC dimension n ≥ m/2. Retention that is free *because of counting* is memorisation of the protected set.
+Only retention that is free because the features encode the answers can transfer. §3 did not say this. See §9.3.
+
+**E4 — F4 was applied too loosely (§1, §3).** The "exponential capacity" remark needs few allies. The dev data have
+54–350 allies per target, and the positivity along a common direction is assumed, not checked. The remark is
+withdrawn as a statement about the lab's data.
+
+**E5 — the scenario bound is withdrawn as a usable certificate (§5).** (i) Exact optima of these programs sit on
+about n active constraints, so s* ≈ 1,000 of 1,536 and the bound is vacuous; my sentence "in the free regime s* is
+small" was unsupported. (ii) Prompts are clustered, not i.i.d. (iii) I quoted the constants from memory.
+
+**E6 — predictions.** P3 was mis-specified: the constraint signs are far from balanced (76–93 % on one side in
+`r2_certset_dev.json`) and stay so with shuffled answers, so Cover's uniform count does not apply. P5 is impractical as written (it needs about 32,000 stored
+gradients, 59 GB) and is superseded by E1. The table in §6 is replaced by §9.5.
+
+**E7 — the deep counts (§3).** "21,845" and "917,504" assume generic Jacobians and a first-order expansion, and
+require A frozen, which is not the LoRA the user asked for. They are existence counts with no margin attached.
+
+**What survives unchanged.** F1 and F2 for two options; F5 for single certified answers (a full proof is now in
+§9.1); the three-set picture of §2; the Cover/Wendel arithmetic.
+
+## 0. The result in one page (as first written; item 4 is wrong, see the audit above)
 
 1. **Hull law [D].** Protect only the certified answers (R2). Then a single linear readout adapter can improve a
    new prompt without limit, at zero certified cost on every protected prompt, **if and only if** the new prompt
@@ -122,7 +181,10 @@ problem with the K × p Jacobian J(x) in place of the activation.
   r ≥ m/(2·d·modules) certified-set. For 1,536 prompts: rank 1 suffices in both senses (1,536 < 2,731).
   Rank is not what limited V5.
 
-## 4. Why the deep arms kept nothing, and the √ε law
+## 4. SUPERSEDED BY AUDIT E1 — "Why the deep arms kept nothing, and the √ε law"
+
+*The premise of this section is false: the null-space arm kept 0.37–0.39 nats. The text is left as written so the
+error stays visible. The √ε argument itself is unrefuted but untested, and its numbers are not supported.*
 
 **Diagnosis from the dev numbers (`research/v7_dev_select.json`, deep OSC, λ = 0.01).** Max oscillation on the
 protected set: 2.99 at scale 1 and 0.0498 at scale 0.0117. So the slope at small scale is 0.0498/0.0117 ≈ 4.25
@@ -148,7 +210,7 @@ directions (0.33 %). The second-order remainder is handled by the R2 penalty and
 stays the judge. The every-event version needs 21 gradients per prompt (about 32,000 in all, 59 GB if stored), so
 the certified-set version is the practical one for deep adapters.
 
-## 5. Coverage of the old distribution [S, applied; A: i.i.d. prompts]
+## 5. WITHDRAWN AS A CERTIFICATE (audit E5) — Coverage of the old distribution [S, applied; A: i.i.d. prompts]
 
 Scenario theorem [S: Calafiore–Campi 2006; Campi–Garatti 2008, 2018]: a convex program in d variables with m
 i.i.d. sampled constraints has a solution that violates a fresh constraint with probability V, where
@@ -163,7 +225,7 @@ V ≲ (s* + ln(1/δ) + √(2 s* ln(1/δ)))/m with confidence 1 − δ.
 - For trained adapters the honest substitute is a held-out count with an exact binomial bound: zero violations
   among 1,979 held-out old prompts gives ≤ 0.15 % at 95 %. The registered analysis V6 already reports that share.
 
-## 6. Predictions that can fail (none tested; each needs the machine)
+## 6. REPLACED BY §9.5 (audit E6) — Predictions that can fail (none tested; each needs the machine)
 
 | # | prediction | fails if |
 |---|---|---|
@@ -199,3 +261,111 @@ the scenario bound for the paper's open coverage hypothesis.
   e^{0.05} = 1.051 (`research/v7_dev_certset_select.json`; one seed, selection split, not evidence).
 - If P5–P6 hold, the paper's C14.4 retention clause becomes a design property with a capacity number, and the
   open question moves to conflict: how often genuinely contradictory certified answers occur, which F3 can count.
+  *(Audit: the first bullet rests on existence counts and is too strong; see E3 and §9.3.)*
+
+## 9. Strengthened statements and the plan (after the audit)
+
+### 9.1 Proof that was missing: F5 for single certified answers [D]
+
+Claim: the frontier is +∞ iff some M has all protected margins (e_{v_j} − e_i)ᵀM u_j ≥ 0 and all target margins > 0.
+- (⇐) Along tM every protected shift lies in the free cone of R2-C1, so tM is certified for all t ≥ 0, and the
+  target's log-odds tend to +∞.
+- (⇒) The certified-set constraint at prompt j implies, for every wrong letter i, Δ_i − Δ_{v_j} ≤ ε + ln(p_j(Vᶜ)/p_{j,i})
+  (a log-sum-exp is at least its largest term). So the feasible set lies in a polyhedron whose recession cone is
+  {all protected margins ≥ 0}. The target's log-odds are at most its smallest margin plus a constant. If they are
+  unbounded on the feasible set, the LP "maximise the smallest target margin over that polyhedron" is unbounded,
+  and an unbounded LP has a recession direction with positive objective. ∎
+
+### 9.2 From a count to a margin [D; one identity quoted from memory]
+
+- **Budgeted frontier [D].** With ‖ψ‖ ≤ ρ added (two options, notation of §1):
+  F(ρ) = min over y ≥ 0 of ε·Σy_j + ρ·‖w_0 + Σ y_j w_j‖. Proof: Lagrangian dual; ψ = 0 is strictly feasible, so
+  strong duality holds [S]. As ε → 0 this is ρ·dist(−w_0, cone{w_j}) = ρ·‖P_K w_0‖, where
+  K = {ψ : w_j·ψ ≥ 0 ∀j}. **Plasticity per unit of adapter norm is the margin with which the target can be
+  separated jointly with the protected prompts.** It is positive in exactly the cases F2 calls free, and it says how
+  free.
+- **Margin law [D + S].** For a Gaussian target independent of the protected prompts, and labels that carry no
+  information, E‖P_K w_0‖² = E[(n − B)₊] with B ~ Bin(m, ½). For m ≤ n this is n − m/2.
+  *Derivation.* E‖P_K g‖² is the statistical dimension of K. The 2^m sign patterns give the regions of a generic
+  central arrangement; the k-th conic intrinsic volumes summed over regions equal the k-th coefficient of the
+  characteristic polynomial, C(m, n − k) [S, from memory: Klivans–Swartz 2011; to be checked by simulation];
+  average over sign patterns.
+  - m = 1,536, n = 1,024: 256/1,024, so the usable margin is **50 %** of the target's norm.
+  - m = 2,048: about 9.0/1,024, a margin of **9 %**, although the yes/no count still says "free" half the time.
+  The capacity of §3 should be read as this curve, (1 − m/2n)₊ in squared margin, not as a threshold.
+
+### 9.3 Transfer to unprotected old prompts [D + S; Gaussian model is an assumption]
+
+- **Counting gives no transfer.** If retention on the protected set is achievable for arbitrary labels (m < 2n),
+  achieving it carries no information about a fresh old prompt. What transfers is what is achieved with a *large
+  margin at large m/n*. The diagnostic is the margin on the true certified answers against the margin on shuffled
+  answers, as m grows past n.
+- **Population law [D].** Let Σ be the second-moment matrix of old activations. Among shifts with RMS logit
+  movement ≤ ρ on the old *distribution*, the best gain at a target a is ρ·√(aᵀΣ⁻¹a) (Cauchy–Schwarz), attained at
+  ψ ∝ Σ⁻¹a, and infinite iff a is outside the support's span (the population form of T11.7).
+  **Plasticity per unit of average old-task movement is the Mahalanobis distance of the new activation from the
+  old distribution.** This is what the whitening in OSC-W and CERT-W computes, and its ridge δ is the regulariser
+  of Σ⁻¹.
+- **Finite-sample optimism [S, inverse-Wishart moments from memory].** With Σ estimated from m samples in n
+  dimensions and no ridge, the direction Σ̂⁻¹a moves fresh old prompts more than the sample shows:
+  true variance / in-sample variance = m(m − 1)/((m − n)(m − n − 3)).
+  - m = 1,536 (the protected set), n = 1,024: 9.05, so **about 3.0 times the RMS movement** the certificate sees.
+  - m = 4,052 (all phase-1 search prompts): 1.79, RMS 1.34. m = 10,240: 1.23, RMS 1.11.
+  So a head adapter certified on 1,536 prompts is expected to exceed its tolerance on a good share of unprotected
+  old prompts, and the remedy is cheap: estimate the metric from all available old prompts and keep a ridge.
+
+### 9.4 What the deep data say, and where R2/R3 could still matter [J]
+
+- On dev the paper's T11.7, as implemented in the lab, is the best deep method at the every-event floor (audit E1).
+  R1's certificate is what makes that a statement about sampling: oscillation ≤ 0.0007 means every event at every
+  protected prompt keeps its probability within a factor e^{±0.0007}.
+- If the lexical-routing hypothesis is right, that success needs new vocabulary. The case it cannot handle is a new
+  task written in the old vocabulary: new clusters of old families, or new instances of one family as in the
+  paused covering-design plan. There T11.7 has zero free directions in every layer, and ε > 0 certificates,
+  the certified-set floor and the tangent ideas are the only candidates. That is the test that would show whether
+  my additions do anything the paper's method does not.
+
+### 9.5 Predictions, revised (written before any confirmation datum exists)
+
+| # | prediction | fails if |
+|---|---|---|
+| Q1 | V5 confirm: NULL is the best deep arm at the every-event floor with gain ≥ 0.15 nats; H5 and H5′ are refuted | NULL < 0.05 nats, or an OSC arm beats it |
+| Q2 | NULL at tol 10⁻⁴: free input dimensions exist only in layer 0 and equal 1,024 minus the number of token types in the protected prompts | free dimensions in deeper layers |
+| Q3 | Same-vocabulary new task (new clusters of old families): deep NULL at tol 10⁻⁴ gains < 0.02 nats | it gains ≥ 0.1 |
+| Q4 | V6 confirm, head: CERT-W keeps ≥ 80 % of the unconstrained whitened gain; on old held-out prompts 2–20 % lose more than ε of certified log-odds | gain kept < 50 %; or the share is < 1 % or > 40 % |
+| Q5 | Simulation, isotropic Gaussian, random signs, n = 64: E‖P_K g‖²/n = E[(n − Bin(m, ½))₊]/n within 2 % for m from 32 to 160 | any deviation beyond Monte-Carlo error (then the quoted identity or my use of it is wrong) |
+| Q6 | Head, unregularised whitening from 1,536 prompts: RMS of ψ·x on held-out old prompts is ≥ 2 times that on protected prompts (Gaussian model says 3.0) | ratio < 1.3 |
+| Q7 | Normalised joint margin at m = 4,052 on true certified answers is at least twice the margin on shuffled answers | the two are equal (retention by counting only) |
+
+### 9.6 How to strengthen it, in order
+
+**Mathematics**
+1. *Check what was quoted from memory by simulation* (CPU, seconds each): Q5 (margin law and the
+   characteristic-polynomial identity), the inverse-Wishart factor, Wendel's count at small n.
+2. *Machine-check the parts that are short:* F1 weak duality, the budgeted weak duality (Cauchy–Schwarz), the
+   polyhedral bound of §9.1, the population law. About two hours of Lean, CPU only. Strong duality and the
+   statistical-dimension identity stay cited.
+3. *One literature check* with three precise questions: one-sided or regression-free retention with certificates;
+   Cover-type capacity results for forgetting; null-space LoRA and the embedding-layer effect of Q2. It needs the
+   user's OK (one subagent, as the charter allows per research phase). Until then nothing is called new.
+4. *State every result in margin and population form* (§9.2–9.3), with the finite-sample factor written next to
+   every number that comes from the protected sample.
+5. *Open:* several certified answers (non-convex), sequences of tokens (the product of per-step factors needs a
+   coverage argument the paper also lacks), adapters with A trained.
+
+**AI and experiment**
+1. *Correct the record* (done here, in the notebook and in memory) and adopt the rule that no statement about a
+   run is made without printing its table row first.
+2. *Finish the registered confirmation unchanged.* It is paused before the stage-2 freeze. Before freezing, one
+   precision amendment is worth making: bisect the shrink scale on a log scale, because the linear grid returns
+   exactly 0 below 1/256 and five dev runs (three PLAIN, two OSC-W) hit that floor.
+3. *Per-layer table of free dimensions for NULL* (Q2): minutes, from the saved eigen-decompositions.
+4. *A hard case, pre-registered separately:* a new task in the old vocabulary (Q3). Arms: NULL, OSC-W, CERT-W, a
+   deep certified-set penalty arm; both floors; retention measured on old held-out prompts at cluster level.
+5. *Fix the metric:* estimate Σ from all available old prompts (m ≥ 4n), ridge at the Marchenko–Pastur edge, and
+   report the held-out to protected movement ratio (Q6).
+6. *Separate counting from alignment* (Q7) before any claim that retention is free.
+7. *Breadth:* more than one seed and family on every exploratory number; a check with shuffled option order, since
+   answers are letter positions; a chain of at least three consolidations to see whether tolerances add up.
+8. *Scope stays stated:* single-step multiple-choice proposer, exhaustive certified sets, pure sampling. None of
+   this yet touches multi-step generation or an open problem.
