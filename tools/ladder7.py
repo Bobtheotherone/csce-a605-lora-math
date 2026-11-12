@@ -33,6 +33,89 @@ def calib() -> dict:
     return {f"E{k}": record5.CANDIDATE_96[k] for k in record5.CALIBRATION_32}
 
 
+# ------------------------------------------------------------------ extra units: ALPS proven-Austin laws (amendment S0-A1)
+ALPS_F = OUT / "alps_sanitized.json"            # written by tools/alps_extract.py (law text and class id only)
+UNITS_F = OUT / "units_alps.json"
+MAX_ALPS_UNITS = 128
+
+
+def cmd_units(a):
+    """builds the ALPS unit list by the mechanical rule of amendment S0-A1; no arm is run and no answer is read."""
+    import hashlib
+    d = json.loads(ALPS_F.read_text())
+    key = lambda L: str(class_key(L))
+    train = json.loads(Path("runs6/sft/clause_rows.json").read_text())
+    pf = Path("runs6/sft/clause_rows_patch.json")
+    if pf.exists():
+        train += json.loads(pf.read_text())
+    shots = json.loads(Path("specs6/clause_shots.json").read_text())
+    train_keys = {key(parse_law(r["law"])) for r in train} | {key(parse_law(s[0])) for s in shots}
+    listed = {key(parse_law(s)) for s in record5.all_order5_listed().values()}
+    by_class, bad = {}, 0
+    for r in d["austin"]:
+        try:
+            L = parse_law(r["law"].replace("◇", "*"))
+        except Exception:
+            bad += 1
+            continue
+        by_class.setdefault(r["class_id"], []).append((r["rep"], L))
+    parent = {c: c for c in by_class}                     # ALPS logical classes that share a duality class are one unit
+
+    def find(c):
+        while parent[c] != c:
+            parent[c] = parent[parent[c]]
+            c = parent[c]
+        return c
+    owner = {}
+    for c, v in by_class.items():
+        for _, L in v:
+            k = key(L)
+            if k in owner:
+                parent[find(c)] = find(owner[k])
+            else:
+                owner[k] = c
+    groups = {}
+    for c in by_class:
+        groups.setdefault(find(c), []).append(c)
+    units, excl = [], {"in_training_rows_or_shots": 0, "order5_listed": 0, "not_clause_shape": 0}
+    for g in groups.values():
+        cid = min(g)
+        laws = [L for c in g for _, L in by_class[c]]
+        keys = {key(L) for L in laws}
+        rep = next((L for r_, L in by_class[cid] if r_), by_class[cid][0][1])
+        if keys & train_keys:
+            excl["in_training_rows_or_shots"] += 1
+        elif keys & listed:
+            excl["order5_listed"] += 1
+        elif not (D.x_ok(rep) and D.x_ok(dual(rep))):
+            excl["not_clause_shape"] += 1
+        else:
+            units.append({"unit": f"A{cid}", "alps_classes": sorted(g), "n_member_laws": len(laws),
+                          "order": len(C.internal_nodes(rep[1])),
+                          "laws": {f"A{cid}": show_law(rep), f"A{cid}d": show_law(dual(rep))}})
+    units.sort(key=lambda u: hashlib.sha256(("s0|alps|" + u["laws"][u["unit"]]).encode()).hexdigest())
+    eligible = len(units)
+    units = units[:MAX_ALPS_UNITS]
+    out = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "source": d["source"], "corpus_sha256": d["corpus_sha256"],
+           "alps_austin_laws": len(d["austin"]), "alps_classes": len(by_class), "unparsed": bad, "merged_units": len(groups),
+           "excluded": excl, "eligible_units": eligible, "cap": MAX_ALPS_UNITS, "units": units}
+    UNITS_F.write_text(json.dumps(out, indent=1))
+    orders = {}
+    for u in units:
+        orders[u["order"]] = orders.get(u["order"], 0) + 1
+    print(json.dumps({k: v for k, v in out.items() if k != "units"}))
+    print("units used:", len(units), "| by order (number of operations):", dict(sorted(orders.items())))
+
+
+def alps_units() -> list:
+    return json.loads(UNITS_F.read_text())["units"] if UNITS_F.exists() else []
+
+
+def law_set(name) -> dict:
+    al = {n: t for u in alps_units() for n, t in u["laws"].items()}
+    return calib() if name == "tt32" else al if name == "alps" else {**calib(), **al}
+
+
 # ------------------------------------------------------------------ symbolic arm
 def sym_job(args):
     name, text, budget = args
@@ -66,8 +149,8 @@ def sym_job(args):
 
 def cmd_sym(a):
     OUT.mkdir(exist_ok=True)
-    f = OUT / f"sym_x{a.mult}.json"
-    jobs = [(n, t, K * a.mult) for n, t in calib().items()]
+    f = OUT / (f"sym_x{a.mult}.json" if a.set == "tt32" else f"sym_x{a.mult}_{a.set}.json")
+    jobs = [(n, t, K * a.mult) for n, t in law_set(a.set).items()]
     t0 = time.time()
     res = []
     with mp.get_context("spawn").Pool(a.workers) as pool:
@@ -113,7 +196,7 @@ def cmd_llm(a):
     from src import ret7 as R
     from src.clausearm6 import DSL_CHARS, prompt_clause
     OUT.mkdir(exist_ok=True)
-    laws = calib()
+    laws = law_set("all")                        # the 32 calibration laws and the ALPS units (amendment S0-A1)
     names = list(laws)
     shots = [tuple(x) for x in json.loads(Path("specs6/clause_shots.json").read_text())]
     tf = OUT / f"{a.name}_s{a.seed}.texts.json"
@@ -177,7 +260,103 @@ def cmd_llm(a):
 
 
 # ------------------------------------------------------------------ report and K1
+def k1_power_table(max_against=3) -> list:
+    """smallest number of units on which the LLM arm alone must settle, for each number b of units that only the
+    symbolic arm settles, so that the exact one-sided sign test gives p <= 0.05 (rule K1)."""
+    from scipy.stats import binomtest
+    out = []
+    for b in range(max_against + 1):
+        a = b + 1
+        while binomtest(a, a + b, 0.5, alternative="greater").pvalue > 0.05:
+            a += 1
+        out.append({"only_symbolic": b, "only_llm_needed": a, "p": float(binomtest(a, a + b, 0.5, alternative="greater").pvalue)})
+    return out
+
+
 def cmd_report(a):
+    """all units (16 calibration classes + ALPS units, amendment S0-A1); arms merged over their result files."""
+    from scipy.stats import binomtest
+    tt = calib()
+    cls = {n: str(class_key(parse_law(t))) for n, t in tt.items()}
+    new = {f"E{k}" for k in record5.TT_NEW_28}
+    units = []
+    for c in sorted(set(cls.values()), key=lambda c: sorted(n for n in cls if cls[n] == c)[0]):
+        mem = sorted(n for n in cls if cls[n] == c)
+        units.append({"unit": "/".join(mem), "source": "TT32", "members": mem, "tt_new": bool(set(mem) & new)})
+    for u in alps_units():
+        units.append({"unit": u["unit"], "source": "ALPS", "members": list(u["laws"]), "tt_new": None, "order": u["order"]})
+    arms = {}
+    for f in sorted(OUT.glob("*.json")):
+        if f.name.endswith(".texts.json") or f.name in (UNITS_F.name, ALPS_F.name):
+            continue
+        d = json.loads(f.read_text())
+        if "results" not in d:
+            continue
+        base = f.stem[:-5] if f.stem.endswith("_alps") else f.stem
+        x = arms.setdefault(base, {"meta": {}, "by_law": {}})
+        x["meta"][f.stem] = {k: v for k, v in d.items() if k != "results"}
+        x["by_law"].update({r["law"]: r for r in d["results"]})
+    names = sorted(arms, key=lambda n: (not n.startswith("sym"), n))
+    table = []
+    for u in units:
+        row = {"unit": u["unit"], "source": u["source"], "tt_new": u["tt_new"]}
+        for arm in names:
+            bl = arms[arm]["by_law"]
+            if not all(n in bl for n in u["members"]):
+                row[arm] = "n/a"                                  # the arm has not been run on this unit
+                continue
+            certs = [bl[n]["certified"]["calls"] for n in u["members"] if bl[n]["certified"]]
+            row[arm] = min(certs) if certs else None             # checker calls to the first certified program
+        table.append(row)
+    ok = lambda r, arm: r[arm] not in (None, "n/a")
+    res = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "k_per_law": K, "max_branches": MB,
+           "n_units": {s: sum(1 for r in table if r["source"] == s) for s in ("TT32", "ALPS")}, "table": table,
+           "settled": {arm: {s: [sum(1 for r in table if r["source"] == s and ok(r, arm)),
+                                 sum(1 for r in table if r["source"] == s and r[arm] != "n/a")] for s in ("TT32", "ALPS")} for arm in names},
+           "arms": {arm: x["meta"] for arm, x in arms.items()}, "per_arm": {}, "K1_power_table": k1_power_table()}
+    for arm, x in arms.items():
+        rs = list(x["by_law"].values())
+        pa = {"laws": len(rs), "laws_certified": sum(1 for r in rs if r["certified"]), "checker_calls": sum(r["calls"] for r in rs)}
+        if "samples" in rs[0]:
+            pa.update(parse_rate=sum(r["parsed"] for r in rs) / max(1, sum(r["samples"] for r in rs)),
+                      distinct_per_law=sum(r["distinct"] for r in rs) / len(rs))
+        else:
+            pa["by_component"] = {k: sum(1 for r in rs if r["certified"] and r["certified"]["arm"] == k)
+                                  for k in sorted({r["certified"]["arm"] for r in rs if r["certified"]})}
+        res["per_arm"][arm] = pa
+    S = "sym_x1"
+    if S in arms:
+        open_s = [r["unit"] for r in table if r[S] is None]
+        res["left_open_by_symbolic_at_matched_budget"] = {"n": len(open_s), "TT32": [u for u in open_s if not u.startswith("A")],
+                                                          "ALPS": [u for u in open_s if u.startswith("A")]}
+    for L in [k for k in names if k.startswith("L")]:
+        if S not in arms:
+            continue
+        both = [r for r in table if r[L] != "n/a" and r[S] != "n/a"]
+        only_l = [r["unit"] for r in both if ok(r, L) and not ok(r, S)]
+        only_s = [r["unit"] for r in both if ok(r, S) and not ok(r, L)]
+        n = len(only_l) + len(only_s)
+        p = float(binomtest(len(only_l), n, 0.5, alternative="greater").pvalue) if n else 1.0
+        dd = len(only_l) - len(only_s)
+        res.setdefault("K1", {})[L] = {"units_compared": len(both), "D": dd, "only_llm": only_l, "only_symbolic": only_s,
+                                       "sign_test_p": p, "triggered": not (dd > 0 and p <= 0.05)}
+        if "sym_x10" in arms:
+            res.setdefault("proposer_unique_vs_10x", {})[L] = [r["unit"] for r in both if ok(r, L) and not ok(r, S) and not ok(r, "sym_x10")]
+    (Path("research") / "stage0_ladder.json").write_text(json.dumps(res, indent=1))
+    show = lambda v: "-" if v is None else str(v)
+    print(f"{'unit':16s}{'src':>6s}{'new':>5s}" + "".join(f"{n:>10s}" for n in names) + "    (checker calls to the first certified program; - = not settled)")
+    for r in table:                                              # every calibration row; ALPS rows that are not 'all arms settle'
+        if r["source"] == "TT32" or any(not ok(r, n) for n in names):
+            print(f"{r['unit']:16s}{r['source']:>6s}{({True: 'yes', False: 'no', None: ''}[r['tt_new']]):>5s}" + "".join(f"{show(r[n]):>10s}" for n in names))
+    print("ALPS units settled by every arm run on them (rows not printed):", sum(1 for r in table if r["source"] == "ALPS" and all(ok(r, n) for n in names)))
+    print("settled [units settled, units run] by source:", json.dumps(res["settled"]))
+    print("per arm:", json.dumps(res["per_arm"]))
+    print("left open by the symbolic arm at matched budget:", json.dumps(res.get("left_open_by_symbolic_at_matched_budget")))
+    print("K1 power table (units only the symbolic arm settles -> units the LLM arm alone must settle):", json.dumps(res["K1_power_table"]))
+    print("K1:", json.dumps(res.get("K1")), "| proposer-unique vs symbolic at 10x:", json.dumps(res.get("proposer_unique_vs_10x")))
+
+
+def _cmd_report_tt32_only(a):
     from scipy.stats import binomtest
     laws = calib()
     cls = {n: str(class_key(parse_law(t))) for n, t in laws.items()}
@@ -239,7 +418,8 @@ def cmd_report(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["sym", "llm", "report"])
+    ap.add_argument("cmd", choices=["sym", "llm", "report", "units"])
+    ap.add_argument("--set", default="tt32", choices=["tt32", "alps"])
     ap.add_argument("--mult", type=int, default=1)
     ap.add_argument("--name", default="L0")
     ap.add_argument("--model", default="Qwen3-8B")

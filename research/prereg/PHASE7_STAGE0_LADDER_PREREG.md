@@ -67,6 +67,52 @@ So L2 can be ahead on up to 5 classes, and K1 **can** be passed, but only if L2 
 (five discordant classes, exact p = 1/32 = 0.031). Four of five gives p = 0.0625 and K1 triggers. The rule itself
 is unchanged.
 
+## 4a. Amendment S0-A1 (2026-11-12; unit list built at 10:41:05; the commit time is the record): ALPS units
+
+**Before any LLM arm ran, and before any arm of any kind ran on the new units.** The LoRA arms that were queued
+were stopped at 10:35 (`tools/stage0_chain.ps1` killed before it started them; no adapter was trained).
+
+- **The user's decision (2026-11-12).** "Approved: ETP repo, ALPS, Vampire 5.1.0 (Windows build). Not yet:
+  Trace-Tree (only later, quarantined so that only the control script reads it, and never in your view or in
+  training), Twee, E, Prover9/Mace4. Before any LLM ladder arm runs: hold the queued LoRA arms, add ALPS
+  known-answer laws as extra ladder units in a dated pre-registration amendment, and re-state K1's power with the
+  new unit count."
+- **Downloaded at 10:37–10:38** into `external/` (git-ignored): ALPS commit e831af76 (30 MB on disk); ETP, shallow
+  clone of commit 8b87204d (431 MB on disk); Vampire v5.1.0 `vampire-Windows-X64.zip`, 28,343,671 bytes, sha256
+  B98D0C6B…15DE33. The on-disk sizes of the two repositories are larger than the git sizes quoted when the
+  approval was asked (1.7 MB and 165 MB).
+- **What an ALPS known-answer law is.** `corpus/austin_laws.jsonl`: 262 laws that ALPS proved Austin (an infinite
+  model exists and no nontrivial finite one), in 195 logical classes. The answer "a model exists" is known; the
+  clause channel has to find one of its own.
+- **Firewall.** `tools/alps_extract.py` (standard library, run with the isolated interpreter) copies only the law
+  text, the class id and the representative flag. The fields `model_witness`, `witness`, `cert`, `cert_id`,
+  `baseline_resolution` and `gold` are never copied, printed or read by the agent, and reach no prompt and no
+  training row. The L2 training recipe and data are unchanged (phase-6 rows only).
+- **Unit rule (mechanical; `python -m tools.ladder7 units` → `runs7s0/units_alps.json`).**
+  1. ALPS classes that share a duality class are merged: 195 classes → 172 units.
+  2. A unit is dropped if any of its laws has the duality class of a law in the L2 training rows or the three
+     in-context examples (6 units), or of an order-five law listed in `record5` (3 units), or if its
+     representative is not of the clause-channel shape (0 units). 163 remain.
+  3. The units are ordered by sha256("s0|alps|" + representative law) and the first **128** are used
+     (8 with six operations, 61 with seven, 59 with eight). The cap is for cost.
+  4. Each unit is tried as two laws, the ALPS class representative and its dual, with k = 128 per law for every
+     arm, as for the calibration classes. A unit is settled iff a program is certified for either law.
+- **Units now.** 16 calibration classes + 128 ALPS units = **144**. K1 is applied once, to all 144; the two
+  sources are also reported separately.
+- **Limits, stated now.** (i) These laws were derived by ALPS from the known Austin laws, so they are closer to
+  the L2 training laws than Trace-Tree's are; exclusion is by renaming and duality plus ALPS's own classes, not by
+  logical equivalence. (ii) Unlike Trace-Tree's 28, ALPS's Austin proofs are from August 2026 and their status as
+  "after the model's training data" has not been checked. (iii) Vampire is not an arm here; it is downloaded for
+  the checker-reproduction step of Stage 0 and has not been run.
+- **K1's power, re-stated for 144 units.** K1 looks only at discordant units. Let a = units settled by L2 and not
+  by S-sym, b = units settled by S-sym and not by L2. K1 is passed iff the exact one-sided sign test gives
+  p ≤ 0.05, i.e. iff a ≥ 5 when b = 0, a ≥ 7 when b = 1, a ≥ 9 when b = 2, a ≥ 10 when b = 3
+  (p = 0.031, 0.035, 0.033, 0.046). So the test can be passed only if the symbolic arm leaves at least 5 units
+  open and L2 settles at least 5 of them while losing none that the symbolic arm settles. On the calibration
+  classes the symbolic arm leaves 5 of 16 open. **How many of the 128 ALPS units it leaves open is not known
+  when this is written; that number, and with it the exact statement of what L2 must do, is appended below after
+  the symbolic arms have run on the ALPS units and before any LLM arm runs.**
+
 ## 5. What the ladder can still show (descriptive, no verdict)
 
 1. *Proposer-unique rediscovery.* Classes settled by L2 (or L0) and by no symbolic arm even at ten times the

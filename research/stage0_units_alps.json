@@ -1,0 +1,1572 @@
+{
+ "time": "2026-11-12 10:41:05",
+ "source": "github.com/EricX22/ALPS",
+ "corpus_sha256": {
+  "austin_laws.jsonl": "9d9c66ff35f86bffee009fd8a568b2ddf075993f913cfac63f61dec4a2d949e9",
+  "evaluation_pool.jsonl": "d224614249528683e42e63557ac3d6326f414602f2814cc5db370be2b3f4b1f9"
+ },
+ "alps_austin_laws": 262,
+ "alps_classes": 195,
+ "unparsed": 0,
+ "merged_units": 172,
+ "excluded": {
+  "in_training_rows_or_shots": 6,
+  "order5_listed": 3,
+  "not_clause_shape": 0
+ },
+ "eligible_units": 163,
+ "cap": 128,
+ "units": [
+  {
+   "unit": "A16",
+   "alps_classes": [
+    16
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A16": "x = (((((y*y)*(z*z))*x)*y)*y)*y",
+    "A16d": "x = y*(y*(y*(x*((z*z)*(y*y)))))"
+   }
+  },
+  {
+   "unit": "A107",
+   "alps_classes": [
+    107
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A107": "x = (y*(z*y))*((x*(w*((y*y)*x)))*y)",
+    "A107d": "x = (y*(((x*(y*y))*z)*x))*((y*w)*y)"
+   }
+  },
+  {
+   "unit": "A86",
+   "alps_classes": [
+    86
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A86": "x = ((y*y)*((y*((y*y)*z))*(x*x)))*y",
+    "A86d": "x = y*(((x*x)*((z*(y*y))*y))*(y*y))"
+   }
+  },
+  {
+   "unit": "A13",
+   "alps_classes": [
+    13
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A13": "x = ((((((y*y)*y)*z)*(y*y))*y)*x)*y",
+    "A13d": "x = y*(x*(y*((y*y)*(z*(y*(y*y))))))"
+   }
+  },
+  {
+   "unit": "A85",
+   "alps_classes": [
+    85
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A85": "x = ((y*z)*(x*x))*(((y*y)*w)*y)",
+    "A85d": "x = (y*(z*(y*y)))*((x*x)*(w*y))"
+   }
+  },
+  {
+   "unit": "A124",
+   "alps_classes": [
+    124
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A124": "x = (y*(x*x))*(((y*z)*(y*z))*y)",
+    "A124d": "x = (y*((z*y)*(z*y)))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A159",
+   "alps_classes": [
+    159
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A159": "x = y*((x*((z*(y*y))*(y*y)))*y)",
+    "A159d": "x = (y*(((y*y)*((y*y)*z))*x))*y"
+   }
+  },
+  {
+   "unit": "A154",
+   "alps_classes": [
+    154
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A154": "x = y*((x*(((z*((y*y)*y))*y)*y))*y)",
+    "A154d": "x = (y*((y*(y*((y*(y*y))*z)))*x))*y"
+   }
+  },
+  {
+   "unit": "A25",
+   "alps_classes": [
+    25
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A25": "x = ((((y*y)*((x*x)*z))*y)*x)*y",
+    "A25d": "x = y*(x*(y*((z*(x*x))*(y*y))))"
+   }
+  },
+  {
+   "unit": "A164",
+   "alps_classes": [
+    164
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A164": "x = y*((x*(y*y))*(z*((y*y)*y)))",
+    "A164d": "x = (((y*(y*y))*z)*((y*y)*x))*y"
+   }
+  },
+  {
+   "unit": "A101",
+   "alps_classes": [
+    101
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A101": "x = (y*((y*(y*(z*y)))*x))*(y*y)",
+    "A101d": "x = (y*y)*((x*(((y*z)*y)*y))*y)"
+   }
+  },
+  {
+   "unit": "A157",
+   "alps_classes": [
+    157
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A157": "x = y*((x*((z*(y*(x*x)))*y))*y)",
+    "A157d": "x = (y*((y*(((x*x)*y)*z))*x))*y"
+   }
+  },
+  {
+   "unit": "A60",
+   "alps_classes": [
+    60
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A60": "x = (((y*y)*(z*w))*(y*((y*y)*x)))*y",
+    "A60d": "x = y*(((x*(y*y))*y)*((z*w)*(y*y)))"
+   }
+  },
+  {
+   "unit": "A39",
+   "alps_classes": [
+    39
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A39": "x = (((y*z)*(w*z))*z)*(x*(z*(z*z)))",
+    "A39d": "x = (((y*y)*y)*x)*(y*((y*z)*(y*w)))"
+   }
+  },
+  {
+   "unit": "A18",
+   "alps_classes": [
+    18
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A18": "x = (((((y*y)*z)*y)*((y*y)*x))*x)*y",
+    "A18d": "x = y*(x*((x*(y*y))*(y*(z*(y*y)))))"
+   }
+  },
+  {
+   "unit": "A24",
+   "alps_classes": [
+    24
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A24": "x = ((((y*(z*y))*y)*y)*(x*x))*(y*y)",
+    "A24d": "x = (y*y)*((x*x)*(y*(y*((y*z)*y))))"
+   }
+  },
+  {
+   "unit": "A28",
+   "alps_classes": [
+    28,
+    189
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A28": "x = ((((y*y)*(y*(z*z)))*x)*y)*y",
+    "A28d": "x = y*(y*(x*(((z*z)*y)*(y*y))))"
+   }
+  },
+  {
+   "unit": "A78",
+   "alps_classes": [
+    78,
+    185
+   ],
+   "n_member_laws": 3,
+   "order": 7,
+   "laws": {
+    "A78": "x = ((y*((x*((x*x)*z))*x))*y)*y",
+    "A78d": "x = y*(y*((x*((z*(x*x))*x))*y))"
+   }
+  },
+  {
+   "unit": "A170",
+   "alps_classes": [
+    170
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A170": "x = y*(x*((y*((x*(z*w))*(x*x)))*y))",
+    "A170d": "x = ((y*(((x*x)*((z*w)*x))*y))*x)*y"
+   }
+  },
+  {
+   "unit": "A174",
+   "alps_classes": [
+    174
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A174": "x = y*(x*(y*(y*((x*(y*z))*(y*y)))))",
+    "A174d": "x = (((((y*y)*((z*y)*x))*y)*y)*x)*y"
+   }
+  },
+  {
+   "unit": "A179",
+   "alps_classes": [
+    179
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A179": "x = y*(y*((((z*z)*(y*y))*(x*x))*y))",
+    "A179d": "x = ((y*((x*x)*((y*y)*(z*z))))*y)*y"
+   }
+  },
+  {
+   "unit": "A182",
+   "alps_classes": [
+    182
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A182": "x = y*(y*(((z*((y*y)*y))*(x*x))*y))",
+    "A182d": "x = ((y*((x*x)*((y*(y*y))*z)))*y)*y"
+   }
+  },
+  {
+   "unit": "A42",
+   "alps_classes": [
+    42
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A42": "x = (((y*((x*x)*(z*x)))*(y*y))*x)*y",
+    "A42d": "x = y*(x*((y*y)*(((x*z)*(x*x))*y)))"
+   }
+  },
+  {
+   "unit": "A26",
+   "alps_classes": [
+    26
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A26": "x = ((((y*y)*((y*y)*(z*x)))*x)*y)*y",
+    "A26d": "x = y*(y*(x*(((x*z)*(y*y))*(y*y))))"
+   }
+  },
+  {
+   "unit": "A106",
+   "alps_classes": [
+    106
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A106": "x = (y*((z*z)*z))*(x*(z*(z*z)))",
+    "A106d": "x = (((y*y)*y)*x)*((y*(y*y))*z)"
+   }
+  },
+  {
+   "unit": "A72",
+   "alps_classes": [
+    72
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A72": "x = ((y*(((x*(x*(x*x)))*z)*x))*y)*y",
+    "A72d": "x = y*(y*((x*(z*(((x*x)*x)*x)))*y))"
+   }
+  },
+  {
+   "unit": "A180",
+   "alps_classes": [
+    180
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A180": "x = y*(y*((((z*z)*y)*(x*x))*y))",
+    "A180d": "x = ((y*((x*x)*(y*(z*z))))*y)*y"
+   }
+  },
+  {
+   "unit": "A82",
+   "alps_classes": [
+    82
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A82": "x = ((y*(z*y))*(x*x))*(((y*y)*w)*y)",
+    "A82d": "x = (y*(z*(y*y)))*((x*x)*((y*w)*y))"
+   }
+  },
+  {
+   "unit": "A133",
+   "alps_classes": [
+    133
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A133": "x = (y*(z*y))*((((x*x)*(y*y))*x)*y)",
+    "A133d": "x = (y*(x*((y*y)*(x*x))))*((y*z)*y)"
+   }
+  },
+  {
+   "unit": "A193",
+   "alps_classes": [
+    193
+   ],
+   "n_member_laws": 1,
+   "order": 6,
+   "laws": {
+    "A193": "x = y*(y*(y*(z*(x*(y*y)))))",
+    "A193d": "x = (((((y*y)*x)*z)*y)*y)*y"
+   }
+  },
+  {
+   "unit": "A43",
+   "alps_classes": [
+    43,
+    172
+   ],
+   "n_member_laws": 11,
+   "order": 7,
+   "laws": {
+    "A43": "x = (((y*((x*x)*(z*y)))*y)*x)*y",
+    "A43d": "x = y*(x*(y*(((y*z)*(x*x))*y)))"
+   }
+  },
+  {
+   "unit": "A143",
+   "alps_classes": [
+    143
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A143": "x = (y*z)*(x*(z*(((z*z)*z)*z)))",
+    "A143d": "x = (((y*(y*(y*y)))*y)*x)*(y*z)"
+   }
+  },
+  {
+   "unit": "A104",
+   "alps_classes": [
+    104,
+    122
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A104": "x = (y*((z*z)*(y*y)))*((x*x)*y)",
+    "A104d": "x = (y*(x*x))*(((y*y)*(z*z))*y)"
+   }
+  },
+  {
+   "unit": "A62",
+   "alps_classes": [
+    62
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A62": "x = (((y*y)*y)*(x*x))*(y*(z*y))",
+    "A62d": "x = ((y*z)*y)*((x*x)*(y*(y*y)))"
+   }
+  },
+  {
+   "unit": "A163",
+   "alps_classes": [
+    163
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A163": "x = y*((x*(y*y))*(y*(z*(x*(y*y)))))",
+    "A163d": "x = (((((y*y)*x)*z)*y)*((y*y)*x))*y"
+   }
+  },
+  {
+   "unit": "A35",
+   "alps_classes": [
+    35,
+    140
+   ],
+   "n_member_laws": 2,
+   "order": 6,
+   "laws": {
+    "A35": "x = ((((y*y)*z)*x)*x)*(z*z)",
+    "A35d": "x = (y*y)*(x*(x*(y*(z*z))))"
+   }
+  },
+  {
+   "unit": "A127",
+   "alps_classes": [
+    127
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A127": "x = (y*(x*x))*((y*((y*y)*z))*y)",
+    "A127d": "x = (y*((z*(y*y))*y))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A183",
+   "alps_classes": [
+    183
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A183": "x = y*(y*(((z*(y*y))*(x*x))*(y*y)))",
+    "A183d": "x = (((y*y)*((x*x)*((y*y)*z)))*y)*y"
+   }
+  },
+  {
+   "unit": "A108",
+   "alps_classes": [
+    108
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A108": "x = (y*(x*(x*x)))*(((y*z)*(y*w))*y)",
+    "A108d": "x = (y*((z*y)*(w*y)))*(((x*x)*x)*y)"
+   }
+  },
+  {
+   "unit": "A115",
+   "alps_classes": [
+    115
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A115": "x = (y*(x*x))*(((y*z)*(y*(w*w)))*y)",
+    "A115d": "x = (y*(((z*z)*y)*(w*y)))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A76",
+   "alps_classes": [
+    76
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A76": "x = ((y*(((x*x)*z)*x))*y)*(y*y)",
+    "A76d": "x = (y*y)*(y*((x*(z*(x*x)))*y))"
+   }
+  },
+  {
+   "unit": "A153",
+   "alps_classes": [
+    153
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A153": "x = y*((x*(((x*z)*((y*y)*y))*y))*y)",
+    "A153d": "x = (y*((y*((y*(y*y))*(z*x)))*x))*y"
+   }
+  },
+  {
+   "unit": "A94",
+   "alps_classes": [
+    94
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A94": "x = (y*(((z*w)*z)*y))*((x*x)*y)",
+    "A94d": "x = (y*(x*x))*((y*(z*(w*z)))*y)"
+   }
+  },
+  {
+   "unit": "A126",
+   "alps_classes": [
+    126
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A126": "x = (y*(x*x))*((y*((x*z)*(w*w)))*y)",
+    "A126d": "x = (y*(((z*z)*(w*x))*y))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A105",
+   "alps_classes": [
+    105
+   ],
+   "n_member_laws": 1,
+   "order": 6,
+   "laws": {
+    "A105": "x = (y*((z*z)*y))*((x*x)*y)",
+    "A105d": "x = (y*(x*x))*((y*(z*z))*y)"
+   }
+  },
+  {
+   "unit": "A184",
+   "alps_classes": [
+    184
+   ],
+   "n_member_laws": 1,
+   "order": 6,
+   "laws": {
+    "A184": "x = y*(y*(((z*z)*(x*x))*y))",
+    "A184d": "x = ((y*((x*x)*(z*z)))*y)*y"
+   }
+  },
+  {
+   "unit": "A114",
+   "alps_classes": [
+    114
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A114": "x = (y*(x*x))*(((y*(z*z))*(y*w))*y)",
+    "A114d": "x = (y*((z*y)*((w*w)*y)))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A79",
+   "alps_classes": [
+    79
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A79": "x = ((y*((x*((x*x)*z))*z))*y)*y",
+    "A79d": "x = y*(y*((z*((z*(x*x))*x))*y))"
+   }
+  },
+  {
+   "unit": "A34",
+   "alps_classes": [
+    34,
+    91
+   ],
+   "n_member_laws": 5,
+   "order": 8,
+   "laws": {
+    "A34": "x = ((((y*y)*y)*y)*x)*(y*((z*y)*w))",
+    "A34d": "x = ((y*(z*w))*z)*(x*(z*(z*(z*z))))"
+   }
+  },
+  {
+   "unit": "A97",
+   "alps_classes": [
+    97
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A97": "x = (y*((y*((y*y)*z))*(x*(x*x))))*y",
+    "A97d": "x = y*((((x*x)*x)*((z*(y*y))*y))*y)"
+   }
+  },
+  {
+   "unit": "A52",
+   "alps_classes": [
+    52
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A52": "x = (((y*(y*y))*((x*x)*z))*y)*y",
+    "A52d": "x = y*(y*((z*(x*x))*((y*y)*y)))"
+   }
+  },
+  {
+   "unit": "A113",
+   "alps_classes": [
+    113
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A113": "x = (y*(x*x))*((((y*y)*y)*(z*z))*y)",
+    "A113d": "x = (y*((z*z)*(y*(y*y))))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A134",
+   "alps_classes": [
+    134
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A134": "x = (y*(z*y))*((((x*x)*y)*x)*y)",
+    "A134d": "x = (y*(x*(y*(x*x))))*((y*z)*y)"
+   }
+  },
+  {
+   "unit": "A99",
+   "alps_classes": [
+    99,
+    152
+   ],
+   "n_member_laws": 4,
+   "order": 8,
+   "laws": {
+    "A99": "x = (y*((y*(y*((y*y)*(z*x))))*x))*y",
+    "A99d": "x = y*((x*((((x*z)*(y*y))*y)*y))*y)"
+   }
+  },
+  {
+   "unit": "A12",
+   "alps_classes": [
+    12
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A12": "x = ((((((y*y)*x)*z)*y)*x)*y)*y",
+    "A12d": "x = y*(y*(x*(y*(z*(x*(y*y))))))"
+   }
+  },
+  {
+   "unit": "A128",
+   "alps_classes": [
+    128
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A128": "x = (y*(z*(y*(y*y))))*((x*x)*y)",
+    "A128d": "x = (y*(x*x))*((((y*y)*y)*z)*y)"
+   }
+  },
+  {
+   "unit": "A89",
+   "alps_classes": [
+    89
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A89": "x = ((y*z)*(x*x))*(((y*w)*(y*z))*y)",
+    "A89d": "x = (y*((z*y)*(w*y)))*((x*x)*(z*y))"
+   }
+  },
+  {
+   "unit": "A147",
+   "alps_classes": [
+    147
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A147": "x = y*(((x*x)*y)*((x*(z*w))*(y*y)))",
+    "A147d": "x = (((y*y)*((z*w)*x))*(y*(x*x)))*y"
+   }
+  },
+  {
+   "unit": "A109",
+   "alps_classes": [
+    109
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A109": "x = (y*(x*(x*x)))*(((y*y)*z)*y)",
+    "A109d": "x = (y*(z*(y*y)))*(((x*x)*x)*y)"
+   }
+  },
+  {
+   "unit": "A46",
+   "alps_classes": [
+    46
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A46": "x = (((y*((x*x)*z))*(y*(y*y)))*x)*y",
+    "A46d": "x = y*(x*(((y*y)*y)*((z*(x*x))*y)))"
+   }
+  },
+  {
+   "unit": "A161",
+   "alps_classes": [
+    161
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A161": "x = y*((x*(y*(y*(x*x))))*(z*z))",
+    "A161d": "x = ((y*y)*((((x*x)*z)*z)*x))*z"
+   }
+  },
+  {
+   "unit": "A110",
+   "alps_classes": [
+    110
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A110": "x = (y*(x*(x*x)))*((y*(z*(w*y)))*y)",
+    "A110d": "x = (y*(((y*z)*w)*y))*(((x*x)*x)*y)"
+   }
+  },
+  {
+   "unit": "A93",
+   "alps_classes": [
+    93
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A93": "x = (y*(((y*y)*((y*y)*z))*(x*x)))*y",
+    "A93d": "x = y*(((x*x)*((z*(y*y))*(y*y)))*y)"
+   }
+  },
+  {
+   "unit": "A102",
+   "alps_classes": [
+    102
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A102": "x = (y*((z*x)*(y*y)))*((x*x)*y)",
+    "A102d": "x = (y*(x*x))*(((y*y)*(x*z))*y)"
+   }
+  },
+  {
+   "unit": "A37",
+   "alps_classes": [
+    37
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A37": "x = (((y*(z*y))*w)*z)*(x*(z*(z*z)))",
+    "A37d": "x = (((y*y)*y)*x)*(y*(z*((w*y)*w)))"
+   }
+  },
+  {
+   "unit": "A56",
+   "alps_classes": [
+    56,
+    187
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A56": "x = (((y*y)*(((x*x)*z)*x))*y)*y",
+    "A56d": "x = y*(y*((x*(z*(x*x)))*(y*y)))"
+   }
+  },
+  {
+   "unit": "A49",
+   "alps_classes": [
+    49,
+    191
+   ],
+   "n_member_laws": 5,
+   "order": 8,
+   "laws": {
+    "A49": "x = (((y*((y*y)*(z*(x*w))))*x)*y)*y",
+    "A49d": "x = y*(y*(x*((((z*x)*w)*(y*y))*y)))"
+   }
+  },
+  {
+   "unit": "A11",
+   "alps_classes": [
+    11
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A11": "x = ((((((y*y)*x)*z)*x)*y)*y)*(y*y)",
+    "A11d": "x = (y*y)*(y*(y*(x*(z*(x*(y*y))))))"
+   }
+  },
+  {
+   "unit": "A175",
+   "alps_classes": [
+    175
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A175": "x = y*(x*(y*(y*(z*(x*(y*y))))))",
+    "A175d": "x = ((((((y*y)*x)*z)*y)*y)*x)*y"
+   }
+  },
+  {
+   "unit": "A165",
+   "alps_classes": [
+    165
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A165": "x = y*((x*(z*((y*y)*(x*x))))*y)",
+    "A165d": "x = (y*((((x*x)*(y*y))*z)*x))*y"
+   }
+  },
+  {
+   "unit": "A149",
+   "alps_classes": [
+    149
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A149": "x = y*(((z*w)*(x*x))*(y*(x*(y*y))))",
+    "A149d": "x = ((((y*y)*x)*y)*((x*x)*(z*w)))*y"
+   }
+  },
+  {
+   "unit": "A139",
+   "alps_classes": [
+    139
+   ],
+   "n_member_laws": 1,
+   "order": 6,
+   "laws": {
+    "A139": "x = (y*y)*((x*(x*(z*z)))*z)",
+    "A139d": "x = (y*(((y*y)*x)*x))*(z*z)"
+   }
+  },
+  {
+   "unit": "A31",
+   "alps_classes": [
+    31
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A31": "x = ((((y*y)*y)*(y*y))*x)*(y*z)",
+    "A31d": "x = (y*z)*(x*((z*z)*(z*(z*z))))"
+   }
+  },
+  {
+   "unit": "A32",
+   "alps_classes": [
+    32
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A32": "x = ((((y*y)*y)*y)*(x*x))*(y*z)",
+    "A32d": "x = (y*z)*((x*x)*(z*(z*(z*z))))"
+   }
+  },
+  {
+   "unit": "A36",
+   "alps_classes": [
+    36
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A36": "x = ((((y*y)*z)*y)*((y*y)*(x*x)))*y",
+    "A36d": "x = y*(((x*x)*(y*y))*(y*(z*(y*y))))"
+   }
+  },
+  {
+   "unit": "A146",
+   "alps_classes": [
+    146
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A146": "x = y*(((x*x)*((x*z)*(y*(x*x))))*y)",
+    "A146d": "x = (y*((((x*x)*y)*(z*x))*(x*x)))*y"
+   }
+  },
+  {
+   "unit": "A53",
+   "alps_classes": [
+    53,
+    135
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A53": "x = (((y*(y*y))*y)*x)*((y*y)*z)",
+    "A53d": "x = (y*(z*z))*(x*(z*((z*z)*z)))"
+   }
+  },
+  {
+   "unit": "A178",
+   "alps_classes": [
+    178
+   ],
+   "n_member_laws": 4,
+   "order": 8,
+   "laws": {
+    "A178": "x = y*(y*((((x*z)*(y*y))*(x*x))*y))",
+    "A178d": "x = ((y*((x*x)*((y*y)*(z*x))))*y)*y"
+   }
+  },
+  {
+   "unit": "A100",
+   "alps_classes": [
+    100
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A100": "x = (y*((y*(y*(y*(z*y))))*x))*(y*y)",
+    "A100d": "x = (y*y)*((x*((((y*z)*y)*y)*y))*y)"
+   }
+  },
+  {
+   "unit": "A47",
+   "alps_classes": [
+    47
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A47": "x = (((y*((x*x)*z))*y)*(x*x))*y",
+    "A47d": "x = y*((x*x)*(y*((z*(x*x))*y)))"
+   }
+  },
+  {
+   "unit": "A17",
+   "alps_classes": [
+    17
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A17": "x = (((((y*y)*z)*(x*x))*y)*y)*y",
+    "A17d": "x = y*(y*(y*((x*x)*(z*(y*y)))))"
+   }
+  },
+  {
+   "unit": "A14",
+   "alps_classes": [
+    14
+   ],
+   "n_member_laws": 3,
+   "order": 7,
+   "laws": {
+    "A14": "x = (((((y*y)*(z*w))*x)*y)*y)*y",
+    "A14d": "x = y*(y*(y*(x*((z*w)*(y*y)))))"
+   }
+  },
+  {
+   "unit": "A69",
+   "alps_classes": [
+    69
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A69": "x = ((y*((((x*x)*(x*x))*z)*x))*y)*y",
+    "A69d": "x = y*(y*((x*(z*((x*x)*(x*x))))*y))"
+   }
+  },
+  {
+   "unit": "A57",
+   "alps_classes": [
+    57
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A57": "x = (((y*y)*((x*x)*z))*(y*y))*y",
+    "A57d": "x = y*((y*y)*((z*(x*x))*(y*y)))"
+   }
+  },
+  {
+   "unit": "A171",
+   "alps_classes": [
+    171
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A171": "x = y*(x*((y*(z*(x*x)))*(y*y)))",
+    "A171d": "x = (((y*y)*(((x*x)*z)*y))*x)*y"
+   }
+  },
+  {
+   "unit": "A15",
+   "alps_classes": [
+    15
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A15": "x = (((((y*y)*(z*y))*y)*y)*x)*(y*y)",
+    "A15d": "x = (y*y)*(x*(y*(y*((y*z)*(y*y)))))"
+   }
+  },
+  {
+   "unit": "A61",
+   "alps_classes": [
+    61
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A61": "x = (((y*y)*y)*(x*x))*((y*y)*z)",
+    "A61d": "x = (y*(z*z))*((x*x)*(z*(z*z)))"
+   }
+  },
+  {
+   "unit": "A103",
+   "alps_classes": [
+    103,
+    118
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A103": "x = (y*((z*y)*(y*y)))*((x*x)*y)",
+    "A103d": "x = (y*(x*x))*(((y*y)*(y*z))*y)"
+   }
+  },
+  {
+   "unit": "A136",
+   "alps_classes": [
+    136
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A136": "x = (y*(z*z))*(x*(z*(z*(z*z))))",
+    "A136d": "x = ((((y*y)*y)*y)*x)*((y*y)*z)"
+   }
+  },
+  {
+   "unit": "A116",
+   "alps_classes": [
+    116
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A116": "x = (y*(x*x))*(((y*z)*(y*w))*(y*y))",
+    "A116d": "x = ((y*y)*((z*y)*(w*y)))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A87",
+   "alps_classes": [
+    87
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A87": "x = ((y*y)*(x*x))*(((y*z)*(y*w))*y)",
+    "A87d": "x = (y*((z*y)*(w*y)))*((x*x)*(y*y))"
+   }
+  },
+  {
+   "unit": "A98",
+   "alps_classes": [
+    98
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A98": "x = (y*((y*((y*y)*z))*(x*x)))*y",
+    "A98d": "x = y*(((x*x)*((z*(y*y))*y))*y)"
+   }
+  },
+  {
+   "unit": "A167",
+   "alps_classes": [
+    167
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A167": "x = y*((y*(x*x))*(x*(y*(z*z))))",
+    "A167d": "x = ((((y*y)*z)*x)*((x*x)*z))*z"
+   }
+  },
+  {
+   "unit": "A19",
+   "alps_classes": [
+    19
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A19": "x = (((((y*y)*z)*y)*(x*x))*y)*y",
+    "A19d": "x = y*(y*((x*x)*(y*(z*(y*y)))))"
+   }
+  },
+  {
+   "unit": "A88",
+   "alps_classes": [
+    88,
+    123
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A88": "x = ((y*y)*(z*(y*y)))*((x*x)*y)",
+    "A88d": "x = (y*(x*x))*(((y*y)*z)*(y*y))"
+   }
+  },
+  {
+   "unit": "A160",
+   "alps_classes": [
+    160
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A160": "x = y*((x*(y*(x*x)))*(z*(y*y)))",
+    "A160d": "x = (((y*y)*z)*(((x*x)*y)*x))*y"
+   }
+  },
+  {
+   "unit": "A73",
+   "alps_classes": [
+    73
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A73": "x = ((y*(((x*(x*x))*(z*x))*x))*y)*y",
+    "A73d": "x = y*(y*((x*((x*z)*((x*x)*x)))*y))"
+   }
+  },
+  {
+   "unit": "A55",
+   "alps_classes": [
+    55
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A55": "x = (((y*y)*(((x*x)*x)*z))*y)*y",
+    "A55d": "x = y*(y*((z*(x*(x*x)))*(y*y)))"
+   }
+  },
+  {
+   "unit": "A96",
+   "alps_classes": [
+    96
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A96": "x = (y*((y*((y*y)*z))*((x*x)*x)))*y",
+    "A96d": "x = y*(((x*(x*x))*((z*(y*y))*y))*y)"
+   }
+  },
+  {
+   "unit": "A22",
+   "alps_classes": [
+    22
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A22": "x = ((((y*(y*y))*y)*y)*x)*(y*z)",
+    "A22d": "x = (y*z)*(x*(z*(z*((z*z)*z))))"
+   }
+  },
+  {
+   "unit": "A80",
+   "alps_classes": [
+    80
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A80": "x = ((y*((x*x)*((z*w)*(z*w))))*y)*y",
+    "A80d": "x = y*(y*((((z*w)*(z*w))*(x*x))*y))"
+   }
+  },
+  {
+   "unit": "A41",
+   "alps_classes": [
+    41
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A41": "x = (((y*((x*(x*x))*z))*y)*x)*y",
+    "A41d": "x = y*(x*(y*((z*((x*x)*x))*y)))"
+   }
+  },
+  {
+   "unit": "A64",
+   "alps_classes": [
+    64,
+    137
+   ],
+   "n_member_laws": 2,
+   "order": 6,
+   "laws": {
+    "A64": "x = (((y*y)*y)*x)*((y*y)*z)",
+    "A64d": "x = (y*(z*z))*(x*(z*(z*z)))"
+   }
+  },
+  {
+   "unit": "A81",
+   "alps_classes": [
+    81
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A81": "x = ((y*(z*y))*((w*w)*y))*((x*x)*y)",
+    "A81d": "x = (y*(x*x))*((y*(z*z))*((y*w)*y))"
+   }
+  },
+  {
+   "unit": "A112",
+   "alps_classes": [
+    112
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A112": "x = (y*(x*x))*((((y*y)*y)*(z*w))*y)",
+    "A112d": "x = (y*((z*w)*(y*(y*y))))*((x*x)*y)"
+   }
+  },
+  {
+   "unit": "A130",
+   "alps_classes": [
+    130
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A130": "x = (y*(z*(y*y)))*((x*x)*(y*y))",
+    "A130d": "x = ((y*y)*(x*x))*(((y*y)*z)*y)"
+   }
+  },
+  {
+   "unit": "A192",
+   "alps_classes": [
+    192
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A192": "x = y*(y*(y*(((x*x)*y)*(z*(y*y)))))",
+    "A192d": "x = (((((y*y)*z)*(y*(x*x)))*y)*y)*y"
+   }
+  },
+  {
+   "unit": "A141",
+   "alps_classes": [
+    141
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A141": "x = (y*z)*((x*x)*(z*((z*z)*z)))",
+    "A141d": "x = (((y*(y*y))*y)*(x*x))*(y*z)"
+   }
+  },
+  {
+   "unit": "A158",
+   "alps_classes": [
+    158
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A158": "x = y*((x*((z*(y*(y*y)))*y))*y)",
+    "A158d": "x = (y*((y*(((y*y)*y)*z))*x))*y"
+   }
+  },
+  {
+   "unit": "A59",
+   "alps_classes": [
+    59
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A59": "x = (((y*y)*((z*w)*y))*(y*(x*x)))*y",
+    "A59d": "x = y*(((x*x)*y)*((y*(z*w))*(y*y)))"
+   }
+  },
+  {
+   "unit": "A67",
+   "alps_classes": [
+    67
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A67": "x = (((y*y)*(z*y))*y)*(x*(y*(y*y)))",
+    "A67d": "x = (((y*y)*y)*x)*(y*((y*z)*(y*y)))"
+   }
+  },
+  {
+   "unit": "A74",
+   "alps_classes": [
+    74
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A74": "x = ((y*(((x*x)*(x*x))*(z*z)))*y)*y",
+    "A74d": "x = y*(y*(((z*z)*((x*x)*(x*x)))*y))"
+   }
+  },
+  {
+   "unit": "A75",
+   "alps_classes": [
+    75,
+    169
+   ],
+   "n_member_laws": 4,
+   "order": 7,
+   "laws": {
+    "A75": "x = ((y*(((x*x)*(z*y))*y))*x)*y",
+    "A75d": "x = y*(x*((y*((y*z)*(x*x)))*y))"
+   }
+  },
+  {
+   "unit": "A155",
+   "alps_classes": [
+    155
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A155": "x = y*((x*((y*y)*(x*x)))*(z*z))",
+    "A155d": "x = ((y*y)*(((x*x)*(z*z))*x))*z"
+   }
+  },
+  {
+   "unit": "A168",
+   "alps_classes": [
+    168
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A168": "x = y*((z*(y*y))*(x*(x*(y*y))))",
+    "A168d": "x = ((((y*y)*x)*x)*((y*y)*z))*y"
+   }
+  },
+  {
+   "unit": "A66",
+   "alps_classes": [
+    66
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A66": "x = (((y*y)*z)*(((y*y)*x)*x))*y",
+    "A66d": "x = y*((x*(x*(y*y)))*(z*(y*y)))"
+   }
+  },
+  {
+   "unit": "A44",
+   "alps_classes": [
+    44,
+    173
+   ],
+   "n_member_laws": 2,
+   "order": 7,
+   "laws": {
+    "A44": "x = (((y*((x*x)*(z*z)))*y)*x)*y",
+    "A44d": "x = y*(x*(y*(((z*z)*(x*x))*y)))"
+   }
+  },
+  {
+   "unit": "A177",
+   "alps_classes": [
+    177
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A177": "x = y*(x*(z*(z*(y*(x*(z*z))))))",
+    "A177d": "x = ((((((y*y)*x)*z)*y)*y)*x)*z"
+   }
+  },
+  {
+   "unit": "A33",
+   "alps_classes": [
+    33
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A33": "x = ((((y*y)*y)*y)*x)*((y*y)*(y*z))",
+    "A33d": "x = ((y*z)*(z*z))*(x*(z*(z*(z*z))))"
+   }
+  },
+  {
+   "unit": "A145",
+   "alps_classes": [
+    145
+   ],
+   "n_member_laws": 1,
+   "order": 6,
+   "laws": {
+    "A145": "x = (y*z)*(x*(z*((z*z)*z)))",
+    "A145d": "x = (((y*(y*y))*y)*x)*(y*z)"
+   }
+  },
+  {
+   "unit": "A77",
+   "alps_classes": [
+    77
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A77": "x = ((y*((x*((x*x)*x))*z))*y)*y",
+    "A77d": "x = y*(y*((z*((x*(x*x))*x))*y))"
+   }
+  },
+  {
+   "unit": "A63",
+   "alps_classes": [
+    63
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A63": "x = (((y*y)*y)*x)*((y*y)*((y*z)*y))",
+    "A63d": "x = ((y*(z*y))*(y*y))*(x*(y*(y*y)))"
+   }
+  },
+  {
+   "unit": "A144",
+   "alps_classes": [
+    144
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A144": "x = (y*z)*(x*(z*((z*z)*(z*z))))",
+    "A144d": "x = ((((y*y)*(y*y))*y)*x)*(y*z)"
+   }
+  },
+  {
+   "unit": "A186",
+   "alps_classes": [
+    186
+   ],
+   "n_member_laws": 1,
+   "order": 7,
+   "laws": {
+    "A186": "x = y*(y*((x*(y*y))*(z*(y*y))))",
+    "A186d": "x = ((((y*y)*z)*((y*y)*x))*y)*y"
+   }
+  },
+  {
+   "unit": "A58",
+   "alps_classes": [
+    58
+   ],
+   "n_member_laws": 1,
+   "order": 6,
+   "laws": {
+    "A58": "x = (((y*y)*((x*x)*z))*y)*y",
+    "A58d": "x = y*(y*((z*(x*x))*(y*y)))"
+   }
+  },
+  {
+   "unit": "A188",
+   "alps_classes": [
+    188
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A188": "x = y*(y*(x*(((x*x)*y)*(z*(y*y)))))",
+    "A188d": "x = (((((y*y)*z)*(y*(x*x)))*x)*y)*y"
+   }
+  },
+  {
+   "unit": "A29",
+   "alps_classes": [
+    29
+   ],
+   "n_member_laws": 2,
+   "order": 8,
+   "laws": {
+    "A29": "x = ((((y*y)*(z*x))*y)*(y*(x*x)))*y",
+    "A29d": "x = y*(((x*x)*y)*(y*((x*z)*(y*y))))"
+   }
+  },
+  {
+   "unit": "A111",
+   "alps_classes": [
+    111
+   ],
+   "n_member_laws": 1,
+   "order": 8,
+   "laws": {
+    "A111": "x = (y*(x*x))*((((y*z)*y)*(w*w))*y)",
+    "A111d": "x = (y*((z*z)*(y*(w*y))))*((x*x)*y)"
+   }
+  }
+ ]
+}
