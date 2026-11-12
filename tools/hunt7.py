@@ -239,6 +239,104 @@ def cmd_check(a):
             if also:
                 log("SERENDIPITY", h["id"], "program also certified for", also)
     log(f"serendipity pass over {len(new_hits)} structures: {time.time() - t2:.0f}s")
+    # ---- every hit of this batch, before it is reported: Trace-Tree check (quarantined) and the ALPS judge
+    if new_hits:
+        cmd_postcheck(argparse.Namespace(count=10 ** 6, judge_timeout=30, workers=4, batch=a.batch))
+
+
+# ------------------------------------------------------------------ after a hit: Trace-Tree check and ALPS judge
+POST_F = OUT / "post.jsonl"
+WSL_LAB = "/mnt/d/Claude/Project_LoRA/lab"
+VARS = "xyzwuv"
+
+
+def to_alps(t) -> str:
+    return VARS[t] if isinstance(t, int) else "(" + to_alps(t[0]) + " ◇ " + to_alps(t[1]) + ")"
+
+
+def alps_eq(l, r) -> str:
+    strip = lambda s: s[1:-1] if s.startswith("(") else s
+    return strip(to_alps(l)) + " = " + strip(to_alps(r))
+
+
+def model_identities(law, prog, trials=24, seed=0) -> list:
+    """identities between small terms (at most two operations, two variables) that hold on random trees in the
+    lab's clause model; offered to the ALPS judge next to the law. The judge alone decides whether E is acceptable."""
+    import random
+    rng = random.Random(seed)
+    cm = C.Concrete(prog)
+    v = [0, 1]
+    t1 = [(a, b) for a in v for b in v]
+    terms = v + t1 + [(a, b) for a in t1 for b in v] + [(a, b) for a in v for b in t1]
+    envs = [{i: C._rand_tree(rng, rng.randint(0, 3), ["a", "b", "c"]) for i in v} for _ in range(trials)]
+
+    def ev(u, env):
+        return env[u] if isinstance(u, int) else cm.op(ev(u[0], env), ev(u[1], env))
+    groups = {}
+    for t in terms:
+        try:
+            groups.setdefault(tuple(repr(ev(t, e)) for e in envs), []).append(t)
+        except (RecursionError, ValueError):
+            pass
+    size = lambda t: 0 if isinstance(t, int) else 1 + size(t[0]) + size(t[1])
+    out = []
+    for g in groups.values():
+        g = sorted(g, key=lambda t: (size(t), repr(t)))
+        out += [alps_eq(t, g[0]) for t in g[1:]]
+    return out[:12]
+
+
+def cmd_postcheck(a):
+    """every hit, before it is reported: (1) is the law settled in Trace-Tree's results (quarantined, blind check);
+    (2) does the ALPS automated judge accept it (independent acceptor)."""
+    import subprocess
+    from tools import tt_check
+    if not HITS_F.exists():
+        print("no hits yet")
+        return
+    hits = [json.loads(l) for l in HITS_F.read_text().splitlines()]
+    done = {json.loads(l)["id"] for l in POST_F.read_text().splitlines()} if POST_F.exists() else set()
+    first = {}
+    for h in hits:
+        first.setdefault(h["id"], h)
+    batch = getattr(a, "batch", None)
+    todo = [h for i, h in first.items() if i not in done and (batch is None or h.get("batch") == batch)][:a.count]
+    if not todo:
+        print("every hit has been post-checked")
+        return
+    tt = tt_check.TT()
+    jobs = []
+    for h in todo:
+        law = parse_law(h["law"])
+        prog = D.parse_program(h["program"], D.nvars(law))
+        eq = alps_eq(law[0], law[1])
+        cands = [["law_only", [eq]]]
+        try:
+            ids = model_identities(law, prog)
+        except Exception:
+            ids = []
+        if ids:
+            cands.append(["law_plus_model_identities", [eq] + ids])
+        jobs.append({"id": h["id"], "law": eq, "candidates": cands})
+    tagname = (batch or "all") + "_" + time.strftime("%H%M%S")
+    jf, of = OUT / f"alps_jobs_{tagname}.json", OUT / f"alps_out_{tagname}.json"
+    jf.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+    t0 = time.time()
+    r = subprocess.run(["wsl", "-d", "Ubuntu", "--", "python3", f"{WSL_LAB}/tools/alps_judge.py", f"{WSL_LAB}/external/ALPS",
+                        f"{WSL_LAB}/external/vampire_linux/vampire", f"{WSL_LAB}/runs7h/{jf.name}", f"{WSL_LAB}/runs7h/{of.name}",
+                        str(a.judge_timeout), str(min(a.workers, 4))], capture_output=True, text=True)
+    log("ALPS judge:", (r.stdout or r.stderr).strip()[-200:], f"{time.time() - t0:.0f}s")
+    judged = {x["id"]: x for x in json.loads(of.read_text(encoding="utf-8"))["results"]} if of.exists() else {}
+    with POST_F.open("a") as fh:
+        for h in todo:
+            j = judged.get(h["id"])
+            rec = {"id": h["id"], "trace_tree": tt.verdict(h["law"]), "alps_judge_accepted": bool(j and j["accepted"]),
+                   "alps_tries": j["tries"] if j else None, "alps_timeout_s": a.judge_timeout, "checked_at": now()}
+            rec["label"] = ("lab checker + ALPS judge accepted" if rec["alps_judge_accepted"] else "lab checker accepted; ALPS judge did not certify")
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    post = [json.loads(l) for l in POST_F.read_text().splitlines()]
+    print(f"post-checked {len(todo)} new hits; in all {len(post)}: Trace-Tree", dict(__import__('collections').Counter(p["trace_tree"] for p in post)),
+          "| ALPS judge accepted", sum(p["alps_judge_accepted"] for p in post), "of", len(post))
 
 
 def cmd_status(a):
@@ -264,6 +362,13 @@ def cmd_status(a):
     for c, v in cat.items():
         print(f"  {c}: {v[:24]}{' ...' if len(v) > 24 else ''}")
     print("Lean certificates:", sum(1 for h in hits if h.get("lean_certificate")), "of", len(ids), "entries")
+    if POST_F.exists():
+        post = {json.loads(l)["id"]: json.loads(l) for l in POST_F.read_text().splitlines()}
+        import collections
+        print(f"post-checked hits: {len(post)} of {len(ids)} | Trace-Tree:", dict(collections.Counter(p["trace_tree"] for p in post.values())),
+              "| labels:", dict(collections.Counter(p["label"] for p in post.values())))
+        for c, v in cat.items():
+            print(f"  {c}: " + "; ".join(f"{i} [TT {post[i]['trace_tree']}, ALPS {'accepted' if post[i]['alps_judge_accepted'] else 'not certified'}]" for i in v[:12] if i in post))
     if SER_F.exists():
         ser = [json.loads(l) for l in SER_F.read_text().splitlines()]
         cross = [s for s in ser if s["also_satisfied_by"]]
@@ -273,7 +378,8 @@ def cmd_status(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["freeze", "sample", "check", "status"])
+    ap.add_argument("cmd", choices=["freeze", "sample", "check", "status", "postcheck"])
+    ap.add_argument("--judge-timeout", type=int, default=30)
     ap.add_argument("--part", default="order5", choices=["order5", "alps"])
     ap.add_argument("--k", type=int, default=32)
     ap.add_argument("--start", type=int, default=0)
