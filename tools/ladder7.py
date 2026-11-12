@@ -259,6 +259,246 @@ def cmd_llm(a):
         "distinct per law", round(sum(r["distinct"] for r in res) / len(res), 1))
 
 
+# ------------------------------------------------------------------ amendment S0-A2: distance, retrieval arm, flags
+FLAGS_F, STRATA_F = OUT / "unit_flags.json", OUT / "unit_strata.json"
+ETP_PRIMARY, ETP_SECONDARY = "a91a9022", "28496782"      # last ETP commits before the revision in use / the model repo
+
+
+def all_units() -> list:
+    """the 144 units: [{unit, source, members: {name: law text}}]."""
+    tt = calib()
+    cls = {n: str(class_key(parse_law(t))) for n, t in tt.items()}
+    units = []
+    for c in sorted(set(cls.values()), key=lambda c: sorted(n for n in cls if cls[n] == c)[0]):
+        mem = sorted(n for n in cls if cls[n] == c)
+        units.append({"unit": "/".join(mem), "source": "TT32", "members": {n: tt[n] for n in mem},
+                      "tt_new": bool({int(n[1:]) for n in mem} & set(record5.TT_NEW_28))})
+    for u in alps_units():
+        units.append({"unit": u["unit"], "source": "ALPS", "members": dict(u["laws"]), "tt_new": None, "order": u["order"],
+                      "alps_classes": u["alps_classes"]})
+    return units
+
+
+def train_rows() -> list:
+    rows = json.loads(Path("runs6/sft/clause_rows.json").read_text())
+    pf = Path("runs6/sft/clause_rows_patch.json")
+    if pf.exists():
+        rows += json.loads(pf.read_text())
+    return rows
+
+
+def train_law_texts() -> list:
+    shots = json.loads(Path("specs6/clause_shots.json").read_text())
+    return sorted({r["law"] for r in train_rows()} | {s[0] for s in shots})
+
+
+def canon_tokens(law) -> tuple:
+    """prefix string of the right-hand side; variables numbered by first occurrence, the left-hand variable is 0."""
+    idx, out = {law[0]: 0}, []
+
+    def walk(u):
+        if isinstance(u, int):
+            if u not in idx:
+                idx[u] = len(idx)
+            out.append(idx[u])
+        else:
+            out.append("*")
+            walk(u[0])
+            walk(u[1])
+    walk(law[1])
+    return tuple(out)
+
+
+def lev(a, b) -> int:
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        cur = [i]
+        for j, y in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x != y)))
+        prev = cur
+    return prev[-1]
+
+
+def law_dist(A, B) -> int:
+    """canonical distance: edit distance between the canonical prefix strings, minimised over duality."""
+    ca, cb = (canon_tokens(A), canon_tokens(dual(A))), (canon_tokens(B), canon_tokens(dual(B)))
+    return min(lev(x, y) for x in ca for y in cb)
+
+
+def cmd_strata(a):
+    """distance of every unit to the nearest L2 training law (or in-context example) and its tercile stratum."""
+    T = [parse_law(t) for t in train_law_texts()]
+    units = all_units()
+    d = {u["unit"]: min(law_dist(parse_law(t), S) for t in u["members"].values() for S in T) for u in units}
+    vals = sorted(d.values())
+    n = len(vals)
+    c1, c2 = vals[-(-n // 3) - 1], vals[-(-2 * n // 3) - 1]
+    strat = {k: ("near" if v <= c1 else "mid" if v <= c2 else "far") for k, v in d.items()}
+    hist = {}
+    for v in vals:
+        hist[v] = hist.get(v, 0) + 1
+    out = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "n_training_laws": len(T), "rule": "terciles of the distance over all units; ties go to the nearer stratum",
+           "cut_near": c1, "cut_mid": c2, "histogram": hist, "d_train": d, "stratum": strat,
+           "sizes": {s: sum(1 for x in strat.values() if x == s) for s in ("near", "mid", "far")}}
+    STRATA_F.write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("d_train", "stratum")}))
+    for src in ("TT32", "ALPS"):
+        dd = [d[u["unit"]] for u in units if u["source"] == src]
+        print(src, "units", len(dd), "distance min/median/max", min(dd), sorted(dd)[len(dd) // 2], max(dd),
+              "strata", {s: sum(1 for u in units if u["source"] == src and strat[u["unit"]] == s) for s in ("near", "mid", "far")})
+
+
+_NN = {}
+
+
+def _nn_data():
+    if not _NN:
+        rows = []
+        for r in train_rows():
+            S = parse_law(r["law"])
+            n = len(C.internal_nodes(S[1])) - 1
+            mask = None
+            if " ; " not in r["program"]:
+                from itertools import combinations
+                for size in range(0, n + 1):
+                    for m in combinations(range(n), size):
+                        if D.show_program([C.mask_clause(S, set(m))], D.nvars(S)) == r["program"]:
+                            mask = m
+                            break
+                    if mask is not None:
+                        break
+            rows.append((S, r["program"], mask))
+        _NN["rows"] = rows
+    return _NN["rows"]
+
+
+def nn_job(args):
+    """retrieval control: programs of the nearest training laws, transferred by mask index or copied verbatim."""
+    name, text, budget = args
+    rows = _nn_data()
+    T = parse_law(text)
+    variants = [T, dual(T)]
+    order = sorted(range(len(rows)), key=lambda i: (law_dist(T, rows[i][0]), i))
+    out = {"law": name, "certified": None, "calls": 0, "nearest_distance": law_dist(T, rows[order[0]][0])}
+    t0, seen = time.time(), set()
+    for i in order:
+        S, P, mask = rows[i]
+        cands = []
+        if mask is not None:
+            for V in variants:
+                if (max(mask) if mask else -1) < len(C.internal_nodes(V[1])) - 1:
+                    cands.append((V, [C.mask_clause(V, set(mask))], "mask"))
+        for V in variants:
+            try:
+                cands.append((V, D.parse_program(P, D.nvars(V)), "verbatim"))
+            except (D.ParseError, IndexError, RecursionError):
+                pass
+        for V, prog, how in cands:
+            try:
+                key = (show_law(V), D.show_program(prog, D.nvars(V)))
+            except Exception:
+                continue
+            if key in seen:
+                continue
+            seen.add(key)
+            out["calls"] += 1
+            try:
+                ok = C.check_law(V, prog, max_branches=MB)[0]
+            except Exception:
+                ok = False
+            if ok:
+                out["certified"] = {"arm": "S-nn-" + how, "variant": key[0], "program": key[1], "calls": out["calls"],
+                                    "neighbour_distance": law_dist(T, S), "concrete": list(C.semantic_test(V, prog, trials=200)[:2])}
+                break
+            if out["calls"] >= budget:
+                break
+        if out["certified"] is not None or out["calls"] >= budget:
+            break
+    out["secs"] = round(time.time() - t0, 1)
+    return out
+
+
+def cmd_nn(a):
+    OUT.mkdir(exist_ok=True)
+    jobs = [(n, t, K) for n, t in law_set("all").items()]
+    t0, res = time.time(), []
+    with mp.get_context("spawn").Pool(a.workers) as pool:
+        for r in pool.imap_unordered(nn_job, jobs):
+            res.append(r)
+            log("nn", r["law"], "calls", r["calls"], "secs", r["secs"], (r["certified"] or {}).get("arm"))
+    res.sort(key=lambda r: r["law"])
+    (OUT / "nn_x1.json").write_text(json.dumps({"arm": "S-nn", "budget_per_law": K, "max_branches": MB,
+                                                "n_training_rows": len(_nn_data()), "secs": round(time.time() - t0, 1), "results": res}, indent=1))
+    log(sum(1 for r in res if r["certified"]), "of", len(res), "laws certified")
+
+
+def _match(p, t, s) -> bool:
+    if isinstance(p, int):
+        if p in s:
+            return s[p] == t
+        s[p] = t
+        return True
+    return (not isinstance(t, int)) and _match(p[0], t[0], s) and _match(p[1], t[1], s)
+
+
+def is_instance(U, P) -> bool:
+    """U is P under a substitution of P's variables by terms (then every model of P is a model of U)."""
+    return any(_match(Q[1], U[1], {Q[0]: U[0]}) for Q in (P, dual(P)))
+
+
+def cmd_flags(a):
+    """what was public in the ETP repository before Qwen3-8B: law texts only (tools/etp_scan.py output)."""
+    key = lambda L: str(class_key(L))
+    known = {n: parse_law(s) for n, s in record5.KNOWN_AUSTIN_10.items()}
+    cand = {**{n: parse_law(s) for n, s in record5.CANDIDATE_96.items()}, **{n: parse_law(s) for n, s in record5.UNKNOWN_FINITE_24.items()}}
+    members = {}
+    san = json.loads(ALPS_F.read_text())
+    for u in all_units():
+        if u["source"] == "TT32":
+            members[u["unit"]] = [parse_law(t) for t in u["members"].values()]
+        else:
+            members[u["unit"]] = [parse_law(r["law"].replace("◇", "*")) for r in san["austin"] if r["class_id"] in u["alps_classes"]]
+    out = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "model_repo_created": "2025-04-27T03:42:21Z", "model_revision_in_use_modified": "2025-07-26T03:49:13Z",
+           "scans": {}}
+    for commit in (ETP_PRIMARY, ETP_SECONDARY):
+        scan = json.loads((OUT / f"etp_{commit}.json").read_text(encoding="utf-8"))
+        pre, bad = {}, 0
+        for e in scan["equations"]:
+            try:
+                L = parse_law(e["eq"].replace("◇", "*"))
+                assert isinstance(L[0], int) and not isinstance(L[1], int)
+                pre[key(L)] = e
+            except Exception:
+                bad += 1
+        pre_known = {n: L for n, L in known.items() if key(L) in pre}
+        pre_cand = {n for n, L in cand.items() if key(L) in pre}
+        special = {key(L) for L in known.values()} | {key(L) for L in cand.values()}
+        flags = {}
+        for unit, laws in members.items():
+            ks = {key(L) for L in laws}
+            f = {"austin_known_pre_release": bool(ks & {key(L) for L in pre_known.values()}),
+                 "instance_of_known_austin_pre_release": any(is_instance(U, P) for U in laws for P in pre_known.values()),
+                 "known_austin_is_instance_of_unit": any(is_instance(P, U) for U in laws for P in pre_known.values()),
+                 "listed_open_candidate_pre_release": bool(ks & {key(cand[n]) for n in pre_cand}),
+                 "text_elsewhere_pre_release": bool(ks & (set(pre) - special))}
+            f["public_before_release"] = f["austin_known_pre_release"] or f["instance_of_known_austin_pre_release"]
+            flags[unit] = f
+        num = scan.get("numbers_in_austin_files", {})
+        out["scans"][commit] = {"commit_time": scan["commit_time"], "equations_parsed": len(pre), "unparsed_or_other_shape": bad,
+                                "known_austin_10_present": len(pre_known), "candidates_120_present": len(pre_cand),
+                                "calibration_numbers_in_austin_files": sum(1 for v in num.values() if v),
+                                "calibration_number_files": sorted({p for v in num.values() for p in v}),
+                                "counts": {k: {s: sum(1 for u in all_units() if u["source"] == s and flags[u["unit"]][k]) for s in ("TT32", "ALPS")}
+                                           for k in next(iter(flags.values()))},
+                                "flags": flags}
+    FLAGS_F.write_text(json.dumps(out, indent=1))
+    for commit, s in out["scans"].items():
+        print(commit, s["commit_time"], "| equations parsed", s["equations_parsed"], "| the ten known Austin laws present:", s["known_austin_10_present"],
+              "| open candidates present:", s["candidates_120_present"], "of 120 | calibration numbers in Austin-mentioning files:",
+              s["calibration_numbers_in_austin_files"], s["calibration_number_files"])
+        print("   units flagged, by source:", json.dumps(s["counts"]))
+
+
 # ------------------------------------------------------------------ report and K1
 def k1_power_table(max_against=3) -> list:
     """smallest number of units on which the LLM arm alone must settle, for each number b of units that only the
@@ -418,7 +658,7 @@ def _cmd_report_tt32_only(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["sym", "llm", "report", "units"])
+    ap.add_argument("cmd", choices=["sym", "llm", "report", "units", "strata", "nn", "flags"])
     ap.add_argument("--set", default="tt32", choices=["tt32", "alps"])
     ap.add_argument("--mult", type=int, default=1)
     ap.add_argument("--name", default="L0")

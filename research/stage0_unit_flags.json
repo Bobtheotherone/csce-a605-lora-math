@@ -1,0 +1,2389 @@
+{
+ "time": "2026-11-12 10:55:10",
+ "model_repo_created": "2025-04-27T03:42:21Z",
+ "model_revision_in_use_modified": "2025-07-26T03:49:13Z",
+ "scans": {
+  "a91a9022": {
+   "commit_time": "2025-07-25 18:27:37 -0700",
+   "equations_parsed": 76,
+   "unparsed_or_other_shape": 60,
+   "known_austin_10_present": 10,
+   "candidates_120_present": 120,
+   "calibration_numbers_in_austin_files": 32,
+   "calibration_number_files": [
+    "blueprint/src/chapter/order_5.tex"
+   ],
+   "counts": {
+    "austin_known_pre_release": {
+     "TT32": 0,
+     "ALPS": 0
+    },
+    "instance_of_known_austin_pre_release": {
+     "TT32": 0,
+     "ALPS": 7
+    },
+    "known_austin_is_instance_of_unit": {
+     "TT32": 0,
+     "ALPS": 0
+    },
+    "listed_open_candidate_pre_release": {
+     "TT32": 16,
+     "ALPS": 0
+    },
+    "text_elsewhere_pre_release": {
+     "TT32": 0,
+     "ALPS": 1
+    },
+    "public_before_release": {
+     "TT32": 0,
+     "ALPS": 7
+    }
+   },
+   "flags": {
+    "E11081/E35036": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E11116/E34888": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E19966/E26105": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E22619/E22634": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36524/E9680": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36638/E9667": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36713/E9345": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36714/E9384": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E38249/E7755": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E38303/E7701": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E40909/E5295": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E40914/E4957": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E40917/E5141": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E41239/E5066": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E41252/E4952": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E41253/E5012": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A16": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A107": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A86": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A13": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A85": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A124": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A159": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A154": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A25": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A164": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A101": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A157": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A60": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A39": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A18": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A24": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A28": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A78": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A170": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A174": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A179": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A182": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A42": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A26": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A106": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A72": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A180": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A82": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A133": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A193": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A43": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A143": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A104": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A62": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A163": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A35": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A127": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A183": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A108": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A115": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A76": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A153": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A94": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A126": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A105": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A184": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A114": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A79": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A34": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A97": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A52": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A113": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A134": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A99": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A12": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A128": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A89": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A147": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A109": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A46": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A161": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A110": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A93": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A102": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A37": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A56": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A49": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A11": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A175": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A165": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A149": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A139": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A31": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A32": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A36": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A146": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A53": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A178": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A100": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A47": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A17": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A14": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A69": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A57": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A171": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A15": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A61": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A103": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A136": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A116": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A87": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A98": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A167": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A19": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A88": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A160": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A73": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A55": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A96": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A22": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A80": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A41": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A64": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": true,
+     "public_before_release": false
+    },
+    "A81": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A112": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A130": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A192": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A141": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A158": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A59": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A67": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A74": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A75": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A155": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A168": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A66": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A44": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A177": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A33": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A145": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A77": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A63": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A144": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A186": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A58": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A188": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A29": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A111": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    }
+   }
+  },
+  "28496782": {
+   "commit_time": "2025-04-25 19:40:51 -0700",
+   "equations_parsed": 72,
+   "unparsed_or_other_shape": 66,
+   "known_austin_10_present": 10,
+   "candidates_120_present": 120,
+   "calibration_numbers_in_austin_files": 32,
+   "calibration_number_files": [
+    "blueprint/src/chapter/order_5.tex"
+   ],
+   "counts": {
+    "austin_known_pre_release": {
+     "TT32": 0,
+     "ALPS": 0
+    },
+    "instance_of_known_austin_pre_release": {
+     "TT32": 0,
+     "ALPS": 7
+    },
+    "known_austin_is_instance_of_unit": {
+     "TT32": 0,
+     "ALPS": 0
+    },
+    "listed_open_candidate_pre_release": {
+     "TT32": 16,
+     "ALPS": 0
+    },
+    "text_elsewhere_pre_release": {
+     "TT32": 0,
+     "ALPS": 1
+    },
+    "public_before_release": {
+     "TT32": 0,
+     "ALPS": 7
+    }
+   },
+   "flags": {
+    "E11081/E35036": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E11116/E34888": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E19966/E26105": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E22619/E22634": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36524/E9680": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36638/E9667": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36713/E9345": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E36714/E9384": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E38249/E7755": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E38303/E7701": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E40909/E5295": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E40914/E4957": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E40917/E5141": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E41239/E5066": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E41252/E4952": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "E41253/E5012": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": true,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A16": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A107": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A86": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A13": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A85": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A124": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A159": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A154": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A25": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A164": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A101": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A157": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A60": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A39": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A18": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A24": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A28": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A78": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A170": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A174": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A179": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A182": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A42": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A26": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A106": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A72": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A180": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A82": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A133": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A193": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A43": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A143": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A104": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A62": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A163": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A35": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A127": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A183": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A108": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A115": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A76": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A153": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A94": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A126": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A105": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A184": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A114": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A79": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A34": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A97": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A52": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A113": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A134": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A99": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A12": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A128": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A89": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A147": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A109": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A46": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A161": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A110": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A93": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A102": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A37": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A56": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A49": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A11": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A175": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A165": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A149": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A139": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A31": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A32": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A36": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A146": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A53": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A178": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A100": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A47": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A17": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A14": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A69": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A57": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A171": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A15": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A61": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A103": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A136": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A116": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A87": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A98": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A167": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A19": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A88": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A160": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A73": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A55": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A96": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A22": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A80": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A41": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A64": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": true,
+     "public_before_release": false
+    },
+    "A81": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A112": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A130": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A192": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A141": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A158": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A59": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A67": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": true,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": true
+    },
+    "A74": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A75": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A155": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A168": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A66": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A44": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A177": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A33": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A145": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A77": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A63": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A144": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A186": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A58": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A188": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A29": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    },
+    "A111": {
+     "austin_known_pre_release": false,
+     "instance_of_known_austin_pre_release": false,
+     "known_austin_is_instance_of_unit": false,
+     "listed_open_candidate_pre_release": false,
+     "text_elsewhere_pre_release": false,
+     "public_before_release": false
+    }
+   }
+  }
+ }
+}

@@ -113,6 +113,89 @@ were stopped at 10:35 (`tools/stage0_chain.ps1` killed before it started them; n
   when this is written; that number, and with it the exact statement of what L2 must do, is appended below after
   the symbolic arms have run on the ALPS units and before any LLM arm runs.**
 
+## 4b. Amendment S0-A2 (stamped from the system clock: 2026-11-12 10:56:16; the commit that contains this text is the record)
+
+**State when this was stamped.** No LLM arm has run and no adapter has been trained. The retrieval arm defined
+below has not run. The symbolic arm at matched budget is still running on the ALPS units (CPU); its queued
+ten-fold follow-up on those units was cancelled. From here on every time in this document comes from the system
+clock (token replaced by `tools/stamp.ps1`) or from a git commit; none is typed.
+
+**The user's conditions (2026-11-12), verbatim.** "Before any LLM arm: (1) add a pre-registered nearest-neighbour
+retrieval control arm and stratify K1 results by canonical distance to the training laws; (2) using the local ETP
+clone (law texts only, no witnesses), flag ALPS units whose Austin status or construction was public before
+Qwen3-8B's release, and report them separately; (3) from now on take every timestamp from the system clock or the
+git commit, never typed."
+
+### (1) Canonical distance, strata, and the retrieval control arm S-nn
+
+- **Canonical distance** (`ladder7.law_dist`). A law x = T is written as the prefix string of T, with variables
+  numbered by first occurrence and the left-hand variable fixed as 0. The distance between two laws is the edit
+  distance (insert, delete, substitute one token) between these strings, minimised over the two laws and their
+  duals.
+- **Distance to training.** For a unit: the smallest distance from any of its laws to any of the 253 law texts in
+  the L2 training rows and in-context examples. Computed from law texts only (`python -m tools.ladder7 strata`,
+  `research/stage0_unit_strata.json`): 6 units at distance 1, 30 at 2, 42 at 3, 56 at 4, 10 at 5.
+- **Strata.** Terciles of that distance over the 144 units, ties to the nearer stratum: near ≤ 3 (78 units),
+  mid = 4 (56 units), far = 5 (10 units). Results are also shown for each distance value.
+- **Arm S-nn (retrieval, no model).** For each law of a unit, the L2 training rows are ordered by the distance of
+  their law to it (ties in stored order). Each row's certified program is offered in two ways, for the law and
+  for its dual: *by mask* (the positions the row's single-clause program abstracts, recovered by matching it
+  against the masks of its own law, applied at the same positions of the new law) and *verbatim* (the program
+  text itself, if it parses for the new law). One checker call per distinct candidate, k = 128 per law, the same
+  checker. It uses exactly the data L2 is trained on and nothing else.
+  - *What it controls for:* that L2 does no more than copy the recipe of the nearest training law.
+  - *Its limit, stated now:* by-mask candidates are single masks, which S-sym also enumerates, so S-nn can settle
+    a unit that S-sym misses only through a verbatim multi-clause program.
+- **K1 with two non-LLM arms.** The rule is unchanged: L2 against the best non-LLM arm at matched budget. The
+  non-LLM arms are now S-sym and S-nn; "best" is the one that settles more units, and on a tie the test must be
+  passed against both. The sign test of L2 against the other arm is reported too.
+- **Stratified reporting.** For each stratum, and for each distance value: units, units settled by each arm, and
+  the discordant counts a and b against S-sym and against S-nn.
+- **One interpretive rule, fixed now.** If K1 is passed but every unit that only L2 settles lies in the near
+  stratum, or every such unit is flagged in (2), the result is reported as "explained by proximity to the training
+  laws or by prior publication", not as search power.
+- **Reach audit, narrowed for cost.** Matched-budget S-sym takes up to 70 s for one eight-operation law, so ten
+  times the budget on all 256 ALPS laws would take hours of CPU. S-sym ×10 is therefore run on the ALPS units only
+  where an LLM arm settles a unit that no non-LLM arm settles at matched budget. On the 16 calibration classes it
+  has already run in full.
+
+### (2) What was public before the model: flags from the ETP history (law texts only)
+
+- **Dates.** Hugging Face reports the repository Qwen/Qwen3-8B as created 2025-04-27T03:42:21Z and last modified
+  2025-07-26T03:49:13Z; the local weights are that last revision (b968826d). The last ETP commits before those two
+  moments are 28496782 (2025-04-25) and a91a9022 (2025-07-25). The later one is the primary cut; both are scanned.
+- **Scan** (`tools/etp_scan.py`, isolated interpreter, through `git show`): every equation-shaped substring with at
+  least five operations, the paths it occurs in, and whether the file mentions "Austin". No surrounding text is
+  stored, so no proof or construction is read. `data/eq_size5.txt` lists all 57,882 five-operation laws and is
+  recorded as an exhaustive listing only.
+- **What the scan found, the same at both commits** (`research/stage0_unit_flags.json`):
+  - The ten known Austin laws of the lab's record are in the pre-release tree. They and their constructions were
+    public before the model. They are L2's in-context examples and part of its training rows, and no unit.
+  - All 120 order-five laws that the ETP listed as open candidates are there too, in
+    `blueprint/src/chapter/order_5.tex` (first committed 2024-12-15), and so are the numbers of all 32 calibration
+    laws. **So the question about every calibration class was public before the model; its answer was not**
+    (Trace-Tree's classifications are from 2026).
+- **Flags per unit.**
+  - `austin_known_pre_release`: one of its laws is one of those ten. 0 units.
+  - `instance_of_known_austin_pre_release`: one of its laws is a substitution instance of one of the ten or of its
+    dual, so the public infinite model already satisfies it. **7 ALPS units.**
+  - `public_before_release` = either of the two: **7 ALPS units, 0 calibration classes.**
+  - `listed_open_candidate_pre_release`: 16 calibration classes, 0 ALPS units.
+  - `text_elsewhere_pre_release`: the law text occurs elsewhere in the pre-release tree. 1 ALPS unit.
+- **Separate reporting.** Every count, and K1's discordant counts, are given for the flagged and the unflagged
+  units separately, next to the totals. The K1 decision is made on all units, as registered, and is also shown
+  for the unflagged units alone.
+- **Limits.** (i) Only this one repository is checked; a law can have been public elsewhere. (ii) A reference by
+  equation number alone is caught only for the 32 calibration numbers; the ALPS units have no ETP number in the
+  extract. (iii) "Instance of a known Austin law" is the one construction-level relation that law texts decide;
+  other ways in which a public model transfers are not detected. (iv) ALPS itself (August 2026) is after both
+  dates, but that has been checked only through these dates, not through the model's training data.
+
+### (3) Still to append before any LLM arm
+
+The number of ALPS units that S-sym and S-nn leave open at matched budget, and with it the exact statement of
+what L2 must do to pass K1.
+
 ## 5. What the ladder can still show (descriptive, no verdict)
 
 1. *Proposer-unique rediscovery.* Classes settled by L2 (or L0) and by no symbolic arm even at ten times the
