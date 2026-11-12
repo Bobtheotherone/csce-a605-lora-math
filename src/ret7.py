@@ -517,7 +517,7 @@ def gauge_lp(U: np.ndarray, a: np.ndarray, method="highs-ds"):
 
 
 # ------------------------------------------------------------------ statistics
-def two_level_boot(d: np.ndarray, clusters, n_boot=10000, seed=7) -> dict:
+def two_level_boot(d: np.ndarray, clusters, n_boot=10000, seed=7, qs=None) -> dict:
     """d [S, N]: per-seed per-item paired differences (positive = the first arm is better). Each replicate resamples
     the S seeds and the clusters with replacement. One-sided p for H0: mean <= 0 is (1 + #{boot <= 0}) / (1 + n_boot)."""
     d = np.atleast_2d(np.asarray(d, dtype=np.float64))
@@ -534,9 +534,12 @@ def two_level_boot(d: np.ndarray, clusters, n_boot=10000, seed=7) -> dict:
         ci = rng.integers(0, C, size=(nb, C))
         mix = w @ Sd                                                                               # [nb, C]
         boots[b0:b0 + nb] = np.take_along_axis(mix, ci, 1).sum(1) / N[ci].sum(1)
-    return {"mean": float(d.mean()), "p_le0": float((1 + (boots <= 0).sum()) / (1 + n_boot)),
-            "p_ge0": float((1 + (boots >= 0).sum()) / (1 + n_boot)), "q025": float(np.quantile(boots, 0.025)),
-            "q975": float(np.quantile(boots, 0.975)), "n_items": int(d.shape[1]), "n_clusters": int(C), "n_seeds": int(S)}
+    out = {"mean": float(d.mean()), "p_le0": float((1 + (boots <= 0).sum()) / (1 + n_boot)),
+           "p_ge0": float((1 + (boots >= 0).sum()) / (1 + n_boot)), "q025": float(np.quantile(boots, 0.025)),
+           "q975": float(np.quantile(boots, 0.975)), "n_items": int(d.shape[1]), "n_clusters": int(C), "n_seeds": int(S)}
+    if qs is not None:                                  # extra quantiles of the same replicates (V7, H7c)
+        out["q"] = {f"{q:g}": float(np.quantile(boots, q)) for q in qs}
+    return out
 
 
 def holm(pvals: dict, alpha=0.05) -> dict:

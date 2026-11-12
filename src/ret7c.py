@@ -22,8 +22,20 @@ ARMS = ["plain", "kl", "klp", "null", "projagg", "cert", "proj", "projcert"]
 CERT_ARMS = ["cert", "proj", "projcert"]
 GRID = {"kl": [1.0, 10.0, 100.0], "cert": [0.1, 1.0, 10.0]}
 NULL_TOL = 1e-4
-CFG = dict(steps=150, lr=3e-4, n_active=128, mine_first=5, mine_every=30, refresh_every=15, hard_pool=64, fam_batch=2,
-           seeds=[0, 1, 2])
+CFG = dict(steps=150, lr=3e-4, n_active=128, mine_first=5, mine_every=50, refresh_every=25, hard_pool=64, fam_batch=2,
+           seeds=[0, 1, 2])                    # scan / refresh schedule: amendment V7-A1 (cost)
+
+
+def on_ac() -> bool:
+    """power rule of the charter: no GPU run starts on battery. True if the laptop is on AC power."""
+    import subprocess
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                            "(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStatus).PowerOnline"],
+                           capture_output=True, text=True, timeout=30)
+        return "True" in r.stdout
+    except Exception:
+        return False
 
 
 def _half(salt, cluster) -> int:

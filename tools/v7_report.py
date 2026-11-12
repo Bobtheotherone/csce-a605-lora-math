@@ -159,6 +159,15 @@ def cmd_report(a):
                     rr = {f"B{B}": float(np.mean([R.rho_ret(so0["Q"], s_["Q"], B) for s_ in so])) for B in (1, 8, 64)}
                     r["arms"][arm]["old_heldout"] = {"dMLR": float(np.mean([s_["lnrank"].mean() - so0["lnrank"].mean() for s_ in so])),
                                                     "rho_ret": rr, "generalises": bool(max(rr.values()) <= 1 - np.exp(-eps))}
+                    # amendment A9: what the certificate on P does not cover (old held-out prompts, same floor)
+                    from src.ret7c import L_change
+                    KMo, VMo = R.kmask(old), R.vmask(old)
+                    oo = [R.osc(x["Zs_old"] - base_old, KMo) for x in rows]
+                    Lo = [L_change(base_old, x["Zs_old"] - base_old, KMo, VMo) for x in rows]
+                    r["arms"][arm]["old_heldout"].update(
+                        osc_max=float(np.max([o.max() for o in oo])), share_osc_above_eps=float(np.mean([(o > eps).mean() for o in oo])),
+                        share_certified_odds_below_minus_eps=float(np.mean([(l < -eps).mean() for l in Lo])),
+                        mean_osc_ratio_heldout_over_P=float(np.mean([o.mean() / max(float(x["oscP"].mean()), 1e-12) for o, x in zip(oo, rows)])))
                 fr = []
                 for (g, tid), gr in G.items():
                     if g == "far_newfam" and gr.get("status") == 0 and tid in idx_test:

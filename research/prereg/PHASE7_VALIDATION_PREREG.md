@@ -234,6 +234,32 @@ It is not part of this pre-registration and decides no verdict here.
     share of tasks whose certified log-odds fall by more than ε.
   - *Not done here.* The same for deep LoRA. It needs its own pre-registration and about 1.5 GPU hours.
 
+- **A8 (2026-11-12 09:56; precision of the deep shrink, all arms alike; before stage 2).**
+  - *What was seen.* The 8 bisection steps of A6 were linear in s, so the screen returned multiples of 1/256 and
+    exactly 0 below that. Five dev deep runs came back with s\* = 0 (three PLAIN, two OSC-W), and at s\* ≈ 0.012 the
+    step was a third of the value.
+  - *Change.* The 8 bisection steps are taken on log₁₀ s ∈ [−4, 0] (steps of 3.7 %). The final check on all of P and
+    the 0.97 back-off are unchanged; below 10⁻⁴ the scale is set to 0.
+  - *Consequence for dev.* The shrink of every stored dev deep adapter is repeated with the new rule, without
+    retraining (`python -m tools.v7 reshrink`; the earlier result files move to
+    `runs7v/dev/deep/superseded/pre_A8/`), and the selection rule of §3 is applied again to the new table. This can
+    only raise a scale. It helps the controls at least as much as the lab's arms.
+- **A9 (2026-11-12 09:56; reported quantities only, no verdict changes; before stage 2).**
+  - *What was seen* (exploratory, dev, `research/r3_checks.json`): whitened head directions fitted on the 1,536
+    protected prompts move old held-out prompts 3.5 times as much as the protected ones at the selected ridge
+    δ = 10⁻⁵ (1.9 times at 10⁻³). And the deep NULL arm works through token types absent from the protected prompts.
+  - *Added to every table of V3, V5 and V6,* per arm, on the old held-out set at the registered floor: the largest
+    oscillation, the share of prompts with oscillation above ε, the share whose certified log-odds fall by more
+    than ε, and the ratio of the mean oscillation on old held-out prompts to that on P. Computed by
+    `tools/v7_report.py` from the stored arrays. The registered arms, knobs, floors and verdict rules of V3, V5 and
+    V6 are unchanged; in particular OSC-W and CERT-W keep the ridge selected by the registered rule.
+  - *Stated in advance (R3 memo, Q1).* V5 on the confirm setting is expected to show NULL as the best deep arm and
+    to refute H5 and H5′, because the phase-2 families also bring new vocabulary. V5 is run as registered anyway.
+- **Added analysis V7 (2026-11-12; its own pre-registration, `research/prereg/PHASE7_V7_PREREG.md`, stage 1
+  committed 09:54 before any V7 run).** Refinement of a family that is already in the retention set, where the
+  null-space arm has no free directions. It has separate hypotheses (H7a–H7c) and changes nothing in V0–V6. Both
+  documents are frozen by the same `V7_FREEZE2.json`, so the confirmation pools are touched once.
+
 ### 9.2 Values produced by the rules of §3 and §4
 
 *To be filled from the dev outputs.*

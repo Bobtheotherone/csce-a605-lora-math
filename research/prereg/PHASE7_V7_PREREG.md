@@ -1,6 +1,8 @@
 # Phase 7 — pre-registration of analysis V7: refinement of a family that is already in the retention set
 
-**Stage 1 written 2026-11-12 10:10–10:35, before any V7 run on dev or confirm.** Stage 2 (knob values and the test
+**Stage 1 written 2026-11-12 09:40–09:54 and committed at 09:54 (commit b721e46), before any V7 run on dev or
+confirm.** (The first committed text gave the times as "10:10–10:35"; that was a guess written ahead of the clock
+and is corrected here from the system clock and the commit time.) Stage 2 (knob values and the test
 arm, produced by the rules of §6) is appended in §10 and frozen together with the V0–V6 pre-registration in
 `research/prereg/V7_FREEZE2.json`, before any confirmation datum is loaded. One freeze, one touch of the
 confirmation pools.
@@ -133,6 +135,19 @@ Negative results and control wins get the same space as positive ones.
 
 Single-step multiple-choice proposer, exhaustive certified sets, pure sampling, one model (Qwen3-0.6B), two
 consolidation rounds, one family split. Nothing here touches multi-step generation or an open problem.
+
+## 9a. Amendments made before stage 2, with reasons
+
+- **V7-A1 (2026-11-12 10:05, after a 12-step smoke test of the code paths in a scratch folder
+  `runs7v/dev/v7c_smoke/`; before any V7 dev run of record).**
+  - *What was seen.* Prompts average 305 tokens (541,667 positions in the 1,778 prompts of P₂), not the 80 I had
+    assumed. One scan of P₂ costs about 41 s and one pass over P₂ ∪ CAL about 60 s.
+  - *Changes, all for cost.* PROJ and CERT scan P₂ every **50** steps from step 5 (three scans, not five), and PROJ
+    refreshes its gradients every **25** steps (six refreshes, not ten). The uncalibrated floor s_P is computed on
+    the confirm setting for seed 0 only, and on dev only where asked for. On the confirm setting KL-P and the two
+    non-selected certified arms run for seed 0 only (they are reported, not tested); PLAIN, KL, NULL, PROJ-AGG and
+    the test arm run for seeds 0–2.
+  - No V7 result existed when this was written: the smoke test trained each arm for 12 steps only.
 
 ## 10. Stage 2 (appended before any confirmation datum is loaded)
 

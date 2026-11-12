@@ -37,12 +37,15 @@ def dev_sel() -> dict:
     return json.loads(f.read_text()) if f.exists() else {}
 
 
-def run_list(mode) -> list:
-    if mode == "final":
+def run_list(mode, seed=0) -> list:
+    if mode == "final":                      # amendment V7-A1: the reported-only arms run for seed 0 only
         ch = R.frozen_choices()["v7"]
-        return [(a, ch["knobs"][a]) for a in ch["arms"]]
-    runs = [("plain", 0.0), ("null", C.NULL_TOL), ("projagg", 0.0), ("proj", 0.0)]
-    runs += [("kl", b) for b in grid_for("kl")] + [("cert", l) for l in grid_for("cert")]
+        main = ["plain", "kl", "null", "projagg", ch["test_arm"]]
+        arms = main + ([a for a in ch["arms"] if a not in main] if seed == 0 else [])
+        return [(a, ch["knobs"][a]) for a in arms]
+    kl, ce = grid_for("kl"), grid_for("cert")
+    runs = [("plain", 0.0), ("proj", 0.0), ("cert", ce[1]), ("kl", kl[1]), ("projagg", 0.0), ("null", C.NULL_TOL)]
+    runs += [("kl", b) for b in kl if b != kl[1]] + [("cert", l) for l in ce if l != ce[1]]
     sel = dev_sel()
     ch, need = sel.get("choice", {}), sel.get("edge_extension_needed", {})
     if "kl" in ch and "kl" not in need:
@@ -65,7 +68,7 @@ def cmd_run(a):
     if a.steps:                                              # smoke test of the code paths, dev only
         cfg.update(steps=a.steps, mine_first=2, mine_every=4, refresh_every=2, n_active=16, hard_pool=8)
     seed = a.seed
-    runs = run_list(a.mode)
+    runs = run_list(a.mode, seed)
     if a.only:
         runs = [r for r in runs if r[0] in a.only.split(",")]
     todo = [r for r in runs if not (out / (tag(r[0], r[1], seed) + ".npz")).exists()]
@@ -139,6 +142,9 @@ def cmd_run(a):
     # ---------------- round-2 arms
     eigs2 = None
     for arm, knob in todo:
+        if not C.on_ac():
+            log("on battery: stopping before the next run (resumable)")
+            sys.exit(2)
         t0 = time.time()
         pm = mk(1000 + seed)
         pm.eval()
@@ -162,7 +168,7 @@ def cmd_run(a):
         def ev(name):
             arr["Zt_" + name], arr["Zr_" + name] = fwd(pm, enc["new_test"]), fwd(pm, enc["rep"])
         ev("s")
-        if a.mode == "grid" or seed == 0:
+        if a.sp or (a.mode == "final" and seed == 0):          # the uncalibrated floor (P2 only), for comparison
             sP, LsP, _, n2 = C.cert_floor(pm, tok, sc, ids_all, base["all"], KM_all, VM_all, sel_P, log=log, L1=L1)
             arr.update(s_P=sP, LsP=LsP)
             n_full += n2
@@ -170,6 +176,7 @@ def cmd_run(a):
                 arr["Zt_sP"], arr["Zr_sP"] = arr["Zt_s"], arr["Zr_s"]
             else:
                 ev("sP")
+        if a.mode == "grid" or seed == 0 or arm == "null":     # NULL: H7a is stated at full scale, every seed
             sc.set(1.0)
             ev("1")
         info.update(train_s=round(t_train, 1), cert_eval_s=round(time.time() - t1, 1), n_full_passes=n_full,
@@ -182,8 +189,9 @@ def cmd_run(a):
         torch.save(R.lora_state(pm), out / (tag(arm, knob, seed) + ".lora.pt"))
         Lr = C.L_change(base["rep"], arr["Zr_s"] - base["rep"], KM_rep, VM_rep)
         log("v7c", tag(arm, knob, seed), f"s*={s:.4f} gain_at_floor={base_mlr - mlr(arr['Zt_s']):.4f}",
-            (f"s_P={arr['s_P']:.4f} gain_sP={base_mlr - mlr(arr['Zt_sP']):.4f} gain_unshrunk={base_mlr - mlr(arr['Zt_1']):.4f}"
-             if "s_P" in arr else ""), f"minL1_P2={L1[:n_prot].min():.3f} minL1_cal={L1[n_prot:].min():.3f}",
+            (f"s_P={arr['s_P']:.4f} gain_sP={base_mlr - mlr(arr['Zt_sP']):.4f}" if "s_P" in arr else ""),
+            (f"gain_unshrunk={base_mlr - mlr(arr['Zt_1']):.4f}" if "Zt_1" in arr else ""),
+            f"minL1_P2={L1[:n_prot].min():.3f} minL1_cal={L1[n_prot:].min():.3f}",
             f"rep_share_below={float((Lr < -C.EPS).mean()):.4f}", info)
         model = pm.unload()
         del pm, sc
@@ -281,6 +289,7 @@ def main(argv=None):
     ap.add_argument("--only", default=None)
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--sub", default=None)
+    ap.add_argument("--sp", action="store_true", help="also compute the uncalibrated floor s_P (P2 only)")
     a = ap.parse_args(argv)
     globals()["cmd_" + a.cmd](a)
 
