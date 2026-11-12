@@ -376,6 +376,44 @@ def cmd_deep(a):
         torch.cuda.empty_cache()
 
 
+def cmd_reshrink(a):
+    """amendment A8: repeats the shrink of every stored dev deep adapter with the log-scale bisection (no retraining).
+    The previous result files move to runs7v/dev/deep/superseded/pre_A8/."""
+    import torch
+    from src import lm
+    if a.setting != "dev":
+        sys.exit("reshrink is a dev-only step")
+    S = R.setting("dev")
+    out = rdir("dev", "deep")
+    old = out / "superseded" / "pre_A8"
+    old.mkdir(parents=True, exist_ok=True)
+    todo = [f for f in sorted(out.glob("*.lora.pt")) if not (old / f.name.replace(".lora.pt", ".npz")).exists()]
+    log(f"reshrink: {len(todo)} adapters")
+    if not todo:
+        return
+    model, tok = R.load_theta0("dev")
+    ids = {g: lm.encode(tok, prompts_of(S[g])) for g in ("P", "new_test")}
+    KM_P, base = R.kmask(S["P"]), dict(np.load(out / "base.npz"))
+    base_ln = R.task_stats(base["new_test"], S["new_test"])["lnrank"].mean()
+    for f in todo:
+        stem = f.name.replace(".lora.pt", "")
+        d = dict(np.load(out / (stem + ".npz")))
+        pm = R.make_lora(model, R.DEEP["r"], R.DEEP["alpha"], R.DEEP["targets"], 0)
+        pm.load_state_dict(torch.load(f), strict=False)
+        pm.eval()
+        sc = R.Scaler(pm)
+        s, o, o1, n_full = R.deep_shrink(pm, tok, sc, ids["P"], base["P"], KM_P, EPS1, log=log)
+        Zs = R.forward(pm, tok, None, ids=ids["new_test"])
+        info = dict(json.loads(str(d["info"])), reshrunk="A8", s_before_A8=float(d["s"]))
+        new = dict(d, s=s, oscP=o, oscP1=o1, Zs_test=Zs, info=json.dumps(info))
+        (out / (stem + ".npz")).replace(old / (stem + ".npz"))
+        np.savez(out / (stem + ".npz"), **new)
+        log("reshrink", stem, f"s {float(d['s']):.5f} -> {s:.5f}  gain {base_ln - R.task_stats(Zs, S['new_test'])['lnrank'].mean():.4f}")
+        model = pm.unload()
+        del pm, sc
+        torch.cuda.empty_cache()
+
+
 # ------------------------------------------------------------------ dev selection (pre-registered rules)
 def gains(setting, kind, arm, knob, eps, seed, base_ln, S, lam=None):
     f = rdir(setting, kind) / (tag(arm, knob, eps, seed, lam) + ".npz")
@@ -461,7 +499,14 @@ def cmd_freeze2(a):
         sys.exit("certset selection was made with a different OSC-W delta; rerun tools.v7_certset on dev")
     choices = {"head": sel["head"]["choice"], "deep": sel["deep"]["choice"], "certset": cs["choice"],
                "V2": {k: sel["V0"][k] for k in ("tau_near", "tau_far", "threshold_prediction_formed")}}
-    files = R.FROZEN_CODE + ["research/prereg/PHASE7_VALIDATION_PREREG.md"]
+    s7 = json.loads((rdir("dev") / "v7c_select.json").read_text())          # analysis V7 (its own pre-registration)
+    if s7["edge_extension_needed"] or "test_arm" not in s7 or not s7.get("trainability_pass"):
+        sys.exit("V7: dev selection incomplete (pending edge extension, no test arm, or trainability gate failed); not frozen")
+    knobs = {"plain": 0.0, "null": 1e-4, "projagg": 0.0, "proj": 0.0, "kl": s7["choice"]["kl"], "klp": s7["choice"]["kl"],
+             "cert": s7["choice"]["cert"], "projcert": s7["choice"]["cert"]}
+    choices["v7"] = {"test_arm": s7["test_arm"], "knobs": knobs,
+                     "arms": ["plain", "kl", "null", "projagg", "klp", "cert", "proj", "projcert"]}
+    files = R.FROZEN_CODE + ["research/prereg/PHASE7_VALIDATION_PREREG.md", "research/prereg/PHASE7_V7_PREREG.md"]
     fz = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "choices": choices, "sha256": {f: R.sha256_file(R.LAB / f) for f in files}}
     if R.FREEZE2.exists():
         sys.exit("V7_FREEZE2.json already exists; it is never rewritten")
@@ -471,7 +516,7 @@ def cmd_freeze2(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["theta0", "cache", "gauge", "head", "deep", "select", "extend", "freeze2"])
+    ap.add_argument("cmd", choices=["theta0", "cache", "gauge", "head", "deep", "select", "extend", "freeze2", "reshrink"])
     ap.add_argument("--setting", default="dev", choices=["dev", "confirm"])
     ap.add_argument("--mode", default="grid", choices=["grid", "final"])
     ap.add_argument("--workers", type=int, default=8)

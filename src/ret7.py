@@ -28,7 +28,7 @@ LAB = Path(__file__).resolve().parents[1]
 RUNS = LAB / "runs7v"
 PREREG = LAB / "research" / "prereg"
 FREEZE2 = PREREG / "V7_FREEZE2.json"
-FROZEN_CODE = ["src/ret7.py", "tools/v7.py", "tools/v7_certset.py"]
+FROZEN_CODE = ["src/ret7.py", "tools/v7.py", "tools/v7_certset.py", "src/ret7c.py", "tools/v7c.py"]
 N_LET = 22
 M_PROT = 1536
 MODEL = "Qwen3-0.6B"
@@ -457,7 +457,7 @@ def train_deep(pm, tok, new_tasks, P_ids, Z0_P, KM_P, arm, knob, eps, seed, step
 
 
 def deep_shrink(pm, tok, sc, P_ids, Z0_P_np, KM_P_np, eps, o1=None, log=print):
-    """largest scale s in [0, 1] found by bisection (on the 256 worst protected prompts, then verified on ALL of P)
+    """largest scale s in [0, 1] found by bisection (on the 128 worst protected prompts, then verified on ALL of P)
     with max_j osc_j(s) <= eps. sc: the run's Scaler (left at s on return). Z0_P_np: logits of the same wrapped
     model at s = 0 with the same batches. Returns (s, osc over P at s, osc over P at s = 1, number of full passes)."""
     full = lambda: osc(forward(pm, tok, None, ids=P_ids) - Z0_P_np, KM_P_np)
@@ -473,20 +473,20 @@ def deep_shrink(pm, tok, sc, P_ids, Z0_P_np, KM_P_np, eps, o1=None, log=print):
     sub_ids = [P_ids[i] for i in idx]
     sc.set(0.0)
     Z0_sub = forward(pm, tok, None, ids=sub_ids)      # the screen set is batched differently, so it gets its own base
-    lo, hi = 0.0, 1.0
-    for _ in range(8):
+    lo, hi = -4.0, 0.0                                # amendment A8: bisection on log10 s (a linear grid returns
+    for _ in range(8):                                # exactly 0 below 1/256 and is coarse at small scales)
         mid = 0.5 * (lo + hi)
-        sc.set(mid)
+        sc.set(10.0 ** mid)
         ok = osc(forward(pm, tok, None, ids=sub_ids) - Z0_sub, KM_P_np[idx]).max() <= eps
         lo, hi = (mid, hi) if ok else (lo, mid)
-    s = lo
+    s = 10.0 ** lo
     while True:
         sc.set(s)
         o = full()
         n_full += 1
         if o.max() <= eps or s == 0.0:
             break
-        s = 0.97 * s if s > 1e-6 else 0.0
+        s = 0.97 * s if s > 1e-4 else 0.0
     log(f"    shrink: osc(s=1) max {o1.max():.4f} -> s* = {s:.5f}, max osc {o.max():.5f}, full passes {n_full}")
     return s, o, o1, n_full
 
