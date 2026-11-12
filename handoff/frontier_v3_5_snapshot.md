@@ -159,7 +159,7 @@ This is a laptop: an RTX 5090 Laptop GPU on 175 W, with G-Helper switching to "S
   the clause-channel LoRA arms of phase 6 never finished (reboot) and were not re-run. So "LoRA against symbolic
   search on the clause channel" is the part that has never been measured.
 
-### Amendment 2026-11-12 ~10:34: approvals and holds (recorded by the phase-7 agent, 10:45)
+### Amendment 2026-11-12 ~10:34: approvals and holds (recorded by the phase-7 agent, 10:43)
 
 - **The user's words.** "Approved: ETP repo, ALPS, Vampire 5.1.0 (Windows build). Not yet: Trace-Tree (only later,
   quarantined so that only the control script reads it, and never in your view or in training), Twee, E,
