@@ -564,24 +564,55 @@ def cmd_report(a):
             pa["by_component"] = {k: sum(1 for r in rs if r["certified"] and r["certified"]["arm"] == k)
                                   for k in sorted({r["certified"]["arm"] for r in rs if r["certified"]})}
         res["per_arm"][arm] = pa
-    S = "sym_x1"
-    if S in arms:
-        open_s = [r["unit"] for r in table if r[S] is None]
-        res["left_open_by_symbolic_at_matched_budget"] = {"n": len(open_s), "TT32": [u for u in open_s if not u.startswith("A")],
-                                                          "ALPS": [u for u in open_s if u.startswith("A")]}
+    # ---- amendment S0-A2: strata by canonical distance to training, pre-release flags, two non-LLM arms
+    strata = json.loads(STRATA_F.read_text()) if STRATA_F.exists() else None
+    flags = json.loads(FLAGS_F.read_text())["scans"][ETP_PRIMARY]["flags"] if FLAGS_F.exists() else None
+    for r in table:
+        r["d_train"] = strata["d_train"][r["unit"]] if strata else None
+        r["stratum"] = strata["stratum"][r["unit"]] if strata else None
+        r["public_before_release"] = flags[r["unit"]]["public_before_release"] if flags else None
+        r["listed_open_candidate"] = flags[r["unit"]]["listed_open_candidate_pre_release"] if flags else None
+    NL = [x for x in ("sym_x1", "nn_x1") if x in arms]
+    groups = {"all": lambda r: True, "TT32": lambda r: r["source"] == "TT32", "ALPS": lambda r: r["source"] == "ALPS"}
+    if strata:
+        groups.update({f"stratum {s}": (lambda r, s=s: r["stratum"] == s) for s in ("near", "mid", "far")})
+        groups.update({f"distance {d}": (lambda r, d=d: r["d_train"] == d) for d in sorted({r["d_train"] for r in table})})
+    if flags:
+        groups.update({"public before release": lambda r: r["public_before_release"], "not public before release": lambda r: not r["public_before_release"]})
+
+    def disc(L, S, rows):
+        both = [r for r in rows if r[L] != "n/a" and r[S] != "n/a"]
+        a_ = [r["unit"] for r in both if ok(r, L) and not ok(r, S)]
+        b_ = [r["unit"] for r in both if ok(r, S) and not ok(r, L)]
+        n = len(a_) + len(b_)
+        p = float(binomtest(len(a_), n, 0.5, alternative="greater").pvalue) if n else 1.0
+        return {"units": len(both), "a_only_first": len(a_), "b_only_second": len(b_), "p": p, "passed": bool(len(a_) > len(b_) and p <= 0.05),
+                "only_first": a_, "only_second": b_}
+    res["by_group"] = {g: {"units": sum(1 for r in table if f(r)),
+                           "settled": {arm: [sum(1 for r in table if f(r) and ok(r, arm)), sum(1 for r in table if f(r) and r[arm] != "n/a")] for arm in names}}
+                       for g, f in groups.items()}
+    if NL:
+        open_all = [r for r in table if all(r[x] is None for x in NL)]
+        res["left_open_by_every_non_llm_arm_at_matched_budget"] = {
+            "n": len(open_all), "units": [r["unit"] for r in open_all],
+            "by_group": {g: sum(1 for r in open_all if f(r)) for g, f in groups.items()},
+            "non_llm_arms": NL, "complete": all(all(r[x] != "n/a" for r in table) for x in NL)}
+        if len(NL) == 2:
+            res["nn_vs_sym"] = disc("nn_x1", "sym_x1", table)
     for L in [k for k in names if k.startswith("L")]:
-        if S not in arms:
+        if not NL:
             continue
-        both = [r for r in table if r[L] != "n/a" and r[S] != "n/a"]
-        only_l = [r["unit"] for r in both if ok(r, L) and not ok(r, S)]
-        only_s = [r["unit"] for r in both if ok(r, S) and not ok(r, L)]
-        n = len(only_l) + len(only_s)
-        p = float(binomtest(len(only_l), n, 0.5, alternative="greater").pvalue) if n else 1.0
-        dd = len(only_l) - len(only_s)
-        res.setdefault("K1", {})[L] = {"units_compared": len(both), "D": dd, "only_llm": only_l, "only_symbolic": only_s,
-                                       "sign_test_p": p, "triggered": not (dd > 0 and p <= 0.05)}
+        cnt = {S: sum(1 for r in table if ok(r, S) and r[L] != "n/a") for S in NL}
+        best = [S for S in NL if cnt[S] == max(cnt.values())]
+        k1 = {"best_non_llm_arm": best, "against": {S: {g: disc(L, S, [r for r in table if f(r)]) for g, f in groups.items()} for S in NL}}
+        k1["passed"] = all(k1["against"][S]["all"]["passed"] for S in best)
+        k1["triggered"] = not k1["passed"]
+        solo = [r for r in table if ok(r, L) and all(not ok(r, S) for S in NL) and all(r[S] != "n/a" for S in NL)]
+        k1["units_only_this_arm"] = [{"unit": r["unit"], "stratum": r["stratum"], "d_train": r["d_train"], "public_before_release": r["public_before_release"]} for r in solo]
+        k1["explained_by_proximity_or_publication"] = bool(solo) and (all(r["stratum"] == "near" for r in solo) or all(r["public_before_release"] for r in solo))
         if "sym_x10" in arms:
-            res.setdefault("proposer_unique_vs_10x", {})[L] = [r["unit"] for r in both if ok(r, L) and not ok(r, S) and not ok(r, "sym_x10")]
+            k1["reach_audit_10x"] = {r["unit"]: (r["sym_x10"] if r["sym_x10"] != "n/a" else "not run") for r in solo}
+        res.setdefault("K1", {})[L] = k1
     (Path("research") / "stage0_ladder.json").write_text(json.dumps(res, indent=1))
     show = lambda v: "-" if v is None else str(v)
     print(f"{'unit':16s}{'src':>6s}{'new':>5s}" + "".join(f"{n:>10s}" for n in names) + "    (checker calls to the first certified program; - = not settled)")
@@ -591,9 +622,23 @@ def cmd_report(a):
     print("ALPS units settled by every arm run on them (rows not printed):", sum(1 for r in table if r["source"] == "ALPS" and all(ok(r, n) for n in names)))
     print("settled [units settled, units run] by source:", json.dumps(res["settled"]))
     print("per arm:", json.dumps(res["per_arm"]))
-    print("left open by the symbolic arm at matched budget:", json.dumps(res.get("left_open_by_symbolic_at_matched_budget")))
-    print("K1 power table (units only the symbolic arm settles -> units the LLM arm alone must settle):", json.dumps(res["K1_power_table"]))
-    print("K1:", json.dumps(res.get("K1")), "| proposer-unique vs symbolic at 10x:", json.dumps(res.get("proposer_unique_vs_10x")))
+    print("\nby group: units | settled [n settled, n run] per arm")
+    for g, x in res["by_group"].items():
+        print(f"  {g:28s}{x['units']:>5d}  " + "  ".join(f"{arm} {v[0]}/{v[1]}" for arm, v in x["settled"].items()))
+    lo = res.get("left_open_by_every_non_llm_arm_at_matched_budget")
+    if lo:
+        print(f"\nleft open by every non-LLM arm at matched budget ({lo['non_llm_arms']}; complete: {lo['complete']}): {lo['n']} units", json.dumps(lo["by_group"]))
+        print("  units:", lo["units"])
+    if "nn_vs_sym" in res:
+        x = res["nn_vs_sym"]
+        print(f"retrieval arm against symbolic arm: only S-nn {x['a_only_first']}, only S-sym {x['b_only_second']}")
+    print("K1 power table (units only the control settles -> units the LLM arm alone must settle):", json.dumps(res["K1_power_table"]))
+    for L, k1 in res.get("K1", {}).items():
+        print(f"\nK1 for {L}: best non-LLM arm {k1['best_non_llm_arm']}; PASSED: {k1['passed']}; explained by proximity or publication: {k1['explained_by_proximity_or_publication']}")
+        for S, by in k1["against"].items():
+            for g, x in by.items():
+                print(f"  vs {S:7s} {g:28s} units {x['units']:>4d}  a (only {L}) {x['a_only_first']:>3d}  b (only {S}) {x['b_only_second']:>3d}  p {x['p']:.4f}")
+        print("  units settled only by this arm:", json.dumps(k1["units_only_this_arm"]), "| 10x audit:", json.dumps(k1.get("reach_audit_10x")))
 
 
 def _cmd_report_tt32_only(a):
