@@ -309,6 +309,9 @@ def cmd_deep(a):
     t = lambda x, dt=None: torch.as_tensor(x, device="cuda", dtype=dt)
     base, eigs = None, None
     for arm, knob, eps_list, seed, lam in todo:
+        if not R.on_ac():
+            log("on battery: stopping before the next run (resumable)")
+            sys.exit(2)
         t0 = time.time()
         pm = R.make_lora(model, R.DEEP["r"], R.DEEP["alpha"], R.DEEP["targets"], seed)
         pm.eval()

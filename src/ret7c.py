@@ -26,16 +26,7 @@ CFG = dict(steps=150, lr=3e-4, n_active=128, mine_first=5, mine_every=50, refres
            seeds=[0, 1, 2])                    # scan / refresh schedule: amendment V7-A1 (cost)
 
 
-def on_ac() -> bool:
-    """power rule of the charter: no GPU run starts on battery. True if the laptop is on AC power."""
-    import subprocess
-    try:
-        r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                            "(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStatus).PowerOnline"],
-                           capture_output=True, text=True, timeout=30)
-        return "True" in r.stdout
-    except Exception:
-        return False
+on_ac = R.on_ac
 
 
 def _half(salt, cluster) -> int:

@@ -61,6 +61,18 @@ def frozen_choices() -> dict:
     return require_frozen()["choices"]
 
 
+def on_ac() -> bool:
+    """power rule of the charter: no GPU run starts on battery. True if the laptop is on AC power."""
+    import subprocess
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                            "(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStatus).PowerOnline"],
+                           capture_output=True, text=True, timeout=30)
+        return "True" in r.stdout
+    except Exception:
+        return False
+
+
 # ------------------------------------------------------------------ settings (hash-defined splits)
 def setting(name: str) -> dict:
     from protected import data
