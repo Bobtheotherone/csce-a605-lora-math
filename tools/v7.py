@@ -507,7 +507,9 @@ def cmd_freeze2(a):
         sys.exit("V7: dev selection incomplete (pending edge extension, no test arm, or trainability gate failed); not frozen")
     knobs = {"plain": 0.0, "null": 1e-4, "projagg": 0.0, "proj": 0.0, "kl": s7["choice"]["kl"], "klp": s7["choice"]["kl"],
              "cert": s7["choice"]["cert"], "projcert": s7["choice"]["cert"]}
-    choices["v7"] = {"test_arm": s7["test_arm"], "knobs": knobs,
+    if "mean_floor_arm" not in s7:
+        sys.exit("V7: the frontier curves of amendment V7-A2 are incomplete (no mean-floor arm); not frozen")
+    choices["v7"] = {"test_arm": s7["test_arm"], "mean_floor_arm": s7["mean_floor_arm"], "knobs": knobs,
                      "arms": ["plain", "kl", "null", "projagg", "klp", "cert", "proj", "projcert"]}
     files = R.FROZEN_CODE + ["research/prereg/PHASE7_VALIDATION_PREREG.md", "research/prereg/PHASE7_V7_PREREG.md"]
     fz = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "choices": choices, "sha256": {f: R.sha256_file(R.LAB / f) for f in files}}

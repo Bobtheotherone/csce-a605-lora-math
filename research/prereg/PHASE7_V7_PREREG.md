@@ -149,8 +149,9 @@ consolidation rounds, one family split. Nothing here touches multi-step generati
     the test arm run for seeds 0–2.
   - No V7 result existed when this was written: the smoke test trained each arm for 12 steps only.
 
-- **V7-A2 (2026-11-12 10:14, after the round-1 line of the dev run — gain 0.352 nats, largest oscillation on P
-  0.00096 — and before any round-2 arm result existed).** Added; secondary, and descriptive except where stated.
+- **V7-A2 (2026-11-12, committed 10:12:37 as 2ab2190, after the round-1 line of the dev run — gain 0.352 nats,
+  largest oscillation on P 0.00096 — and before any round-2 arm result existed: the grid log held no arm line at
+  that time).** Added; secondary, and descriptive except where stated.
   - *Reason.* The per-prompt floor of §5 is much stricter than the paper's C14.4, which tolerates a *mean* fall of
     success of 0.05. If no arm keeps a gain at the per-prompt floor, nothing would be learned about what each arm
     gives at the paper's own tolerance.

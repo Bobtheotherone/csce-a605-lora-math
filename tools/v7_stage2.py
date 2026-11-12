@@ -52,6 +52,8 @@ def main():
             problems.append("V7: no test arm selected (a certified arm or a knob grid is incomplete)")
         if not s7.get("trainability_pass"):
             problems.append(f"V7: trainability gate not passed ({s7.get('trainability_gain')})")
+        if "mean_floor_arm" not in s7:
+            problems.append("V7: frontier curves incomplete (no mean-floor arm; run tools.v7c curve, then select)")
         for arm in ("plain", "null", "projagg", "proj", "kl", "klp", "cert", "projcert"):
             if not s7.get("grid", {}).get(arm):
                 problems.append(f"V7: no dev run for {arm}")
@@ -86,6 +88,10 @@ def main():
         L7.append(f"  | {arm.upper()} | {knob7[arm]:g} | {r['s']:.4f} | {r['gain_s']:.4f} | {r.get('gain_1', float('nan')):.4f} | "
                   f"{r['share_P2_below_1']:.3f} | {r['rep_share_below_s']:.4f} |")
     L7 += ["",
+           f"- **Mean floor (amendment V7-A2), dev.** Largest scale of {{1, 1/2, 1/4, 1/8, 1/16}} with rho_ret(1) and rho_ret(8) <= 0.025 on CAL, and the gain there: "
+           + "; ".join(f"{arm.upper()} s = {row7(arm, knob7[arm]).get('s_rho', 0):g}, gain {row7(arm, knob7[arm]).get('gain_rho', 0):.4f}"
+                       for arm in ("plain", "kl", "klp", "null", "projagg", "cert", "proj", "projcert")) + ".",
+           f"  **Mean-floor arm: {s7['mean_floor_arm'].upper()}.**",
            "- **Confirmation runs (amendment V7-A1).** PLAIN, KL, NULL, PROJ-AGG and the test arm: seeds 0-2. The other arms: seed 0.",
            "- **Frozen code.** `src/ret7c.py` and `tools/v7c.py`, with the files of the V0-V6 pre-registration; sha256 values in",
            "  `V7_FREEZE2.json`. `tools/v7c_report.py` computes the statistics of section 7 from the stored arrays."]

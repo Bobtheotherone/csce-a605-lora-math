@@ -149,6 +149,37 @@ def main(argv=None):
             v = "PARTIAL"
         res["H7b"] = {"test_arm": ta, "comparisons": comp, "verdict": v}
         res["H7c"] = {"test_arm": ta, **{B: {"hoeffding": g["C14_4"][B]["hoeffding"]["decision"], "bootstrap": g["C14_4"][B]["bootstrap"]["decision"]} for B in g["C14_4"]}}
+    # ---- amendment V7-A2: frontier curves (seed 0) and the mean floor; H7c at the mean floor for the mean-floor arm
+    from tools.v7c import curve_rows, mean_floor
+    s0 = seeds[0]
+    curves, Q0c = {}, None
+    for arm in ch["arms"]:
+        cf = out_dir / (tag(arm, ch["knobs"][arm], s0) + ".curve.npz") if ch["knobs"].get(arm) is not None else None
+        if cf is None or not cf.exists():
+            continue
+        d = np.load(cf)
+        if Q0c is None:
+            Q0c = R.task_stats(d["base_cal"], S["cal"])["Q"]
+        rows = curve_rows(cf, S, bt[s0]["lnrank"], Q0c)
+        mf = mean_floor(rows)
+        curves[arm] = {"curve": rows, "s_rho": mf["s"] if mf else 0.0, "gain_rho": mf["gain"] if mf else 0.0}
+        if arm == ch.get("mean_floor_arm") and mf is not None and f"Zr_{rows.index(mf)}" in d:
+            i = rows.index(mf)
+            sr_, st_ = R.task_stats(d[f"Zr_{i}"], rep), R.task_stats(d[f"Zt_{i}"], test)
+            c144 = {}
+            for B in BUD:
+                dr = (C.success(br[s0]["Q"], B) - C.success(sr_["Q"], B))[None, :]
+                dn = (C.success(st_["Q"], B) - C.success(bt[s0]["Q"], B))[None, :]
+                hr, hn = C.hoeffding_half(dr.shape[1]), C.hoeffding_half(dn.shape[1])
+                b1, b2 = R.two_level_boot(dr, cl_r, qs=[0.0125, 0.9875]), R.two_level_boot(dn, cl_t, qs=[0.0125, 0.9875])
+                c144[f"B{B}"] = {"rho_ret": float(dr.mean()), "delta_new": float(dn.mean()),
+                                 "hoeffding": decision(dr.mean() + hr, dr.mean() - hr, dn.mean() - hn, dn.mean() + hn),
+                                 "bootstrap": decision(b1["q"]["0.9875"], b1["q"]["0.0125"], b2["q"]["0.0125"], b2["q"]["0.9875"]),
+                                 "rho_bounds_boot": [b1["q"]["0.0125"], b1["q"]["0.9875"]], "delta_bounds_boot": [b2["q"]["0.0125"], b2["q"]["0.9875"]]}
+            Lr_ = C.L_change(base[s0]["rep"], d[f"Zr_{i}"] - base[s0]["rep"], KMr, VMr)
+            res["H7c_mean_floor"] = {"arm": arm, "seed": s0, "s_rho": mf["s"], "gain_MLR": mf["gain"], "C14_4": c144,
+                                     "rep_share_prompts_below": float((Lr_ < -C.EPS).mean())}
+    res["curves_seed0"] = curves
     res["theorem_bounds"] = {"per_prompt_drop_B1": math.tanh(C.EPS / 4), "per_prompt_drop_any_B": (math.exp(C.EPS) - 1) / math.e}
     (R.LAB / "research" / f"v7c_{a.setting}.json").write_text(json.dumps(res, indent=1))
     print(f"V7 {a.setting}: seeds {seeds}; round-1 gain {[round(res['round1'][str(s)]['round1_gain'], 4) for s in seeds]}; "
@@ -161,6 +192,13 @@ def main(argv=None):
               f"{(('%.4f' % g1) if g1 is not None else '-'):>8s}{np.mean(x['share_P2_below_full']):>8.3f}{np.mean(x['share_cal_below_full']):>8.3f}"
               f"{np.mean(x['rep']['share_prompts_below']):>9.4f}{max(x['rep']['clusters_below']):>7d}{x['rep']['cluster_violation_cp95_upper_worst_seed']:>7.3f}"
               f"{c1['rho_ret']:>9.5f}{c1['delta_new']:>8.4f}{(c1['hoeffding']['decision'] + ' / ' + c1['bootstrap']['decision']):>26s}")
+    if curves:
+        print("\nfrontier curves, seed 0 (V7-A2): per scale  gain | rho1 on CAL | rho8 on CAL | share of CAL below -eps;  s_rho = mean floor")
+        for arm, cv in curves.items():
+            print(f"{arm:9s}  " + "  ".join(f"s={c['s']:<6g} {c['gain']:.3f}|{c['rho1']:.4f}|{c['rho8']:.4f}|{c['share_below']:.3f}" for c in cv["curve"])
+                  + f"   s_rho={cv['s_rho']:g} gain={cv['gain_rho']:.4f}")
+    if "H7c_mean_floor" in res:
+        print("H7c at the mean floor:", json.dumps(res["H7c_mean_floor"]))
     for k in ("H7a", "H7b", "H7c"):
         if k in res:
             print(k, json.dumps(res[k] if k != "H7b" else {"test_arm": res[k]["test_arm"], "verdict": res[k]["verdict"],

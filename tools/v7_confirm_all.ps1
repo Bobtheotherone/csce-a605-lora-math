@@ -41,5 +41,6 @@ Run "confirm_print" @("-u", "research\v7_print.py", "confirm") | Out-Null
 foreach ($s in 0, 1, 2) {
     if ((Run "v7c_confirm_s$s" @("-u", "-m", "tools.v7c", "run", "--setting", "confirm", "--seed", "$s", "--mode", "final")) -ne 0) { Say "STOP: V7 seed $s did not finish"; exit 8 }
 }
+Run "v7c_confirm_curve" @("-u", "-m", "tools.v7c", "curve", "--setting", "confirm", "--seed", "0") | Out-Null
 Run "v7c_confirm_report" @("-u", "-m", "tools.v7c_report", "--setting", "confirm") | Out-Null
 Say "CONFIRM ALL DONE"

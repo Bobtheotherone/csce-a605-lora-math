@@ -198,6 +198,81 @@ def cmd_run(a):
         torch.cuda.empty_cache()
 
 
+CURVE_S = [1.0, 0.5, 0.25, 0.125, 0.0625]
+
+
+def cmd_curve(a):
+    """amendment V7-A2: every stored round-2 adapter at the scales CURVE_S. Stores, per scale, the logits of the new
+    test set and the change L of the certified log-odds on CAL; resumable (one .curve.npz per adapter)."""
+    import torch
+    from src import lm
+    if a.setting == "confirm":
+        ch = R.require_frozen()["choices"]["v7"]
+        if a.seed != 0:
+            sys.exit("confirm curves are computed for seed 0 only (amendment V7-A2)")
+        want = [tag(x, ch["knobs"][x], 0) for x in ["plain", "kl", "null", "projagg", ch["test_arm"]] + [ch.get("mean_floor_arm")] if x]
+    else:
+        want = None
+    S = C.setting2(a.setting)
+    out = v7.rdir(a.setting, "v7c")
+    seed = a.seed
+    fs = [f for f in sorted(out.glob(f"*_s{seed}.lora.pt")) if not f.name.startswith("round1")]
+    fs = [f for f in fs if (want is None or f.name.replace(".lora.pt", "") in want) and not (out / f.name.replace(".lora.pt", ".curve.npz")).exists()]
+    log(f"curve {a.setting} seed {seed}: {len(fs)} adapters")
+    if not fs:
+        return
+    model, tok = R.load_theta0(a.setting)
+    pm = R.make_lora(model, R.DEEP["r"], R.DEEP["alpha"], R.DEEP["targets"], seed)
+    pm.load_state_dict(torch.load(out / f"round1_s{seed}.lora.pt"), strict=False)
+    model = pm.merge_and_unload()
+    del pm
+    enc = {g: lm.encode(tok, C.prompts_of(S[g])) for g in ("cal", "new_test", "rep")}
+    KMc, VMc = R.kmask(S["cal"]), R.vmask(S["cal"])
+    with_rep = a.setting == "confirm"                     # REP at every scale: needed for H7c at the mean floor
+    base_cal = None
+    for f in fs:
+        if not R.on_ac():
+            log("on battery: stopping before the next adapter (resumable)")
+            sys.exit(2)
+        t0 = time.time()
+        pm = R.make_lora(model, R.DEEP["r"], R.DEEP["alpha"], R.DEEP["targets"], 1000 + seed)
+        pm.eval()
+        if base_cal is None:
+            base_cal = R.forward(pm, tok, None, ids=enc["cal"])            # theta_1 on CAL with the CAL-only batches
+        pm.load_state_dict(torch.load(f), strict=False)
+        sc = R.Scaler(pm)
+        arr = {"scales": np.array(CURVE_S), "base_cal": base_cal}
+        for i, s in enumerate(CURVE_S):
+            sc.set(s)
+            arr[f"Zt_{i}"] = R.forward(pm, tok, None, ids=enc["new_test"])
+            arr[f"Lc_{i}"] = C.L_change(base_cal, R.forward(pm, tok, None, ids=enc["cal"]) - base_cal, KMc, VMc)
+            if with_rep:
+                arr[f"Zr_{i}"] = R.forward(pm, tok, None, ids=enc["rep"])
+        np.savez(out / f.name.replace(".lora.pt", ".curve.npz"), **arr)
+        log("curve", f.name, f"{time.time() - t0:.0f}s")
+        model = pm.unload()
+        del pm, sc
+        torch.cuda.empty_cache()
+
+
+def curve_rows(f, S, base_ln, Q0c) -> list:
+    """per scale: gain on the new test set, rho_ret(1), rho_ret(8) and the share below -eps on CAL."""
+    d = np.load(f)
+    lo0 = np.log(Q0c) - np.log1p(-Q0c)
+    rows = []
+    for i, s in enumerate(d["scales"]):
+        Q1 = 1.0 / (1.0 + np.exp(-(lo0 + d[f"Lc_{i}"])))                    # exact: L is the change of the log-odds of V
+        rows.append({"s": float(s), "gain": float(base_ln.mean() - R.task_stats(d[f"Zt_{i}"], S["new_test"])["lnrank"].mean()),
+                     "rho1": R.rho_ret(Q0c, Q1, 1), "rho8": R.rho_ret(Q0c, Q1, 8), "share_below": float((d[f"Lc_{i}"] < -C.EPS).mean()),
+                     "minL": float(d[f"Lc_{i}"].min())})
+    return rows
+
+
+def mean_floor(rows, cap=0.025):
+    ok = [r for r in rows if r["rho1"] <= cap and r["rho8"] <= cap]
+    return max(ok, key=lambda r: r["s"]) if ok else None
+
+
 def row_of(setting, f, S, base, base_ln) -> dict:
     d = np.load(f)
     n_prot = len(S["P2"])
@@ -236,10 +311,21 @@ def cmd_select(a):
            "sizes": {k: len(S[k]) for k in ("P", "PG", "P2", "Ga", "Gb", "cal", "rep", "new_test")},
            "rep_clusters": len({t["cluster"] for t in S["rep"]}), "cal_clusters": len({t["cluster"] for t in S["cal"]}),
            "base_MLR_theta1": float(base_ln.mean()), "grid": {}, "choice": {}, "edge_extension_needed": {}}
+    Q0c = None
     for arm in C.ARMS:
         rows = {}
         for f in sorted(out.glob(f"{arm}_k*_s0.npz")):
-            rows[f.name.split("_k")[1].split("_s0")[0]] = row_of("dev", f, S, base, base_ln)
+            if f.name.endswith(".curve.npz"):
+                continue
+            r = row_of("dev", f, S, base, base_ln)
+            cf = out / f.name.replace(".npz", ".curve.npz")
+            if cf.exists():                                # amendment V7-A2: frontier curve and the mean floor
+                if Q0c is None:
+                    Q0c = R.task_stats(np.load(cf)["base_cal"], S["cal"])["Q"]
+                r["curve"] = curve_rows(cf, S, base_ln, Q0c)
+                mf = mean_floor(r["curve"])
+                r["s_rho"], r["gain_rho"] = (mf["s"], mf["gain"]) if mf else (0.0, 0.0)
+            rows[f.name.split("_k")[1].split("_s0")[0]] = r
         res["grid"][arm] = rows
         if arm in C.GRID:
             g = grid_for(arm)
@@ -252,6 +338,9 @@ def cmd_select(a):
     cand = {arm: one(arm)["gain_s"] for arm in C.CERT_ARMS if one(arm) is not None}
     if len(cand) == len(C.CERT_ARMS) and not res["edge_extension_needed"]:
         res["test_arm"] = max(C.CERT_ARMS, key=lambda k: (cand[k], -C.CERT_ARMS.index(k)))
+    mfc = {arm: one(arm)["gain_rho"] for arm in C.ARMS if one(arm) is not None and "gain_rho" in one(arm)}
+    if len(mfc) == len(C.ARMS):
+        res["mean_floor_arm"] = max(C.ARMS, key=lambda k: (mfc[k], -C.ARMS.index(k)))
     pl = one("plain")
     if pl is not None:
         res["trainability_gain"] = pl.get("gain_1")
@@ -270,6 +359,14 @@ def cmd_select(a):
                   f"{g('train_s', '{:.0f}'):>7s}{g('overhead_s', '{:.0f}'):>6s}")
     print("choice:", res["choice"], "| pending edge extension:", res["edge_extension_needed"], "| test arm:", res.get("test_arm"),
           "| trainability:", res.get("trainability_gain"), res.get("trainability_pass"))
+    if Q0c is not None:
+        print("\nfrontier curves (amendment V7-A2): per scale  gain | rho1 on CAL | rho8 on CAL | share of CAL below -eps;  s_rho = mean floor")
+        for arm in C.ARMS:
+            for k, r in res["grid"][arm].items():
+                if "curve" in r:
+                    print(f"{arm:9s}{k:>7s}  " + "  ".join(f"s={c['s']:<6g} {c['gain']:.3f}|{c['rho1']:.4f}|{c['rho8']:.4f}|{c['share_below']:.3f}" for c in r["curve"])
+                          + f"   s_rho={r['s_rho']:g} gain={r['gain_rho']:.4f}")
+        print("mean-floor arm:", res.get("mean_floor_arm"))
 
 
 def cmd_extend(a):
@@ -282,7 +379,7 @@ def cmd_extend(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "select", "extend"])
+    ap.add_argument("cmd", choices=["run", "select", "extend", "curve"])
     ap.add_argument("--setting", default="dev", choices=["dev", "confirm"])
     ap.add_argument("--mode", default="grid", choices=["grid", "final"])
     ap.add_argument("--seed", type=int, default=0)
