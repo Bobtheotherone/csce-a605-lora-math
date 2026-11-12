@@ -109,7 +109,18 @@ PROJ+CERT adds the one-sided penalty of R2, which can restore a prompt that has 
 
 ## 5. Results
 
-*Filled in below as the runs finish; every number is copied from a stored JSON by a script.*
+**Null result (dev, seed 0; stopped at the user's instruction; written 2026-11-12 11:04:28; table
+`research/v7c_dev_select.json`).** In the second consolidation of GRAPH5, no arm keeps a usable gain at the
+per-prompt certified floor (every retention and calibration prompt within 0.05 of its certified log-odds). Six of
+the eight arms ran: plain LoRA keeps 0.0026 nats of 0.631 unshrunk (scale 0.004), the KL anchor (β = 10) 0.0045 of
+0.288, the paper's §13 projection on family losses 0.0020 of 0.624, the one-sided penalty CERT (λ = 1) 0.0038 of
+0.215, the per-prompt projection PROJ 0.0037 of 0.634, and the null-space adapter 0.0000 of 0.0000 with no scaling
+needed (no free directions once the family is in the retention set, as predicted). PROJ did not do what it was
+built for: five steps into training 73 % of the 1,778 retention prompts were already below the floor, so
+protecting 128 of them could not hold it. On held-out old prompts the floor did transfer (no report prompt below
+it at the calibrated scale for any arm). KL-P, PROJ+CERT, the other knob values, the frontier curves and the
+confirmation pass were not run. The mathematics of §2 stands as proved; the method built on it does not work in
+this setting, and V7 is closed as a null method result on dev data, one seed, with no confirmatory status.
 
 ## 6. Prior art (one shallow check: four web searches on 2026-11-12; from memory where marked)
 
