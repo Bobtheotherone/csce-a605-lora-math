@@ -219,6 +219,9 @@ def cmd_llm(a):
             log(a.name, f"sampled {len(texts)}/{len(names)} laws", f"{time.time() - t0:.0f}s")
         del m
     gen_s = round(time.time() - t0, 1)
+    if a.gen_only:                               # sampling only: the checks run in a second, CPU-only invocation
+        log(a.name, "sampling done; checks not run in this invocation")
+        return
     cf = OUT / f"{a.name}_s{a.seed}.checks.jsonl"
     cache = {}
     if cf.exists():
@@ -711,6 +714,7 @@ def main(argv=None):
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--gen-only", action="store_true")
     a = ap.parse_args(argv)
     globals()["cmd_" + a.cmd](a)
 
