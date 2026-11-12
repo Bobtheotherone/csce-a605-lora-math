@@ -9,3 +9,4 @@ runs/*/opt.pt
 *.bin
 runs7v/
 runs7s0/
+artifacts/
