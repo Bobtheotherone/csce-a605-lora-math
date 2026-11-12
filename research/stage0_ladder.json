@@ -1,0 +1,143 @@
+{
+ "time": "2026-11-12 10:32:30",
+ "k_per_law": 128,
+ "max_branches": 20000,
+ "n_classes": 16,
+ "n_new_classes": 14,
+ "table": [
+  {
+   "class": "E11081/E35036",
+   "tt_new": true,
+   "sym_x1": null,
+   "sym_x10": null
+  },
+  {
+   "class": "E11116/E34888",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E19966/E26105",
+   "tt_new": false,
+   "sym_x1": null,
+   "sym_x10": null
+  },
+  {
+   "class": "E22619/E22634",
+   "tt_new": false,
+   "sym_x1": null,
+   "sym_x10": null
+  },
+  {
+   "class": "E36524/E9680",
+   "tt_new": true,
+   "sym_x1": 6,
+   "sym_x10": 6
+  },
+  {
+   "class": "E36638/E9667",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E36713/E9345",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E36714/E9384",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E38249/E7755",
+   "tt_new": true,
+   "sym_x1": 4,
+   "sym_x10": 4
+  },
+  {
+   "class": "E38303/E7701",
+   "tt_new": true,
+   "sym_x1": null,
+   "sym_x10": null
+  },
+  {
+   "class": "E40909/E5295",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E40914/E4957",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E40917/E5141",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E41239/E5066",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E41252/E4952",
+   "tt_new": true,
+   "sym_x1": 2,
+   "sym_x10": 2
+  },
+  {
+   "class": "E41253/E5012",
+   "tt_new": true,
+   "sym_x1": null,
+   "sym_x10": null
+  }
+ ],
+ "settled": {
+  "sym_x1": 11,
+  "sym_x10": 11
+ },
+ "settled_new": {
+  "sym_x1": 11,
+  "sym_x10": 11
+ },
+ "arms": {
+  "sym_x1": {
+   "arm": "S-sym x1",
+   "budget_per_law": 128,
+   "max_branches": 20000,
+   "secs": 10.6
+  },
+  "sym_x10": {
+   "arm": "S-sym x10",
+   "budget_per_law": 1280,
+   "max_branches": 20000,
+   "secs": 33.0
+  }
+ },
+ "per_arm": {
+  "sym_x1": {
+   "laws_certified": 22,
+   "checker_calls": 1344,
+   "by_component": {
+    "S-mask": 22
+   }
+  },
+  "sym_x10": {
+   "laws_certified": 22,
+   "checker_calls": 7596,
+   "by_component": {
+    "S-mask": 22
+   }
+  }
+ }
+}

@@ -58,6 +58,15 @@ ahead on at most 3 classes, and three discordant classes give an exact p of 0.12
 will trigger whatever the LoRA does.** The count test on these 16 units cannot be passed; it can only stop. The
 bar is not changed because of that.
 
+**Correction after the symbolic arms ran (10:32, before any LLM arm).** The statement above assumed that the
+clause channel also settles the 2 classes already known to ALPS. It does not: S-sym settles 11 of 16 classes, all
+of them new to Trace-Tree, each within 2–6 checker calls; ten times the budget plus patching adds none
+(`runs7s0/sym_x1.json`, `sym_x10.json`). Five classes are left: E11081/E35036, E38303/E7701, E41253/E5012 (new) and
+E19966/E26105, E22619/E22634 (known to ALPS, settled by completion in phase 5 but not by clause programs).
+So L2 can be ahead on up to 5 classes, and K1 **can** be passed, but only if L2 settles all five and loses none
+(five discordant classes, exact p = 1/32 = 0.031). Four of five gives p = 0.0625 and K1 triggers. The rule itself
+is unchanged.
+
 ## 5. What the ladder can still show (descriptive, no verdict)
 
 1. *Proposer-unique rediscovery.* Classes settled by L2 (or L0) and by no symbolic arm even at ten times the
