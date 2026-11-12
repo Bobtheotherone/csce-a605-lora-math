@@ -1,0 +1,55 @@
+{
+ "note": "exploratory, dev, seed 0, same-vocabulary new task",
+ "n_train": 736,
+ "n_test": 704,
+ "clusters_train": 71,
+ "clusters_test": 73,
+ "arms": {
+  "null_0.0001": {
+   "gain_unshrunk": 0.0,
+   "max_abs_logit_change_test": 0.001320455645231533,
+   "loss_first10": 1.1473299999999997,
+   "loss_last10": 1.1042399999999999,
+   "train_s": 106.1,
+   "osc_max_protected": 0.0005630368463389601,
+   "free_dims_by_layer": [
+    791,
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "plain_1": {
+   "gain_unshrunk": 0.059656687134393926,
+   "max_abs_logit_change_test": 7.168971972036161,
+   "loss_first10": 1.10742,
+   "loss_last10": 0.57083,
+   "train_s": 104.0
+  },
+  "null_0.001": {
+   "gain_unshrunk": 0.0016742258470762161,
+   "max_abs_logit_change_test": 0.17065151001921564,
+   "loss_first10": 1.1473299999999997,
+   "loss_last10": 1.10282,
+   "train_s": 118.2,
+   "osc_max_protected": 0.0643739552750553,
+   "free_dims_by_layer": [
+    791,
+    209,
+    55,
+    5,
+    1,
+    0
+   ]
+  }
+ },
+ "base_test": {
+  "MLR": 0.38888400626429537,
+  "p@1": 0.7002840909090909,
+  "mean_neg_lnQ": 1.1037192291920646,
+  "mean_excess_effort": 71.90367371123179
+ },
+ "seconds": 451.7
+}

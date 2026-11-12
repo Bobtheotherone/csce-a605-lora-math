@@ -67,6 +67,30 @@ require A frozen, which is not the LoRA the user asked for. They are existence c
 **What survives unchanged.** F1 and F2 for two options; F5 for single certified answers (a full proof is now in
 §9.1); the three-set picture of §2; the Cover/Wendel arithmetic.
 
+## QUICK TESTS (2026-11-11 21:30–21:40; exploratory, dev setting, one seed; 25 s of CPU and 7.5 min of GPU after a passed preflight)
+
+Files: `research/r3_checks.py` / `.json`, `research/r3_q3_samevocab.py` / `.json`. Predictions are those of §9.5.
+
+| # | prediction | result | verdict |
+|---|---|---|---|
+| Q2 | NULL's free input directions exist only in layer 0 and equal 1,024 minus the protected token types | Free dimensions by layer at tol 10⁻⁴: 791, 2, 2, then 0 for layers 3–27. Protected prompts use 233 token types, rank 233, so 791 predicted. | **holds** (two stray dimensions in each of layers 1 and 2) |
+| Q2 | the new family is reached through tokens absent from the protected prompts | GRAPH5 prompts have 39 such token types (" graph", " edge", " vertex", …), 20.8 % of token positions, in every prompt; same-family held-out prompts have none (residual 10⁻¹⁵) | **holds** |
+| Q3 | new task in the old vocabulary: deep NULL at tol 10⁻⁴ gains < 0.02 nats | gain 0.0000; largest logit change on test 0.0013; training loss 1.147 → 1.104. PLAIN on the same task: loss 1.107 → 0.571, held-out gain 0.060. NULL at tol 10⁻³: 0.0017. | **holds**; headroom is small (0.06 nats) because θ₀ already knows these families |
+| Q5 | margin law E‖P_K g‖² = E[(n − Bin(m, ½))₊], n = 64 | m = 32: 48.06 vs 48.00; 64: 31.09 vs 32.00 (s.e. 0.49); 96: 15.93 vs 16.00; 128: 2.18 vs 2.25; 160: 0 vs 0.011. Share free at m = 128: 0.473 vs Cover's 0.465. | **holds** within Monte-Carlo error |
+| — | finite-sample factor m(m−1)/((m−n)(m−n−3)), n = 64 | m = 96: 10.04 vs 9.83; 256: 1.810 vs 1.799; 640: 1.2388 vs 1.2391 | **holds** |
+| Q6 | real activations: unregularised whitening from 1,536 prompts moves held-out old prompts ≥ 2× as much as protected ones (Gaussian model: 3.0) | RMS ratio 3.74 with no ridge; 3.50 at δ = 10⁻⁵ (the value selected on dev for OSC-W and CERT-W); 1.89 at 10⁻³; 1.16 at 10⁻¹ | **holds** |
+
+What follows from them:
+- **The deep null-space result on dev is lexical routing.** The paper's T11.7 adapter learns the new family only
+  through layer 0 and only on token types the protected prompts never use. It is exact, and it is the best deep arm
+  on dev for that reason. On a task in the old vocabulary it cannot learn at all. The confirmation setting
+  (phase-2 families) also brings new vocabulary, so V5 there will measure the same effect.
+- **A certificate measured on 1,536 protected prompts overstates retention on other old prompts by about 3.5× in
+  RMS movement at the ridge selected on dev.** Gain per unit of *held-out* movement is best at δ = 10⁻³
+  (48.5, against 38.2 at 10⁻⁵ and 22.3 at 10⁻¹). The dev selection, which looked only at the protected set,
+  picked the wrong ridge for transfer.
+- Q1, Q4 and Q7 need the confirmation runs or long LPs and are untested.
+
 ## 0. The result in one page (as first written; item 4 is wrong, see the audit above)
 
 1. **Hull law [D].** Protect only the certified answers (R2). Then a single linear readout adapter can improve a
