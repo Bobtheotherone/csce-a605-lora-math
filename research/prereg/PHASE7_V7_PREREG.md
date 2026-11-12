@@ -149,6 +149,20 @@ consolidation rounds, one family split. Nothing here touches multi-step generati
     the test arm run for seeds 0–2.
   - No V7 result existed when this was written: the smoke test trained each arm for 12 steps only.
 
+- **V7-A2 (2026-11-12 10:14, after the round-1 line of the dev run — gain 0.352 nats, largest oscillation on P
+  0.00096 — and before any round-2 arm result existed).** Added; secondary, and descriptive except where stated.
+  - *Reason.* The per-prompt floor of §5 is much stricter than the paper's C14.4, which tolerates a *mean* fall of
+    success of 0.05. If no arm keeps a gain at the per-prompt floor, nothing would be learned about what each arm
+    gives at the paper's own tolerance.
+  - *Frontier curves.* Every stored round-2 adapter is also evaluated at the scales s ∈ {1, 1/2, 1/4, 1/8, 1/16}:
+    gain on the new test set and, on CAL, the mean exact fall of success ρ_ret(B) for B = 1 and 8 and the share of
+    prompts below −ε. Dev: all arms. Confirm: seed 0 of PLAIN, KL, NULL, PROJ-AGG and the test arm.
+  - *Mean floor (the retention clause of C14.4 used as the floor).* s_ρ = the largest of those scales with
+    ρ_ret(1) ≤ 0.025 and ρ_ret(8) ≤ 0.025 on CAL. The gain at s_ρ is reported for every arm next to the gain at s\*.
+  - *One more decision on confirm.* For the arm with the largest dev gain at s_ρ among the eight (the "mean-floor
+    arm", named in stage 2), H7c is also evaluated at s_ρ, with ρ_ret measured on REP. H7a and H7b are unchanged
+    and stay tied to s\*.
+
 ## 10. Stage 2 (appended before any confirmation datum is loaded)
 
 *To be filled from the dev outputs.*
