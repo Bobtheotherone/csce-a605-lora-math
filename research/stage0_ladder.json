@@ -1,131 +1,1640 @@
 {
- "time": "2026-11-12 10:32:30",
+ "time": "2026-11-12 10:57:05",
  "k_per_law": 128,
  "max_branches": 20000,
- "n_classes": 16,
- "n_new_classes": 14,
+ "n_units": {
+  "TT32": 16,
+  "ALPS": 128
+ },
  "table": [
   {
-   "class": "E11081/E35036",
+   "unit": "E11081/E35036",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": null,
-   "sym_x10": null
+   "sym_x10": null,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E11116/E34888",
+   "unit": "E11116/E34888",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E19966/E26105",
+   "unit": "E19966/E26105",
+   "source": "TT32",
    "tt_new": false,
    "sym_x1": null,
-   "sym_x10": null
+   "sym_x10": null,
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E22619/E22634",
+   "unit": "E22619/E22634",
+   "source": "TT32",
    "tt_new": false,
    "sym_x1": null,
-   "sym_x10": null
+   "sym_x10": null,
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E36524/E9680",
+   "unit": "E36524/E9680",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 6,
-   "sym_x10": 6
+   "sym_x10": 6,
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E36638/E9667",
+   "unit": "E36638/E9667",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E36713/E9345",
+   "unit": "E36713/E9345",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E36714/E9384",
+   "unit": "E36714/E9384",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E38249/E7755",
+   "unit": "E38249/E7755",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 4,
-   "sym_x10": 4
+   "sym_x10": 4,
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E38303/E7701",
+   "unit": "E38303/E7701",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": null,
-   "sym_x10": null
+   "sym_x10": null,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E40909/E5295",
+   "unit": "E40909/E5295",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E40914/E4957",
+   "unit": "E40914/E4957",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E40917/E5141",
+   "unit": "E40917/E5141",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E41239/E5066",
+   "unit": "E41239/E5066",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E41252/E4952",
+   "unit": "E41252/E4952",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": 2,
-   "sym_x10": 2
+   "sym_x10": 2,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
   },
   {
-   "class": "E41253/E5012",
+   "unit": "E41253/E5012",
+   "source": "TT32",
    "tt_new": true,
    "sym_x1": null,
-   "sym_x10": null
+   "sym_x10": null,
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": true
+  },
+  {
+   "unit": "A16",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A107",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A86",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A13",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A85",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A124",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 1,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A159",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A154",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A25",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A164",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A101",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A157",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A60",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A39",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A18",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A24",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A28",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A78",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A170",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A174",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A179",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A182",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A42",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A26",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A106",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A72",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A180",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A82",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A133",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A193",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A43",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A143",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A104",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A62",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A163",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A35",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A127",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 1,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A183",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A108",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A115",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A76",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A153",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A94",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 1,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A126",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A105",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 1,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A184",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A114",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A79",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A34",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A97",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A52",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A113",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A134",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A99",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A12",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A128",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A89",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A147",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A109",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A46",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A161",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A110",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A93",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A102",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A37",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A56",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A49",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A11",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A175",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A165",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A149",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A139",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A31",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A32",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A36",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A146",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A53",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A178",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A100",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A47",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A17",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A14",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A69",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A57",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A171",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A15",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A61",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A103",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 1,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A136",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A116",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A87",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A98",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A167",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A19",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A88",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A160",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A73",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A55",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A96",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A22",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A80",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 5,
+   "stratum": "far",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A41",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A64",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A81",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A112",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A130",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A192",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A141",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A158",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A59",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A67",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": true,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A74",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A75",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A155",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A168",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A66",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A44",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A177",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A33",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A145",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 1,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A77",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A63",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A144",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A186",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A58",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 3,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A188",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A29",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 4,
+   "stratum": "mid",
+   "public_before_release": false,
+   "listed_open_candidate": false
+  },
+  {
+   "unit": "A111",
+   "source": "ALPS",
+   "tt_new": null,
+   "sym_x1": "n/a",
+   "sym_x10": "n/a",
+   "d_train": 2,
+   "stratum": "near",
+   "public_before_release": false,
+   "listed_open_candidate": false
   }
  ],
  "settled": {
-  "sym_x1": 11,
-  "sym_x10": 11
- },
- "settled_new": {
-  "sym_x1": 11,
-  "sym_x10": 11
+  "sym_x1": {
+   "TT32": [
+    11,
+    16
+   ],
+   "ALPS": [
+    0,
+    0
+   ]
+  },
+  "sym_x10": {
+   "TT32": [
+    11,
+    16
+   ],
+   "ALPS": [
+    0,
+    0
+   ]
+  }
  },
  "arms": {
   "sym_x1": {
-   "arm": "S-sym x1",
-   "budget_per_law": 128,
-   "max_branches": 20000,
-   "secs": 10.6
+   "sym_x1": {
+    "arm": "S-sym x1",
+    "budget_per_law": 128,
+    "max_branches": 20000,
+    "secs": 10.6
+   }
   },
   "sym_x10": {
-   "arm": "S-sym x10",
-   "budget_per_law": 1280,
-   "max_branches": 20000,
-   "secs": 33.0
+   "sym_x10": {
+    "arm": "S-sym x10",
+    "budget_per_law": 1280,
+    "max_branches": 20000,
+    "secs": 33.0
+   }
   }
  },
  "per_arm": {
   "sym_x1": {
+   "laws": 32,
    "laws_certified": 22,
    "checker_calls": 1344,
    "by_component": {
@@ -133,11 +1642,234 @@
    }
   },
   "sym_x10": {
+   "laws": 32,
    "laws_certified": 22,
    "checker_calls": 7596,
    "by_component": {
     "S-mask": 22
    }
   }
+ },
+ "K1_power_table": [
+  {
+   "only_symbolic": 0,
+   "only_llm_needed": 5,
+   "p": 0.03125
+  },
+  {
+   "only_symbolic": 1,
+   "only_llm_needed": 7,
+   "p": 0.03515625
+  },
+  {
+   "only_symbolic": 2,
+   "only_llm_needed": 9,
+   "p": 0.03271484375
+  },
+  {
+   "only_symbolic": 3,
+   "only_llm_needed": 10,
+   "p": 0.046142578125
+  }
+ ],
+ "by_group": {
+  "all": {
+   "units": 144,
+   "settled": {
+    "sym_x1": [
+     11,
+     16
+    ],
+    "sym_x10": [
+     11,
+     16
+    ]
+   }
+  },
+  "TT32": {
+   "units": 16,
+   "settled": {
+    "sym_x1": [
+     11,
+     16
+    ],
+    "sym_x10": [
+     11,
+     16
+    ]
+   }
+  },
+  "ALPS": {
+   "units": 128,
+   "settled": {
+    "sym_x1": [
+     0,
+     0
+    ],
+    "sym_x10": [
+     0,
+     0
+    ]
+   }
+  },
+  "stratum near": {
+   "units": 78,
+   "settled": {
+    "sym_x1": [
+     5,
+     7
+    ],
+    "sym_x10": [
+     5,
+     7
+    ]
+   }
+  },
+  "stratum mid": {
+   "units": 56,
+   "settled": {
+    "sym_x1": [
+     6,
+     9
+    ],
+    "sym_x10": [
+     6,
+     9
+    ]
+   }
+  },
+  "stratum far": {
+   "units": 10,
+   "settled": {
+    "sym_x1": [
+     0,
+     0
+    ],
+    "sym_x10": [
+     0,
+     0
+    ]
+   }
+  },
+  "distance 1": {
+   "units": 6,
+   "settled": {
+    "sym_x1": [
+     0,
+     0
+    ],
+    "sym_x10": [
+     0,
+     0
+    ]
+   }
+  },
+  "distance 2": {
+   "units": 30,
+   "settled": {
+    "sym_x1": [
+     1,
+     2
+    ],
+    "sym_x10": [
+     1,
+     2
+    ]
+   }
+  },
+  "distance 3": {
+   "units": 42,
+   "settled": {
+    "sym_x1": [
+     4,
+     5
+    ],
+    "sym_x10": [
+     4,
+     5
+    ]
+   }
+  },
+  "distance 4": {
+   "units": 56,
+   "settled": {
+    "sym_x1": [
+     6,
+     9
+    ],
+    "sym_x10": [
+     6,
+     9
+    ]
+   }
+  },
+  "distance 5": {
+   "units": 10,
+   "settled": {
+    "sym_x1": [
+     0,
+     0
+    ],
+    "sym_x10": [
+     0,
+     0
+    ]
+   }
+  },
+  "public before release": {
+   "units": 7,
+   "settled": {
+    "sym_x1": [
+     0,
+     0
+    ],
+    "sym_x10": [
+     0,
+     0
+    ]
+   }
+  },
+  "not public before release": {
+   "units": 137,
+   "settled": {
+    "sym_x1": [
+     11,
+     16
+    ],
+    "sym_x10": [
+     11,
+     16
+    ]
+   }
+  }
+ },
+ "left_open_by_every_non_llm_arm_at_matched_budget": {
+  "n": 5,
+  "units": [
+   "E11081/E35036",
+   "E19966/E26105",
+   "E22619/E22634",
+   "E38303/E7701",
+   "E41253/E5012"
+  ],
+  "by_group": {
+   "all": 5,
+   "TT32": 5,
+   "ALPS": 0,
+   "stratum near": 2,
+   "stratum mid": 3,
+   "stratum far": 0,
+   "distance 1": 0,
+   "distance 2": 1,
+   "distance 3": 1,
+   "distance 4": 3,
+   "distance 5": 0,
+   "public before release": 0,
+   "not public before release": 5
+  },
+  "non_llm_arms": [
+   "sym_x1"
+  ],
+  "complete": false
  }
 }
