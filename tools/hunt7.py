@@ -169,7 +169,19 @@ def ser_job(args):
         return oid, False
 
 
+def hunt_check_job(args):
+    name, law_text, k, mb = args
+    law = parse_law(law_text)
+    try:
+        ok = bool(C.check_law(law, D.parse_program(k, D.nvars(law)), max_branches=mb)[0])
+    except Exception as e:                       # a proposal the checker cannot process is simply not accepted
+        return name, k, False, type(e).__name__
+    return name, k, ok, None
+
+
 def cmd_check(a):
+    """--mb sets the checker's branch limit (default 20000). A lower limit is a faster first pass: it can only miss
+    a certificate, never accept a wrong one; a later pass with a higher limit re-checks what the lower one rejected."""
     tf = OUT / f"{a.batch}.texts.json"
     prov = json.loads(tf.read_text())
     ol = open_list()
@@ -179,14 +191,17 @@ def cmd_check(a):
     if cf.exists():
         for l in cf.read_text().splitlines():
             r = json.loads(l)
-            cache[(r["law"], r["program"])] = r
+            old = cache.get((r["law"], r["program"]))
+            if old is None or r["ok"] or r.get("mb", MB) >= old.get("mb", MB):
+                cache[(r["law"], r["program"])] = r
     per = {i: L.distinct_programs(by_id[i]["law"], t) for i, t in prov["texts"].items()}
-    jobs = [(i, by_id[i]["law"], k) for i in per for k in per[i][1] if (i, k) not in cache]
-    log(f"hunt check {a.batch}: {len(jobs)} programs to check ({sum(len(p[1]) for p in per.values())} distinct, {len(per)} entries)")
+    need = lambda i, k: (i, k) not in cache or (not cache[(i, k)]["ok"] and cache[(i, k)].get("mb", MB) < a.mb)
+    jobs = [(i, by_id[i]["law"], k, a.mb) for i in per for k in per[i][1] if need(i, k)]
+    log(f"hunt check {a.batch} (branch limit {a.mb}): {len(jobs)} programs to check ({sum(len(p[1]) for p in per.values())} distinct, {len(per)} entries)")
     t1 = time.time()
     with mp.get_context("spawn").Pool(a.workers) as pool, cf.open("a") as fh:
-        for j, (n, k, ok, err) in enumerate(pool.imap_unordered(L.check_job, jobs, chunksize=4)):
-            r = {"law": n, "program": k, "ok": ok, "err": err}
+        for j, (n, k, ok, err) in enumerate(pool.imap_unordered(hunt_check_job, jobs, chunksize=4)):
+            r = {"law": n, "program": k, "ok": ok, "err": err, "mb": a.mb}
             cache[(n, k)] = r
             fh.write(json.dumps(r) + "\n")
             if ok:
@@ -217,7 +232,7 @@ def cmd_check(a):
         for h in new_hits:
             fh.write(json.dumps(h) + "\n")
     (OUT / f"{a.batch}.results.json").write_text(json.dumps(
-        {"batch": a.batch, "checked_at": now(), "check_secs": round(time.time() - t1, 1), "max_branches": MB, "gen_secs": prov["gen_secs"],
+        {"batch": a.batch, "checked_at": now(), "check_secs": round(time.time() - t1, 1), "max_branches": a.mb, "gen_secs": prov["gen_secs"],
          "entries": len(per), "entries_with_certified_program": sum(1 for r in res.values() if r["certified"]),
          "samples": sum(r["samples"] for r in res.values()), "parsed": sum(r["parsed"] for r in res.values()),
          "checker_calls": sum(r["distinct"] for r in res.values()), "results": res}, indent=0))
@@ -304,6 +319,8 @@ def cmd_postcheck(a):
     if not todo:
         print("every hit has been post-checked")
         return
+    more = len(todo) > 40                                # in blocks of 40, so that the first verdicts are on disk early
+    todo = todo[:40]
     tt = tt_check.TT()
     jobs = []
     for h in todo:
@@ -336,7 +353,9 @@ def cmd_postcheck(a):
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     post = [json.loads(l) for l in POST_F.read_text().splitlines()]
     print(f"post-checked {len(todo)} new hits; in all {len(post)}: Trace-Tree", dict(__import__('collections').Counter(p["trace_tree"] for p in post)),
-          "| ALPS judge accepted", sum(p["alps_judge_accepted"] for p in post), "of", len(post))
+          "| ALPS judge accepted", sum(p["alps_judge_accepted"] for p in post), "of", len(post), flush=True)
+    if more:
+        cmd_postcheck(a)
 
 
 def cmd_status(a):
@@ -380,6 +399,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["freeze", "sample", "check", "status", "postcheck"])
     ap.add_argument("--judge-timeout", type=int, default=30)
+    ap.add_argument("--mb", type=int, default=MB)
     ap.add_argument("--part", default="order5", choices=["order5", "alps"])
     ap.add_argument("--k", type=int, default=32)
     ap.add_argument("--start", type=int, default=0)
