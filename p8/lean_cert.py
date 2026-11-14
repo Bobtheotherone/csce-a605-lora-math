@@ -219,6 +219,7 @@ def link_to_lean(axioms, goal, proof_text, indent="  ") -> list:
     ax = [Clause(n, e[0], e[1], True) for n, e in axioms]
     gl, gr = (0, 1) if goal is None else goal
     gvars = sorted(tvars(gl) | tvars(gr))
+    steps = T.refutation_core(steps)
     # only the input formulas that later inferences actually use are clauses of the refutation
     used = {p for _, _, rule, parents in steps if rule not in PRE for p in parents}
     steps = [s for s in steps if s[2] not in PRE or s[0] in used]

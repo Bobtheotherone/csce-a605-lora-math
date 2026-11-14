@@ -154,6 +154,93 @@ def proof_lemmas(proof_text: str) -> list:
     return out
 
 
+def refutation_core(steps: list) -> list:
+    """the steps that the final $false depends on (in the original order)."""
+    by = {s[0]: s for s in steps}
+    last = next((s for s in reversed(steps) if s[1].strip() == "$false"), None)
+    if last is None:
+        return steps
+    keep, stack = set(), [last[0]]
+    while stack:
+        n = stack.pop()
+        if n in keep or n not in by:
+            continue
+        keep.add(n)
+        stack.extend(by[n][3])
+    return [s for s in steps if s[0] in keep]
+
+
+def multi_problem(law, cuts, goals, with_collapse=True) -> str:
+    """axioms: the law and the cuts proved so far; conjecture: the disjunction of the candidate lemmas (each
+    universally closed) and, if with_collapse, x = y.  A unit-equational theory has an initial model, so a
+    refutation uses exactly one of the negated disjuncts: the prover stops at the first goal it can prove."""
+    out = [f"fof(law,axiom,{eq2tptp(law)})."]
+    for i, w in enumerate(cuts):
+        out.append(f"fof(lem{i},axiom,{eq2tptp(w)}).")
+    ds = [f"({eq2tptp(g)})" for g in goals]
+    if with_collapse:
+        ds.append("(![X,Y]:(X=Y))")
+    out.append(f"fof(goal,conjecture,({' | '.join(ds)})).")
+    return "\n".join(out) + "\n"
+
+
+def proved_goal(proof_text: str, goals: list):
+    """which disjunct the refutation proved: an index into goals, -1 for x = y, or None if it cannot be told."""
+    from protected.phase5.rewrite5 import match
+    core = refutation_core(proof_steps(proof_text))
+    negs = []
+    for name, f, rule, parents in core:
+        u = parse_unit(f)
+        if u is not None and not u[2] and rule == "cnf_transformation":
+            negs.append(u)
+    if len(negs) != 1:
+        return None
+    l, r, _ = negs[0]
+
+    def fits(gl, gr):
+        for a, b in ((gl, gr), (gr, gl)):
+            th = match((a, b), (l, r), {})
+            if th is not None and all(isinstance(t, str) for t in th.values()) and len(set(th.values())) == len(th):
+                return True
+        return False
+    hits = [i for i, g in enumerate(goals) if fits(g[0], g[1])]
+    if fits(0, 1):
+        hits.append(-1)
+    return hits[0] if len(hits) == 1 else None
+
+
+# Plain single strategies (no AVATAR splitting, no goal transformation, TPTP proof output): every refutation they
+# produce is a chain of unit superposition / demodulation steps, which p8.lean_cert turns into a Lean proof.
+# Measured 2026-11-13 on non-target laws (runs8/probe/strat2_*): D10 proves 41 of 42 and 40 of 40, LRS 42 of 42 and
+# 39 of 40, of what --mode casc proves within 20 s; all of their proofs translate.
+CLEAN = {
+    "D10": ["-sa", "discount", "-av", "off", "-tgt", "off", "-awr", "1:10", "-bd", "all", "-fd", "all", "-p", "tptp"],
+    "LRS": ["-sa", "lrs", "-av", "off", "-tgt", "off", "-p", "tptp"],
+    "OTT": ["-sa", "otter", "-av", "off", "-tgt", "off", "-p", "tptp"],
+    "DSC": ["-sa", "discount", "-av", "off", "-tgt", "off", "-p", "tptp"],
+    "CASC": ["--mode", "casc"],
+}
+
+
+def prove_many(problems: dict, out_path: Path, timeout: float, strategies=("D10", "LRS"), workers: int = 6, log=print) -> dict:
+    """problems: {id: tptp text}.  Every strategy runs on every problem (in parallel, each up to `timeout` seconds).
+    Returns {id: {"status", "secs" (summed over the strategies: the prover time charged), "strategy", "proof"}};
+    the proof is that of the first strategy, in the given order, that found a refutation."""
+    jobs = [{"id": f"{i}|{s}", "tptp": p, "args": CLEAN[s], "timeout": timeout} for i, p in problems.items() for s in strategies]
+    res = run_batch(jobs, out_path, workers, log)
+    out = {}
+    for i in problems:
+        rs = [(s, res.get(f"{i}|{s}", {})) for s in strategies]
+        secs = round(sum(r.get("secs", timeout) for _, r in rs), 2)
+        win = next(((s, r) for s, r in rs if r.get("status") == "Theorem"), None)
+        if win:
+            out[i] = {"status": "Theorem", "secs": secs, "strategy": win[0], "proof": win[1]["proof"],
+                      "first_secs": win[1]["secs"]}
+        else:
+            out[i] = {"status": "Timeout", "secs": secs}
+    return out
+
+
 # ------------------------------------------------------------------ running batches under WSL
 def run_batch(jobs: list, out_path: Path, workers: int = 5, log=print) -> dict:
     """jobs: [{"id", "tptp", "args", "timeout"}]; returns {id: record}.  Resumable through out_path (jsonl)."""
