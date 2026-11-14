@@ -28,7 +28,9 @@ ADAPTER = Path("artifacts/phase7/L2c-8B/lora.pt")
 LEAN = {"proofs/phase7/RetentionDuality.lean": "B1B2C63BDC4C2423", "proofs/phase7/CertifiedSet.lean": "BEA44BA8D4B70222",
         "proofs/phase7/FreeRetention.lean": "7229C91083BBB224", "proofs/phase7/CertifiedProjection.lean": "D571A69212395465",
         "proofs/EffortSharp.lean": "62903507AD15E5C0"}
-FORBIDDEN_KEYS = {"model_witness", "witness", "cert", "cert_id", "baseline_resolution", "gold", "nontrivial_model"}
+FORBIDDEN_KEYS = {"model_witness", "witness", "cert_id", "baseline_resolution", "gold", "nontrivial_model"}
+# ALPS's "cert" field is a 12-character certificate id; the lab's own tables use "cert" as the name of an arm (a dict),
+# so "cert" is flagged only when it holds such a string.
 QUARANTINE_MARKS = ("_quarantine_trace_tree", "trace-tree-magmas", "trace_tree_index")
 key = lambda t: str(class_key(parse_law(t)))
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -44,7 +46,8 @@ def report(name, ok, detail):
 def keys_of(x, acc):
     if isinstance(x, dict):
         for k, v in x.items():
-            acc.add(k)
+            if k != "cert" or (isinstance(v, str) and len(v) == 12):
+                acc.add(k)
             keys_of(v, acc)
     elif isinstance(x, list):
         for v in x:
@@ -92,8 +95,8 @@ def main(argv=None):
                 ks = set()
                 for d in docs:
                     keys_of(d, ks)
-                if ks & FORBIDDEN_KEYS:
-                    bad_keys.append((rel, sorted(ks & FORBIDDEN_KEYS)))
+                if ks & (FORBIDDEN_KEYS | {"cert"}):
+                    bad_keys.append((rel, sorted(ks & (FORBIDDEN_KEYS | {"cert"}))))
         report("3b staged package free of answer files", not bad_paths and not bad_keys,
                f"{n_json} JSON files scanned; Trace-Tree paths {bad_paths[:5]}; answer keys {bad_keys[:5]}")
     else:

@@ -3,8 +3,10 @@
 # tools, runs the invariant checks on the staged files, writes MANIFEST.sha256 and zips everything into
 #   D:\Claude\Project_LoRA\handoff.zip
 # Light work: file copies, one git bundle, one zip. No GPU, no long CPU job.
-#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\make_handoff.ps1
-$ErrorActionPreference = "Stop"
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\make_handoff.ps1 [-SkipCommit]
+#   (-SkipCommit: steps 1-2 were already done; rebuild the package only)
+param([switch]$SkipCommit)
+$ErrorActionPreference = "Continue"      # git writes progress and "is okay" to stderr; failures are checked explicitly
 $root = "D:\Claude\Project_LoRA"
 $lab = "$root\lab"
 $H = "$root\handoff"
@@ -17,6 +19,7 @@ function Put($src, $dstDir) {
     Copy-Item -Path $src -Destination $dstDir -Recurse -Force
 }
 
+if (-not $SkipCommit) {
 # 1. timestamps from the system clock
 foreach ($d in "README.md", "PROMPT.md", "INVARIANTS.md", "HANDOFF.md") { powershell -NoProfile -ExecutionPolicy Bypass -File tools\stamp.ps1 "$H\$d" }
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\stamp.ps1 "$root\frontier.md"
@@ -30,11 +33,14 @@ Add-Content -Path NOTEBOOK.md -Encoding utf8 -Value "- **$now (system clock) - H
 git add handoff/phase8 handoff/frontier_v3_7_snapshot.md NOTEBOOK.md tools/check_invariants.py tools/make_handoff.ps1
 git -c user.name="Claude (lab agent)" -c user.email="noreply@anthropic.com" commit -q -m "Handoff to a fresh agent: brief (prompt, invariants, handoff), invariant checks, packaging script; charter marked as history"
 "committed: " + (git log -1 --format="%h %ci")
+}
 
 # 3. the lab repository with its full history
 if (Test-Path "$H\lab_repo.bundle") { Remove-Item "$H\lab_repo.bundle" -Force }
-git bundle create "$H\lab_repo.bundle" --all 2>&1 | Out-Null
-git bundle verify "$H\lab_repo.bundle" 2>&1 | Select-Object -Last 1
+cmd /c "git bundle create `"$H\lab_repo.bundle`" --all > NUL 2>&1"
+cmd /c "git bundle verify `"$H\lab_repo.bundle`" > NUL 2>&1"
+if ($LASTEXITCODE -ne 0) { "STOP: the git bundle does not verify"; exit 1 }
+"bundle verified: {0:N1} MB, HEAD {1}" -f ((Get-Item "$H\lab_repo.bundle").Length / 1MB), (git log -1 --format="%h %ci")
 
 # 4. framework (David's)
 $F = "$H\framework"
