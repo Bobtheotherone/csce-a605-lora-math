@@ -329,7 +329,7 @@ def certificate(law, chain) -> str:
             lines.append(f"    intro {' '.join(skolems)}")
             lines += body
             axioms.append((name, goal))
-    if chain[-1][0] is not None:
+    if not chain or chain[-1][0] is not None:                      # B4 (2026-11-16): an empty chain raised IndexError
         raise CertError("the last link must prove x = y")
     return "\n".join(lines) + "\n"
 
@@ -339,6 +339,8 @@ def problem_header(law) -> str:
     first-seen order x, then the other variables as they appear)."""
     names = "xyzwuv"
     nv = len(variables(law[0]) | variables(law[1]))
+    if nv > len(names):                                             # B5 (2026-11-16): was an IndexError
+        raise CertError(f"problem_header: {nv} variables; ALPS's names beyond {names!r} are not known here")
 
     def tm(t):
         return names[t] if isinstance(t, int) else f"(op {tm(t[0])} {tm(t[1])})"

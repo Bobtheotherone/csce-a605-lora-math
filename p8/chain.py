@@ -20,6 +20,11 @@ from p8 import tptp as T
 CASC = ["--mode", "casc"]
 
 
+def _key(e) -> str:
+    """an equation up to renaming of the variables and a swap of the sides (same as p8.arm8b.eq_key); B1, 2026-11-16."""
+    return min(show_law(canon(e[0], e[1])), show_law(canon(e[1], e[0])))
+
+
 def new_state(law_text) -> dict:
     return {"law": law_text, "cuts": [], "proofs": [], "secs": 0.0, "legs": 0, "solved": False, "tried": 0}
 
@@ -43,8 +48,16 @@ def legs(states: dict, cands: dict, b: float, out_dir: Path, tag: str, workers: 
     while some law proves a new lemma: a law's leg uses its remaining candidates; a proved lemma becomes a cut.
     Stops for a law when x = y is proved, when a leg proves nothing within b, or when its time budget is spent."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    live = {i: [c for c in cs if show_law(c) not in {show_law(x) for x in states[i]["cuts"]}]
-            for i, cs in cands.items() if not states[i]["solved"]}
+    live = {}                                   # B1: candidates and cuts compared up to renaming AND side swap,
+    for i, cs in cands.items():                 # duplicates dropped, so that no two offered goals are one equation
+        if states[i]["solved"]:
+            continue
+        seen = {_key(x) for x in states[i]["cuts"]}
+        live[i] = []
+        for c in cs:
+            if _key(c) not in seen:
+                seen.add(_key(c))
+                live[i].append(c)
     for rnd in range(max_rounds):
         probs = {}
         for i, cs in live.items():
@@ -74,7 +87,7 @@ def legs(states: dict, cands: dict, b: float, out_dir: Path, tag: str, workers: 
             w = live[i][g]
             s["cuts"].append(w)
             s["proofs"].append((w, r["proof"]))
-            rest = [c for k, c in enumerate(live[i]) if k != g]
+            rest = [c for k, c in enumerate(live[i]) if k != g and _key(c) != _key(w)]     # B1
             nxt[i] = rest                                           # try the remaining candidates (and x = y) again
         live = nxt
         if not live:

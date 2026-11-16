@@ -38,8 +38,13 @@ def run(vbin, job):
             out = "Time out (driver)"
     st = status_of(out)
     rec = {"id": job["id"], "status": st, "secs": round(time.time() - t0, 2)}
+    if "incomplete strategy" in out:                    # 2026-11-16 (new-channels review): a Satisfiable of an
+        rec["incomplete"] = True                        # incomplete strategy is not a model
     if st in ("Theorem", "Unsatisfiable", "ContradictoryAxioms"):
-        rec["proof"] = out[-60000:]
+        k = out.rfind("SZS output start Proof")         # 2026-11-16 (prover-engine review): the proof from its start
+        rec["proof"] = out[k:] if k >= 0 else out[-60000:]       # (was the last 60,000 characters, which cut long
+        if k < 0:                                                 # proofs and made them untranslatable)
+            rec["proof_truncated"] = True
     else:
         rec["tail"] = out[-300:]
     return rec

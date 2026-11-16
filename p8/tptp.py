@@ -180,6 +180,8 @@ def multi_problem(law, cuts, goals, with_collapse=True) -> str:
     ds = [f"({eq2tptp(g)})" for g in goals]
     if with_collapse:
         ds.append("(![X,Y]:(X=Y))")
+    if not ds:                                                      # B3 (takeover tests, 2026-11-16): '()' is not TPTP
+        raise ValueError("multi_problem: no goal and with_collapse=False")
     out.append(f"fof(goal,conjecture,({' | '.join(ds)})).")
     return "\n".join(out) + "\n"
 
@@ -206,7 +208,13 @@ def proved_goal(proof_text: str, goals: list):
     hits = [i for i, g in enumerate(goals) if fits(g[0], g[1])]
     if fits(0, 1):
         hits.append(-1)
-    return hits[0] if len(hits) == 1 else None
+    # B1 (takeover tests, 2026-11-16): every goal that fits the single negated unit is that unit up to an injective
+    # renaming into Skolem constants and a side swap, so all hits are the same equation and each of them is proved;
+    # x = y fits only a unit sK_i != sK_j, which a candidate fits only if it is itself x = y up to renaming.
+    # Prefer -1, then the first hit (was: None whenever two goals fit, which threw the proof away).
+    if not hits:
+        return None
+    return -1 if -1 in hits else hits[0]
 
 
 # Plain single strategies (no AVATAR splitting, no goal transformation, TPTP proof output): every refutation they

@@ -66,20 +66,47 @@ def build(rows, seed=0, per_law=8, keep_p=0.4, max_factor=2.0):
     return out
 
 
+def pool_keys() -> set:
+    """duality classes of the phase-5 HARD development pool, p8.common.dev_laws('train', ('HARD',)): it contains every
+    law of runs8/sets/dev.json, on which the arms are compared.  8 laws of proof_rows.json (source alps:TRIVIAL) share a
+    class with it, 7 of them dev.json laws below L0300 (takeover review 2026-11-16, runs8/agents/data-v2/leak_detail.json)."""
+    return {K.key(parse_law(t)) for _, t in K.dev_laws("train", ("HARD",))}
+
+
+def row_equations(e) -> list:
+    """the law, the target and the 'Derived:' lines shown in the prompt of a row."""
+    known = [ln[len("Derived: "):] for ln in e["prompt"].split("\n") if ln.startswith("Derived: ")]
+    return [e["law"], e["target"]] + known
+
+
+def clean(rows, bad, pool) -> list:
+    """the rows none of whose equations is in a firewall class (those classes never appear in training data, also not
+    as a lemma: p8.check8 check 2b) or in a class of the development pool (train/dev leak).  build() is unchanged, so
+    the kept rows are exactly the rows the unfiltered build made (integration 2026-11-16)."""
+    drop = set(bad) | set(pool)
+    return [e for e in rows if not any(K.key(parse_law(t)) in drop for t in row_equations(e))]
+
+
 def cmd_rows(a):
     rows = json.loads((OUT / "proof_rows.json").read_text())
     bad = K.firewall_keys()
     for r in rows:
         assert K.key(parse_law(r["law"])) not in bad, "target or calibration law in the training material"
+    pool = pool_keys()
     tr = [r for r in rows if not is_dev(r["law"])]
     dv = [r for r in rows if is_dev(r["law"])]
-    ex_tr, ex_dv = build(tr, 0), build(dv, 1)
+    raw_tr, raw_dv = build(tr, 0), build(dv, 1)
+    ex_tr, ex_dv = clean(raw_tr, bad, pool), clean(raw_dv, bad, pool)
     (OUT / "step_rows.json").write_text(json.dumps(ex_tr, indent=0))
     (OUT / "step_rows_dev.json").write_text(json.dumps(ex_dv, indent=0))
     info = {"prompt": PROMPT_ID, "time": K.now(), "train_laws": len(tr), "dev_laws": len(dv), "train_rows": len(ex_tr),
-            "dev_rows": len(ex_dv), "proof_rows_sha256": K.sha_file(OUT / "proof_rows.json"),
-            "step_rows_sha256": K.sha_file(OUT / "step_rows.json"), "firewall": "asserted: no law of the frozen open list, the "
-            "listed order-five laws or the ladder units"}
+            "dev_rows": len(ex_dv), "dropped_train_rows": len(raw_tr) - len(ex_tr),
+            "dropped_dev_rows": len(raw_dv) - len(ex_dv), "proof_rows_sha256": K.sha_file(OUT / "proof_rows.json"),
+            "step_rows_sha256": K.sha_file(OUT / "step_rows.json"),
+            "step_rows_dev_sha256": K.sha_file(OUT / "step_rows_dev.json"),
+            "firewall": "asserted: no law of the frozen open list, the listed order-five laws or the ladder units; "
+            "rows dropped when the law, the target or a known line is in a firewall class or in a class of the "
+            "phase-5 HARD development pool (2026-11-16)"}
     (OUT / "step_rows_info.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info))
     print("example prompt:\n" + ex_tr[0]["prompt"] + " " + ex_tr[0]["target"])
