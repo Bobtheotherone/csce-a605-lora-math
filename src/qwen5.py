@@ -222,6 +222,10 @@ def generate(m: Qwen3, prompts, n, T=0.9, top_p=0.95, max_new=48, seed=0, alphab
     allow, stop = token_tables(m, alphabet or set())
     if alphabet is None:
         allow = torch.zeros_like(allow)
+    # 2026-11-16 (runtime-review P1): with an alphabet mask, sort and sample over the allowed token columns only.  The
+    # other tokens have probability exactly 0 (allow = -inf), so the distribution is the same; a step no longer sorts
+    # the whole vocabulary for every sequence.
+    cols = torch.nonzero(allow == 0.0).squeeze(1) if alphabet is not None else None
     enc = [m.encode(p) for p in prompts]
     # 09:10 (phase 6): work units = (prompt, number of samples); a prompt whose n samples exceed the token budget is
     # split into several units (each re-prefills the prompt), so any n fits in memory (n = 1024 ran out of memory).
@@ -266,7 +270,11 @@ def generate(m: Qwen3, prompts, n, T=0.9, top_p=0.95, max_new=48, seed=0, alphab
         done = torch.zeros(B, dtype=torch.bool, device="cuda")
         toks = []
         for t in range(max_new):
-            sc = (logits + allow[: logits.shape[-1]]) / T
+            if cols is not None:
+                cc = cols[cols < logits.shape[-1]]
+                sc = logits[:, cc] / T
+            else:
+                sc = (logits + allow[: logits.shape[-1]]) / T
             if top_p < 1.0:
                 sl, si = torch.sort(sc, descending=False)
                 cp = sl.softmax(-1).cumsum(-1)
@@ -274,6 +282,8 @@ def generate(m: Qwen3, prompts, n, T=0.9, top_p=0.95, max_new=48, seed=0, alphab
                 rm[..., -1:] = False
                 sc = sc.masked_fill(rm.scatter(1, si, rm), float("-inf"))
             nxt = torch.multinomial(sc.softmax(-1), 1, generator=gen).squeeze(1)
+            if cols is not None:
+                nxt = cc[nxt]
             nxt = torch.where(done, torch.full_like(nxt, m.pad), nxt)
             toks.append(nxt)
             done |= torch.isin(nxt, stop)

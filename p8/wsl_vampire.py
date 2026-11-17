@@ -17,27 +17,53 @@ def status_of(out: str) -> str:
     for line in out.splitlines():
         if "SZS status" in line:
             return line.split("SZS status", 1)[1].split()[0]
-    if "Refutation found" in out:
+    if "Refutation found" in out or "THEOREM PROVED" in out:
         return "Theorem"
-    if "Time limit reached" in out or "Time out" in out:
+    if "Time limit reached" in out or "Time out" in out or "max_seconds" in out:
         return "Timeout"
     return "Unknown"
+
+
+def run_other(job, p):
+    """2026-11-16 night: other provers (downloads approved by the user at 23:10).  job["prover"]: "twee" (TPTP input,
+    --max-time in whole seconds; the driver stops it at job["timeout"]) or "prover9" (job["tptp"] is a Prover9 input
+    file with its own max_seconds; job["lib"] is the directory of libladr)."""
+    kind = job["prover"]
+    env = dict(os.environ)
+    if kind == "twee":
+        cmd = ["nice", "-n", "10", job["bin"]] + list(job.get("args", [])) + ["--max-time", str(max(1, int(job["timeout"] + 0.999))), p]
+    else:
+        env["LD_LIBRARY_PATH"] = job.get("lib", "")
+        cmd = ["nice", "-n", "10", job["bin"], "-f", p]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=job["timeout"] + (0.3 if kind == "twee" else 3), env=env)
+        return r.stdout
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout or ""
+        return (out.decode("utf-8", "replace") if isinstance(out, bytes) else out) + "\nTime out (driver)"
 
 
 def run(vbin, job):
     t0 = time.time()
     with tempfile.TemporaryDirectory() as wd:
-        p = os.path.join(wd, "p.p")
+        p = os.path.join(wd, "p.p" if job.get("prover") != "prover9" else "p.in")
         with open(p, "w") as fh:
             fh.write(job["tptp"])
-        cmd = ["nice", "-n", "10", vbin] + list(job.get("args", [])) + ["-t", f"{job['timeout']}s", p]
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=job["timeout"] + 15)
-            out = r.stdout
-        except subprocess.TimeoutExpired:
-            out = "Time out (driver)"
+        if job.get("prover") in ("twee", "prover9"):
+            out = run_other(job, p)
+        else:
+            cmd = ["nice", "-n", "10", vbin] + list(job.get("args", [])) + ["-t", f"{job['timeout']}s", p]
+            try:
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=job["timeout"] + 15)
+                out = r.stdout
+            except subprocess.TimeoutExpired:
+                out = "Time out (driver)"
     st = status_of(out)
     rec = {"id": job["id"], "status": st, "secs": round(time.time() - t0, 2)}
+    if job.get("prover") == "prover9" and st == "Theorem":
+        k, e = out.find("============================== PROOF"), out.find("============================== end of proof")
+        rec["proof"] = out[k:e] if k >= 0 else out[-60000:]
+        return rec
     if "incomplete strategy" in out:                    # 2026-11-16 (new-channels review): a Satisfiable of an
         rec["incomplete"] = True                        # incomplete strategy is not a model
     if st in ("Theorem", "Unsatisfiable", "ContradictoryAxioms"):

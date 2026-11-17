@@ -60,7 +60,11 @@ CODE = ("p8/arm8b.py", "p8/chain.py", "p8/chain2.py", "p8/steps8.py", "p8/tptp.p
 
 
 def load_set(name) -> dict:
-    return json.loads((SETS / f"{name}.json").read_text())["laws"]          # {id: law text}
+    """{id: law text} in the notation of the training rows (protected.phase5.terms5.show_law: '*', first-seen variable
+    names).  Set files that keep ALPS's own notation (the diamond) are converted here: on 2026-11-16 23:24 a run on
+    such a set put the diamond into the prompts, which the proposer had never seen (run kept as *_badprompt)."""
+    laws = json.loads((SETS / f"{name}.json").read_text())["laws"]
+    return {i: show_law(parse_law(t)) for i, t in laws.items()}
 
 
 def write_atomic(path: Path, text: str):
@@ -114,6 +118,83 @@ def legs_multi_c(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget
     leg cap before x = y was tried (prover-engine review, runs8/agents/_bundles/prover-engine.md)."""
     C2.legs2(states, cands, b, out_dir, tag, workers, max_rounds=max_rounds, budget=budget, strategies=strategies,
              mode="multi_c", log=K.log)
+
+
+B_SINGLE = 0.3          # seconds for one candidate alone in the first phase of legs_single_c
+SINGLE_PASSES = 2       # passes of that phase: a pass that proved a cut is followed by one over the rest (on the 39
+                        # slowest stored proofs: 1 pass 20 solved, 3 passes 21 at 1.8 times the prover time)
+
+
+def legs_single_c(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=1e9, strategies=("D10", "LRS")):
+    """leg engine for the night run of 2026-11-16 (the GPU, not the prover, is the bottleneck there, so every sampled
+    candidate should be tested).  Phase 1: every candidate alone, B_SINGLE seconds, first strategy; each proved one
+    becomes a cut at once (legs2 mode single, one pass; x = y from the old cuts is tried too).  Phase 2: the
+    candidates still unproved go through legs_multi_c at b seconds (the easiest harder lemma per leg, and x = y alone
+    from all cuts).  A multi-goal leg alone adopts at most max_rounds candidates per round, the easiest ones."""
+    before = {i: len(states[i]["cuts"]) for i in cands}
+    C2.legs2(states, cands, B_SINGLE, out_dir, tag + "s", workers, max_rounds=SINGLE_PASSES, budget=budget,
+             strategies=tuple(strategies[:1]), mode="single", log=K.log)
+    rest = {}
+    for i, cs in cands.items():
+        if states[i]["solved"]:
+            continue
+        got = {eq_key(c) for c in states[i]["cuts"][before[i]:]}
+        rest[i] = [c for c in cs if eq_key(c) not in got]
+    if rest:
+        legs_multi_c(states, rest, b, out_dir, tag, workers, max_rounds=max_rounds, budget=budget, strategies=strategies)
+
+
+def certify_chain(states, eqs: dict, out_dir, tag, workers=6):
+    """the equations of a foreign proof (Prover9, Twee) as candidates for the Vampire chain: single passes while new
+    cuts appear, then x = y from the cuts.  Only a chain that Vampire completes sets solved (and can compile to Lean)."""
+    C2.legs2(states, eqs, 0.5, out_dir, tag + "i", workers, max_rounds=15, budget=1e9, strategies=("D10",),
+             mode="single", log=K.log)
+    rest = {i: [] for i in eqs if not states[i]["solved"]}
+    for i in rest:
+        states[i].pop("c_failed", None)
+    if rest:
+        legs_multi_c(states, {i: [c for c in eqs[i] if eq_key(c) not in {eq_key(x) for x in states[i]["cuts"]}][:8] for i in rest},
+                     5.0, out_dir, tag + "j", workers, max_rounds=4, budget=1e9)
+
+
+def legs_hints9(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=1e9, strategies=("D10", "LRS")):
+    """leg engine 'hints9' (night of 2026-11-16): the candidates of all rounds are HINTS of one Prover9 run per law and
+    round (b seconds, conjecture x = y).  A hint only steers the search (Veroff's proof sketches); it is never assumed.
+    A Prover9 proof is stored (p9_proof) and its equations go to the Vampire chain (certify_chain); solved is set only
+    by that chain, so certificates and tables work as for the other engines."""
+    from p8 import prov8
+    from p8 import tptp as T
+    out_dir = Path(out_dir)
+    jobs, live = [], {}
+    for i, cs in cands.items():
+        s = states[i]
+        if s["solved"] or s["secs"] >= budget:
+            continue
+        pool = s.setdefault("hints", [])
+        have = {eq_key(parse_law(t)) for t in pool}
+        for c in cs:
+            if eq_key(c) not in have:
+                have.add(eq_key(c))
+                pool.append(show_law(c))
+        if s.get("p9_proof"):
+            continue
+        job = prov8.p9_job("", parse_law(s["law"]), hints=[parse_law(t) for t in pool], timeout=b)
+        job["id"] = f"{i}|P9H|{hashlib.sha256(job['tptp'].encode()).hexdigest()[:12]}"
+        jobs.append(job)
+        live[job["id"]] = (i, len(cs))
+    new = {}
+    if jobs:
+        res = T.run_batch(jobs, out_dir / f"{tag}_p9.jsonl", workers, K.log)
+        for jid, (i, n) in live.items():
+            s, r = states[i], res.get(jid, {})
+            s["secs"] = round(s["secs"] + r.get("secs", b), 2)
+            s["legs"] += 1
+            s["tried"] = s.get("tried", 0) + n
+            if r.get("status") == "Theorem" and r.get("proof"):
+                s["p9_proof"], s["p9_secs"], s["p9_hints"] = r["proof"], r.get("secs"), len(s["hints"])
+                new[i] = [e for e in prov8.p9_equations(r["proof"]) if CH.norm_eq(show_law(e)) is not None]
+    if new:
+        certify_chain(states, new, out_dir, tag, workers)
 
 
 def provenance(a, laws: dict) -> dict:
@@ -194,6 +275,9 @@ def run(a, laws: dict, run_dir: Path):
             prompts, seeds = {}, []
             if a.symbolic == "rand":
                 texts = {i: rand_equations(random.Random(f"{a.seed}|{rnd}|{i}"), a.k) for i in live}   # FIX 6
+            elif a.symbolic:                    # enum, retrieval, cutlib, none: the matched controls of p8.controls8
+                from p8 import controls8        # (hook P7 of research/PHASE8_DESIGN.md; cursors live in the states)
+                texts = controls8.control_texts(a.symbolic, states, live, a.k)
             else:
                 if not K.on_ac():
                     K.log("on battery: stop (resumable)")
@@ -216,7 +300,8 @@ def run(a, laws: dict, run_dir: Path):
                                          "chunk": a.chunk, "prompts": prompts, "texts": texts}))
         cands = {i: candidates(states[i], texts[i], a.max_size) for i in live}
         before = {i: len(states[i]["cuts"]) for i in live}
-        legs_fn = legs_multi_c if getattr(a, "legs", "multi_c") == "multi_c" else CH.legs   # integration 2026-11-16
+        legs_fn = {"multi_c": legs_multi_c, "single_c": legs_single_c, "hints9": legs_hints9,
+                   "chain": CH.legs}[getattr(a, "legs", "multi_c")]
         legs_fn(states, cands, a.b, run_dir / "legs", tag, a.workers, max_rounds=a.sub_legs, budget=a.budget)
         for i in live:
             s = states[i]
@@ -232,7 +317,8 @@ def run(a, laws: dict, run_dir: Path):
         CH.dump_states(states, tmp)
         os.replace(tmp, sf)
         K.log(f"{a.name} round {rnd}: live {len(live)}, solved so far {sum(s['solved'] for s in states.values())}, "
-              f"laws with a new cut {sum(1 for i in live if len(states[i]['cuts']) > before[i])}, round {time.time() - t0:.0f}s")
+              f"laws with a new cut {sum(1 for i in live if len(states[i]['cuts']) > before[i])}, "
+              f"proved by Prover9 {sum(1 for s in states.values() if s.get('p9_proof'))}, round {time.time() - t0:.0f}s")
         if not K.on_ac():
             K.log("on battery: stop (resumable)")
             return 2
@@ -346,7 +432,7 @@ def main(argv=None):
     ap.add_argument("--name", default="L1")
     ap.add_argument("--model", default="Qwen3-4B")
     ap.add_argument("--adapter", default=None)
-    ap.add_argument("--symbolic", default=None, choices=[None, "rand"])
+    ap.add_argument("--symbolic", default=None, choices=[None, "rand", "enum", "retrieval", "cutlib", "none"])
     ap.add_argument("--run", default=None)
     ap.add_argument("--k", type=int, default=32)
     ap.add_argument("--T", type=float, default=1.0)
@@ -363,8 +449,9 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--id-below", dest="id_below", type=int, default=0)                  # FIX 11
-    ap.add_argument("--legs", default="multi_c", choices=["multi_c", "chain"],
-                    help="multi_c: p8.chain2.legs2 mode multi_c (default); chain: the original p8.chain.legs")
+    ap.add_argument("--legs", default="multi_c", choices=["multi_c", "single_c", "hints9", "chain"],
+                    help="multi_c: p8.chain2.legs2 mode multi_c (default); single_c: every candidate alone first, then "
+                         "multi_c on the rest; chain: the original p8.chain.legs")
     ap.add_argument("--root", default=None, help="directory of the run directories (default runs8/arms)")   # FIX 10
     a = ap.parse_args(argv)
     K.low_priority()

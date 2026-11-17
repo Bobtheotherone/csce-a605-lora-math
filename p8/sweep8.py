@@ -75,6 +75,59 @@ def cmd_run(a):
     return 0
 
 
+def cmd_one(a):
+    """one target in this process; prints its record (used by run2, which enforces a wall-clock limit from outside)."""
+    ol = K.open_list()
+    e = next(x for x in ol["entries"] if x["id"] == a.id)
+    print("REC " + json.dumps(job((e["id"], e["law"], a.budget, a.mb, a.cap))))
+    return 0
+
+
+def cmd_run2(a):
+    """as run, but every target runs in its own child process that is killed after --wall seconds: single checker calls
+    of run took up to 87 s on some laws, far beyond --cap, which is only tested between calls (2026-11-16 night)."""
+    import sys
+    from concurrent.futures import ThreadPoolExecutor
+    OUT.mkdir(parents=True, exist_ok=True)
+    of = OUT / "clause.jsonl"
+    ol = K.open_list()
+    done = {json.loads(l)["id"] for l in of.read_text().splitlines()} if of.exists() else set()
+    es = [e for e in ol["entries"] if e["target"] and e["id"] not in done and e["id"].startswith(a.prefix)]
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=K.LAB).stdout.strip()
+    (OUT / "clause_prov.json").write_text(json.dumps({"arm": "S-clause (masks, greedy repairs), one process per law", "budget_calls": a.budget,
+                                                       "max_branches": a.mb, "cap_seconds": a.cap, "wall_seconds": a.wall,
+                                                       "open_list_sha256": K.OPEN_LIST_SHA, "code_commit": head, "started": K.now()}, indent=1))
+    K.log(f"sweep run2: {len(es)} targets to run ({len(done)} done)")
+
+    def one(e):
+        t0 = time.time()
+        try:
+            r = subprocess.run([sys.executable, "-m", "p8.sweep8", "one", "--id", e["id"], "--budget", str(a.budget), "--mb", str(a.mb),
+                                "--cap", str(a.cap)], capture_output=True, text=True, timeout=a.wall, cwd=K.LAB)
+            line = next((l for l in r.stdout.splitlines() if l.startswith("REC ")), None)
+            if line:
+                return json.loads(line[4:])
+            return {"id": e["id"], "law": e["law"], "calls": 0, "secs": round(time.time() - t0, 1), "timeout": False,
+                    "accepted": False, "error": (r.stderr or "")[-200:]}
+        except subprocess.TimeoutExpired:
+            return {"id": e["id"], "law": e["law"], "calls": -1, "secs": round(time.time() - t0, 1), "timeout": True,
+                    "accepted": False, "killed": True}
+
+    n_acc = 0
+    with ThreadPoolExecutor(a.workers) as ex, of.open("a") as fh:
+        for i, r in enumerate(ex.map(one, es)):
+            fh.write(json.dumps(r) + "\n")
+            fh.flush()
+            n_acc += r["accepted"]
+            if (i + 1) % 200 == 0:
+                K.log(f"  {i + 1}/{len(es)} targets, accepted in this run {n_acc}")
+                if not K.on_ac():
+                    K.log("on battery: stopping (resumable)")
+                    return 2
+    K.log(f"sweep run2 finished: {n_acc} accepted in this run")
+    return 0
+
+
 def load() -> dict:
     of = OUT / "clause.jsonl"
     return {json.loads(l)["id"]: json.loads(l) for l in of.read_text().splitlines()} if of.exists() else {}
@@ -97,14 +150,17 @@ def cmd_table(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "table"])
+    ap.add_argument("cmd", choices=["run", "run2", "one", "table"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--budget", type=int, default=1280)
     ap.add_argument("--mb", type=int, default=20000)
     ap.add_argument("--cap", type=float, default=60)
+    ap.add_argument("--wall", type=float, default=8, help="run2: wall-clock limit of one law's process")
+    ap.add_argument("--id", default=None)
+    ap.add_argument("--prefix", default="H", help="run2: only targets whose id starts with this")
     a = ap.parse_args(argv)
     K.low_priority()
-    if a.cmd == "run" and not K.on_ac():
+    if a.cmd in ("run", "run2") and not K.on_ac():
         K.log("on battery: not starting")
         return 2
     return globals()["cmd_" + a.cmd](a)
