@@ -111,22 +111,145 @@ lab" for every item; related known work is named, and nothing here is claimed to
 - `tools.tt_check` returns the same verdict for every entry of an ALPS open set, so novelty against Trace-Tree is
   undetermined for all ALPS entries.
 
-## B. Certified serendipitous discoveries
+### A10. An exact certificate that a law has a model with two elements (no prover)
+- **Statement.** A finite set of rules l -> r over one binary operation in which every rule lowers the size and no
+  variable occurs more often in r than in l is terminating. If in addition every critical pair has equal normal
+  forms, the set is confluent, and its ground normal forms over two constants are a magma with two distinct
+  elements in which every rule holds; a law whose two sides have equal normal forms holds there.
+- **Proof status.** Paper; classical (Knuth and Bendix 1970; the critical pair lemma, Huet 1980; Newman 1942).
+  Implemented in `p8/kb9.py` (completion in the unit-weight Knuth-Bendix order). Cross-checks: the Lean kernel
+  accepts a term model built from the same rules for 28 distinct systems (A12); the judge accepted every exact
+  system put to it (22 of 22 ledger entries, 18 of 18 grammar hits).
+- **Evidence.** 8,427 laws on record, 1,657 completions end. Of 4,451 solver-accepted laws 473 complete (10.6 %);
+  3,896 stop on an equation this order cannot orient and stay solver-accepted.
+- **Change to the LoRA.** Only rows with this certificate train the rewrite-system adapter (I7). A proposal is
+  accepted or rejected exactly, in milliseconds, before any prover is called.
+- **Literature.** Classical. ALPS's own `confluence_cert.py` covers the case of one rule.
 
-**By the LoRA: none.**
+### A11. The automatic ledger by normal forms (A6, strengthened)
+- **Statement.** An open entry x = T holds in the normal-form model of a completed system as soon as T, or its
+  mirror image, has the normal form x under ALL rules of the system. This contains the instance check and is
+  strictly wider, because a completion can derive a rule more general than the law it started from (the law
+  `x = ((y*z)*(w*w))*(x*(w*(w*w)))` derives `x = (y*(z*z))*(x*(z*(z*z)))`).
+- **Proof status.** Paper (A10). Exact computation; kernel replay per entry through A12.
+- **Evidence.** 1,657 systems against 4,671 open entries in two minutes: 71 open entries have an exact system. The
+  wider check removed a false positive: three entries looked adapter-only under the instance check; systems of the
+  random-edit control settle them through derived rules.
+- **Change to the LoRA.** Every accepted system of any arm is checked against the whole open list this way; an entry
+  counts for the adapter only when no control system settles it.
 
-**By the fixed generalisation grammar plus the automatic ledger check (no LoRA):** 50 entries of the frozen open
-sets are substitution instances (of the law or its dual) of certified nontrivial laws found while repairing OTHER,
-non-target laws: 19 hard-tier entries and 31 ALPS-OPEN entries, 14 distinct artifacts. Checker: ALPS's construction
-judge as reproduced by `p8.saturate8` (Vampire 5.1.0: (A) E |- entry, (B) E plus two distinct elements saturates
-under a complete strategy); all 50 accepted, at most 0.11 s. Per entry: artifact, source law and verdicts in
-`runs8/cone/ledger_confirmed.json`. Status: checker-accepted by the benchmark's ATP judge; not Lean-verified; open
-on the frozen ALPS record; novelty against Trace-Tree undetermined (A9); Twee stops without a proof of collapse on
-all 14 artifacts, which is consistent but not an independent certificate. For a hard-tier entry the certificate
-means "Austin" only together with ALPS's own result that the entry has no nontrivial finite model.
+### A12. Term models written by a program and checked by the kernel
+- **Statement.** For a completed system whose rules have variables as right sides: carrier = all binary trees;
+  product = value of the first rule whose left side the pair matches, else the node. The proof of the law is found
+  by symbolic evaluation, innermost product first: the pair is an instance of a left side, or cannot be one (no
+  unifier, or an earlier case assumption forbids it), or becomes one after refining variables (case split, the
+  positive branch substitutes the unifier).
+- **Proof status.** Lean, per system: `p8/leanmodel9.py` writes the file, the kernel checks it; axioms propext,
+  Classical.choice, Quot.sound. No general theorem is claimed: when a branch does not end in the law's left side or
+  Lean rejects the file, the system gets no certificate.
+- **Evidence.** 22 systems certified by the program (1 to 5 rules, 0 to 54 case splits, 1 to 32 s), among them one
+  that was proved by hand before and three with a rule whose right side is not a variable; with the 7 hand-written
+  models, 28 distinct systems have a kernel-checked model. Failures: one system where the one-step product is not a
+  model under any of four rule priorities (O1616); one two-equation system where a `grind` step fails (H2127); a
+  first untargeted pass also stopped on many laws of one family at the limit of 60 case splits (limit now 150, not
+  rerun on those).
+  `proofs/phase8/LedgerSettled.lean`: 70 open entries with a kernel proof of their Austin statement
+  (sha256 3cb5c642182714ba5a0b52ef3d18036b5cceb2e513bcd5938f2826bd1d3bf925).
+- **Change to the LoRA.** A system proposed by any arm that settles an open entry gets its kernel replay without a
+  hand-written proof (the directive's "step done by hand").
+
+### A13. The adapter that proposes rewrite systems (directive of 04:41)
+- **Task.** Input: a law whose own completion does not end, with or without the obstruction (the two shortest
+  critical pairs of the failed completion whose normal forms differ). Output: rules. Accepted when the exact
+  completion of the proposal (or of the proposal with the law) ends and the law has equal normal forms; every
+  acceptance is confirmed by ALPS's judge. Training rows: 4,726 exact-checked (law, system) pairs built as
+  instances of 473 exact systems; whole families (131, by instantiation and mirror image) held out.
+- **Evidence, standard configuration** (Qwen3-0.6B, 250 steps, 8 proposals, 182 held-out laws, seeds 0/1/2; laws
+  settled per 1,000 s of total cost, training included): adapter with obstruction 114 / 107 / 113 laws (176 / 147 /
+  207); without 111 / 101 / 105 (173 / 166 / 164); with another law's obstruction 88 / 87 / 84; frozen model with
+  three worked examples 3; one-step grammar 173 (490); 8 random generalisation walks 56 / 57 / 65 (137 / 85 / 122);
+  random rule sets 1 / 1 / 2; Vampire at 10 s 10 (5.7); Twee at 10 s 0. **The win condition of the directive is not
+  met in this configuration: the fixed grammar is ahead by 2.4 to 3.3 times.**
+- **Obstruction.** With minus without: +3, +6, +8 laws of 182 (+3.1 points); on the 26 deep laws -1, 0, +2. A wrong
+  obstruction costs 20 to 29 laws. The record is read but not needed: every critical pair of a law's completion is
+  a consequence of the law, so the record carries no information the law does not carry; what is measured is help
+  with computation only. C14.1 is not supported on this channel either.
+- **Guesses needed.** First guess 35 % of the laws, two 46 %, four 55 %, eight 62 %.
+- **Deep laws** (the ledger and every one-step generalisation fail; 26 laws): adapter 10 / 8 / 8, without
+  obstruction 11 / 8 / 6, random walks 5 / 6 / 6, grammar with the judge 3, Vampire 1, Twee 0. Per second with the
+  training charged in full to 26 laws the adapter is not ahead of random walks; without the training it is ahead
+  about threefold.
+- **Lean configuration** (law-only target, 120 steps, 2 proposals, all 921 held-out laws; clean sequential run):
+  LEAN_RESULT_PLACEHOLDER
+- **Change to the LoRA.** Two guesses, law-only output, exact acceptance, short training; the obstruction is left
+  out unless it pays for the completion that produces it.
+
+### A14. Which arm goes first: hit rate over price
+- **Statement.** For one law and arms that succeed independently with probabilities p_i at costs c_i, trying the
+  arms in decreasing order of p_i / c_i minimises the expected cost up to the first success. T12.3 gives
+  E N = 1/q(V) calls for one arm; with prices the quantity to compare across arms is q(V)/c, not q(V).
+- **Proof status.** Paper (exchange of two neighbours: a before b is cheaper iff p_a/c_a >= p_b/c_b). Classical.
+- **Evidence.** A13: the grammar has the highest hit rate (95 % to 97 %); which arm has the highest ratio depends on
+  the configuration and is what the clean run of the lean configuration measures.
+
+### A15. Instances of known systems are almost never deep
+- **Finding (measured).** Of 10,803 instances of exact systems (3 to 7 substitution steps, at most 20 leaves) whose
+  own completion does not end, 53 (0.5 %) defeat the ledger and every one-step generalisation. One grammar step
+  replaces every occurrence of a subterm, and most intermediate generalisations already complete.
+- **Consequence.** A held-out test built from instances cannot show an advantage "at depth"; the open list is the
+  population where the one-step grammar fails (it settled 17 of 4,617 there).
+
+### A16. Generalising the obstruction (the repair of spec section 4.2 in rewriting terms)
+- **Statement.** For a law whose completion does not end, generalise by one step a rule that the failed completion
+  derived (a certified consequence of the law); accept the candidate g when the exact completion of {law, g} ends.
+  With the law itself as the rule this is the one-step grammar.
+- **Proof status.** The acceptance is exact (A10). No claim about how often a candidate exists.
+- **Evidence (fixed grammar, no learning).** 26 deep dev laws, 19 examined: 2 settled, both from a derived rule,
+  1.8 per 1,000 CPU-seconds. Open laws: law-only pass over all 4,617: 17 settled (3.8 per 1,000 CPU-seconds); full
+  version on 131 laws: 1 more (H2127, from a derived rule), 0.48 per 1,000 CPU-seconds.
+- **Change to the LoRA (not built).** Name the generalisation of the derived rule directly. This is the one place
+  found tonight where the record is needed to state the answer.
+
+### A17. Generator of Austin-type laws with consolidation (a deviation from section 4.2, logged at 04:04)
+- **Evidence (one seed, three rounds).** New artifacts without a finite model per 1,000 s of total cost: adapter 68,
+  373, 392 against random edits 154, 183, 215. Distinct open entries matched: adapter 31 in 1,753 s, random edits
+  33 in 3,272 s. Seeds 1 and 2 were not run.
+
+## B. Certified results on the frozen open list
+
+**By the adapter alone: none.** No open entry is settled only by an adapter-written system.
+
+**73 entries of the frozen open sets (ALPS hard tier and ALPS-open) are settled in some sense. Novelty is NOT
+established and not claimed** (`tools/tt_check.py` answers "settled" for every hard-tier entry and does not
+discriminate; the Trace-Tree quarantine was not opened).
+
+| source of the system | entries | hard tier | ALPS-open |
+|---|---|---|---|
+| fixed grammar on non-target laws + automatic ledger (earlier cycles) | 50 | 19 | 31 |
+| systems written by BOTH the generator adapter and the random-edit control | 5 | 4 | 1 |
+| fixed one-step grammar applied to the open laws, exact checker | 17 | 6 | 11 |
+| fixed obstruction grammar (generalised derived rule) | 1 | 1 | 0 |
+
+| trust level | entries |
+|---|---|
+| KERNEL: Austin statement proved in `proofs/phase8/LedgerSettled.lean` | 70 (29 hard tier, 41 ALPS-open) |
+| EXACT only (completion, no prover; judge accepts) | 2: O1616, H2127 |
+| SOLVER only (judge) | 1: O0215 |
+
+For a hard-tier entry the kernel statement is "a magma with two distinct elements satisfies the law"; "Austin"
+follows only together with ALPS's own result that the entry has no nontrivial finite model.
+Level 3 in the sense of the directive (an artifact made for one target settles another open entry): the 50 + 5
+entries of the first two rows were settled by artifacts made for non-target laws or for no law at all; the 18
+entries of the last two rows were targets of the control that settled them.
+
+OPEN_STAGE_PLACEHOLDER
 
 ## C. Open items of this phase
 
-Filled in as the queued runs finish: seeds 1 and 2; the point-memory and no-memory variants of the loss; the
-"cost per settled law" loss; the variant in which the cones of the trace are not free (can the adapter learn the
-cone lemma from the trace text); law generators with yield weights against random edits; Qwen3-1.7B.
+- Seeds 1 and 2 of the cone-cost loss (A4) and of the generator rounds (A17) were not run.
+- A proposer for A16 (generalise the derived rule) is not built; the fixed version costs about 32 CPU-seconds per
+  open law and has been run on 131 of 4,617.
+- The term-model program (A12) fails on two systems (O1616, H2127) and was not rerun on the family that hit the
+  old case-split limit.
+- The exact checker uses one term order; 3,896 solver-accepted laws stay outside it.
+- Public-record check of the 73 entries: only the two papers named in the notebook were consulted.

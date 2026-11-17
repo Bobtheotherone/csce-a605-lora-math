@@ -2106,3 +2106,100 @@ machine: nothing else of mine running; one driver; training, generation and chec
 other; same rows, seeds, steps and proposals budget; names with the prefix Q. The contaminated rows above stay on
 record and are not used for the verdict. The obstruction cost stays charged to the act arm (it is the price of the
 record). The verdict is (c) of P15 as written: act ahead of every control per second on all three seeds.
+
+## 2026-11-17 07:16:03 — P15 outcome (clean sequential run, 06:42 to 07:13); P14 final rows; 70 entries kernel-checked
+
+**P15, clean run (`p8/tm_lean.ps1 -Quiet`; all 921 held-out laws of fold 0; lean rows, 120 steps, 2 proposals,
+exact acceptance confirmed by the judge; nothing else of mine running; every row of
+`python -m p8.tm9 table --fold 0 --prefix Q_`).**
+
+| run | settled of 921 | train | gen | obst | exact | judge | total s | per 1,000 s | on the 278-law subset: settled, s, per 1,000 s | exact checks |
+|---|---|---|---|---|---|---|---|---|---|---|
+| act s0 | 430 | 55 | 47 | 152 | 148 | 9 | 411 | 1,045.5 | 116, 132, 879.4 | 1,440 |
+| act s1 | 362 | 63 | 68 | 152 | 120 | 8 | 412 | 879.2 | 106, 129, 819.8 | 1,460 |
+| act s2 | 474 | 57 | 48 | 152 | 114 | 12 | 381 | 1,242.9 | 118, 118, 998.8 | 1,418 |
+| facts s0 | 386 | 48 | 53 | 0 | 134 | 13 | 247 | 1,562.1 | 111, 84, 1,324.1 | 1,463 |
+| facts s1 | 405 | 50 | 45 | 0 | 175 | 10 | 279 | 1,452.8 | 102, 97, 1,050.5 | 1,463 |
+| facts s2 | 365 | 45 | 46 | 0 | 165 | 17 | 274 | 1,333.2 | 105, 82, 1,282.0 | 1,498 |
+| one-step grammar | 897 | 0 | 0 | 0 | | | 883 | 1,015.5 | 262, 311, 843.0 | 3,117 |
+| random walks, 2 per law, s0 / s1 / s2 | 144 / 145 / 125 | | | | | | 224 / 226 / 204 | 642.1 / 641.1 / 612.2 | 37 / 39 / 26 laws | 1,767 / 1,760 / 1,777 |
+| random walks, 8 per law, s0 | 433 | | | | | | 725 | 597.1 | 105, 286, 367.8 | 5,536 |
+
+The obstruction cost of 152 s is the sum stored at build time, when other jobs of mine were running. Re-timed
+alone at 07:15 (one process, the same 921 completions): 90.5 s wall, 88.6 s CPU. With 90.5 s the act rows are
+350 s, 351 s and 320 s: 1,230, 1,033 and 1,481 per 1,000 s. Vampire and Twee at 10 s per law were measured in P13
+on 182 of these laws: 5.7 and 0 per 1,000 s. The frozen model was not rerun (P13: 6 per 1,000 s).
+
+**Against P15.**
+- (a) HELD: act settles 47 %, 39 %, 51 % (predicted 38 % to 50 %; seed 2 just above); 879 to 1,243 per 1,000 s
+  (predicted 450 to 1,100; seed 2 above).
+- (b) grammar 97.4 % (predicted 90 % to 96 %: just above) at 0.96 s per law: 1,016 per 1,000 s (predicted 480 to
+  760: WRONG, the grammar is cheaper on a quiet machine than I assumed).
+- (c) as written, "act ahead of the grammar on all three seeds": **NOT MET with the stored obstruction cost** (seed 1:
+  879 against 1,016). With the obstruction cost re-timed alone it is ahead on all three, on seed 1 by 1.7 %
+  (1,033 against 1,016), which is no margin. On the 278-law subset act is ahead on seeds 0 and 2 only.
+- **The adapter WITHOUT the obstruction is ahead of every control on all three seeds**, on the 921 laws
+  (1,562 / 1,453 / 1,333 against 1,016: 1.31 to 1.54 times) and on the 278-law subset (1,324 / 1,051 / 1,282
+  against 843). It settles fewer laws than the grammar (40 % to 44 % against 97 %); it is ahead per second because
+  it spends 1.6 exact checks per law where the grammar spends 3.4 and the grammar's failing candidates run into the
+  completion limits.
+- (d) HELD: random walks with 2 per law 14 % to 16 % (612 to 642 per 1,000 s), below both adapter arms on all seeds.
+- (e) WRONG as a per-seed statement: act minus facts = +44, -43, +109 laws (+4.8, -4.7, +11.8 points); paired: seed 0
+  act only 181, facts only 137; seed 1 125 against 168; seed 2 211 against 102. Mean +37 laws (+4.0 points) with a
+  spread between seeds larger than the mean: no stable gap; the short training makes seeds differ by up to 12 points.
+- Of the 24 laws the grammar misses, act settles 2, 4 and 4.
+
+**Verdict on the directive's win condition** ("the LoRA settles more held-out laws per unit cost than every control,
+across 3 seeds"): MET by the adapter without the obstruction in the lean configuration, under the acceptance and
+cost ledger declared before the run. NOT clearly met by the adapter with the obstruction (two seeds ahead, one
+level or behind depending on which obstruction timing is used). Not met by either arm in the standard configuration
+(P13). **Caveat, not yet measured:** the comparison depends on the checker's limits. The grammar's cost is mostly
+failed candidates that run to the 1 s completion limit; the law-only grammar pass on the open laws ran with a
+0.3 s limit at 83 ms per candidate. A control tuned that way could be cheaper than measured here. A sensitivity run
+with the tight limits for both arms is queued after the open-law stage.
+
+**Decision.** My own P15 text tied the open-law stage to (c) for the act arm, which failed as written. The
+directive's condition is about "the LoRA"; it holds for the arm without the obstruction. I take the directive's
+wording as the gate and run the open-law stage as one short cycle with both arms and the random-walk control,
+prediction first (next entry). The reader who wants the stricter gate should read the open-law results as run
+before it was passed.
+
+**P14 final rows (26 deep laws).** act 10 / 8 / 8; facts 11 / 8 / 6; random walks 5 / 6 / 6; grammar with the judge
+3 (1,538 s); Vampire 1; Twee 0; enumeration to depth 2 did not finish in 25 minutes and was stopped. Against P14:
+(a) held; (b) held; (c) random walks WRONG (5 to 6, predicted 0 to 3), grammar with the judge held (3), Vampire and
+Twee held, enumeration not measured; (d) held in both parts so far (with the training charged in full the adapter
+is not ahead of random walks: 19 to 26 against 24 to 35 per 1,000 s; without it 76 to 107).
+
+**Kernel count (06:50).** The term-model program now allows rules with a non-variable right side (the value is the
+tree built from the matched pieces; the kernel decides) and closes direct size cycles by unfolding before `grind`.
+Three more systems certified (O0021, O0431, O0999). `LedgerSettled.lean`: 70 theorems, lean exit 0, axioms
+Classical.choice, Quot.sound, propext, sha256 3cb5c642182714ba5a0b52ef3d18036b5cceb2e513bcd5938f2826bd1d3bf925.
+Hard tier 29, ALPS-open 41. Not kernel-checked: O1616 (the one-step product is not a model under four rule
+priorities), H2127 (a `grind` step fails), O0215 (solver-accepted only). Correction to the entry of 06:42: the
+registry then held 19 systems in all, not 19 plus 5.
+
+## 2026-11-17 07:16:03 — Open-law stage: prediction P16 (before the run)
+
+**Targets.** The 4,599 open entries (hard tier and ALPS-open) left by every control so far: no exact system on
+record settles them (automatic ledger), their own exact completion does not end (0 of 4,617 ended), and no one-step
+generalisation of the law completes (the law-only grammar settled 17, the obstruction grammar 1 more on its slice).
+ALPS's own provers failed on all of them by the definition of the list. The adapter sees the law text and, in the
+act arm, the obstruction of the law's own failed completion; it sees no other open entry. Nothing reads an answer
+file. Every construction is the adapter's or a control's (A1).
+
+**Runs (`p8/tm_open.ps1`, sequential, one seed first).** Lean adapters trained on ALL families (law-only target,
+120 steps): act and facts; 4 proposals per law; exact acceptance (the completion of the proposal, or of the
+proposal with the law, ends); every exact acceptance confirmed by the judge (queries A and B, 10 s). Control on the
+same laws with the same acceptance: 4 random generalisation walks per law. Then every accepted system is completed
+and checked against the WHOLE open list by normal forms (A6); an entry is LoRA-only when adapter systems settle it
+and no control system, no system on record and no direct completion does. A hit is reported only after the judge,
+the kernel replay (`p8/leanmodel9.py`), `tools/tt_check.py` and the public-record check.
+
+**Prediction P16** (guesses).
+- (a) The adapter arms together settle 0 to 15 of the 4,599 laws directly (my median: 4). The dev numbers do not
+  transfer: there the one-step grammar already reaches 97 %, and on the laws it misses the adapter reaches a third;
+  here the grammar has been through the whole list and found 17.
+- (b) Random walks (4 per law) settle 0 to 8 (median 2).
+- (c) LoRA-only entries after the ledger: 0 to 10 (median 2); at least one: odds 55 %.
+- (d) Level 3 (an accepted system settles an open entry other than the law it was proposed for): at most 3 entries.
+- (e) act minus facts on the laws settled: inside ±3.

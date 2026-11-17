@@ -39,6 +39,9 @@ class Unsupported(Exception):
     pass
 
 
+ORDER = {"name": "given"}
+
+
 def is_op(t) -> bool:
     return isinstance(t, tuple) and len(t) == 3
 
@@ -98,8 +101,10 @@ def dexpr(base: str, path) -> str:
 def prep_rules(rules) -> list:
     out = []
     for i, (lhs, rhs) in enumerate(rules, 1):
-        if kb9.is_var(lhs) or not kb9.is_var(rhs):
-            raise Unsupported("a rule whose right side is not a variable")
+        # 06:50: a right side that is not a variable is allowed: the value is then the tree built from the matched
+        # pieces.  Nothing is assumed about it: the kernel accepts the file only if the law holds for this product.
+        if kb9.is_var(lhs):
+            raise Unsupported("a rule whose left side is a variable")
         P, Q = lhs
         if kb9.is_var(P) and kb9.is_var(Q):
             raise Unsupported("a rule x*y -> x")
@@ -115,8 +120,8 @@ def prep_rules(rules) -> list:
                 walk(t[1], base, path + (1,))
         walk(P, "a", ())
         walk(Q, "b", ())
-        if rhs not in paths:
-            raise Unsupported("the right side does not occur on the left")
+        if any(v not in paths for v in kb9.occ(rhs)):
+            raise Unsupported("a variable of the right side does not occur on the left")
         out.append({"i": i, "P": P, "Q": Q, "v": rhs, "order": order, "paths": paths})
     return out
 
@@ -141,7 +146,7 @@ def header(R: list, ns: str, title: str) -> str:
         # a variable right factor needs a conjunct exactly when the variable already occurs in the left factor
         cb = None if (kb9.is_var(r_["Q"]) and r_["paths"][r_["Q"]] == ("b", ())) else f"b = {pat(r_['Q'], d)}"
         conj = [c for c in (ca, cb) if c]
-        L.append(f"/-- rule {i}:  {pat(r_['P'], n)} * {pat(r_['Q'], n)}  ->  {n(r_['v'])} -/\n"
+        L.append(f"/-- rule {i}:  {pat(r_['P'], n)} * {pat(r_['Q'], n)}  ->  {pat(r_['v'], n)} -/\n"
                  f"def c{i} (a b : Tr) : Prop := {' ∧ '.join(conj)}\n")
         L.append(f"instance (a b : Tr) : Decidable (c{i} a b) := by unfold c{i}; exact inferInstance\n")
         xs = " ".join(n(v) for v in r_["order"])
@@ -157,16 +162,17 @@ def header(R: list, ns: str, title: str) -> str:
         L.append(f"theorem c{i}_elim {{a b : Tr}} (h : c{i} a b) : ∃ {xs}, a = {pat(r_['P'], n)} ∧ b = {pat(r_['Q'], n)} :=\n"
                  f"  ⟨{wit}, {pa}, {pb}⟩\n")
         L.append(f"theorem c{i}_intro ({xs} : Tr) : c{i} {pat(r_['P'], n)} {pat(r_['Q'], n)} := by\n  simp [c{i}, l, r]\n")
+    val = lambda r_: pat(r_["v"], lambda v: dexpr(*r_["paths"][v]))
     body = "node a b"
     for r_ in reversed(R):
-        body = f"if c{r_['i']} a b then {dexpr(*r_['paths'][r_['v']])} else {body}"
+        body = f"if c{r_['i']} a b then {val(r_)} else {body}"
     L.append(f"def op (a b : Tr) : Tr := {body}\n")
     allneg = " ".join(f"(h{r_['i']} : ¬ c{r_['i']} a b)" for r_ in R)
     L.append(f"theorem op_free {{a b : Tr}} {allneg} : op a b = node a b := by\n  simp [op, {', '.join('h' + str(r_['i']) for r_ in R)}]\n")
     for r_ in R:
         i = r_["i"]
         hyps = " ".join(f"(h{j} : ¬ c{j} a b)" for j in range(1, i)) + f" (h{i} : c{i} a b)"
-        L.append(f"theorem op_c{i} {{a b : Tr}} {hyps.strip()} : op a b = {dexpr(*r_['paths'][r_['v']])} := by\n"
+        L.append(f"theorem op_c{i} {{a b : Tr}} {hyps.strip()} : op a b = {val(r_)} := by\n"
                  f"  simp [op, {', '.join('h' + str(j) for j in range(1, i + 1))}]\n")
     return "\n".join(L)
 
@@ -214,7 +220,10 @@ class Gen:
         out.append("  have s2 := congrArg sz eb")
         if kill is not None:
             out.append(f"  have w := c{kill[0]}_intro {' '.join(show(t) for t in kill[1])}")
-        out.append("  grind [sz]")
+        # a direct cycle (v = t with v inside t) is closed by unfolding the sizes; everything else by grind
+        out.append("  first")
+        out.append("    | ((try simp only [sz] at s1); (try simp only [sz] at s2); omega)")
+        out.append("    | grind [sz]")
         return f"hn{k}"
 
     def run(self, lhs, expr, negs, out):
@@ -241,7 +250,7 @@ class Gen:
         if kind == "yes":
             k = self.fresh()
             out.append(f"have hy{k} : c{r_['i']} {show(A)} {show(B)} := c{r_['i']}_intro {' '.join(show(data[v]) for v in r_['order'])}")
-            expr2 = replace_all(expr, node, data[r_["v"]])
+            expr2 = replace_all(expr, node, kb9.subst(r_["v"], data))
             out.append(f"rw [op_c{r_['i']} {' '.join(hyps + ['hy' + str(k)])}]")
             out.append(f"show {show(lhs)} = {show(expr2)}")
             return self.run(lhs, expr2, negs, out)
@@ -261,7 +270,7 @@ class Gen:
         ren2, lp2 = self.rename(r_)
         if not kb9.match(lp2, (node2[1], node2[2]), m):
             raise Unsupported("the refined pair is not an instance of the rule")
-        expr3 = replace_all(expr2, node2, m[ren2[r_["v"]]])
+        expr3 = replace_all(expr2, node2, kb9.subst(kb9.subst(r_["v"], ren2), m))
         pos.append(f"rw [op_c{r_['i']} {' '.join(hyps + ['hm' + str(k)])}]")
         pos.append(f"show {show(lhs2)} = {show(expr3)}")
         self.run(lhs2, expr3, negs2, pos)
@@ -272,13 +281,20 @@ class Gen:
             out.extend("  " + x for x in branch[1:])
 
 
-def emit(law_text: str, ns: str):
-    """(lean text, info) or raises Unsupported"""
+def emit(law_text: str, ns: str, extra=()):
+    """(lean text, info) or raises Unsupported.  extra: further equations of the system (texts); the theorem is the law"""
     G = parse_law(law_text)
-    c = kb9.complete([(G[1], G[0])], max_rules=10, max_steps=400, time_limit=10.0)
+    c = kb9.complete([(G[1], G[0])] + [parse_law(e) for e in extra], max_rules=10, max_steps=400, time_limit=10.0)
     if not (c["ok"] and c["rules"]):
         raise Unsupported("the completion does not end: " + c["why"])
-    R = prep_rules(c["rules"])
+    rules = list(c["rules"])
+    if ORDER["name"] == "rev":                              # the priority of the rules in the product is a free choice
+        rules.reverse()
+    elif ORDER["name"] == "big":
+        rules.sort(key=lambda lr: -kb9.size(lr[0]))
+    elif ORDER["name"] == "small":
+        rules.sort(key=lambda lr: kb9.size(lr[0]))
+    R = prep_rules(rules)
     g = Gen(R)
     out = []
     g.run(G[0], to_op(G[1]), [], out)
@@ -290,13 +306,14 @@ def emit(law_text: str, ns: str):
     return text, {"rules": len(R), "splits": g.splits, "steps": g.n, "vars": nv}
 
 
-def check(law_text: str, timeout: int = 300) -> dict:
+def check(law_text: str, timeout: int = 300, extra=()) -> dict:
     PROOFS.mkdir(parents=True, exist_ok=True)
-    tag = hashlib.sha256(law_text.encode()).hexdigest()[:10]
+    tag = hashlib.sha256((law_text + "|" + "|".join(extra)).encode()).hexdigest()[:10] if extra else \
+        hashlib.sha256(law_text.encode()).hexdigest()[:10]
     ns = f"MDLab.TermModel.A{tag}"
-    rec = {"law": law_text, "ns": ns, "file": f"TM_{tag}.lean", "ok": False}
+    rec = {"law": law_text, "ns": ns, "file": f"TM_{tag}.lean", "ok": False, "extra": list(extra)}
     try:
-        text, info = emit(law_text, ns)
+        text, info = emit(law_text, ns, extra)
     except Unsupported as e:
         rec["why"] = f"unsupported: {e}"
         return rec
@@ -335,7 +352,9 @@ def register(rec: dict):
 
 
 def cmd_one(a):
-    rec = check(a.law)
+    ORDER["name"] = a.order
+    rec = check(a.law, extra=tuple(x for x in a.extra.split(";") if x.strip()))
+    rec["order"] = a.order
     print(json.dumps(rec, indent=1))
     if rec["ok"]:
         register(rec)
@@ -403,6 +422,8 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["one", "ledger"])
     ap.add_argument("law", nargs="?", default="")
     ap.add_argument("--tries", type=int, default=4)
+    ap.add_argument("--extra", default="", help="one: further equations of the system, separated by ';'")
+    ap.add_argument("--order", default="given", choices=["given", "rev", "big", "small"], help="priority of the rules in the product")
     a = ap.parse_args(argv)
     return globals()["cmd_" + a.cmd](a)
 

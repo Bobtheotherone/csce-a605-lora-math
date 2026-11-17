@@ -245,5 +245,44 @@
   "rules": 1,
   "splits": 0,
   "written": "2026-11-17 06:40:22"
+ },
+ "x = (((y*y)*x)*x)*((x*z)*w)": {
+  "file": "auto/TM_d663d9b80d.lean",
+  "ns": "MDLab.TermModel.Ad663d9b80d",
+  "sha256": "3acd0f6c4db33c71068bbdde709afce2d75bf8502eb760b7ed5e936a0bf350f7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 4,
+  "splits": 45,
+  "written": "2026-11-17 06:47:06"
+ },
+ "x = (((((y*y)*z)*x)*y)*y)*(x*w)": {
+  "file": "auto/TM_bc3d41c6c7.lean",
+  "ns": "MDLab.TermModel.Abc3d41c6c7",
+  "sha256": "89b3a53c989cfaabb3c3f17774f9c81631ae2bceef9fecb8226289e44cc4c4cd",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 2,
+  "written": "2026-11-17 06:47:53"
+ },
+ "x = (((y*y)*((x*x)*z))*y)*(x*w)": {
+  "file": "auto/TM_8df30ae9a9.lean",
+  "ns": "MDLab.TermModel.A8df30ae9a9",
+  "sha256": "63d67eb93004c0850100f919dc1ad5c842ab4c061710d061ec5e568b3f4d8623",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 2,
+  "written": "2026-11-17 06:47:54"
  }
 }
