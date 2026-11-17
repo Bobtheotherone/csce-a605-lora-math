@@ -75,6 +75,34 @@ def cmd_build(a):
     return 0
 
 
+def cmd_buildfam(a):
+    """rows for the family folds of p8.cgen9 buildfam: the generator of fold f is trained on the accepted artifacts of
+    the training families only (uni: once each; yield: multiplicity = training laws entailed, capped)."""
+    from p8 import cgen9
+    OUT.mkdir(parents=True, exist_ok=True)
+    pairs = json.loads((CL.OUT / "l3_dev_d3.json").read_text())["pairs"]
+    cover = {}
+    for p in pairs:
+        cover.setdefault(p["G"], set()).add(p["settles"])
+    for m in CL.load_menus(a.depth):
+        for i in m["V"]:
+            cover.setdefault(m["G"][i], set()).add(m["id"])
+    for f in range(a.folds):
+        tj = json.loads((cgen9.OUT / f"tasks_f{f}.json").read_text())
+        test = set(tj["tasks"])
+        art = sorted(tj["train_artifacts"])
+        rows_uni = [{"prompt": PROMPT, "target": g} for g in art]
+        rows_y = []
+        for g in art:
+            y = len(cover.get(g, set()) - test)
+            rows_y += [{"prompt": PROMPT, "target": g}] * max(1, min(CAP, y))
+        (OUT / f"rows_uni_f{f}.json").write_text(json.dumps(rows_uni))
+        (OUT / f"rows_yield_f{f}.json").write_text(json.dumps(rows_y))
+        print(f"fold {f}: training artifacts {len(art)}, rows uni {len(rows_uni)}, rows yield {len(rows_y)}, held-out laws {len(test)} "
+              f"(pool A {sum(1 for i in test if i[0] == 'A')})")
+    return 0
+
+
 def mutate(G, rng):
     """a random edit of a law x = T: one variable occurrence renamed, or one subterm replaced by a variable or by a
     product of two variables (the control 'random edits')."""
@@ -109,6 +137,15 @@ def cmd_sample(a):
     d = OUT / a.name
     d.mkdir(parents=True, exist_ok=True)
     menus, cover, train_art, test_art = ledger_data(a.depth)
+    fam_test = None
+    if a.tag:                                               # a family fold: held-out families, their artifacts unseen
+        from p8 import cgen9
+        tj = json.loads((cgen9.OUT / f"tasks{a.tag}.json").read_text())
+        fam_test = set(tj["tasks"])
+        tr = set(tj["train_artifacts"])
+        allart = {**train_art, **test_art}
+        train_art = {g: allart.get(g, set()) for g in tr}
+        test_art = {g: s for g, s in allart.items() if g not in tr}
     known = {}                                              # every law text with a stored verdict
     for line in (K.LAB / "runs8" / "lattice" / f"pool_d{a.depth}.jsonl").read_text().splitlines():
         r = json.loads(line)
@@ -122,9 +159,11 @@ def cmd_sample(a):
         base = sorted(train_art)
         texts = []
         while len(texts) < a.n:
-            G = mutate(parse_law(rng.choice(base)), rng)
-            if G is not None:
-                texts.append(show_law(G))
+            G = parse_law(rng.choice(base))
+            for _ in range(rng.randint(1, a.edits)):        # --edits 1: one random edit; larger: up to that many
+                G2 = mutate(G, rng)
+                G = G2 if G2 is not None else G
+            texts.append(show_law(G))
     else:
         from src import qwen5
         K.high_priority()
@@ -170,7 +209,11 @@ def cmd_sample(a):
     skipped = len(new) - len(jobs)
     res = T.run_batch(jobs, d / "judge.jsonl", a.workers, lambda *x: None) if jobs else {}
     status = {new[int(j["id"][1:])]: gen8.status_of(res.get(j["id"], {})) for j in jobs}
+    checker_secs = sum(float(res.get(j["id"], {}).get("secs") or 0.0) for j in jobs)
     cert = [g for g, s in status.items() if s == "saturates"]
+    # a held-out artifact that the generator wrote exactly is accepted by its stored verdict (no new call)
+    rewritten = [g for g in seen if g in test_art] if fam_test is not None else []
+    t_led = time.time()
     train_settled = set()
     for g in train_art:
         train_settled |= cover.get(g, set()) | train_art[g]
@@ -194,7 +237,25 @@ def cmd_sample(a):
     if f.exists():
         prev = {(r["set"], r["open_id"]) for r in json.loads(f.read_text())["rows"] if r["certified"]}
     open_new = sorted({(x["set"], x["open_id"]) for x in led} - prev)
-    summ = {"name": a.name, "control": a.control or "lora", "adapter": a.adapter, **tot, "judged": len(jobs), "skipped_firewall": skipped,
+    fam = {}
+    if fam_test is not None:                                # held-out families: laws settled by accepted artifacts
+        hit = set()
+        for g in cert + rewritten:
+            G = parse_law(g)
+            hit |= {j for j in fam_test if cone9.settles(G, pool[j])}
+        train_secs = 0.0
+        if a.adapter not in (None, "none") and (K.LAB / a.adapter / "train_info.json").exists():
+            train_secs = float(json.loads((K.LAB / a.adapter / "train_info.json").read_text())["seconds_total"])
+        ledger_secs = time.time() - t_led
+        total = train_secs + gen_secs + checker_secs + ledger_secs
+        opened = {(x["set"], x["open_id"]) for x in led}
+        fam = {"tag": a.tag, "held_out_laws": len(fam_test), "held_out_pool_A": sum(1 for j in fam_test if j[0] == "A"),
+               "held_out_artifacts_rewritten": len(rewritten), "settled_held_out": len(hit),
+               "settled_held_out_pool_A": sum(1 for j in hit if j[0] == "A"), "train_secs": round(train_secs, 1),
+               "checker_secs": round(checker_secs, 1), "ledger_secs": round(ledger_secs, 1), "total_secs": round(total, 1),
+               "settled_per_1000s": round(1000 * len(hit) / max(total, 1e-9), 3),
+               "open_per_1000s": round(1000 * len(opened) / max(total, 1e-9), 3)}
+    summ = {"name": a.name, "control": a.control or "lora", "adapter": a.adapter, **tot, **fam, "judged": len(jobs), "skipped_firewall": skipped,
             "certified_new": len(cert), "collapsed_new": sum(1 for s in status.values() if s == "collapses"),
             "open_new": sum(1 for s in status.values() if s == "open"),
             "artifacts_settling_a_pool_law": sum(1 for r in rows if r["settles"]),
@@ -206,6 +267,19 @@ def cmd_sample(a):
                                                   "open_new": open_new, "newly_settled_pool_laws": sorted(newly)}, indent=0))
     (d / "summary.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps(summ))
+    return 0
+
+
+def cmd_famtable(a):
+    rows = [json.loads(f.read_text()) for f in sorted(OUT.glob("*/summary.json"))]
+    rows = [s for s in rows if s.get("tag")]
+    print(f"{'run':<18}{'fold':>5}{'held-out':>9}{'poolA':>6}{'judged':>7}{'acc.new':>8}{'rewritten':>10}{'settled':>8}{'poolA':>6}"
+          f"{'open':>5}{'open+':>6}{'train s':>8}{'gen s':>7}{'chk s':>7}{'led s':>7}{'total s':>8}{'settled/1000s':>14}{'open/1000s':>11}")
+    for s in sorted(rows, key=lambda s: (s["tag"], s["name"])):
+        print(f"{s['name']:<18}{s['tag']:>5}{s['held_out_laws']:>9}{s['held_out_pool_A']:>6}{s['judged']:>7}{s['certified_new']:>8}"
+              f"{s['held_out_artifacts_rewritten']:>10}{s['settled_held_out']:>8}{s['settled_held_out_pool_A']:>6}"
+              f"{s['open_entries_matched']:>5}{s['open_entries_not_in_the_earlier_50']:>6}{s['train_secs']:>8.0f}{s['gen_secs']:>7.0f}"
+              f"{s['checker_secs']:>7.0f}{s['ledger_secs']:>7.0f}{s['total_secs']:>8.0f}{s['settled_per_1000s']:>14.3f}{s['open_per_1000s']:>11.3f}")
     return 0
 
 
@@ -224,7 +298,10 @@ def cmd_table(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "sample", "table"])
+    ap.add_argument("cmd", choices=["build", "buildfam", "sample", "table", "famtable"])
+    ap.add_argument("--tag", default="", help="family fold of p8.cgen9 buildfam: _f0, _f1, _f2")
+    ap.add_argument("--folds", type=int, default=3)
+    ap.add_argument("--edits", type=int, default=1, help="control mutate: up to this many random edits per law")
     ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--name", default="x")
     ap.add_argument("--adapter", default=None)

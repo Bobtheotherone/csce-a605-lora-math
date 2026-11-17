@@ -149,6 +149,98 @@ def cmd_build(a):
     return 0
 
 
+def cmd_buildfam(a):
+    """The family test (2026-11-17 04:30).  Universe: the open pool laws that some known accepted artifact entails
+    (a node of their own lattice, or an artifact of another law through the ledger).  Families: connected components
+    of the graph 'artifact entails law'.  Fold f holds out whole families: the test laws of a fold, and every artifact
+    that entails one of them, never occur in its training rows, so no test law is settled by a training artifact and
+    the proposer must write an artifact of an unseen family.  Files tasks_f<f>.json, rows_yield_f<f>.json, rows_uni_f<f>.json."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    recs = pool_records()
+    lat = {}
+    for line in (K.LAB / "runs8" / "lattice" / "pool_d3.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        lat[r["id"]] = r
+    pairs = json.loads((K.LAB / "runs8" / "cone" / "l3_dev_d3.json").read_text())["pairs"]
+    targets, own = {}, {}
+    for i, r in lat.items():
+        if recs[i]["alone"]["status"] != "open":
+            continue
+        for n in r["nodes"]:
+            if n["status"] == "saturates":
+                targets.setdefault(i, set()).add(n["G"])
+                own.setdefault(i, []).append(n["depth"])
+    for p in pairs:
+        if recs[p["settles"]]["alone"]["status"] == "open":
+            targets.setdefault(p["settles"], set()).add(p["G"])
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for i, gs in targets.items():
+        for g in gs:
+            parent[find(("L", i))] = find(("G", g))
+    fam = {i: find(("L", i)) for i in targets}
+    roots = sorted({str(v) for v in fam.values()})
+    fold_of = {rt: int(hashlib.sha256(("p8fam|" + rt).encode()).hexdigest(), 16) % a.folds for rt in roots}
+    cover = {}
+    for i, gs in targets.items():
+        for g in gs:
+            cover.setdefault(g, set()).add(i)
+    info = {"written": K.now(), "universe": len(targets), "universe_pool_A": sum(1 for i in targets if i[0] == "A"),
+            "families": len(roots), "folds": {}}
+    for f in range(a.folds):
+        test = sorted(i for i in targets if fold_of[str(fam[i])] == f)
+        train = sorted(i for i in targets if fold_of[str(fam[i])] != f)
+        train_art = set()
+        for i in train:
+            train_art |= targets[i]
+        rng = random.Random(f)
+        rows_uni, rows_y = [], []
+        for i in train:
+            tg = sorted(targets[i])
+            rng.shuffle(tg)
+            tr = trace_of(recs[i])
+            for g in tg[:24]:
+                row = {"prompt": prompt(rng.choice(["act", "facts", "none"]), recs[i]["law"], tr), "target": g, "law": i}
+                rows_uni.append(row)
+                rows_y += [row] * min(CAP, len(cover[g] & set(train)))
+        (OUT / f"rows_uni_f{f}.json").write_text(json.dumps(rows_uni))
+        (OUT / f"rows_yield_f{f}.json").write_text(json.dumps(rows_y))
+        (OUT / f"rows_dev_f{f}.json").write_text(json.dumps(
+            [{"prompt": prompt("act", recs[i]["law"], trace_of(recs[i])), "target": sorted(targets[i])[0], "law": i} for i in test][:300]))
+        deep = [i for i in test if i not in own]
+        (OUT / f"tasks_f{f}.json").write_text(json.dumps({"tasks": test, "train_artifacts": sorted(train_art),
+                                                           "deep": deep, "own_depth": {i: min(own[i]) for i in test if i in own}}))
+        info["folds"][f] = {"train_laws": len(train), "train_artifacts": len(train_art), "rows_uni": len(rows_uni),
+                            "rows_yield": len(rows_y), "test_laws": len(test), "test_pool_A": sum(1 for i in test if i[0] == "A"),
+                            "test_families": len({str(fam[i]) for i in test}),
+                            "test_without_own_node_to_depth_3": len(deep), "of_these_pool_A": sum(1 for i in deep if i[0] == "A")}
+    (OUT / "fam_info.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps(info, indent=1))
+    return 0
+
+
+def cmd_trustrows(a):
+    """I2: flag the training rows by the standing of their target, and write the row set without solver-only targets.
+    trusted: the target law has a finite model checked exactly (p8.trust9); solver-only: accepted by saturation only."""
+    from p8 import trust9
+    rec = trust9.records()
+    for name in ("uni", "yield"):
+        rows = json.loads((OUT / f"rows_{name}.json").read_text())
+        ok = [r for r in rows if trust9.trusted(rec.get(r["target"]))]
+        unknown = sum(1 for r in rows if r["target"] not in rec)
+        (OUT / f"rows_{name}T.json").write_text(json.dumps(ok))
+        print(f"rows_{name}: {len(rows)} rows; target trusted by an exact finite model {len(ok)} ({len(ok) / max(1, len(rows)):.1%}); "
+              f"solver-only {len(rows) - len(ok)} (of these not searched {unknown}); laws left {len({r['law'] for r in ok})} of "
+              f"{len({r['law'] for r in rows})}; pool A laws left {len({r['law'] for r in ok if r['law'][0] == 'A'})} of "
+              f"{len({r['law'] for r in rows if r['law'][0] == 'A'})}; written rows_{name}T.json")
+    return 0
+
+
 def random_generalisation(L, rng, max_steps=6):
     G = L
     for _ in range(rng.randint(1, max_steps)):
@@ -167,8 +259,9 @@ def cmd_run(a):
     d = OUT / a.name
     d.mkdir(parents=True, exist_ok=True)
     recs = pool_records()
-    tj = json.loads((OUT / "tasks.json").read_text())
+    tj = json.loads((OUT / f"tasks{a.tag}.json").read_text())
     tasks, train_art = tj["tasks"], set(tj["train_artifacts"])
+    deep = set(tj.get("deep", []))
     if a.limit:
         tasks = tasks[:a.limit]
     laws = {i: parse_law(recs[i]["law"]) for i in tasks}
@@ -276,6 +369,7 @@ def cmd_run(a):
             "accepted_new": len(new_ok), "collapsed": sum(1 for s in status.values() if s == "collapses"),
             "undecided": sum(1 for s in status.values() if s == "open"),
             "settled": len(settled), "settled_pool_A": sum(1 for i in settled if i[0] == "A"),
+            "tag": a.tag, "tasks_deep": len(deep), "settled_deep": len(settled & deep),
             "open_entries": len(opened), "open_entries_outside_the_earlier_50": len(opened - prev),
             **{k: round(v, 1) if isinstance(v, float) else v for k, v in cost.items()}, "total_secs": round(total, 1),
             "settled_per_1000s": round(1000 * len(settled) / max(total, 1e-9), 3),
@@ -326,11 +420,12 @@ def cmd_table(a):
     rows = [json.loads(f.read_text()) for f in sorted(OUT.glob("*/summary.json"))]
     if (OUT / "enum.json").exists():
         rows += json.loads((OUT / "enum.json").read_text())["rows"]
-    print(f"{'run':<20}{'arm':<8}{'tasks':>6}{'cand':>6}{'judged':>7}{'acc.new':>8}{'settled':>8}{'poolA':>6}{'open':>5}{'open+':>6}"
+    rows = [s for s in rows if s.get("tag", "") == a.tag or (a.tag == "" and "tag" not in s)]
+    print(f"{'run':<20}{'arm':<8}{'tasks':>6}{'cand':>6}{'judged':>7}{'acc.new':>8}{'settled':>8}{'deep':>5}{'poolA':>6}{'open':>5}{'open+':>6}"
           f"{'train s':>8}{'gen s':>7}{'chk s':>7}{'led s':>7}{'total s':>8}{'settled/1000s':>14}{'open/1000s':>11}")
     for s in rows:
         print(f"{s['name']:<20}{s['arm']:<8}{s['tasks']:>6}{s.get('distinct_candidates', 0):>6}{s.get('checker_calls', 0):>7}"
-              f"{s.get('accepted_new', 0):>8}{s['settled']:>8}{s['settled_pool_A']:>6}{s.get('open_entries', 0):>5}"
+              f"{s.get('accepted_new', 0):>8}{s['settled']:>8}{s.get('settled_deep', 0):>5}{s['settled_pool_A']:>6}{s.get('open_entries', 0):>5}"
               f"{s.get('open_entries_outside_the_earlier_50', 0):>6}{s.get('train_secs', 0):>8.0f}{s.get('gen_secs', 0):>7.0f}"
               f"{s.get('checker_secs', 0):>7.0f}{s.get('ledger_secs', 0):>7.0f}{s['total_secs']:>8.0f}{s['settled_per_1000s']:>14.3f}"
               f"{s.get('open_per_1000s', 0):>11.3f}")
@@ -339,7 +434,9 @@ def cmd_table(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "run", "enum", "table"])
+    ap.add_argument("cmd", choices=["build", "buildfam", "run", "enum", "table", "trustrows"])
+    ap.add_argument("--tag", default="", help="task file suffix: '' (first split) or _f0, _f1, _f2 (family folds)")
+    ap.add_argument("--folds", type=int, default=3)
     ap.add_argument("--name", default="x")
     ap.add_argument("--arm", default="act", choices=["act", "facts", "none", "frozen", "rand"])
     ap.add_argument("--adapter", default=None)
@@ -349,7 +446,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--t", type=float, default=1.0)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--gen-batch", dest="gen_batch", type=int, default=64)
+    ap.add_argument("--gen-batch", dest="gen_batch", type=int, default=12, help="prompts per generation call (12 x k "
+                    "sequences: 64 overflowed 24 GB next to a training job on 2026-11-17)")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
     return globals()["cmd_" + a.cmd](a)

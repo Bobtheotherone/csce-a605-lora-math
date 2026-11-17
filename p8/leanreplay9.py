@@ -133,6 +133,12 @@ def cmd_entail(a):
 MODELS = {
     "x = (y*(x*x))*((y*z)*y)": ("TermModelE0.lean", "MDLab.TermModel.E0"),
     "x = (((((y*y)*z)*x)*y)*y)*y": ("TermModelE7.lean", "MDLab.TermModel.E7"),
+    "x = ((((y*y)*y)*y)*x)*(y*z)": ("TermModelE1.lean", "MDLab.TermModel.E1"),
+    "x = (y*z)*(x*(z*(z*z)))": ("TermModelE2.lean", "MDLab.TermModel.E2"),
+}
+# artifacts that are instances of a modelled law (the more general law is in the artifact's saturated set)
+ALIAS = {
+    "x = ((y*z)*w)*(x*(w*(w*w)))": "x = (y*z)*(x*(z*(z*z)))",
 }
 
 
@@ -158,9 +164,10 @@ def cmd_settle(a):
     for r in sorted(rows, key=lambda r: (r["set"], r["open_id"])):
         B = sets[r["set"]][r["open_id"]]
         E = parse_law(r["E"][0])
-        key, flip = r["E"][0], False
+        key, flip = ALIAS.get(r["E"][0], r["E"][0]), False
         if key not in MODELS:
             key = show_law((E[0], mirror(E[1])))             # the recorded E is the mirror image of a modelled law
+            key = ALIAS.get(key, key)
             flip = True
             if key not in MODELS:
                 continue

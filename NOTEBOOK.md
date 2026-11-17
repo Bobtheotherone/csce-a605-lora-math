@@ -1665,3 +1665,56 @@ the 2,505 accepted lattice nodes (all training and held-out targets of the menu 
 exact finite model (finite model checker, two table checkers) and 137 are solver-only; 74 of the 109 laws have at
 least one trusted target. Every failure label (collapse) is still solver-only. None of the 14 ledger artifacts has
 a finite model within the search, as expected for artifacts of laws without finite models.
+
+## 2026-11-17 04:30:50 — Lean: 33 open entries kernel-accepted; P8 and P10 outcomes; prediction P11 (before the run): family test
+
+**Lean replay, state at 04:26.** Four term models compile (core Lean 4.35.0, no sorry, axioms propext and Quot.sound):
+`TermModelE0.lean` (sha256 62FD6E3D15D9B8B83E4935FFF92C70099E8537AC8F283198ED42ED171736D9AF), `TermModelE7.lean`,
+`TermModelE1.lean` (artifact `x = ((((y*y)*y)*y)*x)*(y*z)`; rules R1 `(q(Y)*X)*(Y*Z) -> X`, R2 `(q(q(Y)*Z)*X)*Z -> X`
+with q(t) = ((t*t)*t)*t), `TermModelE2.lean` (law `x = (y*z)*(x*(z*(z*z)))`, of which the artifact
+`x = ((y*z)*w)*(x*(w*(w*w)))` is an instance; rules S1 `(Y*Z)*(X*cube(Z)) -> X`, S3 `Y*(X*cube(Y*cube(Z))) -> X`).
+In each, the rules are the unit equations of Vampire's saturated set, and the law is proved by three cases on the one
+inner product that can trigger a rule. `python -m p8.leanreplay9 settle` (04:26): `proofs/phase8/LedgerSettled.lean`,
+sha256 e49c821677529bafc8fe8523660e6c9ef7b8c59d89fe45fed7d6b2f547ff9806, exit code 0, 33 axiom reports, 0 errors:
+KERNEL-accepted Austin statements for 33 open entries: hard tier H0203, H0622, H0729, H1117, H1373, H1749, H2674,
+H2857, H3218, H3500, H3585, H3603, H3663, H3780 (14); ALPS-OPEN O0017, O0122, O0123, O0492, O0858, O0965 to O0974,
+O0976, O0978, O0979, O0980 (19). The other 17 candidates (10 artifacts): entailment kernel-accepted, model
+solver-accepted. Credit and novelty as written at 04:18: fixed grammar plus ledger, no LoRA; Trace-Tree check not
+discriminating; public record not checked.
+
+**P8 outcome** (`runs8/cone/eval_costnf_s0.json`, 04:27; the cone cost trained with the cones of the trace NOT free):
+on the new row "cone search, record of the trace given to no arm" act 1.473, facts 1.464, unrel 1.490, none 1.455
+expected calls; share of menu mass inside the cones of the trace 0.021 under every input. REFUTED: the adapter does
+not read the trace; it keeps its mass off collapsed nodes in general (2 % under all four inputs). The learned part
+of C14.1 stays at zero also under a loss that pays only for using the trace.
+
+**P10 outcome, seed 0** (`python -m p8.cgen9 table`; 585 held-out tasks, 8 samples per task; all solver-accepted).
+| arm | candidates entailing their task | judged | accepted new | settled | pool A | open entries | train s | generation s | checker s | total s | settled per 1,000 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| random edits | 1,607 | 1,024 | 0 | 0 | 0 | 0 | 0 | 3 | 66 | 69 | 0.00 |
+| LoRA, act | 1,424 | 1,009 | 2 | 1 | 0 | 0 | 236 | 169 | 16 | 421 | 2.38 |
+| LoRA, facts | 1,300 | 933 | 2 | 1 | 0 | 0 | 236 | 123 | 28 | 387 | 2.58 |
+| enumeration depth 1 / 2 / 3 | | | | 2 / 2 / 3 | 2 / 2 / 2 | | | | 991 / 1,143 / 1,152 | same | 2.02 / 1.75 / 2.60 |
+The act arm settles 1 task (predicted 1 to 8), random edits 0 (predicted 0 to 3); per 1,000 s the LoRA arm is above
+random edits but NOT above enumeration (2.38 against 2.60): that part of P10 fails. Obstruction against facts-only:
+1 task against 1 task, gap 0 (predicted within plus or minus 1). Open entries: none (predicted at least 3 re-found:
+fails). The `none` arm crashed on a file I was editing while the cycle ran (my error; it is rerun). The first
+launch of this cycle overflowed GPU memory next to a training job and was stopped at 04:21:36; the numbers above
+are from the relaunch with 12 prompts per generation call.
+Reading: counts of 0 to 3 cannot separate arms. Only 3 of the 585 tasks have an accepted generalisation within
+depth 3, and no open pool law is known to be settled only by another law's artifact: the settle-able dev universe
+is the 109 laws with an accepted node in their own lattice (16 from pool A), 15 artifact families.
+
+**Prediction P11: the family test** (`p8/fam_cycle.ps1`; `python -m p8.cgen9 buildfam`, `python -m p8.lawgen9 buildfam`).
+Whole families held out in 3 folds (held-out laws 14, 23, 72; pool A 8, 2, 6; training artifacts 1,695, 1,761, 136):
+no held-out law is entailed by a training artifact, so every settlement needs an artifact of an unseen family.
+- Unconditional generators, 3,000 samples: per 1,000 s of total cost the yield-weighted LoRA settles more held-out
+  laws than random edits of training artifacts (1 edit, and up to 3 edits) in at least 2 of the 3 folds. In fold 2
+  (136 training artifacts) I expect the LoRA near 0. This is a guess; I put it at about even odds.
+- Conditional proposer on the held-out laws (16 samples per law): it settles at least half of the held-out laws in
+  folds 0 and 1; random multi-step generalisations at 64 proposals per law do so too (a uniformly drawn lattice node
+  is accepted with rate 0.24), and, paying no training, they win on settled laws per unit of total cost. If so, the
+  break-even of T9.3 decides: with a checker call near 0.1 s the adapter's training (about 240 s) is repaid only
+  beyond roughly a thousand settle-able tasks.
+- Obstruction against facts-only at the same budget: within plus or minus 2 laws in every fold.
+- Open entries: the generators re-find some of the 50; outside the 50: none.
