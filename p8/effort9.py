@@ -186,9 +186,70 @@ def cmd_stored(a):
     return 0
 
 
+# ------------------------------------------------------------------ E6: bisection on a monotone chain
+def chain_queries(pi: list, K: int) -> int:
+    """checker calls of the alphabetic (Gilbert-Moore) search for the cut point K of a chain c_1 < ... < c_n
+    (c_k certified iff k <= K, collapsed iff k > K), driven by the predicted law pi over K in {0..n}.
+    One call asks 'is c_k certified?', that is 'K >= k?'.  Outcome j is found after at most
+    ceil(log2(1/pi_j)) + 1 calls."""
+    n1 = len(pi)
+    mid, acc = [], 0.0
+    for p in pi:
+        mid.append(acc + p / 2)
+        acc += p
+    a, b = 0, n1 - 1                      # candidate outcomes a..b
+    lo, hi = 0.0, 1.0
+    calls = 0
+    while a < b:
+        m = (lo + hi) / 2
+        k = next((j for j in range(a, b + 1) if mid[j] >= m), None)
+        if k is None:                     # every candidate midpoint is in the lower half
+            hi = m
+        elif k == a:                      # every candidate midpoint is in the upper half
+            lo = m
+        else:
+            calls += 1                    # the call 'K >= k?'
+            if K >= k:
+                a, lo = k, m
+            else:
+                b, hi = k - 1, m
+    return calls
+
+
+def cmd_chain(a):
+    """E6: E_P[calls of the alphabetic search driven by pi] <= cross-entropy(P, pi) in bits + 2, against the linear
+    ascent (K + 1 calls) and the enumeration in decreasing pi with one confirming call."""
+    rng = random.Random(a.seed)
+    worst_slack, rows = math.inf, []
+    for _ in range(a.instances):
+        n = rng.randint(4, 60)
+        P = [rng.random() ** rng.choice([1, 3, 6]) for _ in range(n + 1)]
+        s = sum(P)
+        P = [x / s for x in P]
+        mix = rng.choice([0.0, 0.2, 0.5])                       # pi: the truth mixed with noise (a mismatched predictor)
+        R = [rng.random() for _ in range(n + 1)]
+        sr = sum(R)
+        pi = [(1 - mix) * p + mix * r / sr for p, r in zip(P, R)]
+        ce = -sum(p * math.log2(q) for p, q in zip(P, pi) if p > 0)
+        e_bis = sum(p * chain_queries(pi, K) for K, p in enumerate(P))
+        e_asc = sum(p * (K + 1 if K < n else n) for K, p in enumerate(P))
+        order = sorted(range(n + 1), key=lambda j: -pi[j])
+        rank = {j: r + 1 for r, j in enumerate(order)}
+        e_enum = sum(p * rank[K] for K, p in enumerate(P))      # guesses of the cut point, most likely first
+        worst_slack = min(worst_slack, ce + 2 - e_bis)
+        rows.append((n, ce, e_bis, e_asc, e_enum))
+    m = len(rows)
+    print(f"E6 on {m} random chains (4 to 60 elements, mismatched predictors): bound E[calls] <= CE_bits + 2 "
+          f"holds in all cases: {worst_slack >= -1e-9} (smallest slack {worst_slack:.3f} calls)")
+    print(f"   mean cross-entropy {sum(r[1] for r in rows) / m:.2f} bits; mean expected calls: alphabetic search "
+          f"{sum(r[2] for r in rows) / m:.2f}, linear ascent {sum(r[3] for r in rows) / m:.2f}, "
+          f"guessing the cut point in decreasing pi {sum(r[4] for r in rows) / m:.2f}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check", "stored"])
+    ap.add_argument("cmd", choices=["check", "stored", "chain"])
     ap.add_argument("--instances", type=int, default=200)
     ap.add_argument("--mc", type=int, default=4)
     ap.add_argument("--trials", type=int, default=4000)

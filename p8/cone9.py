@@ -109,6 +109,75 @@ def settles(G, B) -> str:
     return ""
 
 
+def _occurrences(t, p=()):
+    if is_var(t):
+        yield p, t
+    else:
+        yield from _occurrences(t[0], p + (0,))
+        yield from _occurrences(t[1], p + (1,))
+
+
+def _put(t, p, w):
+    if not p:
+        return w
+    return (_put(t[0], p[1:], w), t[1]) if p[0] == 0 else (t[0], _put(t[1], p[1:], w))
+
+
+def covers(law) -> list:
+    """the UPPER COVERS of the law L: x = T in the instantiation order, as [(name, G, trivially_collapses)].
+    Every substitution is a product of elementary ones (a variable to a product of two fresh variables; two
+    variables identified), so every proper generalisation of L lies above one of:
+      split   the occurrences of one variable divided into two nonempty blocks, one block renamed to a fresh
+              variable (the left-hand x counts as an occurrence and keeps its name);
+      fold    a product u*v of two different variables that occur nowhere else (not the left-hand variable):
+              every occurrence replaced by one fresh variable.
+    trivially_collapses: the right side lost the left-hand variable, so G gives x = y at once (no checker call)."""
+    from itertools import combinations
+    from protected.phase5.terms5 import canon
+    x, T = law
+    occ = list(_occurrences(T))
+    fresh = 1 + max([x] + [v for _, v in occ])
+    out, seen = [], set()
+
+    def add(name, T2):
+        G = canon(x, T2)
+        if G == canon(x, T) or G in seen:
+            return
+        seen.add(G)
+        out.append((name, G, not occurs(G[0], G[1])))
+    by_var = {}
+    for p, v in occ:
+        by_var.setdefault(v, []).append(p)
+    for v, ps in by_var.items():
+        m = len(ps)
+        if v == x:                                   # the left-hand occurrence stays in the kept block
+            blocks = [c for k in range(1, m + 1) for c in combinations(range(m), k)]
+        else:                                        # unordered two-block partitions: the first occurrence is kept
+            blocks = [c for k in range(1, m) for c in combinations(range(1, m), k)]
+        for B in blocks:
+            T2 = T
+            for j in B:
+                T2 = _put(T2, ps[j], fresh)
+            add(f"split:{v}:{','.join(map(str, B))}", T2)
+
+    def sub_occ(t, p=()):
+        if not is_var(t):
+            yield p, t
+            yield from sub_occ(t[0], p + (0,))
+            yield from sub_occ(t[1], p + (1,))
+    prods = {}
+    for p, s in sub_occ(T):
+        if p and is_var(s[0]) and is_var(s[1]) and s[0] != s[1] and x not in s:
+            prods.setdefault(s, []).append(p)
+    for (u, v), ps in prods.items():
+        if len(by_var[u]) == len(ps) and len(by_var[v]) == len(ps):       # u and v occur only inside these products
+            T2 = T
+            for p in ps:
+                T2 = _put(T2, p, fresh)
+            add(f"fold:{u}*{v}", T2)
+    return out
+
+
 def certified(set_name: str = "", depth: int = 0) -> list:
     """[(source law id, candidate name, G)] for the certified artifacts of the episodes of a set; with depth > 1 also
     the certified nodes of the explored lattice (p8.lattice9) above level 1."""
@@ -216,9 +285,63 @@ def cmd_cones(a):
     return 0
 
 
+def cmd_closure(a):
+    """The closure theorem on dev laws.  (1) exact check of the cover lemma on the stored lattice: every node lies
+    above an upper cover of its law.  (2) for the non-saturating pool laws without a certified node: one saturation
+    call per cover that has no stored verdict; a law all of whose covers collapse has NO nontrivial generalisation
+    (cone lemma + cover lemma): its generalisation menu is certified empty."""
+    from p8 import saturate8 as S8, tptp as T
+    f = K.LAB / "runs8" / "lattice" / f"pool_d{a.depth or 3}.jsonl"
+    recs = [json.loads(l) for l in f.read_text().splitlines()]
+    n_nodes = n_above = 0
+    for r in recs:
+        L = parse_law(r["law"])
+        cs = [G for _, G, _ in covers(L)]
+        for n in r["nodes"]:
+            n_nodes += 1
+            n_above += any(more_general(parse_law(n["G"]), C) for C in cs)
+    print(f"(1) cover lemma on the stored lattice: {n_above} of {n_nodes} nodes lie above an upper cover of their law")
+    tasks = [r for r in recs if r["alone"] == "open" and not any(n["status"] == "saturates" for n in r["nodes"])]
+    OUT.mkdir(parents=True, exist_ok=True)
+    jobs, meta, state = [], {}, {}
+    for r in tasks:
+        L = parse_law(r["law"])
+        known = {n["G"]: n["status"] for n in r["nodes"]}
+        st = {}
+        for name, G, triv in covers(L):
+            key = show_law(G)
+            if triv:
+                st[key] = "collapses"                 # x does not occur on the right: G |- x = y at once
+            elif key in known:
+                st[key] = known[key]
+            else:
+                jid = f"{r['id']}|{len(jobs)}"
+                jobs.append(gen8.b_job(jid, [G], a.t))
+                meta[jid] = (r["id"], key)
+                st[key] = None
+        state[r["id"]] = st
+    K.log(f"(2) {len(tasks)} laws, {sum(len(s) for s in state.values())} covers, {len(jobs)} saturation calls")
+    res = T.run_batch(jobs, OUT / "closure_legs.jsonl", a.workers, lambda *x: None) if jobs else {}
+    for jid, (i, key) in meta.items():
+        state[i][key] = gen8.status_of(res.get(jid, {}))
+    closed = [i for i, s in state.items() if all(v == "collapses" for v in s.values())]
+    cert = [i for i, s in state.items() if any(v == "saturates" for v in s.values())]
+    und = [i for i, s in state.items() if i not in closed and i not in cert]
+    nc = sorted(len(s) for s in state.values())
+    print(f"    covers per law: median {nc[len(nc) // 2]}, max {nc[-1]}")
+    print(f"    certified closed (every cover collapses: no nontrivial generalisation exists): {len(closed)} of {len(tasks)} "
+          f"({len(closed) / max(1, len(tasks)):.1%})")
+    print(f"    laws with a certified cover (a new certified artifact): {len(cert)}; laws with an undecided cover and none certified: {len(und)}")
+    (OUT / "closure_pool.json").write_text(json.dumps({"written": K.now(), "closed": closed, "certified": cert, "undecided": und,
+                                                        "covers": state}, indent=0))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["l3", "cones"])
+    ap.add_argument("cmd", choices=["l3", "cones", "closure"])
+    ap.add_argument("--t", type=float, default=1.0)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--depth", type=int, default=0, help="l3: also the certified lattice nodes of p8.lattice9 to this depth")
     a = ap.parse_args(argv)
     return globals()["cmd_" + a.cmd](a)

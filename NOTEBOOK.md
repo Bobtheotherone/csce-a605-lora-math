@@ -1416,3 +1416,90 @@ law's artifact, about 1,390 laws). No derivation gives the off-lattice certified
   are 9.5 laws for a uniformly drawn certified artifact and 24.9 for the best one per law. Prediction: the `l3`
   adapter has E[Y of the first hit] at least 1.3 times that of the `cost` adapter, with expected calls at most 1.15
   times, so at least 1.15 times more laws settled per checker call.
+
+## 2026-11-17 03:28:20 — P3 outcome (seed 0); E6; Lean bounds; P4 first round; prediction P6 (before the run)
+
+**P3 outcome, seed 0** (`runs8/cone/eval_{base,ce_s0,mass_s0,cost_s0}.json`; expected checker calls of cone search on
+the 96 held-out states with a trace, closed form E5; every adapter 200 steps of 2 states on the same state stream).
+| adapter | calls, act with the cone filter | facts | unrel | none (arms as systems) | same filter: act / facts / none | q(V) act | simulated minus E5 |
+|---|---|---|---|---|---|---|---|
+| frozen | 4.686 | 6.091 | 5.066 | 5.185 | 4.686 / 4.713 / 4.536 | 0.001 | +0.0037 |
+| ce (plain LoRA) | 1.934 | 2.193 | 2.229 | 2.197 | 1.934 / 1.931 / 1.930 | 0.316 | +0.0027 |
+| mass | 1.583 | 1.792 | 1.812 | 1.836 | 1.583 / 1.615 / 1.649 | 0.639 | -0.0017 |
+| cost (augmentation) | 1.376 | 1.506 | 1.594 | 1.487 | 1.376 / 1.376 / 1.364 | 0.631 | +0.0025 |
+(a) holds for all four proposers (|difference| at most 0.004 calls, predicted below 0.05). (b) holds. (c) holds on
+this seed: cost is 13.1 % below mass and 28.9 % below ce (predicted at least 3 %), and its q(V) is slightly lower
+than that of mass, as the derivation allowed. (d): as systems act beats facts for every adapter (0.26, 0.21, 0.13
+calls); behind the same filter the proposer part is zero within noise for ce and cost and +0.03 calls for mass: the
+adapters do not learn to use the trace; the C14.1 gap of the system is the checker's cone filter. With point memory
+and no filter the cost adapter is WORSE with the trace shown (act 1.813, none 1.681): it has learned that the cones
+of the trace are free, exactly as the loss tells it. Training time: ce 3.5 min (2 sequences per step), mass 3.8 min
+(about 30), cost 7.7 min (about 145 sequences per step, 6.4 GB). Repeatability: seeds 1 and 2 are queued.
+
+**E6 (bisection on a monotone chain; `python -m p8.effort9 chain`, 03:13).** On a chain c_1 < ... < c_n of a menu on
+which the certified side is a down-set and the failures an up-set, a proposer that predicts the cut point K with
+law pi finds the maximal certified element by alphabetic search with E[calls] <= CE_bits(P, pi) + 2 (Gilbert and
+Moore 1959 code lengths ceil(log2 1/pi_K) + 1; one threshold question per code bit). No separate prediction entry
+was written; the bound is the prediction. 2,000 random chains of 4 to 60 elements with mismatched predictors: the
+bound holds in all cases (smallest slack 0.685 calls); mean cross-entropy 4.10 bits, mean expected calls 4.48,
+against 8.11 for guessing the cut point in decreasing pi (the T12.3 regime) and 16.98 for linear ascent.
+
+**Lean** (`proofs/phase8/ConeEffortBounds.lean`, Mathlib, compiled from `C:\Users\dimen\mdtools\lean\MDProofs` in 616 s,
+exit code 0, no sorry, axioms propext, Classical.choice, Quot.sound): `self_le_down`, `cones_le_points`,
+`sum_points_le`, `points_le_inv_mass`: calls(cones) <= calls(points) <= 1/q(V).
+
+**P4, first round** (`runs8/conehunt/cost_s0`, 1,485 laws, 8 samples each): 11,880 samples, 10,722 parsed, 2,360 imply
+their law; 244 already labelled, 2,095 inside a certified cone, 21 sent to the judge: 0 certified, 11 collapsed, 10
+undecided. (a) holds (99 % free, predicted at least 60 %). The other parts wait for the second round and the two
+comparison runs.
+
+**Cover lemma and closure theorem (written before the check).** Every substitution is a product of elementary ones
+(a variable to a product of two fresh variables; two variables identified). Hence every proper generalisation of a
+law L lies above an UPPER COVER of L, and the covers are: (split) one variable's occurrences divided into two
+blocks, one block renamed; (fold) a product u*v of two variables that occur nowhere else replaced by one variable.
+With the cone lemma (`collapses_up`): if every upper cover of L collapses, no proper generalisation of L has a
+model with two elements. So the emptiness of V(s) for the generalisation menu (the coverage clause of T12.3) has a
+certificate of a few checker calls.
+**Prediction P6** (`python -m p8.cone9 closure`): (i) every stored lattice node (37,107) lies above an upper cover of
+its law (a miss is an error in the lemma or the code); (ii) at least 70 % of the 1,485 unsettled dev laws are
+certified closed; (iii) at most 1 % get a certified cover.
+
+## 2026-11-17 03:39:17 — P6 and P4 outcomes; prediction P7 (before the run): law generators with yield weights
+
+**P6 outcome** (`python -m p8.cone9 closure`, 03:28:26 to 03:35:56, 5,988 saturation calls;
+`runs8/cone/closure_pool.json`). (i) The cover lemma holds on all 37,107 stored lattice nodes (exact check).
+(ii) Certified closed (every upper cover collapses, hence no proper generalisation has a nontrivial model): 466 of
+the 1,485 unsettled dev laws, 31.4 %. The prediction "at least 70 %" is REFUTED. The error was mine: a law has a
+median of 11 covers and a cover is undecided with rate 0.097, so the share with no undecided cover is about
+0.903^11 = 0.33; I had used the per-candidate collapse rate as if it were a per-law rate. (iii) 3 laws (0.2 %)
+get a certified cover that the earlier one-step grammar did not contain (it lacked the two-block splits); 1,016
+laws have an undecided cover and none certified.
+
+**P4 outcome** (`python -m p8.conehunt9 table`; 1,485 laws, 2 rounds of 8 samples; the frozen-model run was still
+going when this was written).
+| proposer | samples | parsed | imply their law | already labelled | in a certified cone | judged | certified | collapsed | undecided | laws settled |
+|---|---|---|---|---|---|---|---|---|---|---|
+| cost_s0 | 23,760 | 21,435 | 4,680 | 485 | 4,168 | 27 | 0 | 17 | 10 | 0 |
+| ce_s0 | 23,760 | 22,171 | 10,501 | 1,435 | 8,898 | 168 | 0 | 131 | 33 | 0 |
+(a) holds: 99.4 % and 98.4 % of the proposals that imply their law cost no checker call. (b) is REFUTED at its lower
+end: no law is settled, so at this size the adapters have no reach beyond the fixed grammar on these laws. The
+cones explain it: almost all of the reachable menu above these laws is certified dead (and for 466 laws all of it).
+Here the coverage clause of T12.3 binds, not the proposer. (d) holds trivially (no artifact).
+
+**Consequence for Level 3.** Inside the generalisation menu of a dev law the grammar with cones is complete and
+cheap. A certified artifact that it cannot reach must be a nontrivial law that is NOT a generalisation of a dev law.
+Test: a generator of laws, trained only on certified artifacts of the 77 training laws (1,258 distinct), plain
+(`uni`) and with yield weights (`yield`: multiplicity = min(20, 1 + training laws settled), 3,305 rows; Y4), 4,000
+samples each, new laws to the judge, certified ones to the ledger (`p8/lawgen9.py`); control: 4,000 random edits of
+training artifacts. Ground truth for invention: 538 certified artifacts of the 32 held-out laws that are not among
+the training artifacts.
+
+**Prediction P7** (guesses except where marked).
+- (a) At least 20 % of the new laws a generator sends to the judge are certified; the random-edit control reaches
+  at most half the generator's rate.
+- (b) Each generator writes at least 10 of the 538 held-out artifacts exactly; the control writes fewer than `yield`.
+- (c) Certified new laws settle at least 1 pool law that no training artifact settles; `yield` settles at least 1.2
+  times as many per judged law as `uni` (direction from Y4: weight on general artifacts moves samples to laws
+  with larger down-cones).
+- (d) Open sets, automatic: the generators re-find some of the 50 earlier entries; entries outside those 50: none
+  expected. Any such entry is a candidate and goes to the judge and then to controls before anything is said.
