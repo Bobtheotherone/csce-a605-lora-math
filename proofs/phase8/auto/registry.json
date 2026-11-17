@@ -1,0 +1,249 @@
+{
+ "x = (((y*y)*y)*x)*((y*y)*z)": {
+  "file": "auto/TM_196884c80f.lean",
+  "ns": "MDLab.TermModel.A196884c80f",
+  "sha256": "13fefe49b202b180bbd10ef7d0e73315560810410d2fb39fb794dff8ec5c3fbe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 3,
+  "written": "2026-11-17 06:36:30"
+ },
+ "x = ((y*z)*w)*(x*(w*(w*(w*w))))": {
+  "file": "auto/TM_ed2e5fffa0.lean",
+  "ns": "MDLab.TermModel.Aed2e5fffa0",
+  "sha256": "3b488359cfd689958e3f98f226d1cb7f298f2958658343f284bb8cb67d0b840d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 3,
+  "splits": 18,
+  "written": "2026-11-17 06:37:21"
+ },
+ "x = ((y*z)*y)*(x*(y*(y*(y*y))))": {
+  "file": "auto/TM_8cc7b4ef44.lean",
+  "ns": "MDLab.TermModel.A8cc7b4ef44",
+  "sha256": "b9509372f724bff4ab4f54bd8326dbdf7b0069b0f27e4704184fadb4bcc1d3d9",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 5,
+  "splits": 50,
+  "written": "2026-11-17 06:37:53"
+ },
+ "x = (y*z)*(x*(z*(z*(z*z))))": {
+  "file": "auto/TM_789a5a8e73.lean",
+  "ns": "MDLab.TermModel.A789a5a8e73",
+  "sha256": "e58ea7d4b25e941c5f096d6f3680d01e3ab180851ae875023d3d7a7b4a728b62",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 2,
+  "written": "2026-11-17 06:37:55"
+ },
+ "x = ((((y*y)*z)*w)*z)*(x*(z*(z*z)))": {
+  "file": "auto/TM_74726e9163.lean",
+  "ns": "MDLab.TermModel.A74726e9163",
+  "sha256": "18bdfb51d8c92c97754c56e216d2776c3eb010a4ec2860624fa7a1e617575423",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 3,
+  "splits": 54,
+  "written": "2026-11-17 06:38:10"
+ },
+ "x = (((y*(z*z))*w)*z)*(x*(z*(z*z)))": {
+  "file": "auto/TM_25aae891bc.lean",
+  "ns": "MDLab.TermModel.A25aae891bc",
+  "sha256": "81f1529ac087915ba757ecd5a8a82ae98284838d1003148b433d09ad17b8163d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 3,
+  "splits": 32,
+  "written": "2026-11-17 06:38:15"
+ },
+ "x = ((y*z)*(x*x))*(((y*y)*w)*y)": {
+  "file": "auto/TM_16e9f4922e.lean",
+  "ns": "MDLab.TermModel.A16e9f4922e",
+  "sha256": "a8ff04732b8d7698b0fb771fc6c9b736cb2d7c021a4c7709ac97ffecf611bfd6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 4,
+  "splits": 24,
+  "written": "2026-11-17 06:39:39"
+ },
+ "x = (y*(x*x))*((((y*z)*y)*w)*y)": {
+  "file": "auto/TM_fe484c3a6c.lean",
+  "ns": "MDLab.TermModel.Afe484c3a6c",
+  "sha256": "9a9c3a15b49d6b3a73112d6e6d7f8799f3b8c2f1741fb41c6ae206d515e82e4b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 3,
+  "splits": 15,
+  "written": "2026-11-17 06:39:43"
+ },
+ "x = (((y*y)*z)*(y*(y*(x*x))))*y": {
+  "file": "auto/TM_6b6f2ac926.lean",
+  "ns": "MDLab.TermModel.A6b6f2ac926",
+  "sha256": "01be5963ed94cb27a0435c9b685136f701cabc9a8be2ce902cb19abbbc42c98e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 3,
+  "splits": 2,
+  "written": "2026-11-17 06:39:45"
+ },
+ "x = (((((y*y)*z)*x)*y)*(y*y))*y": {
+  "file": "auto/TM_00c0059ba2.lean",
+  "ns": "MDLab.TermModel.A00c0059ba2",
+  "sha256": "9ffdd661dd5f3e206e718dc8d7c96a408305ec41856b2e1b02fe3ec5c2eac5d1",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 1,
+  "splits": 0,
+  "written": "2026-11-17 06:39:46"
+ },
+ "x = ((((y*y)*z)*((x*x)*x))*y)*y": {
+  "file": "auto/TM_f5f24ab2b7.lean",
+  "ns": "MDLab.TermModel.Af5f24ab2b7",
+  "sha256": "fe51dd3e1ed27426488877864ed22f1626ea459242b60a2e392b0ff06533bef9",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 1,
+  "written": "2026-11-17 06:39:47"
+ },
+ "x = (((y*((x*x)*z))*y)*x)*y": {
+  "file": "auto/TM_c50e029c97.lean",
+  "ns": "MDLab.TermModel.Ac50e029c97",
+  "sha256": "65052d7d83c4895a9b9cecff0e33af83a5ca604135d49624ab1d4cc59622293d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 1,
+  "written": "2026-11-17 06:39:49"
+ },
+ "x = (((y*y)*x)*y)*((y*z)*w)": {
+  "file": "auto/TM_e2c271e600.lean",
+  "ns": "MDLab.TermModel.Ae2c271e600",
+  "sha256": "21f4817d3cf47336967a909ac8dcb7101a7928369fee5fcfc2ed361adf903e7c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 4,
+  "splits": 24,
+  "written": "2026-11-17 06:39:54"
+ },
+ "x = ((y*(x*x))*((y*y)*z))*y": {
+  "file": "auto/TM_916d26c132.lean",
+  "ns": "MDLab.TermModel.A916d26c132",
+  "sha256": "c3da043198b5c66153bbbebe6c6964f171885fb0383e3ef4b692008520173d8f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 1,
+  "written": "2026-11-17 06:39:56"
+ },
+ "x = ((y*(z*y))*(w*y))*(x*(y*(y*y)))": {
+  "file": "auto/TM_abb4b50e70.lean",
+  "ns": "MDLab.TermModel.Aabb4b50e70",
+  "sha256": "bd965c70288e2544ab21081c400e4a0272176036acddff8c06069d098a42ad9e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 4,
+  "splits": 24,
+  "written": "2026-11-17 06:40:16"
+ },
+ "x = (y*(x*x))*(((y*y)*z)*y)": {
+  "file": "auto/TM_f016cc5446.lean",
+  "ns": "MDLab.TermModel.Af016cc5446",
+  "sha256": "0f978a6ff796ac9f98a8fdf90e0534b03209278035796502f9f4e2f129e3f9b2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 2,
+  "written": "2026-11-17 06:40:17"
+ },
+ "x = (y*(x*(x*x)))*((y*z)*y)": {
+  "file": "auto/TM_78af7376f4.lean",
+  "ns": "MDLab.TermModel.A78af7376f4",
+  "sha256": "13e0fe369321c862ed59ce3b5d9eb4fd75df58e863cffeb1c761f37e7f164b5c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 2,
+  "splits": 2,
+  "written": "2026-11-17 06:40:19"
+ },
+ "x = (y*y)*((x*(x*x))*(z*y))": {
+  "file": "auto/TM_0c6a6db3c9.lean",
+  "ns": "MDLab.TermModel.A0c6a6db3c9",
+  "sha256": "412a718d8f0a2422982a3eabb634279d7ef3c6a403c95ad3c3845b50f71f5f76",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 3,
+  "splits": 5,
+  "written": "2026-11-17 06:40:21"
+ },
+ "x = y*((x*(z*(x*x)))*((y*y)*y))": {
+  "file": "auto/TM_625513cbbd.lean",
+  "ns": "MDLab.TermModel.A625513cbbd",
+  "sha256": "33691dad11b9e9b99f43fffdc0d0199955f04d37c69aa8b528cf525ab5940f48",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rules": 1,
+  "splits": 0,
+  "written": "2026-11-17 06:40:22"
+ }
+}

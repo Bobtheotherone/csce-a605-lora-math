@@ -397,12 +397,40 @@ def all_tasks() -> list:
     return json.loads((OUT / "tasks.json").read_text())["tasks"]
 
 
-TESTSET = {"name": "std"}
+TESTSET = {"name": "std", "cap": 12}
 
 
-def load_tasks(fold: int, limit: int = 0, cap_test: int = 12) -> list:
+def cmd_rowsl(a):
+    """lean rows: the target is the law of the system only (no further rules); same tasks, caps and prompts as build"""
+    sy = systems()
+    fj = json.loads((OUT / "families.json").read_text())
+    fam, fold = fj["family"], fj["fold"]
+    tasks = all_tasks()
+    for f in list(range(a.folds)) + ["all"]:
+        tr = [r for r in tasks if f == "all" or r["fold"] != f]
+        per_target, kept = {}, []
+        for r in tr:
+            n = per_target.get(r["target"], 0)
+            if n < a.cap_target:
+                per_target[r["target"]] = n + 1
+                kept.append(r)
+        sysrows = [g for g in sorted(sy) if f == "all" or fold[fam[g]] != f]
+        tag = "fall" if f == "all" else f"f{f}"
+        for arm in ("act", "facts"):
+            rows = [{"prompt": prompt(arm, r["law"], r["obst"]), "target": r["G"], "law": r["id"]} for r in kept]
+            rows += [{"prompt": prompt("facts", g, []), "target": g, "law": "S:" + g} for g in sysrows]
+            random.Random(f"{f}|rowsL").shuffle(rows)
+            (OUT / f"rowsL_{arm}_{tag}.json").write_text(json.dumps(rows))
+            (OUT / f"rowsL_{arm}_dev_{tag}.json").write_text(json.dumps(rows[:120]))
+        print(f"lean rows {tag}: {len(kept)} task rows ({len(per_target)} targets) + {len(sysrows)} system rows; "
+              f"test laws of the fold with the cap {TESTSET['cap']}: {len(load_tasks(f)) if f != 'all' else '-'}")
+    return 0
+
+
+def load_tasks(fold: int, limit: int = 0, cap_test: int = 0) -> list:
     """the test set of a fold: laws of held-out families that the ledger does not settle, at most cap_test per target.
     With --testset deep: the laws of runs8/tm/tasks_deep.json (the ledger AND the one-step grammar fail on them)."""
+    cap_test = cap_test or TESTSET["cap"]
     if TESTSET["name"] == "deep":
         te = [r for r in json.loads((OUT / "tasks_deep.json").read_text())["tasks"] if r["fold"] == fold]
         cap_test = 10 ** 9
@@ -418,20 +446,30 @@ def load_tasks(fold: int, limit: int = 0, cap_test: int = 12) -> list:
 
 
 # ------------------------------------------------------------------ the deep set: the one-step grammar fails too
+def grammar_fails(L):
+    """True when no one-step generalisation of L completes (exact; smaller candidates first; 0.5 s each).  L is an
+    instance of each candidate, so a candidate that completes proves L."""
+    for _, G1 in sorted(S8.generalisations(L, 40), key=lambda z: kb9.size(z[1][1])):
+        c = kb9.complete([(G1[1], G1[0])], max_rules=8, max_steps=150, time_limit=0.5, nf_cap=5000)
+        if c["ok"] and c["rules"]:
+            return False
+    return True
+
+
 def _deep(args):
     """one draw: an instance of a system law (3 to 7 steps, at most --deep-leaves leaves) whose own completion does not
-    end and on which every one-step generalisation fails the exact check"""
+    end and on which the ledger and every one-step generalisation fail (exact)"""
     g, seed, steps, max_leaves = args
     rng = random.Random(f"deep|{g}|{seed}|{steps}")
     G = parse_law(g)
     global MAX_LEAVES
     MAX_LEAVES = max_leaves
-    for _ in range(4):
+    for _ in range(2):
         L = instance(G, rng, steps)
         if L is None or L == G or cone9.instance_of(G, L):
             continue
         t0 = time.perf_counter()
-        c = kb9.complete([(L[1], L[0])], max_rules=6, max_steps=120, time_limit=2.0)
+        c = kb9.complete([(L[1], L[0])], max_rules=6, max_steps=120, time_limit=1.0)
         secs = time.perf_counter() - t0
         if c["ok"] or not c["obstructions"]:
             continue
@@ -448,14 +486,10 @@ def _deep(args):
         if sum(len(o) for o in obst) > 220:
             obst = obst[:1]
         law = show_law(L)
-        fold = _FOLD[g]
-        if _ledger((law, fold))[1]:
+        if _ledger((law, _FOLD[g]))[1]:
             continue
         t1 = time.perf_counter()
-        for _, G1 in S8.generalisations(L, 40):
-            if exact_try((0, [G1], L))[1]:
-                break
-        else:
+        if grammar_fails(L):
             return {"law": law, "from": g, "steps": steps, "obst": obst, "why": c["why"], "obst_secs": round(secs, 4),
                     "grammar_secs": round(time.perf_counter() - t1, 3)}
     return None
@@ -482,11 +516,21 @@ def cmd_deep(a):
     for v in by_fam.values():
         v.sort(key=lambda z: z[:3])
     use = [g for g in sorted(sy) if a.fold < 0 or fold[fam[g]] == a.fold]
-    jobs = [(g, k, steps, a.deep_leaves) for g in use for steps in (3, 4, 5, 6, 7) for k in range(a.per)]
+    jobs = [(g, k, steps, a.deep_leaves) for k in range(a.per) for g in use for steps in (3, 4, 5, 6, 7)]
     random.Random(1).shuffle(jobs)
     t0 = time.time()
-    with mp.Pool(a.workers, initializer=_init_deep, initargs=(a.folds,)) as pool:
-        raw = [r for r in pool.imap_unordered(_deep, jobs, chunksize=4) if r]
+    raw, done = [], 0
+    pool = mp.Pool(a.workers, initializer=_init_deep, initargs=(a.folds,))
+    try:                                               # time box: what is found within --minutes is the set
+        for r in pool.imap_unordered(_deep, jobs, chunksize=2):
+            done += 1
+            if r:
+                raw.append(r)
+            if time.time() - t0 > 60 * a.minutes:
+                break
+    finally:
+        pool.terminate()
+    K.log(f"deep: {done} of {len(jobs)} draws examined in {time.time() - t0:.0f} s, {len(raw)} kept before the row checks")
     raw.sort(key=lambda r: (r["law"], r["from"], r["steps"]))
     seen, tasks = set(), []
     for r in raw:
@@ -804,7 +848,7 @@ def readings(name: str, ids=None) -> dict:
 
 def cmd_table(a):
     rows = [json.loads(f.read_text()) for f in sorted(OUT.glob("*/summary.json"))]
-    rows = [s for s in rows if a.fold < 0 or s["fold"] == a.fold]
+    rows = [s for s in rows if (a.fold < 0 or s["fold"] == a.fold) and s["name"].startswith(a.prefix)]
     hdr = (f"{'run':<20}{'arm':<9}{'f':>2}{'sd':>3}{'tasks':>6}{'settled':>8}{'targets':>9}  {'by steps 1..5 (settled/tasks)':<32}"
            f"{'train':>6}{'gen':>5}{'obst':>5}{'exact':>6}{'judge':>7}{'total s':>8}{'/1000s':>8} | {'exact-only':>10}{'secs':>7}{'/1000s':>8}")
     print(hdr)
@@ -835,9 +879,12 @@ def cmd_table(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["collect", "families", "build", "deep", "run", "control", "table"])
+    ap.add_argument("cmd", choices=["collect", "families", "build", "deep", "rowsl", "run", "control", "table"])
     ap.add_argument("--testset", default="std", choices=["std", "deep"])
+    ap.add_argument("--cap-test", dest="cap_test", type=int, default=12, help="test laws per target (std test set)")
+    ap.add_argument("--prefix", default="", help="table: only the runs whose name starts with this")
     ap.add_argument("--deep-leaves", dest="deep_leaves", type=int, default=20)
+    ap.add_argument("--minutes", type=float, default=6.0, help="deep: time box of the search for deep laws")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--folds", type=int, default=3)
     ap.add_argument("--per", type=int, default=3, help="build: draws per system and number of steps")
@@ -865,6 +912,7 @@ def main(argv=None):
     if a.cmd in ("table", "deep") and "--fold" not in (argv or sys.argv):
         a.fold = -1
     TESTSET["name"] = a.testset
+    TESTSET["cap"] = a.cap_test
     return globals()["cmd_" + a.cmd](a)
 
 

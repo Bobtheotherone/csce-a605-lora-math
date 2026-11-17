@@ -1952,3 +1952,157 @@ None is LoRA-only; novelty not established for any.
 **Open laws, direct exact completion (control, `python -m p8.tmopen9 prep`, 05:22).** Of the 4,617 open entries
 without a system on record, the law's own completion ends for 0: 4,066 hit the rule limit (the completion keeps
 adding rules), 402 the term size limit, 144 an unorientable equation, 5 the time limit.
+
+## 2026-11-17 05:59:58 — Deep laws are rare; obstruction grammar (control); prediction P14 (before the run)
+
+**Deep set (`python -m p8.tm9 deep --per 6 --minutes 6`, 05:48 to 05:54; a first builder was stopped by me at 05:48
+after 23 minutes without output).** Draws: instances of exact systems, 3 to 7 substitution steps, at most 20 leaves.
+Kept when the law's own completion, the ledger and EVERY one-step generalisation fail (exact) and a system of the
+family proves the law. 10,803 draws examined in 361 s: 53 kept (0.5 %): fold 0: 26 laws (6 targets, 5 families),
+fold 1: 8, fold 2: 19. **Finding: an instance of a known exact system is almost never more than one grammar step from
+some exact system.** The regime "one-step grammar fails, a system exists" is thin among instances.
+
+**Obstruction grammar (`p8/obgram9.py`; a fixed control, no learning).** For a law whose completion does not end,
+take the rules that the failed completion derived (certified consequences of the law), generalise ONE of them by one
+step (a subterm replaced by a fresh variable on both sides, or one variable occurrence split), and accept the
+candidate g when the exact completion of {law, g} ends: then the law has a model with two elements. With the law
+itself as the rule this contains the one-step grammar; with another derived rule it is "generalise the obstruction",
+the repair of spec section 4.2 in rewriting terms. Check on the 26 deep laws of fold 0 (3 minute box): 19 examined,
+2 settled, both from a DERIVED rule (D00030, D00047), 2,891 candidates, 1,118 CPU-seconds (1.8 per 1,000 s).
+So generalising a derived rule reaches systems that no generalisation step of the law reaches, at a high price per
+law. That is the place where a learned proposer could pay: it must name the derived rule's generalisation directly.
+Started at 05:59: the same control on a slice of 200 open laws (9 minute box).
+
+**Prediction P14** (the 26 deep laws of fold 0; the adapters of P13, seeds 0, 1, 2, trained before this set
+existed; 8 proposals; same acceptance; guesses).
+- (a) act settles 6 to 14 of the 26 per seed (the 9 deep laws inside P13 gave 4 and 3).
+- (b) act minus facts: inside ±3 laws per seed, mean over three seeds inside ±2.
+- (c) random walks 0 to 3; one-step grammar with the judge 0 to 3 (the filter was exact-only); enumeration to
+  depth 2 (exact, 600 candidates) 6 to 16, at more than 10 s per law; Vampire and Twee 0 or 1.
+- (d) Per second with the training charged in full to these 26 laws, the adapter is behind random walks whenever
+  they settle 2 or more (odds 50 %). On marginal cost (training left out) the adapter is ahead of every control
+  (odds 70 %). With 26 laws this test cannot settle the win condition; it measures the hit rates.
+
+## 2026-11-17 06:17:30 — Three seeds of P13; P14 partial; open-law controls hit; lean proposer, prediction P15 (before the run)
+
+**P13, three seeds (fold 0, 182 laws; `python -m p8.tm9 table --fold 0`).** act 114 / 107 / 113 settled (176 /
+147 / 207 per 1,000 s); facts 111 / 101 / 105 (173 / 166 / 164); unrel 88 / 87 / 84; one-step grammar 173 (490).
+Gap act minus facts: +3, +6, +8 laws (mean +5.7 laws, +3.1 points). Wrong obstruction: -26, -20, -29 laws.
+Win condition on this set: NOT MET on any seed (grammar ahead by 2.4 to 3.3 times).
+
+**How many guesses the adapter needs (act s0, exact acceptances by sampling order).** First guess 64 of 182 laws
+(35 %), two guesses 83 (46 %), four 100 (55 %), eight 112 (62 %). In 31 of 112 acceptances only the first rule of
+the proposal was used: the further rules of the target text add cost, not certified value.
+
+**P14 so far (26 deep laws; adapters of P13).** act 10 / 8 / 8; facts 11 / 8 / 6 (gap -1, 0, +2); random walks
+5 / 6 / 6. Per 1,000 s with the training charged in full to 26 laws: act 25.8 / 18.8 / 23.6, random walks 24.2 /
+34.7 / 31.1: the adapter is NOT ahead (as predicted in (d)). On marginal cost (training left out) act 102 / 76 /
+107 against 24 to 35. Grammar with the judge, Vampire, Twee, enumeration: still running.
+
+**Controls on the OPEN laws (no adapter involved).**
+- Obstruction grammar on a slice (131 of 200 laws examined in the 9 minute box, 4,178 CPU-seconds, 18,626
+  candidates): 2 settled: H3321 `x = (y*(x*x))*((((y*z)*y)*(w*z))*y)` by the one-step generalisation
+  `x = (y*(x*x))*((((y*z)*y)*w)*y)` of the law itself; H2127 `x = (y*((((x*x)*y)*(z*x))*x))*y` by a generalised
+  DERIVED rule. 0.48 per 1,000 CPU-seconds.
+- Law-only one-step grammar with the exact checker over all 4,617 open laws: started 06:10, 13 hits in the first
+  2,784 laws (about 0.5 %). Every hit is a control hit (fixed grammar, exact completion): EXACT-CHECKED, not
+  LoRA. Judge, automatic ledger over the whole list, Lean replay and record checks follow when the pass ends.
+
+**Why a lean configuration.** One guess of the adapter costs one generation and one exact check; the grammar pays
+up to 40 checks per law. With two guesses, a law-only target and exact-only acceptance the adapter's price per law
+falls to a fraction of the grammar's, and the training cost is spread over the whole held-out fold instead of a
+sample. This is the cost side of T12.3 (expected calls 1/q(V)) put next to the price of a call: the arm to run
+first is the one with the highest ratio of hit rate to cost, not the one with the highest hit rate.
+
+**Prediction P15** (lean rows: the target is the system's law only; 120 steps, batch 16, seeds 0, 1, 2; test: all
+921 held-out laws of fold 0 that the ledger leaves, also read on the 278 laws with at most 60 per target; 2
+proposals of at most 48 tokens; exact acceptance, each one confirmed by the judge; same cost ledger. Controls on the
+same laws, same acceptance: one-step grammar; random walks with 2 and with 8 walks; frozen model on 150 laws;
+Vampire and Twee as measured in P13).
+- (a) act settles 38 % to 50 % of the 921 laws at 0.4 to 0.9 s per law with training: 450 to 1,100 per 1,000 s.
+- (b) grammar: 90 % to 96 % at 1.2 to 1.9 s per law: 480 to 760 per 1,000 s.
+- (c) act ahead of the grammar per second on the 921 laws on all three seeds: odds 50 %. On the 278-law subset:
+  odds 35 %.
+- (d) random walks, 2 walks: 10 % to 18 % of the laws, 300 to 600 per 1,000 s, below act on all seeds (odds 70 %).
+- (e) act minus facts inside ±3 points.
+If (c) holds on all three seeds the win condition of the directive is met in this configuration and the adapter
+goes to the open laws that the law-only grammar leaves; if not, it does not.
+
+## 2026-11-17 06:30:16 — Controls on the open laws settle 18 more entries (fixed grammar + exact completion; no adapter)
+
+**Law-only one-step grammar with the exact checker, all 4,617 open laws without a system on record
+(`python -m p8.obgram9 open --law-only`, 06:10 to 06:22; 6 workers).** 54,108 candidates, 4,482 CPU-seconds:
+17 laws settled (3.8 per 1,000 CPU-seconds). With the hit of the obstruction-grammar slice (H2127, from a
+generalised derived rule) that is 18 open entries and 15 distinct systems:
+
+| entry | law | system written by the grammar |
+|---|---|---|
+| H3321 | `x = (y*(x*x))*((((y*z)*y)*(w*z))*y)` | `x = (y*(x*x))*((((y*z)*y)*w)*y)` |
+| O0958 | `x = (y*(x*x))*((((y*z)*y)*(z*z))*y)` | the same |
+| H2928 | `x = ((y*z)*(x*x))*(((y*y)*(w*x))*y)` | `x = ((y*z)*(x*x))*(((y*y)*w)*y)` |
+| H1102 | `x = ((y*(x*z))*(x*x))*(((y*y)*w)*y)` | the same |
+| H1822 | `x = ((y*(z*w))*(x*x))*(((y*y)*z)*y)` | the same |
+| H1671 | `x = (((y*y)*(x*z))*(y*(y*(x*x))))*y` | `x = (((y*y)*z)*(y*(y*(x*x))))*y` |
+| H1477 | `x = (y*(x*x))*((((y*x)*y)*(z*w))*y)` | `x = (y*(x*x))*((((y*z)*y)*(w*u))*y)` |
+| O0994 | `x = (y*(z*(y*y)))*((x*x)*(x*y))` | `x = (y*(z*(y*y)))*((x*x)*(w*y))` |
+| O0447 | `x = (((y*y)*x)*y)*((y*x)*z)` | `x = (((y*y)*x)*y)*((y*z)*w)` |
+| O1316 | `x = y*((x*((z*x)*(x*x)))*((y*y)*y))` | `x = y*((x*(z*(x*x)))*((y*y)*y))` (one rule) |
+| O0021 | `x = (((((y*y)*z)*x)*y)*y)*(x*y)` | `x = (((((y*y)*z)*x)*y)*y)*(x*w)` |
+| O0673 | `x = ((y*(x*x))*((y*y)*(x*z)))*y` | `x = ((y*(x*x))*((y*y)*z))*y` |
+| O0431 | `x = (((y*y)*((x*x)*z))*y)*(x*y)` | `x = (((y*y)*((x*x)*z))*y)*(x*w)` |
+| O1086 | `x = (y*y)*((x*(x*x))*(((z*x)*y)*y))` | `x = (y*y)*((x*(x*x))*(z*y))` |
+| O0859 | `x = ((y*(z*y))*(x*y))*(x*(y*(y*y)))` | `x = ((y*(z*y))*(w*y))*(x*(y*(y*y)))` |
+| O0097 | `x = ((((y*y)*(x*z))*((x*x)*x))*y)*y` | `x = ((((y*y)*z)*((x*x)*x))*y)*y` |
+| O0016 | `x = (((((y*y)*(x*z))*x)*y)*(y*y))*y` | `x = (((((y*y)*z)*x)*y)*(y*y))*y` (one rule) |
+| H2127 | `x = (y*((((x*x)*y)*(z*x))*x))*y` | the law plus one generalised derived rule (six rules after completion) |
+
+Status of the 18: EXACT-CHECKED (the completion of the system ends; no prover) and SOLVER-accepted (judge queries A
+and B at 10 s: 18 of 18, `runs8/obgram/hits_confirmed.json`). NOT kernel-checked: none of the 15 systems has a
+Lean term model yet. Credit: the fixed one-step grammar and the exact checker, NOT the adapter. Novelty: not
+established and not claimed (`tools/tt_check.py` answers "settled" for every hard-tier entry).
+Why these were not found before: the lattices of the earlier cycles were built over non-target laws only, and the
+ledger matched open entries as instances of what those lattices contained; the grammar had not been applied to the
+open laws themselves with the exact checker.
+
+**Ledger after the rescan (`python -m p8.openled9 scan`, 06:25 to 06:27; 1,657 exact systems).** Open entries with
+an exact system: 71 (hard tier 29, ALPS-open 42); with H2127 (two-equation system) and O0215 (solver-accepted only)
+73 open entries are settled in some sense: 50 before tonight's exact work, 5 through generator and random-edit
+systems, 18 through the grammar on the open laws. The new systems settle exactly their own targets (no further
+entry). Adapter-only entries: 0. Judge on the 22 entries outside the first 50: 22 of 22 accepted at 10 s.
+
+**Open laws left for any proposer:** 4,599 (4,617 minus 18): no system on record, own completion does not end, no
+one-step generalisation completes. This is the target set of the directive's last step.
+
+## 2026-11-17 06:42:37 — Lean term models written by a program: 67 open entries kernel-checked; rule for the clean P15 measurement
+
+**Automatic term models (`p8/leanmodel9.py`, 06:36 to 06:41).** Input: a law whose exact completion ends with rules
+whose right sides are variables. Output: a core Lean file: all binary trees, one decidable condition per rule ("the
+pair is an instance of the left side"), product = the first rule that matches, else the node; the proof of the law
+is found by symbolic evaluation, innermost product first: a rule applies (instance), cannot apply (no unifier, or an
+earlier case assumption forbids it: closed by `grind` from size equations), or applies after refining variables
+(`by_cases`, the positive branch substitutes the unifier). The program writes no rule; every step is checked by the
+kernel; when a branch does not end in the law's left side or Lean rejects the file, the system gets no certificate.
+- It reproduced the hand proof for `x = (((y*y)*y)*x)*((y*y)*z)` at the first attempt (2 rules, 3 splits, 3.6 s).
+- Targeted at the open entries without a kernel proof (`python -m p8.leanmodel9 ledger`): 19 systems certified
+  (1 to 4 rules, 0 to 24 case splits, 1 to 20 s each; a first broad pass had certified 5 more of the
+  `x = (y*z)*(x*(z*(z*z)))` family). Not certified: O0021, O0431, O0999 (a rule with a non-variable right side),
+  O1616 (a branch does not end in the left side: the one-step model is not a model there), H2127 (two-equation
+  system with a non-variable right side).
+- `python -m p8.leanreplay9 settle` with the registry: **`proofs/phase8/LedgerSettled.lean`: 67 open entries with a
+  kernel proof of their Austin statement** (lean exit 0; axioms Classical.choice, Quot.sound, propext; sha256
+  a029082239d383c5ba43e7b22e2c49ba08dada9fe0df878dfbe9ce4f4d270ec8): hard tier 29, ALPS-open 38.
+- Trust table of the 73 settled open entries: KERNEL-checked 67; EXACT-checked only 5 (O0021, O0431, O0999, O1616,
+  H2127); SOLVER-accepted only 1 (O0215). Credit: fixed grammar and ledger for 68, generator and random-edit
+  systems together for 5; adapter-only: 0. Novelty: not established, not claimed.
+
+**P15, first rows (all 921 laws; measured while other jobs of mine ran).** act s0 429 settled, 730 s (training
+162, generation 64, obstruction 152, exact 255, judge 97): 588 per 1,000 s. act s1 362, 405 s (66, 65, 152, 115,
+8): 893. facts s0 386, 412 s: 938. Grammar 897, 1,185 s: 757. Random walks (2): 144 / 144 / 125 at 514 / 395 / 479;
+(8): 433 at 551. The same 120 training steps cost 66 s, 123 s and 162 s in three runs, and the same kind of check
+115 s to 255 s: the clocks are contaminated by my own concurrent jobs (controls, Lean, ledger scans).
+
+**Rule for the verdict, fixed now, before the clean runs.** P15 is decided on a sequential re-run on a quiet
+machine: nothing else of mine running; one driver; training, generation and checks of every arm one after the
+other; same rows, seeds, steps and proposals budget; names with the prefix Q. The contaminated rows above stay on
+record and are not used for the verdict. The obstruction cost stays charged to the act arm (it is the price of the
+record). The verdict is (c) of P15 as written: act ahead of every control per second on all three seeds.

@@ -145,6 +145,14 @@ ALIAS = {
 }
 
 
+def load_auto():
+    """term models written by p8/leanmodel9.py (kernel-checked there; recompiled here inside LedgerSettled.lean)"""
+    reg = PROOFS / "auto" / "registry.json"
+    if reg.exists():
+        for law, m in json.loads(reg.read_text()).items():
+            MODELS.setdefault(law, (m["file"], m["ns"]))
+
+
 def mirror(t):
     return t if isinstance(t, int) else (mirror(t[1]), mirror(t[0]))
 
@@ -160,6 +168,7 @@ def cmd_settle(a):
     own Austin statement (exists M f, two distinct elements, the law of the entry), by instantiating the model's law.
     Writes proofs/phase8/LedgerSettled.lean (the model files are copied in) and compiles it."""
     from protected.phase5.terms5 import show_law
+    load_auto()
     rows = [r for r in json.loads((cone9.OUT / "ledger_confirmed.json").read_text())["rows"] if r["certified"]]
     extra_f = K.LAB / "runs8" / "tm" / "open_ledger_confirmed.json"     # entries of the wider ledger (p8/openled9.py)
     if extra_f.exists():
