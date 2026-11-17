@@ -1718,3 +1718,40 @@ no held-out law is entailed by a training artifact, so every settlement needs an
   beyond roughly a thousand settle-able tasks.
 - Obstruction against facts-only at the same budget: within plus or minus 2 laws in every fold.
 - Open entries: the generators re-find some of the 50; outside the 50: none.
+
+## 2026-11-17 04:37:12 — Lean: all 19 hard-tier candidates kernel-accepted (39 entries); public-record check; more arms of seed 0
+
+**Lean replay, state at 04:35.** Two more term models compile (core Lean 4.35.0, exit code 0, no sorry, axioms propext
+and Quot.sound): `TermModelE6.lean` (artifact `x = (((y*y)*z)*(y*(x*x)))*y`, two rules; sha256
+8E0BCD8D40FB76906E1FF92F335998CF1C7D46D6C103AD69C398BF9D7D456817) and `TermModelE3.lean` (artifact
+`x = (y*(x*x))*(((y*z)*(y*w))*y)`, four rules of the common shape `(A*(X*X))*(B*A) -> X`; sha256
+2F5157BD8854649F0FBE2640F63D4F46E3BCB3A410A9474E519F600E18F8540B). `TermModelE1.lean` sha256
+F3FE40DA3AAEAB320CE2EE320EDBF1FCA88CE2D685AA84C979F29D241B32772D, `TermModelE2.lean` sha256
+17767E845D4F5F34078821FEA40199F585127798B31E2A20BD91CA692F6A9A19.
+`python -m p8.leanreplay9 settle` (04:35): `proofs/phase8/LedgerSettled.lean`, sha256
+6bb56c3d8a41c43730b73f3ec7fbd73d693fa0b8dbb6ff70e76d37e58f336d66, exit code 0, 39 axiom reports, 0 errors.
+KERNEL-accepted Austin statements for 39 open entries:
+- hard tier, all 19 candidates: H0203, H0622, H0729, H1117, H1322, H1373, H1749, H2115, H2367, H2674, H2857, H3052,
+  H3084, H3218, H3500, H3585, H3603, H3663, H3780;
+- ALPS-OPEN, 20 of 31: O0017, O0122, O0123, O0492, O0858, O0964, O0965 to O0974, O0976, O0978, O0979, O0980.
+Still solver-accepted on the model side: 11 ALPS-OPEN candidates under 8 artifacts. Method of every model: the
+unit equations of Vampire's saturated set of the artifact, read as rules on the set of all binary trees; the law is
+proved by cases on the inner products that can trigger a rule. For a hard-tier entry "Austin" still needs ALPS's own
+certificate that the entry has no nontrivial finite model (not re-proved here).
+Credit: fixed generalisation grammar on non-target laws plus the automatic ledger; the Lean files replay the
+solver's saturated sets. No LoRA.
+
+**Public-record check for these candidates** (web search, 04:36). Found: the ALPS paper, arXiv 2608.15979 ("ALPS:
+Measuring Valid Creativity in Large Language Models with Mathematical Construction"): admissible laws have a
+machine-checked proof of no nontrivial finite model; 3,080 proven trivial, 195 Austin classes, 4,141 unresolved; a
+portfolio of eight provers resolves 2.2 % of the unresolved pool; on the construction side no tested model
+succeeds; the known infinite models come from saturations and "formalizing these in Lean awaits a proof of ground
+confluence". And the Trace-Tree paper, arXiv 2609.05690 ("Trace-Tree Magmas: Proof-Producing Infinite Countermodels
+and 28 New Order-Five Austin Classifications"), which concerns order-five laws; I did not open it (quarantine rule).
+Nothing found that lists these entries as settled. This is a search of abstracts and summaries, not of the papers'
+tables or repositories: novelty is NOT established. `tools.tt_check` remains non-discriminating on ALPS entries.
+
+**Seed 0, first split, more arms** (`python -m p8.cgen9 table`): plain-LoRA adapter `uni`, act arm: 1 task settled,
+435 s (2.30 per 1,000 s), the same single task as the yield adapter. Re-evaluation of `cost_s0` with the new rows:
+cone search with the record given to no arm: act 1.503, facts 1.506, none 1.487; mass inside the cones of the
+trace 2.4 % under act and facts alike.

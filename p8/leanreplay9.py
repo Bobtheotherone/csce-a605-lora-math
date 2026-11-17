@@ -135,6 +135,8 @@ MODELS = {
     "x = (((((y*y)*z)*x)*y)*y)*y": ("TermModelE7.lean", "MDLab.TermModel.E7"),
     "x = ((((y*y)*y)*y)*x)*(y*z)": ("TermModelE1.lean", "MDLab.TermModel.E1"),
     "x = (y*z)*(x*(z*(z*z)))": ("TermModelE2.lean", "MDLab.TermModel.E2"),
+    "x = (y*(x*x))*(((y*z)*(y*w))*y)": ("TermModelE3.lean", "MDLab.TermModel.E3"),
+    "x = (((y*y)*z)*(y*(x*x)))*y": ("TermModelE6.lean", "MDLab.TermModel.E6"),
 }
 # artifacts that are instances of a modelled law (the more general law is in the artifact's saturated set)
 ALIAS = {

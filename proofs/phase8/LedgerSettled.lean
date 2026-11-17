@@ -324,6 +324,474 @@ end MDLab.TermModel.E1
 
 
 /-!
+# A term model for the artifact  x = (((y*y)*z)*(y*(x*x)))*y   (lab phase 8, 2026-11-17)
+
+Kernel replay of part (B) for a ledger artifact (open entry H2367 of the hard tier).  Vampire's saturated set has two
+unit equations; read as rules:
+    R1   (((Y*Y)*Z)*(Y*(X*X))) * Y   ->  X
+    R2   (((P*P)*W)*X') * P          ->  x      where  P = (((x*x)*(x*x))*Y)*((x*x)*(X'*X'))
+Model: all binary trees; product = R1, else R2, else the node.  In the law only the product y*(x*x) can trigger a
+rule (R1, when y = (((x*x)*(x*x))*Z')*((x*x)*(X'*X')), with value X'); then the outer product triggers R2.
+Core Lean 4, no imports.
+-/
+
+namespace MDLab.TermModel.E6
+
+inductive Tr where
+  | leaf : Nat → Tr
+  | node : Tr → Tr → Tr
+  deriving DecidableEq
+
+open Tr
+
+def sz : Tr → Nat
+  | leaf _ => 1
+  | node a b => sz a + sz b + 1
+
+def l : Tr → Tr
+  | node a _ => a
+  | t => t
+
+def r : Tr → Tr
+  | node _ b => b
+  | t => t
+
+/-- R1 applies to (a, b): a = ((b*b)*Z)*(b*(X*X)) -/
+def c1 (a b : Tr) : Prop :=
+  a = node (node (node b b) (r (l a))) (node b (node (l (r (r a))) (l (r (r a)))))
+
+/-- R2 applies to (a, b): a = ((b*b)*W)*X', b = (((x*x)*(x*x))*Y)*((x*x)*(X'*X')) -/
+def c2 (a b : Tr) : Prop :=
+  a = node (node (node b b) (r (l a))) (r a) ∧
+  b = node (node (node (l (r b)) (l (r b))) (r (l b))) (node (l (r b)) (node (r a) (r a))) ∧
+  l (r b) = node (l (l (r b))) (l (l (r b)))
+
+instance (a b : Tr) : Decidable (c1 a b) := by unfold c1; exact inferInstance
+instance (a b : Tr) : Decidable (c2 a b) := by unfold c2; exact inferInstance
+
+def op (a b : Tr) : Tr := if c1 a b then l (r (r a)) else if c2 a b then l (l (r b)) else node a b
+
+theorem c1_elim {a b : Tr} (h : c1 a b) : ∃ Z X, a = node (node (node b b) Z) (node b (node X X)) :=
+  ⟨r (l a), l (r (r a)), h⟩
+
+theorem c2_elim {a b : Tr} (h : c2 a b) :
+    ∃ W X' x Y, a = node (node (node b b) W) X' ∧
+      b = node (node (node (node x x) (node x x)) Y) (node (node x x) (node X' X')) := by
+  refine ⟨r (l a), r a, l (l (r b)), r (l b), h.1, ?_⟩
+  rw [← h.2.2]
+  exact h.2.1
+
+theorem c1_intro (Z X b : Tr) : c1 (node (node (node b b) Z) (node b (node X X))) b := by
+  simp [c1, l, r]
+
+theorem c2_intro (W X' x Y : Tr) :
+    c2 (node (node (node (node (node (node (node x x) (node x x)) Y) (node (node x x) (node X' X')))
+          (node (node (node (node x x) (node x x)) Y) (node (node x x) (node X' X')))) W) X')
+       (node (node (node (node x x) (node x x)) Y) (node (node x x) (node X' X'))) := by
+  simp [c2, l, r]
+
+theorem op_free {a b : Tr} (h1 : ¬ c1 a b) (h2 : ¬ c2 a b) : op a b = node a b := by
+  simp [op, h1, h2]
+
+theorem op_c1 {a b : Tr} (h : c1 a b) : op a b = l (r (r a)) := by
+  simp [op, h]
+
+theorem op_c2 {a b : Tr} (h1 : ¬ c1 a b) (h2 : c2 a b) : op a b = l (l (r b)) := by
+  simp [op, h1, h2]
+
+macro "szc " e:term : tactic =>
+  `(tactic| (have hsz := congrArg sz $e; simp only [sz] at hsz; omega))
+
+/-! ### y*y, (y*y)*z and x*x are free -/
+
+theorem p1a (y : Tr) : ¬ c1 y y := by
+  intro h
+  obtain ⟨Z, X, ea⟩ := c1_elim h
+  szc ea
+
+theorem p1b (y : Tr) : ¬ c2 y y := by
+  intro h
+  obtain ⟨W, X', x, Y, ea, _⟩ := c2_elim h
+  szc ea
+
+theorem p2a (y z : Tr) : ¬ c1 (node y y) z := by
+  intro h
+  obtain ⟨Z, X, ea⟩ := c1_elim h
+  have ⟨e1, e2⟩ := Tr.node.inj ea
+  have e := e1.symm.trans e2
+  have ⟨e3, _⟩ := Tr.node.inj e
+  szc e3
+
+theorem p2b (y z : Tr) : ¬ c2 (node y y) z := by
+  intro h
+  obtain ⟨W, X', x, Y, ea, eb⟩ := c2_elim h
+  have ⟨e1, e2⟩ := Tr.node.inj ea
+  rw [← e2] at eb
+  have h1 := congrArg sz e1
+  have h2 := congrArg sz eb
+  simp only [sz] at h1 h2
+  omega
+
+/-! ### y*(x*x) cannot trigger R2 -/
+
+theorem p4b (x y : Tr) : ¬ c2 y (node x x) := by
+  intro h
+  obtain ⟨W, X', x', Y, _, eb⟩ := c2_elim h
+  have ⟨e1, e2⟩ := Tr.node.inj eb
+  have e := e1.symm.trans e2
+  have ⟨e3, _⟩ := Tr.node.inj e
+  have ⟨e4, _⟩ := Tr.node.inj e3
+  szc e4
+
+/-! ### case A: y*(x*x) is free -/
+
+theorem p5Aa (x y z : Tr) : ¬ c1 (node (node y y) z) (node y (node x x)) := by
+  intro h
+  obtain ⟨Z, X, ea⟩ := c1_elim h
+  have ⟨e1, _⟩ := Tr.node.inj ea
+  have ⟨e2, _⟩ := Tr.node.inj e1
+  szc e2
+
+theorem p5Ab (x y z : Tr) : ¬ c2 (node (node y y) z) (node y (node x x)) := by
+  intro h
+  obtain ⟨W, X', x', Y, ea, _⟩ := c2_elim h
+  have ⟨e1, _⟩ := Tr.node.inj ea
+  have ⟨e2, _⟩ := Tr.node.inj e1
+  szc e2
+
+/-! ### case B: y*(x*x) triggers R1, y = (((x*x)*(x*x))*Z')*((x*x)*(X'*X')), value X' -/
+
+theorem p5Ba (x y z Z' X' : Tr)
+    (ey : y = node (node (node (node x x) (node x x)) Z') (node (node x x) (node X' X'))) :
+    ¬ c1 (node (node y y) z) X' := by
+  intro h
+  obtain ⟨Z, X, ea⟩ := c1_elim h
+  have ⟨e1, _⟩ := Tr.node.inj ea
+  have ⟨e2, _⟩ := Tr.node.inj e1
+  have e := e2.symm.trans ey
+  have ⟨_, e3⟩ := Tr.node.inj e
+  szc e3
+
+theorem p5Bb (x y z Z' X' : Tr)
+    (ey : y = node (node (node (node x x) (node x x)) Z') (node (node x x) (node X' X'))) :
+    ¬ c2 (node (node y y) z) X' := by
+  intro h
+  obtain ⟨W, X1, x', Y, ea, _⟩ := c2_elim h
+  have ⟨e1, _⟩ := Tr.node.inj ea
+  have ⟨e2, _⟩ := Tr.node.inj e1
+  have e := e2.symm.trans ey
+  have ⟨_, e3⟩ := Tr.node.inj e
+  szc e3
+
+theorem p6Ba (x y z Z' X' : Tr)
+    (ey : y = node (node (node (node x x) (node x x)) Z') (node (node x x) (node X' X'))) :
+    ¬ c1 (node (node (node y y) z) X') y := by
+  intro h
+  obtain ⟨Z, X, ea⟩ := c1_elim h
+  have ⟨_, e2⟩ := Tr.node.inj ea
+  have h1 := congrArg sz e2
+  have h2 := congrArg sz ey
+  simp only [sz] at h1 h2
+  omega
+
+theorem p6B (x y z Z' X' : Tr)
+    (ey : y = node (node (node (node x x) (node x x)) Z') (node (node x x) (node X' X'))) :
+    c2 (node (node (node y y) z) X') y := by
+  subst ey
+  exact c2_intro z X' x Z'
+
+/-! ### the law -/
+
+theorem law (x y z : Tr) : x = op (op (op (op y y) z) (op y (op x x))) y := by
+  have e3 : op x x = node x x := op_free (by intro h; obtain ⟨Z, X, ea⟩ := c1_elim h; szc ea)
+    (by intro h; obtain ⟨W, X', x', Y, ea, _⟩ := c2_elim h; szc ea)
+  rw [op_free (p1a y) (p1b y), op_free (p2a y z) (p2b y z), e3]
+  by_cases h1 : c1 y (node x x)
+  · obtain ⟨Z', X', ey⟩ := c1_elim h1
+    have e4 : op y (node x x) = X' := by
+      rw [op_c1 h1]
+      subst ey
+      rfl
+    rw [e4, op_free (p5Ba x y z Z' X' ey) (p5Bb x y z Z' X' ey),
+      op_c2 (p6Ba x y z Z' X' ey) (p6B x y z Z' X' ey)]
+    subst ey
+    rfl
+  · rw [op_free h1 (p4b x y), op_free (p5Aa x y z) (p5Ab x y z), op_c1 (c1_intro z x y)]
+    rfl
+
+/-- the statement in the shape of ALPS's `AustinGoal` for the artifact  x = (((y*y)*z)*(y*(x*x)))*y -/
+theorem austin :
+    ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+      ∀ x y z : M, x = f (f (f (f y y) z) (f y (f x x))) y :=
+  ⟨Tr, op, ⟨leaf 0, leaf 1, by decide⟩, law⟩
+
+end MDLab.TermModel.E6
+
+
+/-!
+# A term model for the artifact  x = (y*(x*x))*(((y*z)*(y*w))*y)   (lab phase 8, 2026-11-17)
+
+Kernel replay of part (B) for a ledger artifact (5 open entries, 4 of the hard tier).  Vampire's saturated set, read
+as rules; every rule has the shape  (A*(X*X)) * (B*A) -> X:
+    R1   B = (A*Z)*(A*W)
+    R2   B = Z*Z            and  A = Y*(Z*Z)
+    R3   B = Z*(A*W)        and  A = Y*(Z*Z)
+    R4   B = (A*W)*Z        and  A = Y*(Z*Z)
+(the fifth saturated equation is an instance of R2).  Model: all binary trees; the product applies a rule when one
+fits, else builds the node.  In the law, x*x and y*(x*x) never trigger a rule; y*z and y*w each may or may not; in
+each of the four cases the next two products are free and the outer product triggers R1, R3, R4 or R2.
+Core Lean 4, no imports.
+-/
+
+namespace MDLab.TermModel.E3
+
+inductive Tr where
+  | leaf : Nat → Tr
+  | node : Tr → Tr → Tr
+  deriving DecidableEq
+
+open Tr
+
+def sz : Tr → Nat
+  | leaf _ => 1
+  | node a b => sz a + sz b + 1
+
+def l : Tr → Tr
+  | node a _ => a
+  | t => t
+
+def r : Tr → Tr
+  | node _ b => b
+  | t => t
+
+def g1 (A B : Tr) : Prop := B = node (node A (r (l B))) (node A (r (r B)))
+def g2 (A B : Tr) : Prop := B = node (l B) (l B) ∧ A = node (l A) (node (l B) (l B))
+def g3 (A B : Tr) : Prop := B = node (l B) (node A (r (r B))) ∧ A = node (l A) (node (l B) (l B))
+def g4 (A B : Tr) : Prop := B = node (node A (r (l B))) (r B) ∧ A = node (l A) (node (r B) (r B))
+def good (A B : Tr) : Prop := g1 A B ∨ g2 A B ∨ g3 A B ∨ g4 A B
+
+/-- some rule applies to (a, b): a = A*(X*X), b = B*A, and (A, B) fits R1, R2, R3 or R4 -/
+def fire (a b : Tr) : Prop :=
+  a = node (l a) (node (l (r a)) (l (r a))) ∧ b = node (l b) (l a) ∧ good (l a) (l b)
+
+instance (A B : Tr) : Decidable (good A B) := by unfold good g1 g2 g3 g4; exact inferInstance
+instance (a b : Tr) : Decidable (fire a b) := by unfold fire; exact inferInstance
+
+def op (a b : Tr) : Tr := if fire a b then l (r a) else node a b
+
+theorem g1_elim {A B : Tr} (h : g1 A B) : ∃ Z W, B = node (node A Z) (node A W) := ⟨_, _, h⟩
+theorem g2_elim {A B : Tr} (h : g2 A B) : ∃ Y Z, B = node Z Z ∧ A = node Y (node Z Z) := ⟨_, _, h.1, h.2⟩
+theorem g3_elim {A B : Tr} (h : g3 A B) : ∃ Y Z W, B = node Z (node A W) ∧ A = node Y (node Z Z) :=
+  ⟨_, _, _, h.1, h.2⟩
+theorem g4_elim {A B : Tr} (h : g4 A B) : ∃ Y Z W, B = node (node A W) Z ∧ A = node Y (node Z Z) :=
+  ⟨_, _, _, h.1, h.2⟩
+
+theorem fire_elim {a b : Tr} (h : fire a b) : ∃ A X B, a = node A (node X X) ∧ b = node B A ∧ good A B :=
+  ⟨l a, l (r a), l b, h.1, h.2.1, h.2.2⟩
+
+theorem fire_g1 (A X Z W : Tr) : fire (node A (node X X)) (node (node (node A Z) (node A W)) A) := by
+  refine ⟨by simp [l, r], by simp [l, r], Or.inl ?_⟩
+  simp [g1, l, r]
+
+theorem fire_g2 (Y Z X : Tr) :
+    fire (node (node Y (node Z Z)) (node X X)) (node (node Z Z) (node Y (node Z Z))) := by
+  refine ⟨by simp [l, r], by simp [l, r], Or.inr (Or.inl ?_)⟩
+  simp [g2, l, r]
+
+theorem fire_g3 (Y Z X W : Tr) :
+    fire (node (node Y (node Z Z)) (node X X))
+         (node (node Z (node (node Y (node Z Z)) W)) (node Y (node Z Z))) := by
+  refine ⟨by simp [l, r], by simp [l, r], Or.inr (Or.inr (Or.inl ?_))⟩
+  simp [g3, l, r]
+
+theorem fire_g4 (Y Z X W : Tr) :
+    fire (node (node Y (node Z Z)) (node X X))
+         (node (node (node (node Y (node Z Z)) W) Z) (node Y (node Z Z))) := by
+  refine ⟨by simp [l, r], by simp [l, r], Or.inr (Or.inr (Or.inr ?_))⟩
+  simp [g4, l, r]
+
+theorem op_free {a b : Tr} (h : ¬ fire a b) : op a b = node a b := by
+  simp [op, h]
+
+theorem op_fire {a b : Tr} (h : fire a b) : op a b = l (r a) := by
+  simp [op, h]
+
+macro "szc " e:term : tactic =>
+  `(tactic| (have hsz := congrArg sz $e; simp only [sz] at hsz; omega))
+
+/-! ### no rule fits a pair (A, A) -/
+
+theorem good_irrefl (A : Tr) : ¬ good A A := by
+  intro h
+  rcases h with h | h | h | h
+  · obtain ⟨Z, W, e⟩ := g1_elim h
+    szc e
+  · obtain ⟨Y, Z, e1, e2⟩ := g2_elim h
+    have e := e1.symm.trans e2
+    have ⟨_, e3⟩ := Tr.node.inj e
+    szc e3
+  · obtain ⟨Y, Z, W, e1, _⟩ := g3_elim h
+    szc e1
+  · obtain ⟨Y, Z, W, e1, _⟩ := g4_elim h
+    szc e1
+
+theorem fire_self (t : Tr) : ¬ fire t t := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, hg⟩ := fire_elim h
+  have e := ea.symm.trans eb
+  have ⟨e1, _⟩ := Tr.node.inj e
+  rw [← e1] at hg
+  exact good_irrefl A hg
+
+theorem p2 (x y : Tr) : ¬ fire y (node x x) := by
+  intro h
+  obtain ⟨A, X, B, _, eb, hg⟩ := fire_elim h
+  have ⟨e1, e2⟩ := Tr.node.inj eb
+  rw [← e1, ← e2] at hg
+  exact good_irrefl x hg
+
+/-! ### neither y*z nor y*w triggers a rule -/
+
+theorem nnp5 (y z w : Tr) : ¬ fire (node y z) (node y w) := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, hg⟩ := fire_elim h
+  have ⟨ea1, _⟩ := Tr.node.inj ea
+  have ⟨eb1, _⟩ := Tr.node.inj eb
+  rw [← ea1, ← eb1] at hg
+  exact good_irrefl y hg
+
+theorem nnp6 (y z w : Tr) : ¬ fire (node (node y z) (node y w)) y := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, _⟩ := fire_elim h
+  have ⟨ea1, _⟩ := Tr.node.inj ea
+  rw [← ea1] at eb
+  szc eb
+
+/-! ### y*z triggers a rule (y = A'*(X'*X'), value X'), y*w does not -/
+
+theorem fnp5 (y w A' X' : Tr) (ey : y = node A' (node X' X')) : ¬ fire X' (node y w) := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, hg⟩ := fire_elim h
+  have ⟨eb1, eb2⟩ := Tr.node.inj eb
+  rw [← eb1, ← eb2] at hg
+  rw [← eb2] at ea
+  rcases hg with hg | hg | hg | hg
+  · obtain ⟨Z, W, e1⟩ := g1_elim hg
+    have e := ey.symm.trans e1
+    have ⟨_, e2⟩ := Tr.node.inj e
+    have ⟨e3, _⟩ := Tr.node.inj e2
+    rw [e3] at ea
+    szc ea
+  · obtain ⟨Y, Z, e1, e2⟩ := g2_elim hg
+    have h1 := congrArg sz ey
+    have h2 := congrArg sz ea
+    have h3 := congrArg sz e1
+    have h4 := congrArg sz e2
+    simp only [sz] at h1 h2 h3 h4
+    omega
+  · obtain ⟨Y, Z, W, e1, _⟩ := g3_elim hg
+    have e := ey.symm.trans e1
+    have ⟨_, e2⟩ := Tr.node.inj e
+    have ⟨e3, _⟩ := Tr.node.inj e2
+    rw [e3] at ea
+    szc ea
+  · obtain ⟨Y, Z, W, e1, e2⟩ := g4_elim hg
+    have e := ey.symm.trans e1
+    have ⟨_, e3⟩ := Tr.node.inj e
+    have h2 := congrArg sz ea
+    have h4 := congrArg sz e2
+    have h5 := congrArg sz e3
+    simp only [sz] at h2 h4 h5
+    omega
+
+theorem fnp6 (y w A' X' : Tr) (ey : y = node A' (node X' X')) : ¬ fire (node X' (node y w)) y := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, _⟩ := fire_elim h
+  have ⟨ea1, _⟩ := Tr.node.inj ea
+  rw [← ea1] at eb
+  have e := ey.symm.trans eb
+  have ⟨_, e2⟩ := Tr.node.inj e
+  szc e2
+
+theorem fnp7 (x y w A' X' : Tr) (ey : y = node A' (node X' X')) :
+    fire (node y (node x x)) (node (node X' (node y w)) y) := by
+  subst ey
+  exact fire_g3 A' X' x w
+
+/-! ### y*w triggers a rule, y*z does not -/
+
+theorem nfp5 (y z A' X' : Tr) (ey : y = node A' (node X' X')) : ¬ fire (node y z) X' := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, _⟩ := fire_elim h
+  have ⟨ea1, _⟩ := Tr.node.inj ea
+  rw [← ea1] at eb
+  have h1 := congrArg sz ey
+  have h2 := congrArg sz eb
+  simp only [sz] at h1 h2
+  omega
+
+theorem nfp6 (y z X' : Tr) : ¬ fire (node (node y z) X') y := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, _⟩ := fire_elim h
+  have ⟨ea1, _⟩ := Tr.node.inj ea
+  rw [← ea1] at eb
+  szc eb
+
+theorem nfp7 (x y z A' X' : Tr) (ey : y = node A' (node X' X')) :
+    fire (node y (node x x)) (node (node (node y z) X') y) := by
+  subst ey
+  exact fire_g4 A' X' x z
+
+/-! ### both trigger a rule -/
+
+theorem ffp6 (y A' X' : Tr) (ey : y = node A' (node X' X')) : ¬ fire (node X' X') y := by
+  intro h
+  obtain ⟨A, X, B, ea, eb, _⟩ := fire_elim h
+  have ⟨ea1, _⟩ := Tr.node.inj ea
+  rw [← ea1] at eb
+  have e := ey.symm.trans eb
+  have ⟨_, e2⟩ := Tr.node.inj e
+  szc e2
+
+theorem ffp7 (x y A' X' : Tr) (ey : y = node A' (node X' X')) :
+    fire (node y (node x x)) (node (node X' X') y) := by
+  subst ey
+  exact fire_g2 A' X' x
+
+/-! ### the law -/
+
+theorem law (x y z w : Tr) : x = op (op y (op x x)) (op (op (op y z) (op y w)) y) := by
+  rw [op_free (fire_self x), op_free (p2 x y)]
+  by_cases hz : fire y z
+  · obtain ⟨A', X', B', ey, _, _⟩ := fire_elim hz
+    have ez : op y z = X' := by rw [op_fire hz, ey]; rfl
+    by_cases hw : fire y w
+    · have ew : op y w = X' := by rw [op_fire hw, ey]; rfl
+      rw [ez, ew, op_free (fire_self X'), op_free (ffp6 y A' X' ey), op_fire (ffp7 x y A' X' ey)]
+      rfl
+    · rw [ez, op_free hw, op_free (fnp5 y w A' X' ey), op_free (fnp6 y w A' X' ey),
+        op_fire (fnp7 x y w A' X' ey)]
+      rfl
+  · by_cases hw : fire y w
+    · obtain ⟨A', X', B', ey, _, _⟩ := fire_elim hw
+      have ew : op y w = X' := by rw [op_fire hw, ey]; rfl
+      rw [op_free hz, ew, op_free (nfp5 y z A' X' ey), op_free (nfp6 y z X'),
+        op_fire (nfp7 x y z A' X' ey)]
+      rfl
+    · rw [op_free hz, op_free hw, op_free (nnp5 y z w), op_free (nnp6 y z w),
+        op_fire (fire_g1 y x z w)]
+      rfl
+
+/-- the statement in the shape of ALPS's `AustinGoal` for the artifact  x = (y*(x*x))*(((y*z)*(y*w))*y) -/
+theorem austin :
+    ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+      ∀ x y z w : M, x = f (f y (f x x)) (f (f (f y z) (f y w)) y) :=
+  ⟨Tr, op, ⟨leaf 0, leaf 1, by decide⟩, law⟩
+
+end MDLab.TermModel.E3
+
+
+/-!
 # A term model for the artifact  x = (y*(x*x))*((y*z)*y)   (lab phase 8, 2026-11-17)
 
 Kernel replay of part (B) for the ledger artifact that covers 22 open entries (8 of the hard tier).  Vampire's
@@ -718,6 +1186,12 @@ theorem H1117 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
   ⟨MDLab.TermModel.E2.Tr, MDLab.TermModel.E2.op, ⟨MDLab.TermModel.E2.Tr.leaf 0, MDLab.TermModel.E2.Tr.leaf 1, by decide⟩,
     fun v0 v1 v2 v3 => MDLab.TermModel.E2.law v0 (MDLab.TermModel.E2.op (MDLab.TermModel.E2.op v1 v2) (MDLab.TermModel.E2.op v3 v1)) v1⟩
 
+/-- open entry H1322 (hard_all): `x = (y*(x*x))*(((y*z)*(y*(y*w)))*y)`; artifact `x = (y*(x*x))*(((y*z)*(y*w))*y)` -/
+theorem H1322 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+    ∀ v0 v1 v2 v3 : M, v0 = (f (f v1 (f v0 v0)) (f (f (f v1 v2) (f v1 (f v1 v3))) v1)) :=
+  ⟨MDLab.TermModel.E3.Tr, MDLab.TermModel.E3.op, ⟨MDLab.TermModel.E3.Tr.leaf 0, MDLab.TermModel.E3.Tr.leaf 1, by decide⟩,
+    fun v0 v1 v2 v3 => MDLab.TermModel.E3.law v0 v1 v2 (MDLab.TermModel.E3.op v1 v3)⟩
+
 /-- open entry H1373 (hard_all): `x = (((y*(z*w))*z)*w)*(x*(w*(w*w)))`; artifact `x = ((y*z)*w)*(x*(w*(w*w)))` -/
 theorem H1373 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
     ∀ v0 v1 v2 v3 : M, v0 = (f (f (f (f v1 (f v2 v3)) v2) v3) (f v0 (f v3 (f v3 v3)))) :=
@@ -730,6 +1204,18 @@ theorem H1749 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
   ⟨MDLab.TermModel.E0.Tr, MDLab.TermModel.E0.op, ⟨MDLab.TermModel.E0.Tr.leaf 0, MDLab.TermModel.E0.Tr.leaf 1, by decide⟩,
     fun v0 v1 v2 v3 => MDLab.TermModel.E0.law v0 v1 (MDLab.TermModel.E0.op (MDLab.TermModel.E0.op v2 v2) (MDLab.TermModel.E0.op v0 v3))⟩
 
+/-- open entry H2115 (hard_all): `x = (y*(x*x))*(((y*z)*(y*(z*w)))*y)`; artifact `x = (y*(x*x))*(((y*z)*(y*w))*y)` -/
+theorem H2115 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+    ∀ v0 v1 v2 v3 : M, v0 = (f (f v1 (f v0 v0)) (f (f (f v1 v2) (f v1 (f v2 v3))) v1)) :=
+  ⟨MDLab.TermModel.E3.Tr, MDLab.TermModel.E3.op, ⟨MDLab.TermModel.E3.Tr.leaf 0, MDLab.TermModel.E3.Tr.leaf 1, by decide⟩,
+    fun v0 v1 v2 v3 => MDLab.TermModel.E3.law v0 v1 v2 (MDLab.TermModel.E3.op v2 v3)⟩
+
+/-- open entry H2367 (hard_all): `x = (((y*y)*(x*z))*(y*(x*x)))*y`; artifact `x = (((y*y)*z)*(y*(x*x)))*y` -/
+theorem H2367 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+    ∀ v0 v1 v2 : M, v0 = (f (f (f (f v1 v1) (f v0 v2)) (f v1 (f v0 v0))) v1) :=
+  ⟨MDLab.TermModel.E6.Tr, MDLab.TermModel.E6.op, ⟨MDLab.TermModel.E6.Tr.leaf 0, MDLab.TermModel.E6.Tr.leaf 1, by decide⟩,
+    fun v0 v1 v2 => MDLab.TermModel.E6.law v0 v1 (MDLab.TermModel.E6.op v0 v2)⟩
+
 /-- open entry H2674 (hard_all): `x = ((((y*y)*y)*y)*x)*(y*(y*(z*w)))`; artifact `x = ((((y*y)*y)*y)*x)*(y*z)` -/
 theorem H2674 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
     ∀ v0 v1 v2 v3 : M, v0 = (f (f (f (f (f v1 v1) v1) v1) v0) (f v1 (f v1 (f v2 v3)))) :=
@@ -741,6 +1227,18 @@ theorem H2857 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
     ∀ v0 v1 v2 v3 : M, v0 = (f (f v1 (f v0 v0)) (f (f v1 (f (f v0 v2) (f v0 v3))) v1)) :=
   ⟨MDLab.TermModel.E0.Tr, MDLab.TermModel.E0.op, ⟨MDLab.TermModel.E0.Tr.leaf 0, MDLab.TermModel.E0.Tr.leaf 1, by decide⟩,
     fun v0 v1 v2 v3 => MDLab.TermModel.E0.law v0 v1 (MDLab.TermModel.E0.op (MDLab.TermModel.E0.op v0 v2) (MDLab.TermModel.E0.op v0 v3))⟩
+
+/-- open entry H3052 (hard_all): `x = (y*(x*x))*(((y*z)*(y*(w*y)))*y)`; artifact `x = (y*(x*x))*(((y*z)*(y*w))*y)` -/
+theorem H3052 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+    ∀ v0 v1 v2 v3 : M, v0 = (f (f v1 (f v0 v0)) (f (f (f v1 v2) (f v1 (f v3 v1))) v1)) :=
+  ⟨MDLab.TermModel.E3.Tr, MDLab.TermModel.E3.op, ⟨MDLab.TermModel.E3.Tr.leaf 0, MDLab.TermModel.E3.Tr.leaf 1, by decide⟩,
+    fun v0 v1 v2 v3 => MDLab.TermModel.E3.law v0 v1 v2 (MDLab.TermModel.E3.op v3 v1)⟩
+
+/-- open entry H3084 (hard_all): `x = (y*(x*x))*(((y*z)*(y*(w*z)))*y)`; artifact `x = (y*(x*x))*(((y*z)*(y*w))*y)` -/
+theorem H3084 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+    ∀ v0 v1 v2 v3 : M, v0 = (f (f v1 (f v0 v0)) (f (f (f v1 v2) (f v1 (f v3 v2))) v1)) :=
+  ⟨MDLab.TermModel.E3.Tr, MDLab.TermModel.E3.op, ⟨MDLab.TermModel.E3.Tr.leaf 0, MDLab.TermModel.E3.Tr.leaf 1, by decide⟩,
+    fun v0 v1 v2 v3 => MDLab.TermModel.E3.law v0 v1 v2 (MDLab.TermModel.E3.op v3 v2)⟩
 
 /-- open entry H3218 (hard_all): `x = (y*(x*x))*((y*(z*(w*(w*y))))*y)`; artifact `x = (y*(x*x))*((y*z)*y)` -/
 theorem H3218 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
@@ -807,6 +1305,12 @@ theorem O0858 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
     ∀ v0 v1 v2 : M, v0 = (f (f (f v1 (f (f v2 v0) v1)) v1) (f v0 (f v1 (f v1 v1)))) :=
   ⟨MDLab.TermModel.E2.Tr, MDLab.TermModel.E2.op, ⟨MDLab.TermModel.E2.Tr.leaf 0, MDLab.TermModel.E2.Tr.leaf 1, by decide⟩,
     fun v0 v1 v2 => MDLab.TermModel.E2.law v0 (MDLab.TermModel.E2.op v1 (MDLab.TermModel.E2.op (MDLab.TermModel.E2.op v2 v0) v1)) v1⟩
+
+/-- open entry O0964 (open_all): `x = (y*(x*x))*(((y*x)*(y*z))*y)`; artifact `x = (y*(x*x))*(((y*z)*(y*w))*y)` -/
+theorem O0964 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
+    ∀ v0 v1 v2 : M, v0 = (f (f v1 (f v0 v0)) (f (f (f v1 v0) (f v1 v2)) v1)) :=
+  ⟨MDLab.TermModel.E3.Tr, MDLab.TermModel.E3.op, ⟨MDLab.TermModel.E3.Tr.leaf 0, MDLab.TermModel.E3.Tr.leaf 1, by decide⟩,
+    fun v0 v1 v2 => MDLab.TermModel.E3.law v0 v1 v0 v2⟩
 
 /-- open entry O0965 (open_all): `x = (y*(x*x))*((y*((z*w)*(z*x)))*y)`; artifact `x = (y*(x*x))*((y*z)*y)` -/
 theorem O0965 : ∃ (M : Type) (f : M → M → M), (∃ a b : M, a ≠ b) ∧
@@ -898,10 +1402,15 @@ end MDLab.LedgerSettled
 #print axioms MDLab.LedgerSettled.H0622
 #print axioms MDLab.LedgerSettled.H0729
 #print axioms MDLab.LedgerSettled.H1117
+#print axioms MDLab.LedgerSettled.H1322
 #print axioms MDLab.LedgerSettled.H1373
 #print axioms MDLab.LedgerSettled.H1749
+#print axioms MDLab.LedgerSettled.H2115
+#print axioms MDLab.LedgerSettled.H2367
 #print axioms MDLab.LedgerSettled.H2674
 #print axioms MDLab.LedgerSettled.H2857
+#print axioms MDLab.LedgerSettled.H3052
+#print axioms MDLab.LedgerSettled.H3084
 #print axioms MDLab.LedgerSettled.H3218
 #print axioms MDLab.LedgerSettled.H3500
 #print axioms MDLab.LedgerSettled.H3585
@@ -913,6 +1422,7 @@ end MDLab.LedgerSettled
 #print axioms MDLab.LedgerSettled.O0123
 #print axioms MDLab.LedgerSettled.O0492
 #print axioms MDLab.LedgerSettled.O0858
+#print axioms MDLab.LedgerSettled.O0964
 #print axioms MDLab.LedgerSettled.O0965
 #print axioms MDLab.LedgerSettled.O0966
 #print axioms MDLab.LedgerSettled.O0967
