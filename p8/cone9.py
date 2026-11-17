@@ -97,9 +97,15 @@ def rewrites_to_var(G, B) -> bool:
         return False
 
 
+def _leaves(t) -> int:
+    return 1 if is_var(t) else _leaves(t[0]) + _leaves(t[1])
+
+
 def settles(G, B) -> str:
     """'' or how the certified nontrivial law G gives B a model with two elements (B or its dual: a model of the
     dual law is the opposite magma)."""
+    if _leaves(G[1]) > _leaves(B[1]):               # an instance and a rewriting target are at least as large as T_G
+        return ""
     for name, C in (("", B), ("dual:", dual(B))):
         if instance_of(C, G):
             return name + "instance"

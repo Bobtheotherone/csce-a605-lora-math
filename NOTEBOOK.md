@@ -1503,3 +1503,99 @@ the training artifacts.
   with larger down-cones).
 - (d) Open sets, automatic: the generators re-find some of the 50 earlier entries; entries outside those 50: none
   expected. Any such entry is a candidate and goes to the judge and then to controls before anything is said.
+
+## 2026-11-17 03:40:20 — Prediction P8 (before the run): can the adapter itself learn to use the failure trace?
+
+So far the C14.1 gap of the system is the checker's cone filter (I_filter); behind the same filter the adapters gain
+nothing from the trace (I_infer about 0), and the cost adapter, told by its loss that the cones of the trace are free,
+is worse when the filter is taken away. Variant `costnf`: the same cone cost, but in training the cones of the shown
+trace are NOT free (`--prefilter 0`): mass above a shown failure costs its E5 term, so the only way to lower the loss
+is to read the trace and move mass off its cones. New evaluation row: cone search in which the record of the trace is
+given to no arm's search system (`callsN`), and the share of menu mass inside the cones of the trace (`onF`).
+Prediction: for `costnf`, on that row, act needs at least 0.05 fewer expected calls than facts and than none, and
+its mass inside the cones of the trace is at most half of what it has under the facts input. For `cost`, `ce` and
+`mass` (re-evaluated with the new row) act is not better than none on that row. If `costnf` shows no gap, a 0.6B
+adapter does not pick up the cone lemma from the text of the trace in 200 steps.
+
+## 2026-11-17 03:44:19 — P4 completed; paired statistics for seed 0; prediction P9 (before the run): the larger model
+
+**P4, frozen model** (`runs8/conehunt/base`): 23,760 samples, 19,640 parsed, 4,080 imply their law, 3,871 already
+labelled, 149 in a certified cone, 60 judged: 0 certified, 46 collapsed, 12 undecided. (c) holds: the frozen model
+settles none. All three proposers settle none of the 1,485 laws.
+
+**Seed 0, paired** (`python -m p8.conelora9 compare`; 96 held-out states with a trace, bootstrap over the 32 laws,
+4,000 resamples; metric: expected checker calls of cone search, act with the cone filter).
+| pair | difference in calls | relative | 95 % interval |
+|---|---|---|---|
+| cost - ce | -0.558 | -28.9 % | [-0.957, -0.264] |
+| cost - mass | -0.207 | -13.1 % | [-0.434, -0.030] |
+| mass - ce | -0.352 | -18.2 % | [-0.619, -0.115] |
+One seed; the intervals cover the choice of laws, not the training seed. (A first version of the script merged
+states with equal trace length and compared 62 states; corrected before this table.)
+
+**Prediction P9** (Qwen3-1.7B, seed 0, the same states, steps and losses as P3; `p8/cone_queue2.ps1`, tag `L`).
+Stepwise scale-up, small model to larger model. From E5 the ordering is a property of the loss, not of the model:
+predicted cost < mass < ce in expected checker calls again, cost at least 5 % below mass. Guess for the level: the
+larger model generalises better to held-out laws, so every adapter needs fewer calls than its 0.6B counterpart
+(ce below 1.93, mass below 1.58, cost below 1.38), and the gap cost against mass shrinks in absolute terms because
+effort is bounded below by 1. Seeds 1 and 2 of the 0.6B model for mass and point run before it.
+
+## 2026-11-17 04:04:37 — DEVIATION logged; C14.1 not supported on these channels; course corrections of the user (04:00)
+
+**Course corrections received at about 04:00** (four points, effective at once): (1) log the law generator as a
+deviation, report C14.1 as not supported, keep an obstruction-conditioned arm against a facts-only arm in every
+generator run; (2) David's trusted base (I2): Vampire and the ALPS judge are solver-accepted, not kernel-accepted;
+start Lean replay for every candidate that settles an open entry; flag solver-only training rows and report results
+without them; (3) one budget (I6): training, GPU time and checker calls in one cost ledger, arms compared at
+matched total cost, headline = open entries settled per unit of total cost; (4) aim at the LoRA's own Level-3 hits:
+show in short runs, on dev laws from the population of the open list, on at least 3 seeds, that the LoRA beats
+random edits on settlement yield; then depth 4 and beyond; every hit through the Trace-Tree and public-record
+checks. No run of an hour or more before that test passes. The queued scale-up to Qwen3-1.7B and the remaining
+seed cycles were stopped at 04:03:48 (the running short jobs were left to finish).
+
+**DEVIATION from David's design (spec 4.2, D6.3 to D6.13).** The law generator of `p8/lawgen9.py` (started 03:39) is
+NOT the obstruction-to-repair mechanism: it writes laws from a fixed prompt, with no failed sequent and no
+obstruction in its input. Evidence that led to it, all measured before it was started:
+- the learned C14.1 gain was zero: behind the same cone filter the adapters need the same expected checker calls
+  with the actual trace as with the same facts without the failure record (ce 1.934 against 1.931; mass 1.583
+  against 1.615; cost 1.376 against 1.376; l3 1.587 against 1.612; all within noise), and with no filter the cost
+  adapter is worse with the trace (1.813 against 1.681);
+- the repair loop certified 0: on the 1,485 dev laws without a certified generalisation, three proposers (cost
+  adapter, plain adapter, frozen model; 23,760 samples each) settled no law; 98 to 99 % of the adapters' valid
+  proposals were decided by stored verdicts or certified cones;
+- the cones certify why: 466 of those laws have no nontrivial generalisation at all (closure), and the reachable
+  menu above the others is almost entirely dead.
+**C14.1 is NOT SUPPORTED on these channels.** On the clause-repair channel the comparison is not informative (the
+repair copies the failing branch). On the generalisation lattice the system-level gap (act against facts: 0.13 to
+0.26 expected calls) is the checker's cone filter, which any sound system holding the record gets; the adapters
+add nothing by reading the trace. This is evidence against the learned part of C14.1 here, on one model size and
+one seed.
+The deviation is entered before further generator runs. From now on every generator run has an
+obstruction-conditioned arm (input: the law and its failed saturation trace) and a facts-only arm (the same
+equations without the failure record) at the same budget, and the gap is reported each cycle.
+
+**Labels (I2).** Every "certified" or "judge-accepted" result of tonight rests on Vampire (saturation with a
+complete strategy, or a refutation proof). From here on these are written SOLVER-ACCEPTED. Kernel-accepted so far:
+only the Lean files `proofs/phase8/ConeLemmas.lean` (now also `nontrivial_of_entails`, `collapses_of_entails`,
+`entails_trans`; sha256 9B645F92651FD82AAFCD70BD6113430770731CA2A09E0086110AD12B4E0ED03A) and
+`proofs/phase8/ConeEffortBounds.lean` (sha256 4C6267ACF8D3B3F1046B6F139CD54F5C68A7E6F276E1D3895044E480789DC7BA).
+All training rows of the adapters so far are solver-accepted only (targets: saturating nodes; failures: Vampire
+refutations).
+
+**Results that arrived before the corrections** (all solver-accepted).
+- P5, L3 loss, seed 0 (`runs8/cone/eval_l3_s0.json`): expected yield of the first accepted artifact 21.53 dev laws
+  against 13.82 for the cost adapter (+55.8 %, bootstrap interval over laws [+3.90, +11.82]) and 13.52 for mass;
+  expected checker calls 1.587 against 1.376 (factor 1.153, the predicted limit was 1.15); laws settled per checker
+  call 19.78 against 13.41 (+47 %, predicted at least +15 %). The yield prediction holds, the call overhead is at
+  the limit.
+- P7 so far (`python -m p8.lawgen9 table`; unconditional generation, 4,000 samples).
+  | arm | distinct | training artifacts | held-out artifacts | judged | accepted new | dev laws newly settled | pool A | open entries matched | outside the earlier 50 | total cost | dev laws per 1,000 s |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | random edits `mutate_s0` | 3,205 | 714 | 15 | 2,256 | 1,131 | 5 | 0 | 0 | 0 | 1,065 s (checker) | 4.69 |
+  | LoRA `yield_s0` | 2,126 | 586 | 18 | 1,389 | 746 | 2 | 1 | 7 | 0 | 795 s (184 train, 87 generation, 524 checker) | 2.52 |
+  (a) the acceptance rate of new laws is 50 % for random edits and 54 % for the generator: the control is NOT at
+  most half the generator's rate; that part of P7 is refuted. (b) held-out artifacts written exactly: 18 against 15.
+  (c) on dev settlement yield per unit cost the LoRA does NOT beat random edits on this seed (2.52 against 4.69);
+  on pool A it is 1 against 0. (d) the generator's new laws match 7 open entries, all among the 50 that the
+  grammar's artifacts already matched: LoRA-only open settlements 0. The dev settlements of the control come from
+  very small laws (x = (y*x)*y, x = x*y, x = (x*y)*z) that entail larger laws by rewriting.

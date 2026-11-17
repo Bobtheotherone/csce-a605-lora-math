@@ -80,6 +80,30 @@ theorem cone_disjoint (l r : Tm) (σ : Nat → Tm) (h1 : Nontrivial l r) :
     ¬ Collapses (l.subst σ) (r.subst σ) :=
   fun h2 => not_both _ _ (nontrivial_down l r σ h1) h2
 
+/-- `l = r` entails `l' = r'`: every magma that satisfies the first satisfies the second.  Instantiation and
+rewriting with the first law are two computable ways to establish it. -/
+def Entails (l r l' r' : Tm) : Prop :=
+  ∀ (M : Type) (f : M → M → M), Holds f l r → Holds f l' r'
+
+theorem instance_entails (l r : Tm) (σ : Nat → Tm) : Entails l r (l.subst σ) (r.subst σ) :=
+  fun _ f h => holds_instance f l r σ h
+
+/-- the ledger lemma: a certified nontrivial law settles every law it entails (the whole down-cone in the
+entailment order, not only its instances) -/
+theorem nontrivial_of_entails (l r l' r' : Tm) (h : Entails l r l' r') (hn : Nontrivial l r) :
+    Nontrivial l' r' := by
+  obtain ⟨M, f, hne, hh⟩ := hn
+  exact ⟨M, f, hne, h M f hh⟩
+
+/-- and a collapse travels the other way along entailment -/
+theorem collapses_of_entails (l r l' r' : Tm) (h : Entails l r l' r') (hc : Collapses l' r') :
+    Collapses l r :=
+  fun M f hh a b => hc M f (h M f hh) a b
+
+theorem entails_trans (l r l' r' l'' r'' : Tm) (h1 : Entails l r l' r') (h2 : Entails l' r' l'' r'') :
+    Entails l r l'' r'' :=
+  fun M f hh => h2 M f (h1 M f hh)
+
 /-- substitutions compose, so "is an instance of" is transitive and the cones are closed -/
 theorem subst_subst (σ τ : Nat → Tm) (t : Tm) :
     (t.subst σ).subst τ = t.subst (fun n => (σ n).subst τ) := by
@@ -176,6 +200,9 @@ end MDLab.Cone
 #print axioms MDLab.Cone.collapses_up
 #print axioms MDLab.Cone.cone_disjoint
 #print axioms MDLab.Cone.subst_subst
+#print axioms MDLab.Cone.nontrivial_of_entails
+#print axioms MDLab.Cone.collapses_of_entails
+#print axioms MDLab.Cone.entails_trans
 #print axioms MDLab.Cone.certified_convex
 #print axioms MDLab.Cone.r2_fail_stronger
 #print axioms MDLab.Cone.r1_fail_weaker

@@ -138,14 +138,25 @@ def cost_terms(q: list, m: dict, pruned: set, mode: str = "cones") -> dict:
     if QV <= 0:
         return {"calls": math.inf, "QV": 0.0}
     Zs = set(m["Z"]) - pruned
+    Vs = set(V)
     calls = 1.0
+    parts = {"U": 0.0, "Zmin": 0.0, "Zprot": 0.0}     # where the expected failed calls come from
     for a in live:
         if a in Zs:
-            d = sum(q[b] for b in m["below"][a] if b in Zs) if mode == "cones" else q[a]
-            calls += q[a] / (QV + d)
-        elif a not in set(V):
-            calls += q[a] / (q[a] + QV)
-    return {"calls": calls, "QV": QV}
+            lower = [b for b in m["below"][a] if b in Zs]
+            d = sum(q[b] for b in lower) if mode == "cones" else q[a]
+            t = q[a] / (QV + d)
+            calls += t
+            parts["Zmin" if len(lower) == 1 else "Zprot"] += t
+        elif a not in Vs:
+            t = q[a] / (q[a] + QV)
+            calls += t
+            parts["U"] += t
+    tot = sum(q[i] for i in live)
+    return {"calls": calls, "QV": QV, "parts": parts,
+            "share": {"V": QV / tot, "U": sum(q[i] for i in live if i not in Zs and i not in Vs) / tot,
+                      "Zmin": sum(q[a] for a in Zs if sum(1 for b in m["below"][a] if b in Zs) == 1) / tot,
+                      "Zprot": sum(q[a] for a in Zs if sum(1 for b in m["below"][a] if b in Zs) > 1) / tot}}
 
 
 def simulate_calls(q: list, m: dict, pruned: set, rng, trials: int, budget: int) -> tuple:
@@ -368,11 +379,18 @@ def cmd_eval(a):
                 # expected yield of the first certified artifact found (the first hit is distributed as q on V)
                 rec[f"EY_{arm}"] = sum(q[i] * mn["Y"][i] for i in mn["V"]) / max(rec[f"QV_{arm}"], 1e-300)
                 # (1) the arm as a system: only act knows that F failed and may prune its cones
-                rec[f"calls_{arm}"] = cost_terms(q, mn, pF if arm == "act" else set(), "cones")["calls"]
+                ct = cost_terms(q, mn, pF if arm == "act" else set(), "cones")
+                rec[f"calls_{arm}"] = ct["calls"]
+                if arm == "act" and "parts" in ct:
+                    rec["parts_act"], rec["share_act"] = ct["parts"], ct["share"]
                 # (2) the same filter for every arm: what the proposer adds beyond the filter
                 rec[f"callsF_{arm}"] = cost_terms(q, mn, pF, "cones")["calls"]
                 # (3) memory of points only
                 rec[f"callsP_{arm}"] = cost_terms(q, mn, set(), "points")["calls"]
+                # (4) cone search, but the record of the trace is given to NO arm's search system: only the adapter
+                #     can make use of the trace it is shown (it must keep its mass off the cones of the trace itself)
+                rec[f"callsN_{arm}"] = cost_terms(q, mn, set(), "cones")["calls"]
+                rec[f"onF_{arm}"] = sum(q[i] for i in pF) / max(sum(q), 1e-300)        # share of menu mass in the cones of F
             if a.sim:
                 srng = random.Random(f"sim|{mn['id']}|{ti}")
                 q = [math.exp(x) for x in lps["act"]]
@@ -398,8 +416,15 @@ def print_summary(name, res):
     print(f"{name}: {res['test_laws']} held-out laws, {len(rows)} states ({len(tr)} with a trace)")
     print("   expected checker calls (closed form E5), states with a trace:")
     for key, label in (("calls", "arm as a system (only act prunes the cones of F)"), ("callsF", "same cone filter in every arm"),
-                       ("callsP", "memory of points only, no filter")):
-        print(f"     {label:<52}" + "  ".join(f"{arm} {_mean([r[f'{key}_{arm}'] for r in tr]):.3f}" for arm in ARMS))
+                       ("callsN", "cone search, record of F given to no arm"), ("callsP", "memory of points only, no filter")):
+        if f"{key}_act" in rows[0]:
+            print(f"     {label:<52}" + "  ".join(f"{arm} {_mean([r[f'{key}_{arm}'] for r in tr]):.3f}" for arm in ARMS))
+    if tr and "parts_act" in tr[0]:
+        print("   act, failed calls by source (E5 terms):               " + "  ".join(
+            f"{k} {_mean([r['parts_act'][k] for r in tr]):.3f}" for k in ("U", "Zmin", "Zprot"))
+            + "   share of live menu mass: " + "  ".join(f"{k} {_mean([r['share_act'][k] for r in tr]):.3f}" for k in ("V", "U", "Zmin", "Zprot")))
+    if "onF_act" in rows[0]:
+        print("   share of menu mass inside the cones of the trace:     " + "  ".join(f"{arm} {_mean([r[f'onF_{arm}'] for r in tr]):.3f}" for arm in ARMS))
     print("   certified mass q(V):                                  " + "  ".join(f"{arm} {_mean([r[f'QV_{arm}'] for r in tr]):.3f}" for arm in ARMS))
     print("   mean log effort ln(calls), same filter:               " + "  ".join(f"{arm} {_mean([math.log(r[f'callsF_{arm}']) for r in tr]):.4f}" for arm in ARMS))
     if "EY_act" in rows[0]:
@@ -420,9 +445,64 @@ def cmd_table(a):
     return 0
 
 
+def cmd_compare(a):
+    """paired comparison of adapters on the same held-out states (states with a trace): mean expected checker calls
+    of cone search (act, with the cone filter) per run, and for each pair 'x:y' of losses the difference x - y with a
+    bootstrap interval over LAWS (the states of one law move together) and seeds pooled."""
+    key = a.key
+    runs = {}
+    for f in sorted(OUT.glob("eval_*.json")):
+        name = f.stem[5:]
+        d, count = {}, {}
+        for r in json.loads(f.read_text())["rows"]:          # the rows of a law come in the same order in every file
+            n = count.get(r["id"], 0)
+            count[r["id"]] = n + 1
+            if r["trace"] > 0 and key in r:
+                d[(r["id"], n)] = r[key]
+        if d:
+            runs[name] = d
+    print(f"metric {key}: mean over the held-out states with a trace")
+    by_loss = {}
+    for name, d in sorted(runs.items()):
+        loss, _, seed = name.rpartition("_s")
+        print(f"   {name:<14} {sum(d.values()) / len(d):.4f}   ({len(d)} states)")
+        if loss:
+            by_loss.setdefault(loss, {})[seed] = d
+    for loss, ds in sorted(by_loss.items()):
+        ms = [sum(d.values()) / len(d) for d in ds.values()]
+        sd = (sum((x - sum(ms) / len(ms)) ** 2 for x in ms) / max(1, len(ms) - 1)) ** 0.5
+        print(f"   {loss:<8} seeds {sorted(ds)}: mean {sum(ms) / len(ms):.4f}, sd over seeds {sd:.4f}")
+    rng = random.Random(0)
+    for pair in [p for p in a.pairs.split(",") if p]:
+        x, y = pair.split(":")
+        seeds = sorted(set(by_loss.get(x, {})) & set(by_loss.get(y, {})))
+        if not seeds:
+            continue
+        per_law = {}
+        for s in seeds:
+            dx, dy = by_loss[x][s], by_loss[y][s]
+            for k in dx:
+                if k in dy:
+                    per_law.setdefault(k[0], []).append(dx[k] - dy[k])
+        laws = sorted(per_law)
+        diffs = [v for i in laws for v in per_law[i]]
+        mean = sum(diffs) / len(diffs)
+        boots = []
+        for _ in range(4000):
+            vals = [v for i in (rng.choice(laws) for _ in laws) for v in per_law[i]]
+            boots.append(sum(vals) / len(vals))
+        boots.sort()
+        base = [by_loss[y][s][k] for s in seeds for k in by_loss[y][s]]
+        print(f"   {x} - {y}, seeds {seeds}: {mean:+.4f} calls ({mean / (sum(base) / len(base)):+.1%}), "
+              f"bootstrap 95 % interval over laws [{boots[100]:+.4f}, {boots[3899]:+.4f}], {len(laws)} laws, {len(diffs)} paired states")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["menus", "train", "eval", "table"])
+    ap.add_argument("cmd", choices=["menus", "train", "eval", "table", "compare"])
+    ap.add_argument("--key", default="calls_act", help="compare: the per-state metric")
+    ap.add_argument("--pairs", default="cost:ce,cost:mass,cost:point,cost:list,point:list,mass:ce,l3:cost")
     ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--model", default="Qwen3-0.6B")
     ap.add_argument("--loss", default="cost", choices=["ce", "mass", "list", "point", "cost", "l3"])
