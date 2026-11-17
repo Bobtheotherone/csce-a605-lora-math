@@ -2203,3 +2203,60 @@ the kernel replay (`p8/leanmodel9.py`), `tools/tt_check.py` and the public-recor
 - (c) LoRA-only entries after the ledger: 0 to 10 (median 2); at least one: odds 55 %.
 - (d) Level 3 (an accepted system settles an open entry other than the law it was proposed for): at most 3 entries.
 - (e) act minus facts on the laws settled: inside ±3.
+
+## 2026-11-17 09:01:30 — Standby 07:23 to 08:58, machine on battery: no more jobs; P16 partial outcome (obstruction arm only)
+
+**What happened.** Windows event log: "entering Modern Standby, reason: Lid" at 07:23:48; "exiting Modern Standby,
+reason: Lid" at 08:58:49. Every job of mine was frozen for 95 minutes. At 08:59 `p8.common.on_ac()` is False
+(battery discharging, 87 %). The remaining steps of `p8/tm_open.ps1` refused to start, as they must (exit 2: "on
+battery"): the adapter arm without the obstruction and the random-walk control on the open laws. I start no further
+GPU or CPU job while the machine is on battery (rule A8). Only table printing, writing and git since 08:59.
+
+**P16, the part that ran (obstruction arm, one seed; lean adapter trained on all families, 120 steps; 4 proposals
+per law).** Targets: the 4,617 open laws of `runs8/tmopen/tasks.json`. That file was written at 05:22, before the
+grammar pass, so it still contains the 18 laws the fixed grammar settled later; they are counted separately below.
+- 18,468 proposals, 13,822 distinct and parsable, written to `runs8/tmopen/act_s0/proposals.json` at 07:22:13,
+  before any check. Exact acceptance: 11 laws; judge (queries A and B, 10 s): 11 of 11.
+- The 11: H3321, H1671, H1822, O0447, O1316, O0021, O0673, O0431, O1086, O0097, O0016. **All 11 are among the 17 laws
+  that the fixed one-step grammar had settled; the adapter wrote the same one-step generalisations. Laws settled by
+  the adapter and not by the grammar: 0.** Of the grammar's other 6 laws the adapter wrote different
+  generalisations that do not complete (for H2127 it wrote `x = (y*((((x*x)*y)*z)*x))*y`, which is a rule of the
+  completed system the obstruction grammar found, but does not complete alone within the limits).
+- Automatic check of the 11 accepted systems against the whole open list (A6, `python -m p8.tmopen9 harvest`): 16
+  open entries. Five of them are not the law the system was proposed for: H1102, H2928 and O0994 hold in the model
+  of the system proposed for H1822; H1477 and O0958 in that of the system proposed for H3321. That is Level 3 in
+  the directive's sense, found automatically. All 16 entries are also settled by systems of the grammar control.
+  **LoRA-only open settlements: 0.**
+- Cost on record: training 55 s, generation 303 s, obstruction 627 s (stored values, taken under load). The exact-
+  check time (46,620 s) contains the standby and is NOT usable. The grammar control settled 17 laws for 4,482
+  CPU-seconds. No cost comparison is claimed for this stage.
+- Against P16: (a) HELD (11, predicted 0 to 15, median 4). (b) not run. (c) 0 so far; the 55 % I gave to "at least
+  one LoRA-only entry" did not happen for this arm. (d) WRONG by two: 5 entries through a system proposed for
+  another law (predicted at most 3); none of them new. (e) not measured.
+
+**Not run, because of the battery (commands for a machine on AC power, to be run one after the other):**
+- the arm without the obstruction and the random-walk control on the open laws:
+  `powershell -File p8\tm_open.ps1 -Seeds 0 -K 4 -NoTrain` runs both arms again and the control; the facts adapter
+  `artifacts/phase8/tmL_facts_fall_s0` was not trained (drop `-NoTrain` to train both).
+- the sensitivity of P15 to the checker's limits: `powershell -File p8\tm_fast.ps1` (same adapters, 0.3 s limit for
+  every arm; about 15 minutes). Until it has run, "the adapter without the obstruction is ahead of every control
+  per second" holds for the declared limits only.
+- seeds 1 and 2 of the open-law stage; the frozen model in the lean configuration.
+
+**Public record (web search at 07:25; the two abstracts and titles only).** ALPS (arXiv 2608.15979): 3,080 laws
+proven trivial, 262 Austin laws in 195 classes, 4,141 unresolved; the strongest model tested solves none on the
+construction side. Trace-Tree (arXiv 2609.05690): by its title, 28 new order-five Austin classifications; the paper
+was not opened. Lab record (INVARIANTS): 4,027 of ALPS's finite-model-free laws form the hard tier that its
+prover portfolio did not resolve. The 30 hard-tier entries settled here have 8 to 10 leaves. No source was found
+that lists them, or the 43 ALPS-open entries, as resolved. That is the absence of a finding in a short search, not
+a novelty claim.
+
+**The three numbers at the end of the night.**
+1. LoRA against the best control, held-out laws per 1,000 s of total cost: lean configuration, clean run, adapter
+   without the obstruction 1,562 / 1,453 / 1,333 against 1,016 for the one-step grammar (three seeds; declared
+   limits; sensitivity run pending); adapter with the obstruction 1,046 / 879 / 1,243 (1,230 / 1,033 / 1,481 with
+   the obstruction re-timed). Standard configuration: 176 / 147 / 207 against 490: the grammar is ahead.
+2. With minus without the obstruction: +3, +6, +8 laws of 182 (standard); +44, -43, +109 of 921 (lean); -1, 0, +2 of
+   26 (deep). No stable gap. A wrong obstruction costs 20 to 29 laws of 182.
+3. LoRA-only open settlements that survive the checks: 0.
+Open entries settled in any way: 73; kernel-checked 70; none by the adapter alone; novelty not established.

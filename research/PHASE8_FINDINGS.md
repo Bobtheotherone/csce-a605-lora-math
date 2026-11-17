@@ -179,8 +179,18 @@ lab" for every item; related known work is named, and nothing here is claimed to
   obstruction 11 / 8 / 6, random walks 5 / 6 / 6, grammar with the judge 3, Vampire 1, Twee 0. Per second with the
   training charged in full to 26 laws the adapter is not ahead of random walks; without the training it is ahead
   about threefold.
-- **Lean configuration** (law-only target, 120 steps, 2 proposals, all 921 held-out laws; clean sequential run):
-  LEAN_RESULT_PLACEHOLDER
+- **Lean configuration** (law-only target, 120 steps, 2 proposals, all 921 held-out laws of the fold; sequential
+  run on a quiet machine; laws settled per 1,000 s, training included): adapter WITHOUT the obstruction 386 / 405 /
+  365 laws in 247 / 279 / 274 s: **1,562 / 1,453 / 1,333**; adapter with the obstruction 430 / 362 / 474 laws:
+  1,046 / 879 / 1,243 with the obstruction cost stored at build time (152 s), 1,230 / 1,033 / 1,481 with that cost
+  re-timed alone (90.5 s); one-step grammar 897 laws in 883 s: **1,016**; 2 random walks per law 642 / 641 / 612;
+  8 random walks 597. **The adapter without the obstruction is ahead of every control on all three seeds (1.31 to
+  1.54 times the grammar), also on the subset with at most 60 laws per target. The adapter with the obstruction is
+  ahead on two seeds and level or behind on the third.** It settles fewer laws than the grammar (40 % to 51 %
+  against 97 %) and is ahead per second because it spends 1.6 exact checks per law against 3.4.
+  Caveats: (i) seeds differ by up to 12 points after 120 steps, and with minus without the obstruction is +44, -43,
+  +109 laws; (ii) the result depends on the checker's limits, since the grammar's cost is mostly failed candidates
+  that run to the 1 s completion limit (see section C for the sensitivity run).
 - **Change to the LoRA.** Two guesses, law-only output, exact acceptance, short training; the obstruction is left
   out unless it pays for the completion that produces it.
 
@@ -242,10 +252,23 @@ Level 3 in the sense of the directive (an artifact made for one target settles a
 entries of the first two rows were settled by artifacts made for non-target laws or for no law at all; the 18
 entries of the last two rows were targets of the control that settled them.
 
-OPEN_STAGE_PLACEHOLDER
+**The adapter on the open laws (P16; obstruction arm only, one seed, 4 proposals per law, 4,617 laws).** 11 laws
+settled (exact, judge 11 of 11), all of them among the 17 the fixed one-step grammar settles; laws settled by the
+adapter and not by the grammar: 0. The 11 accepted systems settle 16 open entries by normal forms; 5 of these are
+not the law the system was proposed for (H1102, H2928, O0994 through the system proposed for H1822; H1477, O0958
+through that proposed for H3321): Level 3 in the directive's sense, detected automatically, and all 16 are also
+settled by systems of the grammar control. **LoRA-only: 0.** The arm without the obstruction and the random-walk
+control did not run: the machine went into standby at 07:23 (lid) and was on battery from 08:58, and no job is
+started on battery. No cost comparison is claimed for this stage (the recorded check time contains the standby).
 
 ## C. Open items of this phase
 
+- **Sensitivity of A13's lean result to the checker's limits: not run** (`p8/tm_fast.ps1`, about 15 minutes on AC
+  power). The grammar's cost is mostly failed candidates that run to the 1 s completion limit; with 0.3 s for every
+  arm the order of the adapter and the grammar per second may change. Until then the lean result holds for the
+  declared limits only.
+- Open-law stage: the arm without the obstruction, the random-walk control and seeds 1 and 2 were not run
+  (`p8/tm_open.ps1`).
 - Seeds 1 and 2 of the cone-cost loss (A4) and of the generator rounds (A17) were not run.
 - A proposer for A16 (generalise the derived rule) is not built; the fixed version costs about 32 CPU-seconds per
   open law and has been run on 131 of 4,617.

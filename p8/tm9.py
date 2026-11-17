@@ -565,8 +565,12 @@ def cmd_deep(a):
 
 
 # ------------------------------------------------------------------ acceptance: exact first, then the judge
+KWS = {"std": KW, "fast": dict(max_rules=8, max_steps=150, time_limit=0.3, nf_cap=5000)}
+
+
 def exact_try(args):
-    key, E, L = args
+    key, E, L = args[:3]
+    KW = KWS[args[3]] if len(args) > 3 else KWS["std"]      # the limits travel with the job (workers are spawned)
     t0 = time.perf_counter()
     how = ""
 
@@ -603,7 +607,7 @@ def pipeline(cands: dict, laws: dict, d, a, exclude=S8.dev_excluded) -> dict:
     judge (default: the development firewall; the open-law stage of p8.tmopen9 passes None explicitly)."""
     per = {tid: {"exact_secs": 0.0, "judge_secs": 0.0, "settled": False, "exact": False, "how": "", "checked": 0,
                  "candidates": len(cs)} for tid, cs in cands.items()}
-    jobs = [((tid, n), E, laws[tid]) for tid, cs in cands.items() for n, (_, E) in enumerate(cs)]
+    jobs = [((tid, n), E, laws[tid], getattr(a, "kw", "std")) for tid, cs in cands.items() for n, (_, E) in enumerate(cs)]
     res = {}
     if jobs:
         with mp.Pool(a.workers) as pool:
@@ -896,6 +900,7 @@ def main(argv=None):
     ap.add_argument("--arm", default="act", choices=["act", "facts", "unrel", "frozen"])
     ap.add_argument("--kind", default="vampire", choices=["vampire", "twee", "randsys", "randgen", "grammar", "enum"])
     ap.add_argument("--judge", default="all", choices=["all", "exact"])
+    ap.add_argument("--kw", default="std", choices=["std", "fast"], help="limits of the exact check: 1 s or 0.3 s per completion")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--model", default="Qwen3-0.6B")
     ap.add_argument("--k", type=int, default=8)

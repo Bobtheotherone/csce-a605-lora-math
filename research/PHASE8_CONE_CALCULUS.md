@@ -173,3 +173,25 @@ nothing the checker certified.
 - Adaptive submodularity: Golovin and Krause 2011.
 E5 with certified cones, the productive-failure inequality, the closed form of the filter term and the loss ln C
 were not found in these sources in this form. They stay "new to this lab" until a fuller search is done.
+
+## 9. Later results of the same night (statements; evidence and status in PHASE8_FINDINGS.md)
+
+- **E6 (A6).** On a monotone chain of the menu a proposer that predicts the cut point with cross-entropy h bits finds
+  the maximal certified element in at most h + 2 expected checker calls (alphabetic search), where T12.3 gives
+  exp(h) for guessing.
+- **Cover lemma and closure (A7).** Every proper generalisation of a law lies above an upper cover; if every upper
+  cover collapses, the menu above the law is empty, and that is a certificate.
+- **Exact certificate (A10).** A rule set that lowers the size, keeps variable counts and has joinable critical
+  pairs is complete; its normal forms over two constants are a model with two elements. This is the certified
+  artifact of the rewriting channel: it is exact, needs no prover, and passes to every law whose two sides have
+  equal normal forms (the cone of section 1, taken through all rules of the system and not only through the law).
+- **Price of a call (A14).** T12.3 counts calls: E N = 1/q(V). With arms of different prices c_i and independent
+  success p_i, the order that minimises the expected cost to the first success is decreasing p_i / c_i (exchange two
+  neighbours a, b: a first costs c_a + (1 - p_a) c_b, b first costs c_b + (1 - p_b) c_a, and the first is smaller iff
+  p_a / c_a >= p_b / c_b). For the list of D6.13 this means: sort by q/c, not by q. The measurements of A13 are an
+  instance: the one-step grammar has p near 0.97 and the highest price; the two-guess adapter has p near 0.42 and
+  the lowest price per law once its training is spread over the fold.
+- **The record on the rewriting channel (A13).** Every critical pair of a law's completion is a consequence of the
+  law, so the obstruction is a function of the facts: O_act carries no information that O_facts lacks, and Delta_obs
+  on this channel can only measure help with computation. Measured: no stable gap, and the record has a price (the
+  failed completion). A16 names the one place found where the record is needed to STATE the repair.
