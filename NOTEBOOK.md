@@ -1755,3 +1755,200 @@ tables or repositories: novelty is NOT established. `tools.tt_check` remains non
 435 s (2.30 per 1,000 s), the same single task as the yield adapter. Re-evaluation of `cost_s0` with the new rows:
 cone search with the record given to no arm: act 1.503, facts 1.506, none 1.487; mass inside the cones of the
 trace 2.4 % under act and facts alike.
+
+## 2026-11-17 04:39:48 — Finding: the generators write finite-model laws; prediction P12 (before the run): Austin-type generator
+
+**Finding (04:38, `p8/finnew9.py`, `p8/trust9.py`).** Exact finite-model search on the 2,378 distinct new laws that
+the first generator runs wrote and the judge accepted (`mutate_s0`, `yield_s0`, `uni_s0`): 2,369 have a finite
+model, 9 have none. Of the 1,796 accepted artifacts of the dev lattices 41 have none; 36 artifacts entail a dev law
+without a finite model (32 of them a pool-A law); 66 dev laws without a finite model (34 in pool A) are entailed by
+some artifact. A hard-tier entry has no nontrivial finite model, so only an artifact without finite models can
+settle it: the yield weights of P7 pointed the generator at the wrong population (all dev laws, mostly laws with
+finite models). Corrected population for Y4: dev laws without a finite model.
+
+**Engineering (`p8/ausgen9.py`).** Generator trained only on Austin-type artifacts (accepted by the judge, no exact
+finite model): round 0 has 50 of them (41 from the lattices, 9 written by earlier generators), multiplicity
+1 + min(8, dev laws without a finite model entailed), 218 rows. A sample counts when the judge accepts it and the
+exact search finds no finite model; such artifacts are consolidated into the next round's training set (I7; all
+SOLVER-accepted) and matched against dev laws without finite models and, automatically, the open sets. Control per
+round: 4,000 random edits (one or two) of the same training set. Cost ledger: training + generation + saturation
+calls + finite-model search + ledger matching.
+This is still the deviation logged at 04:04 (no obstruction in the generator's input). The obstruction-conditioned
+arm against the facts-only arm at the same budget runs in the family test (P11) and is added for this population.
+
+**Prediction P12** (Qwen3-0.6B, 120 steps, 4,000 samples at temperature 1, seed 0, rounds 0 to 2; guesses).
+- Round 0: between 5 and 80 accepted new Austin-type artifacts from the generator. Random edits give fewer per
+  1,000 s of total cost on at least 2 of 3 seeds (odds I would put at 55 %: an edit of an Austin-type law usually
+  collapses it or gives it a finite model, but the control pays no training).
+- Consolidation: the number of new Austin-type artifacts per round does not fall from round 0 to round 2.
+- Open entries (automatic): the new artifacts re-match at least 5 of the earlier 50; entries outside the 50: 0 to
+  2. Any such entry is a candidate only: judge queries (A) and (B), Lean replay, Trace-Tree and public-record
+  checks come before it is reported as more than "matched".
+
+## 2026-11-17 05:05:14 — New focus (user, 04:41): the LoRA proposes the rewrite system; exact data; prediction P13 (before the run)
+
+**Directive (user, about 04:41, quoted in part).** "New focus: a LoRA win on term-model construction, the step you're
+currently doing by hand." Data from every certified saturation; "only kernel-checked or exact-checked rows train
+(I7)"; "Hold out whole artifact families"; acceptance "the proposed rules prove the law, the rules plus two distinct
+elements saturate"; controls at matched total cost: frozen base model, random rule sets of the same size
+distribution, direct Vampire and Twee, the one-step grammar plus ledger; "The win condition is that the LoRA settles
+more held-out laws per unit cost than every control, across 3 seeds. Only then go to the open laws." Three numbers per
+update: LoRA vs best control per unit cost; the gap with and without the obstruction; LoRA-only open settlements that
+survive the novelty checks.
+
+**Exact checker (`p8/kb9.py`, selftest passed 04:44 and 05:00).** Knuth-Bendix completion with the unit-weight order.
+A rule set that it returns is terminating (every rule lowers the size and no variable gains occurrences) and all its
+critical pairs have equal normal forms, so it is confluent, and the normal forms over two constants are a model with
+two elements. No prover is involved: a row checked this way is EXACT-CHECKED. It reproduces Vampire's saturated sets
+for the six artifacts that have Lean term models (1, 2, 2, 2, 2 and 4 rules).
+
+**Data (`p8/tm9.py`, CPU, 04:46 to 05:04).**
+- 4,451 solver-accepted laws on record (lattice nodes, laws that saturate alone, accepted laws of the random-edit
+  and generator runs). Exact completion ends for 473 (10.6 %): rules per system 1: 52, 2: 112, 3: 104, 4: 80, 5: 56,
+  6: 33, 7: 25, 8: 11. Not certified: 3,896 "unorientable equation" (the unit-weight order cannot orient a derived
+  equation; these laws stay solver-accepted and are NOT used), 75 rule limit, 5 size limit, 2 step limit.
+- Families (comparable by instantiation, the mirror image included): 131; largest 100, 85, 47, 27, 21, 14. Three
+  folds by family: 151 / 94 / 228 systems. Fold 0 holds out the family of `x = (y*(x*x))*((y*z)*y)` (100 systems).
+- Tasks: instances L of a system law (1 to 5 substitution steps, at most 16 leaves) whose OWN completion does not
+  end; the target is the smallest system of the family of which L is an instance; each row re-checked exactly (the
+  target's completion ends and L has equal normal forms in it): 4,726 tasks from 7,095 draws. The obstruction shown to
+  the adapter is exact too: the two shortest critical pairs of L's failed completion whose normal forms differ.
+- Ledger (free step of every arm, D6.13): a test law that follows by rewriting from a system of another fold, or
+  from one of the 82 systems with at most 4 leaves (all enumerated), is settled for nothing. It settles 539 of 1,460
+  test laws of fold 0, 544 of 785 (fold 1), 2,077 of 2,481 (fold 2). The test set is what is left: 921 / 241 / 404
+  laws (40 / 45 / 35 distinct targets). Training rows of fold 0: 1,530 (at most 40 per target, 108 targets, plus one
+  row "law -> its own system" for every training system).
+- Stopped by me at this time: `p8/fam_cycle.ps1` after its fold 0 (folds 1 and 2 not run), to keep the GPU and the
+  prover clocks clean for this test. The Austin-type generator rounds (P12) finished at 05:03.
+
+**Test design.** Qwen3-0.6B, LoRA rank 32, 250 steps, batch 16, seed 0; fold 0; 300 test laws (at most 12 per
+target); 8 proposals per law at temperature 1. Acceptance: exact first; every exact acceptance is confirmed by the
+judge (queries A and B, 5 s); the judge (query B on the proposal plus the law, 1 s) also sees the proposals without an
+exact certificate. Checks of a law stop at its first acceptance. One ledger in seconds: training + generation +
+obstruction + exact checks + judge. Two readings of every run: acceptance as the user stated it (exact or judge), and
+exact-only acceptance (cheaper, fewer acceptances). Arms: act (own obstruction), facts (the law only; separate
+adapter, same rows, steps and seed), unrel (act adapter, another law's obstruction), frozen (base model, three worked
+examples), randsys, randgen (8 random generalisation walks of 1 to 4 steps), grammar (one step, first accepted),
+enum (grammar iterated to depth 2, exact-only), Vampire and Twee on the law alone at 10 s.
+Deep residual: the test laws that the one-step grammar does not settle (the filter that defines the open targets).
+
+**Prediction P13** (guesses; written before any training of this task).
+- (a) act settles 15 % to 45 % of the 300 laws (45 to 135) and at least 10 of the about 40 targets.
+- (b) Obstruction gap, act minus facts: inside ±4 points (±12 laws). I expect no gap, as in every test so far: the
+  target is a function of the law alone and the critical pairs are consequences of the law. unrel equals act within
+  ±4 points.
+- (c) frozen: at most 3 % (9 laws). randsys: 0 to 2 laws. randgen: 5 % to 20 %.
+- (d) grammar (one step): 25 % to 50 % of the laws, mostly those built with 1 or 2 steps.
+- (e) Win condition on the whole test set. Exact-only reading: NOT met; the grammar settles more per second than the
+  adapter by a factor above 3 (it pays no training and an exact check costs milliseconds). Reading with the judge:
+  met with odds 55 % (the grammar pays up to 40 saturation calls for every law it fails on).
+- (f) Deep residual: act settles at least 8 % of it; per second it beats enumeration to depth 2 with odds 50 %.
+- (g) Vampire and Twee at 10 s settle under 40 % of the laws at more than 5 s per law, so fewer per second than the
+  adapter.
+
+## 2026-11-17 05:17:00 — P12 outcome (Austin-type generator, seed 0); wider automatic ledger: 54 open entries, 0 LoRA-only
+
+**P12 outcome (`python -m p8.ausgen9 table`, all rows; SOLVER-accepted; one seed).**
+
+| run | round | arm | distinct | new | judged | accepted | Austin-type | open matched | outside the 50 | total s | Austin-type / 1000 s | open / 1000 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| r0_mut_s0 | 0 | random edits | 2,274 | 1,944 | 1,918 | 353 | 127 | 28 | 1 | 825 | 153.9 | 33.9 |
+| r0_s0 | 0 | adapter | 83 | 34 | 34 | 14 | 12 | 1 | 0 | 176 | 68.1 | 5.7 |
+| r1_mut_s0 | 1 | random edits | 2,847 | 2,515 | 2,489 | 397 | 207 | 20 | 2 | 1,132 | 182.9 | 17.7 |
+| r1_s0 | 1 | adapter | 780 | 617 | 591 | 259 | 208 | 21 | 5 | 558 | 372.8 | 37.6 |
+| r2_mut_s0 | 2 | random edits | 3,173 | 2,749 | 2,727 | 469 | 282 | 17 | 0 | 1,315 | 214.5 | 12.9 |
+| r2_s0 | 2 | adapter | 1,384 | 1,035 | 1,008 | 466 | 399 | 22 | 2 | 1,019 | 391.7 | 21.6 |
+
+Against P12: round 0 gave 12 new Austin-type artifacts (inside 5 to 80) but fewer per second than random edits
+(68 against 154): the round-0 part of the prediction is WRONG for seed 0. After consolidation the adapter gives about
+twice the Austin-type artifacts per second of total cost (373 against 183, 392 against 215) and the count per round
+rose (12, 208, 399): that part held. Distinct open entries matched over the three rounds: adapter 31 in 1,753 s
+(17.7 per 1,000 s), random edits 33 in 3,272 s (10.1 per 1,000 s). One seed; seeds 1 and 2 not run.
+
+**Wider automatic ledger (`p8/openled9.py`, A6).** The instance check of the generator runs showed 5 open entries
+outside the earlier 50, three of them matched only by adapter-written laws. Before reporting that I replaced the
+check by the stronger exact one: complete every law on record (8,413 laws: lattice nodes, enumeration to 4 leaves,
+random-edit runs, adapter runs) with `p8.kb9`; 1,643 completions end; an open entry is settled by a system when its
+right side has the normal form x under ALL rules of the completed system (or its mirror image has). 1,643 systems
+against 4,671 open entries, 121 s.
+- Open entries with an exact system: 54 (hard tier 23, ALPS-open 31): 49 of the earlier 50, and 5 new ones.
+- The 5 new ones: H0736 `x = ((y*z)*(y*y))*(x*(y*(y*y)))`, H1165 `x = (((y*y)*y)*x)*((y*y)*((z*y)*y))`,
+  H1530 `x = (((y*y)*y)*x)*((y*y)*(z*y))`, H1606 `x = (((y*y)*y)*x)*((y*y)*((z*w)*y))`,
+  O0457 `x = (((y*y)*y)*x)*((y*y)*(z*(x*y)))`. Every one of them is settled both by adapter-written systems
+  (`x = ((y*z)*(w*w))*(x*(w*(w*w)))` of round 1, `x = (((y*y)*y)*x)*((y*y)*((z*w)*u))` of round 2) and by systems of
+  the random-edit control (`x = (((y*y)*y)*x)*((z*z)*((w*u)*u))`, round 0). **LoRA-only: 0.** The apparent three
+  LoRA-only entries were an artefact of the weaker instance check. All five are instances, or mirror images of
+  instances, of the rule `x = (((y*y)*y)*x)*((y*y)*z)` that the completion derives.
+- Status of the five: EXACT-CHECKED (completion, no prover) and SOLVER-accepted (judge queries A and B at 10 s:
+  5 of 5, `runs8/tm/open_ledger_confirmed.json`). NOT kernel-checked yet (no Lean term model for this system).
+  `tools/tt_check.py --ids`: "settled" for the four hard-tier entries (the tool answers "settled" for every hard-tier
+  entry, so it does not discriminate); it does not take ALPS-open ids. Novelty: NOT established, not claimed.
+- Trust base of the earlier 50: 49 now have an exact-checked system (39 of them also kernel-checked in Lean); one
+  entry remains solver-accepted only.
+
+**P13 first row (seed 0, fold 0, before the controls).** act: 114 of 182 test laws settled (the cap of 12 laws per
+target leaves 182, not 300), 34 of 40 targets; by build steps 1..5: 50/70, 31/58, 28/36, 4/16, 1/2; cost 648 s
+(training 289, generation 118, obstruction 43, exact checks 77, judge 120): 176 per 1,000 s; exact-only reading
+112 in 532 s. Prediction (a) said 15 % to 45 %: the outcome 63 % is above the range (WRONG, too low a guess).
+
+## 2026-11-17 05:42:47 — P13 outcome (seed 0 complete, seed 1 partly): win condition NOT met; kernel proofs for 45 open entries
+
+**Table (`python -m p8.tm9 table`, every row on record; fold 0, 182 test laws of 40 held-out targets; times in
+seconds; "per 1,000 s" = laws settled per 1,000 s of total cost, training included).** Acceptance as stated by the
+user (exact or judge); last three columns: exact-only reading. Runs shared the CPU with other jobs of mine, so the
+check times of different rows are not on equal clocks (the same control costs 182 s to 370 s over three seeds).
+
+| run | settled | targets | by build steps 1..5 | train | gen | obst | exact | judge | total | per 1,000 s | exact-only: settled | s | per 1,000 s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| act s0 (own obstruction) | 114 | 34/40 | 50/70 31/58 28/36 4/16 1/2 | 289 | 118 | 43 | 77 | 120 | 648 | 176.1 | 112 | 532 | 210.6 |
+| act s1 | 107 | 34/40 | 46/70 35/58 20/36 5/16 1/2 | 321 | 134 | 43 | 86 | 144 | 728 | 147.0 | 105 | 588 | 178.7 |
+| facts s0 (law only) | 111 | 34/40 | 51/70 33/58 19/36 8/16 0/2 | 253 | 139 | 0 | 96 | 154 | 642 | 172.9 | 110 | 494 | 222.5 |
+| unrel s0 (another law's obstruction) | 88 | 29/40 | 39/70 29/58 15/36 4/16 1/2 | 289 | 97 | 43 | 70 | 116 | 616 | 142.9 | 85 | 503 | 169.1 |
+| frozen s0 (3 worked examples) | 3 | 2/40 | 1/70 1/58 1/36 0/16 0/2 | 0 | 298 | 43 | 58 | 102 | 502 | 6.0 | 2 | 399 | 5.0 |
+| grammar (one step) | 173 | 40/40 | 68/70 55/58 34/36 14/16 2/2 | 0 | 0 | 0 | 262 | 91 | 353 | 489.7 | 169 | 268 | 630.6 |
+| randgen s0 (8 random walks) | 56 | 25/40 | 23/70 19/58 9/36 4/16 1/2 | 0 | 1 | 0 | 182 | 226 | 408 | 137.2 | 54 | 192 | 281.2 |
+| randgen s1 | 57 | 24/40 | 21/70 17/58 13/36 4/16 2/2 | 0 | 2 | 0 | 370 | 296 | 667 | 85.4 | 54 | 379 | 142.5 |
+| randgen s2 | 65 | 25/40 | 23/70 21/58 14/36 7/16 0/2 | 0 | 2 | 0 | 288 | 242 | 531 | 122.3 | 63 | 301 | 209.6 |
+| randsys s0 / s1 / s2 (random rule sets) | 1 / 1 / 2 | | | 0 | 0 | 0 | 401 / 394 / 232 | 310 / 382 / 305 | 712 / 776 / 537 | 1.4 / 1.3 / 3.7 | 0 / 0 / 1 | | |
+| Vampire, law alone, 10 s | 10 | 8/40 | 1/70 6/58 1/36 2/16 0/2 | 0 | 0 | 0 | 0 | 1,742 | 1,742 | 5.7 | | | |
+| Twee, law alone, 10 s | 0 | 0/40 | | 0 | 0 | 0 | 0 | 1,754 | 1,754 | 0.0 | | | |
+
+Enumeration to depth 2 was stopped by me at 05:18 after 12 minutes without finishing (600 candidates per law, about
+50 ms each); it is to be rerun on a subsample.
+
+Deep residual = the 9 test laws the one-step grammar does not settle: act s0 4, act s1 3, facts s0 4, unrel 3,
+randgen 2 / 0 / 0, frozen 0, randsys 0, Vampire 0, Twee 0. Nine laws: too few to conclude.
+
+**Against P13.**
+- (a) WRONG, too low: act settles 63 % (seed 0) and 59 % (seed 1), predicted 15 % to 45 %; targets 34 of 40 (held).
+- (b) HELD: act minus facts = +3 laws (+1.6 points), inside ±4 points. But "unrel equals act within ±4 points" is
+  WRONG: with another law's obstruction the act adapter loses 26 laws (-14 points). The adapter trained with the
+  record reads it; the adapter trained without it does as well. So the record is used but not needed.
+- (c) HELD: frozen 3 laws (1.6 %); randsys 1, 1, 2. randgen WRONG, too low: 31 %, 31 %, 36 % (predicted 5 % to 20 %).
+- (d) WRONG, far too low: the one-step grammar settles 95 % (predicted 25 % to 50 %). A law built by up to five
+  substitution steps is usually one grammar step from SOME system, because one step replaces every occurrence of a
+  subterm at once and most intermediate generalisations already complete.
+- (e) Win condition on the whole test set: NOT MET in either reading. With the judge: grammar 490 against act 176
+  and 147 (the 55 % I gave to "met" was wrong). Exact-only: grammar 631 against 211 and 179, factor 3.0 and 3.5
+  (predicted "above 3"). In the exact-only reading random walks (281, 143, 210) are level with the adapter too.
+- (g) HELD: Vampire 5.5 % and Twee 0 % at 10 s per law: these laws are in the regime where direct provers fail.
+
+**Reading.** On held-out families the cheap fixed grammar with the exact checker is the best arm per second and
+settles almost everything; the adapter's own contribution is confined to what the grammar leaves (here 9 of 182
+laws). The open list is by definition such a residue, so the next test (P14) is on a larger set of laws that the
+ledger AND the one-step grammar fail on. This changes the test population after seeing seed 0; it is logged here as
+a new test, not as a rescue of P13: P13's win condition stays "not met".
+
+**Kernel proofs (05:28, 05:29).** `proofs/phase8/TermModelE14.lean`: a term model for
+`x = (((y*y)*y)*x)*((y*y)*z)` (two rules; exit 0; axioms propext, Quot.sound). `python -m p8.leanreplay9 settle`
+now tries every modelled law (direct and mirrored) for every confirmed ledger entry: `LedgerSettled.lean` has 45
+theorems (lean exit 0; axioms propext, Quot.sound; sha256 142b8d28d9ef62f19a6515a600338ac916367bacd4502fa9d8272e549fd264e8):
+the 39 of before, the five new entries H0736, H1165, H1530, H1606, O0457, and O0458 (an instance of
+`x = (y*z)*(x*(z*(z*z)))` that the earlier registry missed). Open entries settled so far: 55 (23 hard tier,
+32 ALPS-open). KERNEL-checked: 45 (all 23 hard-tier entries, 22 ALPS-open). EXACT-checked only: 9 (O0217, O0219,
+O0916, O0952, O0999, O1561, O1563, O1570, O1616). SOLVER-accepted only: 1 (O0215).
+None is LoRA-only; novelty not established for any.
+
+**Open laws, direct exact completion (control, `python -m p8.tmopen9 prep`, 05:22).** Of the 4,617 open entries
+without a system on record, the law's own completion ends for 0: 4,066 hit the rule limit (the completion keeps
+adding rules), 402 the term size limit, 144 an unorientable equation, 5 the time limit.

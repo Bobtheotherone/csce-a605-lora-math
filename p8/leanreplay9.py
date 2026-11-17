@@ -137,6 +137,7 @@ MODELS = {
     "x = (y*z)*(x*(z*(z*z)))": ("TermModelE2.lean", "MDLab.TermModel.E2"),
     "x = (y*(x*x))*(((y*z)*(y*w))*y)": ("TermModelE3.lean", "MDLab.TermModel.E3"),
     "x = (((y*y)*z)*(y*(x*x)))*y": ("TermModelE6.lean", "MDLab.TermModel.E6"),
+    "x = (((y*y)*y)*x)*((y*y)*z)": ("TermModelE14.lean", "MDLab.TermModel.E14"),
 }
 # artifacts that are instances of a modelled law (the more general law is in the artifact's saturated set)
 ALIAS = {
@@ -160,25 +161,39 @@ def cmd_settle(a):
     Writes proofs/phase8/LedgerSettled.lean (the model files are copied in) and compiles it."""
     from protected.phase5.terms5 import show_law
     rows = [r for r in json.loads((cone9.OUT / "ledger_confirmed.json").read_text())["rows"] if r["certified"]]
+    extra_f = K.LAB / "runs8" / "tm" / "open_ledger_confirmed.json"     # entries of the wider ledger (p8/openled9.py)
+    if extra_f.exists():
+        have = {(r["set"], r["open_id"]) for r in rows}
+        for r in json.loads(extra_f.read_text())["rows"]:
+            if r["certified"] and (r["set"], r["open_id"]) not in have:
+                rows.append({"set": r["set"], "open_id": r["open_id"], "E": [r["G"]]})
     sets = cone9.open_sets()
     parts, used = [], set()
     body, names, per_art = [], [], {}
     for r in sorted(rows, key=lambda r: (r["set"], r["open_id"])):
         B = sets[r["set"]][r["open_id"]]
         E = parse_law(r["E"][0])
-        key, flip = ALIAS.get(r["E"][0], r["E"][0]), False
-        if key not in MODELS:
-            key = show_law((E[0], mirror(E[1])))             # the recorded E is the mirror image of a modelled law
-            key = ALIAS.get(key, key)
-            flip = True
-            if key not in MODELS:
-                continue
-        G = parse_law(key)
-        Bm = (B[0], mirror(B[1])) if flip else B
-        s = {}
-        if not (cone9.match(G[0], Bm[0], s) and cone9.match(G[1], Bm[1], s)) or s.get(G[0]) != B[0]:
-            print(f"{r['open_id']}: no match against the modelled law: skipped")
+        cand = []                                            # the recorded artifact first, then every modelled law
+        k1 = ALIAS.get(r["E"][0], r["E"][0])
+        if k1 in MODELS:
+            cand.append((k1, False))
+        k2 = show_law((E[0], mirror(E[1])))                  # the recorded E is the mirror image of a modelled law
+        k2 = ALIAS.get(k2, k2)
+        if k2 in MODELS:
+            cand.append((k2, True))
+        for k in MODELS:
+            cand += [(k, False), (k, True)]
+        found = None
+        for key, flip in cand:
+            G = parse_law(key)
+            Bm = (B[0], mirror(B[1])) if flip else B
+            s = {}
+            if cone9.match(G[0], Bm[0], s) and cone9.match(G[1], Bm[1], s) and s.get(G[0]) == B[0]:
+                found = (key, flip, s, G)
+                break
+        if found is None:
             continue
+        key, flip, s, G = found
         src, ns = MODELS[key]
         used.add(key)
         nvar = 1 + max(cone9._occurrences_vars(B)) if hasattr(cone9, "_occurrences_vars") else 1 + max(

@@ -224,6 +224,61 @@ def cmd_buildfam(a):
     return 0
 
 
+def cmd_buildaus(a):
+    """The conditional proposer on the population of the open list: dev laws WITHOUT a finite model (p8.trust9) whose
+    saturation does not end.  Targets: accepted artifacts without a finite model that entail the law.  Held-out split
+    by law (held).  Files tasks_aus.json, rows_yield_aus.json, rows_dev_aus.json; run with --tag _aus."""
+    from p8 import trust9
+    OUT.mkdir(parents=True, exist_ok=True)
+    recs = pool_records()
+    rec = trust9.records()
+    nofin = {i for i, r in recs.items() if r["alone"]["status"] == "open" and not trust9.trusted(rec.get(r["law"]))}
+    lat = {}
+    for line in (K.LAB / "runs8" / "lattice" / "pool_d3.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        lat[r["id"]] = r
+    targets = {}
+    for i in nofin:
+        for n in lat[i]["nodes"]:
+            if n["status"] == "saturates" and not trust9.trusted(rec.get(n["G"])):
+                targets.setdefault(i, set()).add(n["G"])
+    for p in json.loads((K.LAB / "runs8" / "cone" / "l3_dev_d3.json").read_text())["pairs"]:
+        if p["settles"] in nofin and not trust9.trusted(rec.get(p["G"])):
+            targets.setdefault(p["settles"], set()).add(p["G"])
+    train = sorted(i for i in nofin if not held(i))
+    test = sorted(i for i in nofin if held(i))
+    train_art = set()
+    for i in train:
+        train_art |= targets.get(i, set())
+    cover = {}
+    for i, gs in targets.items():
+        for g in gs:
+            cover.setdefault(g, set()).add(i)
+    art_laws = [parse_law(g) for g in train_art]
+    free = {i for i in test if any(cone9.settles(G, parse_law(recs[i]["law"])) for G in art_laws)}
+    rng = random.Random(0)
+    rows = []
+    for i in train:
+        tr = trace_of(recs[i])
+        for g in sorted(targets.get(i, set())):
+            row = {"prompt": prompt(rng.choice(["act", "facts", "none"]), recs[i]["law"], tr), "target": g, "law": i}
+            rows += [row] * min(CAP, len(cover[g] & set(train)))
+    tasks = [i for i in test if i not in free]
+    (OUT / "rows_yield_aus.json").write_text(json.dumps(rows))
+    (OUT / "rows_dev_aus.json").write_text(json.dumps(
+        [{"prompt": prompt("act", recs[i]["law"], trace_of(recs[i])), "target": sorted(targets[i])[0], "law": i}
+         for i in test if targets.get(i)][:200]))
+    (OUT / "tasks_aus.json").write_text(json.dumps({"tasks": tasks, "train_artifacts": sorted(train_art), "deep": []}))
+    info = {"written": K.now(), "open_laws_without_a_finite_model": len(nofin), "pool_A": sum(1 for i in nofin if i[0] == "A"),
+            "train_laws": len(train), "train_laws_with_targets": sum(1 for i in train if targets.get(i)),
+            "training_artifacts": len(train_art), "rows": len(rows), "held_out": len(test), "settled_free_by_training_artifacts": len(free),
+            "tasks": len(tasks), "tasks_pool_A": sum(1 for i in tasks if i[0] == "A"),
+            "tasks_with_a_known_target": sum(1 for i in tasks if targets.get(i))}
+    (OUT / "aus_info.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps(info))
+    return 0
+
+
 def cmd_trustrows(a):
     """I2: flag the training rows by the standing of their target, and write the row set without solver-only targets.
     trusted: the target law has a finite model checked exactly (p8.trust9); solver-only: accepted by saturation only."""
@@ -434,7 +489,7 @@ def cmd_table(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "buildfam", "run", "enum", "table", "trustrows"])
+    ap.add_argument("cmd", choices=["build", "buildfam", "buildaus", "run", "enum", "table", "trustrows"])
     ap.add_argument("--tag", default="", help="task file suffix: '' (first split) or _f0, _f1, _f2 (family folds)")
     ap.add_argument("--folds", type=int, default=3)
     ap.add_argument("--name", default="x")

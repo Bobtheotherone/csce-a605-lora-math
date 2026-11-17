@@ -10,3 +10,4 @@
 2112.10664  526,756 bytes  %PDF-  aygun_proving_theorems_incremental_learning_her
 2504.04942  1,082,506 bytes  %PDF-  lemmanaid_neuro_symbolic_lemma_conjecturing
 2306.09896  3023070 bytes  olausson_is_self_repair_a_silver_bullet (read: abstract, 2026-11-17)
+2026-11-17 02:57:20 pulled: mannila_toivonen_1997_borders, golovin_krause_2011 (1003.3967), sundaresan_2006 (cs/0603064), 2403.03997, etp 2512.07087
