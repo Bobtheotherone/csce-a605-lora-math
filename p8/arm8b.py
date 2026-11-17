@@ -157,7 +157,52 @@ def certify_chain(states, eqs: dict, out_dir, tag, workers=6):
                      5.0, out_dir, tag + "j", workers, max_rounds=4, budget=1e9)
 
 
-def legs_hints9(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=1e9, strategies=("D10", "LRS")):
+def legs_single_t(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=1e9, strategies=("D10", "LRS")):
+    """leg engine 'single_t' (2026-11-17 00:00): every candidate alone with Vampire (B_SINGLE seconds, as in single_c);
+    the proved ones become cuts; then ONE Twee run of b seconds proves x = y from the law and all cuts.  Twee 2.6.1 is
+    the strongest prover here for these laws (benchmark `known`: Twee alone at 60 s proves far more than Vampire or
+    Prover9).  A Twee proof is stored (tw_proof); its lemmas go to the Vampire chain (certify_chain), and only that
+    chain sets solved.  A candidate that is not a consequence of the law is never used: cuts are proved first."""
+    from p8 import prov8
+    from p8 import tptp as T
+    out_dir = Path(out_dir)
+    C2.legs2(states, cands, B_SINGLE, out_dir, tag + "s", workers, max_rounds=SINGLE_PASSES, budget=budget,
+             strategies=("D10",), mode="single", log=K.log)
+    jobs, live = [], {}
+    for i in cands:
+        s = states[i]
+        if s["solved"] or s["secs"] >= budget or s.get("tw_proof"):
+            continue
+        job = prov8.twee_job("", parse_law(s["law"]), cuts=s["cuts"], timeout=b)
+        job["id"] = f"{i}|TW{b}|{hashlib.sha256(job['tptp'].encode()).hexdigest()[:12]}"
+        if job["id"] in s.get("tw_failed", []):                 # the same axioms already failed at this time limit
+            continue
+        jobs.append(job)
+        live[job["id"]] = i
+    new = {}
+    if jobs:
+        res = T.run_batch(jobs, out_dir / f"{tag}_tw.jsonl", workers, K.log)
+        for jid, i in live.items():
+            s, r = states[i], res.get(jid, {})
+            s["secs"] = round(s["secs"] + r.get("secs", b), 2)
+            s["legs"] += 1
+            if r.get("status") == "Theorem" and r.get("proof"):
+                s["tw_proof"], s["tw_secs"], s["tw_cuts"] = r["proof"], r.get("secs"), len(s["cuts"])
+                new[i] = [e for e in prov8.twee_lemmas(r["proof"]) if CH.norm_eq(show_law(e)) is not None]
+            else:
+                s.setdefault("tw_failed", []).append(jid)
+    if new:
+        certify_chain(states, new, out_dir, tag, workers)
+
+
+def legs_hints9f(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=1e9, strategies=("D10", "LRS")):
+    """hints9 with feedback: the hint-matched equations that Prover9 derived are stored in state["known"]; the arm
+    shows the latest of them in the next prompt (as the proved cuts are shown for the other engines)."""
+    return legs_hints9(states, cands, b, out_dir, tag, workers, max_rounds, budget, strategies, feedback=True)
+
+
+def legs_hints9(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=1e9, strategies=("D10", "LRS"),
+                feedback=False):
     """leg engine 'hints9' (night of 2026-11-16): the candidates of all rounds are HINTS of one Prover9 run per law and
     round (b seconds, conjecture x = y).  A hint only steers the search (Veroff's proof sketches); it is never assumed.
     A Prover9 proof is stored (p9_proof) and its equations go to the Vampire chain (certify_chain); solved is set only
@@ -178,7 +223,7 @@ def legs_hints9(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=
                 pool.append(show_law(c))
         if s.get("p9_proof"):
             continue
-        job = prov8.p9_job("", parse_law(s["law"]), hints=[parse_law(t) for t in pool], timeout=b)
+        job = prov8.p9_job("", parse_law(s["law"]), hints=[parse_law(t) for t in pool], timeout=b, feedback=feedback)
         job["id"] = f"{i}|P9H|{hashlib.sha256(job['tptp'].encode()).hexdigest()[:12]}"
         jobs.append(job)
         live[job["id"]] = (i, len(cs))
@@ -190,6 +235,15 @@ def legs_hints9(states, cands, b, out_dir, tag, workers=6, max_rounds=8, budget=
             s["secs"] = round(s["secs"] + r.get("secs", b), 2)
             s["legs"] += 1
             s["tried"] = s.get("tried", 0) + n
+            if feedback:                            # equations Prover9 derived and selected through a hint, in order
+                kn = s.setdefault("known", [])
+                have_k = set(kn)
+                for e in prov8.confirmed(r):
+                    t = show_law(e)
+                    if t not in have_k and CH.norm_eq(t) is not None:
+                        have_k.add(t)
+                        kn.append(t)
+                s["given"] = r.get("given")
             if r.get("status") == "Theorem" and r.get("proof"):
                 s["p9_proof"], s["p9_secs"], s["p9_hints"] = r["proof"], r.get("secs"), len(s["hints"])
                 new[i] = [e for e in prov8.p9_equations(r["proof"]) if CH.norm_eq(show_law(e)) is not None]
@@ -284,8 +338,12 @@ def run(a, laws: dict, run_dir: Path):
                     return 2
                 from src import qwen5
                 if m is None:
+                    K.high_priority()
                     m = qwen5.load(a.model, str(K.LAB / a.adapter) if a.adapter else None)
-                prompts = {i: S.prompt(states[i]["law"], [show_law(c) for c in states[i]["cuts"]]) for i in live}
+                # shown as 'Derived:' lines: the proved cuts, or (engine hints9f) the hint-matched equations that
+                # Prover9 derived so far; S.prompt keeps the last three
+                prompts = {i: S.prompt(states[i]["law"], [show_law(c) for c in states[i]["cuts"]] + states[i].get("known", []))
+                           for i in live}
                 texts = {}
                 for ci, s0 in enumerate(range(0, len(live), a.chunk)):
                     part = live[s0:s0 + a.chunk]
@@ -298,10 +356,13 @@ def run(a, laws: dict, run_dir: Path):
             write_atomic(tf, json.dumps({"round": rnd, "written": K.now(), "gen_secs": round(time.time() - t0, 1),
                                          "state_tag": stag, "legs_tag": tag, "live": live, "seeds": seeds,
                                          "chunk": a.chunk, "prompts": prompts, "texts": texts}))
+        if getattr(a, "sample_only", False):     # GPU pass only: the proposals are on disk; a later start runs the legs
+            K.log(f"{a.name} round {rnd}: proposals written ({tf.name}); --sample-only, no legs")
+            return 0
         cands = {i: candidates(states[i], texts[i], a.max_size) for i in live}
         before = {i: len(states[i]["cuts"]) for i in live}
-        legs_fn = {"multi_c": legs_multi_c, "single_c": legs_single_c, "hints9": legs_hints9,
-                   "chain": CH.legs}[getattr(a, "legs", "multi_c")]
+        legs_fn = {"multi_c": legs_multi_c, "single_c": legs_single_c, "single_t": legs_single_t, "hints9": legs_hints9,
+                   "hints9f": legs_hints9f, "chain": CH.legs}[getattr(a, "legs", "multi_c")]
         legs_fn(states, cands, a.b, run_dir / "legs", tag, a.workers, max_rounds=a.sub_legs, budget=a.budget)
         for i in live:
             s = states[i]
@@ -318,7 +379,8 @@ def run(a, laws: dict, run_dir: Path):
         os.replace(tmp, sf)
         K.log(f"{a.name} round {rnd}: live {len(live)}, solved so far {sum(s['solved'] for s in states.values())}, "
               f"laws with a new cut {sum(1 for i in live if len(states[i]['cuts']) > before[i])}, "
-              f"proved by Prover9 {sum(1 for s in states.values() if s.get('p9_proof'))}, round {time.time() - t0:.0f}s")
+              f"proved by Prover9 {sum(1 for s in states.values() if s.get('p9_proof'))}, "
+              f"by Twee {sum(1 for s in states.values() if s.get('tw_proof'))}, round {time.time() - t0:.0f}s")
         if not K.on_ac():
             K.log("on battery: stop (resumable)")
             return 2
@@ -449,7 +511,9 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--id-below", dest="id_below", type=int, default=0)                  # FIX 11
-    ap.add_argument("--legs", default="multi_c", choices=["multi_c", "single_c", "hints9", "chain"],
+    ap.add_argument("--sample-only", dest="sample_only", action="store_true",
+                    help="write the proposals of the next round and stop (GPU pass); a later start runs the legs")
+    ap.add_argument("--legs", default="multi_c", choices=["multi_c", "single_c", "single_t", "hints9", "hints9f", "chain"],
                     help="multi_c: p8.chain2.legs2 mode multi_c (default); single_c: every candidate alone first, then "
                          "multi_c on the rest; chain: the original p8.chain.legs")
     ap.add_argument("--root", default=None, help="directory of the run directories (default runs8/arms)")   # FIX 10

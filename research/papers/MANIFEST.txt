@@ -1,0 +1,12 @@
+﻿arXiv downloads 2026-11-17 00:35:04, source https://arxiv.org/pdf/<id>
+2601.16175  1,286,088 bytes  %PDF-  ttt_discover_learning_to_discover_at_test_time
+2303.05854  866,873 bytes  %PDF-  rawson_lemmas_generation_selection_application
+2202.01344  698,854 bytes  %PDF-  polu_statement_curriculum_learning
+2312.03732  876,626 bytes  %PDF-  rslora_rank_stabilized_lora
+2402.12354  1,472,541 bytes  %PDF-  lora_plus_efficient_low_rank_adaptation
+2402.09353  7,830,644 bytes  %PDF-  dora_weight_decomposed_lora
+2102.05547  442,706 bytes  %PDF-  3sil_learning_equational_theorem_proving
+2504.05108  12,267,851 bytes  %PDF-  evotune_evolutionary_search_meets_rl
+2112.10664  526,756 bytes  %PDF-  aygun_proving_theorems_incremental_learning_her
+2504.04942  1,082,506 bytes  %PDF-  lemmanaid_neuro_symbolic_lemma_conjecturing
+2306.09896  3023070 bytes  olausson_is_self_repair_a_silver_bullet (read: abstract, 2026-11-17)

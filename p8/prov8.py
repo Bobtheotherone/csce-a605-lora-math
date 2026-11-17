@@ -16,10 +16,10 @@ import re
 from protected.phase5.terms5 import canon
 from p8 import tptp as T
 
-EXT = "/mnt/d/Claude/Project_LoRA/lab/external"
-TWEE = f"{EXT}/twee/twee-2.6.1-linux-amd64/twee"
-P9 = f"{EXT}/prover9/usr/bin/prover9"
-P9_LIB = f"{EXT}/prover9/usr/lib/x86_64-linux-gnu"
+EXT = "/mnt/d/Claude/Project_LoRA/lab/external"      # the downloads; working copies on the WSL-native disk (p8/wsl_bins.sh)
+TWEE = "/home/dimen/p8bin/twee"                      # start-up 5 ms instead of 80 ms through /mnt/d
+P9 = "/home/dimen/p8bin/prover9"
+P9_LIB = "/home/dimen/p8bin"
 PROVED = ("Theorem", "Unsatisfiable", "ContradictoryAxioms")
 
 
@@ -39,9 +39,9 @@ def p9_eq(eq) -> str:
     return f"{p9_term(eq[0], names)} = {p9_term(eq[1], names)}"
 
 
-def p9_input(law, cuts=(), goal=None, hints=(), timeout=10.0, extra=()) -> str:
+def p9_input(law, cuts=(), goal=None, hints=(), timeout=10.0, extra=(), print_given=False) -> str:
     out = ["set(prolog_style_variables).", f"assign(max_seconds, {max(1, int(timeout))}).", "clear(print_initial_clauses).",
-           "clear(print_kept).", "clear(print_given)."] + list(extra)
+           "clear(print_kept)."] + ([] if print_given else ["clear(print_given)."]) + list(extra)
     out += ["formulas(assumptions)."] + [f"  {p9_eq(e)}." for e in [law] + list(cuts)] + ["end_of_list."]
     out += ["formulas(goals).", f"  {p9_eq(goal) if goal is not None else 'V0 = V1'}.", "end_of_list."]
     if hints:
@@ -49,9 +49,28 @@ def p9_input(law, cuts=(), goal=None, hints=(), timeout=10.0, extra=()) -> str:
     return "\n".join(out) + "\n"
 
 
-def p9_job(jid, law, cuts=(), goal=None, hints=(), timeout=10.0, extra=()) -> dict:
-    return {"id": jid, "prover": "prover9", "bin": P9, "lib": P9_LIB, "tptp": p9_input(law, cuts, goal, hints, timeout, extra),
-            "timeout": timeout}
+def p9_job(jid, law, cuts=(), goal=None, hints=(), timeout=10.0, extra=(), feedback=False) -> dict:
+    """feedback: also return the given clauses that Prover9 selected through a hint (rec["hint_given"]); they are
+    equations Prover9 DERIVED from the law, so they are consequences of it."""
+    job = {"id": jid, "prover": "prover9", "bin": P9, "lib": P9_LIB,
+           "tptp": p9_input(law, cuts, goal, hints, timeout, extra, print_given=feedback), "timeout": timeout}
+    if feedback:
+        job["hint_given"] = True
+    return job
+
+
+def confirmed(rec: dict) -> list:
+    """canonical equations among the hint-selected given clauses of a Prover9 record, in selection order."""
+    out, seen = [], set()
+    for t in rec.get("hint_given", []):
+        e = _eq_of(t)
+        if e is None:
+            continue
+        k = str(e)
+        if k not in seen:
+            seen.add(k)
+            out.append(e)
+    return out
 
 
 # ------------------------------------------------------------------ equations of a foreign proof
@@ -93,6 +112,24 @@ def _eq_of(text: str):
     if x == y:
         return None
     return canon(x, y)
+
+
+def twee_rules(rec: dict) -> list:
+    """canonical equations of the rewrite rules a Twee run derived (rec["rules"]: 'lhs -> rhs'), in derivation order,
+    without duplicates.  Every one is a consequence of the axioms of that run."""
+    out, seen = [], set()
+    for t in rec.get("rules", []):
+        if " -> " not in t:
+            continue
+        a, b = t.split(" -> ", 1)
+        e = _eq_of(a + " = " + b)
+        if e is None:
+            continue
+        k = str(e)
+        if k not in seen:
+            seen.add(k)
+            out.append(e)
+    return out
 
 
 def twee_lemmas(proof_text: str) -> list:

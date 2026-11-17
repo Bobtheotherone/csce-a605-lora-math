@@ -60,6 +60,42 @@ def run(vbin, job):
                 out = "Time out (driver)"
     st = status_of(out)
     rec = {"id": job["id"], "status": st, "secs": round(time.time() - t0, 2)}
+    if job.get("active"):
+        # the saturation state (obstruction of a saturation that does not end): Vampire's active unit equations,
+        # "[SA] active: 6. m(X0,X0) = X0 [superposition 4,4]"; the shortest job["active"] distinct ones are kept
+        act, seen = [], set()
+        for line in out.splitlines():
+            if line.startswith("[SA] active: "):
+                body = line[len("[SA] active: "):]
+                body = body.split(". ", 1)[-1]
+                eq = body.rsplit(" [", 1)[0].strip()
+                if "!=" in eq or "|" in eq or "sK" in eq or eq in seen:
+                    continue
+                seen.add(eq)
+                act.append(eq)
+        rec["n_active"] = len(act)
+        rec["active"] = sorted(act, key=len)[:int(job["active"])]
+        rec["incomplete"] = "incomplete strategy" in out
+    if job.get("prover") == "twee" and job.get("rules"):
+        # the rewrite rules Twee derived, in order ("12. m(X, m(Y, X)) -> Y"): consequences of the axioms
+        rules = []
+        for line in out.splitlines():
+            s = line.strip()
+            k = s.find(". ")
+            if 0 < k <= 6 and s[:k].isdigit() and " -> " in s:
+                rules.append(s[k + 2:])
+        rec["rules"] = rules[:int(job["rules"])]
+        rec["n_rules"] = len(rules)
+    if job.get("prover") == "prover9" and job.get("hint_given"):
+        # given clauses that Prover9 selected because they match a hint: "given #3 (H,wt=17): 5 <clause>.  [para(...)]."
+        hg = []
+        for line in out.splitlines():
+            if line.startswith("given #") and "(H," in line[:24]:
+                body = line.split("): ", 1)[-1]
+                body = body.split(" ", 1)[-1] if body[:1].isdigit() else body
+                hg.append(body.split(".  [", 1)[0])
+        rec["hint_given"] = hg[:400]
+        rec["given"] = sum(1 for line in out.splitlines() if line.startswith("given #"))
     if job.get("prover") == "prover9" and st == "Theorem":
         k, e = out.find("============================== PROOF"), out.find("============================== end of proof")
         rec["proof"] = out[k:e] if k >= 0 else out[-60000:]

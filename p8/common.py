@@ -44,6 +44,16 @@ def low_priority():
     k.SetPriorityClass(k.GetCurrentProcess(), 0x00004000)
 
 
+def high_priority():
+    """HIGH for this process: the Python thread that feeds the GPU.  On this 6P+8E+2LPE machine, with the prover
+    workers busy, a normal-priority sampling loop ran on slow cores and the GPU sat at 25-35 % (2026-11-16 23:47);
+    with HIGH it ran at 75-80 %.  It is the priority of our own process, not a system setting."""
+    k = ctypes.windll.kernel32
+    k.GetCurrentProcess.restype = ctypes.c_void_p
+    k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    k.SetPriorityClass(k.GetCurrentProcess(), 0x00000080)
+
+
 def sha_file(p) -> str:
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 

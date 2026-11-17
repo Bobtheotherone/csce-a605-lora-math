@@ -11,7 +11,8 @@ from pathlib import Path
 from protected.phase5.terms5 import canon, show_law, variables
 
 WSL_LAB = "/mnt/d/Claude/Project_LoRA/lab"
-VAMPIRE = f"{WSL_LAB}/external/vampire_linux/vampire"
+VAMPIRE = "/home/dimen/p8bin/vampire"   # working copy on the WSL-native disk (p8/wsl_bins.sh): starts in 6 ms instead of
+                                         # 30 ms through /mnt/d; the original is external/vampire_linux/vampire
 
 
 def t2tptp(t, names=None) -> str:
