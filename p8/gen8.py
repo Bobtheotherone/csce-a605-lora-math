@@ -54,23 +54,37 @@ def status_of(rec) -> str:
     return "open"
 
 
+def laws_of(set_name: str) -> dict:
+    """the non-target mining pool (default), or a law set of runs8/sets/ (2026-11-17: the same fixed grammar on the
+    frozen targets, as the control 'CEGIS without learning' of the proof side)."""
+    if set_name in ("", "pool"):
+        return json.loads((obs8.OUT / "pool.json").read_text()) if (obs8.OUT / "pool.json").exists() else obs8.pool()
+    raw = json.loads((K.LAB / "runs8" / "sets" / f"{set_name}.json").read_text())["laws"]
+    return {i: show_law(parse_law(t)) for i, t in raw.items()}
+
+
+def episodes_file(set_name: str):
+    return OUT / ("episodes.jsonl" if set_name in ("", "pool") else f"episodes_{set_name}.jsonl")
+
+
 def cmd_mine(a):
     if not K.on_ac():
         K.log("on battery: not starting")
         return 2
     OUT.mkdir(parents=True, exist_ok=True)
-    pool = json.loads((obs8.OUT / "pool.json").read_text()) if (obs8.OUT / "pool.json").exists() else obs8.pool()
-    of = OUT / "episodes.jsonl"
+    pool = laws_of(a.set)
+    of = episodes_file(a.set)
+    legs = "legs" if a.set in ("", "pool") else f"legs_{a.set}"
     done = {json.loads(l)["id"] for l in of.read_text().splitlines()} if of.exists() else set()
     ids = [i for i in pool if i not in done]
     random.Random(1).shuffle(ids)
     if a.limit:
         ids = ids[:a.limit]
-    K.log(f"saturation episodes: {len(ids)} non-target laws ({len(done)} done)")
+    K.log(f"saturation episodes ({a.set or 'pool'}): {len(ids)} laws ({len(done)} done)")
     for c0 in range(0, len(ids), a.chunk):
         part = ids[c0:c0 + a.chunk]
         laws = {i: parse_law(pool[i]) for i in part}
-        r0 = T.run_batch([b_job(f"{i}|L", [laws[i]], a.t, N_ACTIVE) for i in part], OUT / "legs" / f"alone_{c0}_{part[0]}.jsonl",
+        r0 = T.run_batch([b_job(f"{i}|L", [laws[i]], a.t, N_ACTIVE) for i in part], OUT / legs / f"alone_{c0}_{part[0]}.jsonl",
                          a.workers, K.log)
         gens, jobs = {}, []
         for i in part:
@@ -78,7 +92,7 @@ def cmd_mine(a):
                 continue
             gens[i] = S8.generalisations(laws[i], a.cap)
             jobs += [b_job(f"{i}|G{k}", [G], a.t) for k, (_, G) in enumerate(gens[i])]
-        r1 = T.run_batch(jobs, OUT / "legs" / f"gens_{c0}_{part[0]}.jsonl", a.workers, K.log) if jobs else {}
+        r1 = T.run_batch(jobs, OUT / legs / f"gens_{c0}_{part[0]}.jsonl", a.workers, K.log) if jobs else {}
         with of.open("a") as fh:
             for i in part:
                 rl = r0.get(f"{i}|L", {})
@@ -91,13 +105,13 @@ def cmd_mine(a):
     return 0
 
 
-def records():
-    of = OUT / "episodes.jsonl"
+def records(set_name: str = ""):
+    of = episodes_file(set_name)
     return [json.loads(l) for l in of.read_text().splitlines() if l.strip()] if of.exists() else []
 
 
 def cmd_stats(a):
-    rs = records()
+    rs = records(a.set)
     by = {}
     for r in rs:
         by.setdefault(r["id"][0], []).append(r)
@@ -131,6 +145,7 @@ def cmd_stats(a):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["mine", "stats"])
+    ap.add_argument("--set", default="", help="a law set of runs8/sets (default: the non-target pool)")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--t", type=float, default=1.0)

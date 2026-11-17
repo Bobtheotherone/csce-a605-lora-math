@@ -8,7 +8,11 @@ The proposer is one of
     lora     q(repair | law, program, obstruction): the adapter generates the clause as text (k samples, the most
              frequent parsable one is taken); it is NOT restricted to the fixed repair grammar
     none     CEGIS choice 'no premises' at every step          all   CEGIS choice 'all premises' at every step
+    rand     random edits: a uniformly random option of the fixed repair grammar (seeded)
     (breadth-first CEGIS over both choices is p8.deep8 mine)
+--restarts R: R trajectories per law and orientation.  lora: trajectory 0 takes the most frequent parsable sample,
+trajectory r >= 1 takes its own sample (a draw from q); rand: independent draws.  Trajectories that reach the same
+program are merged (one check).  The checks of a law are counted over all its trajectories.
 Provenance: the proposals of a round are written to disk before the next checker call (A5).  Checks run in worker
 processes; a check that exceeds --check-secs is killed and counted as a timeout.
   python -m p8.hunt9 run --set <set> --name L1 --policy lora --adapter artifacts/phase8/rep_c1_act [--ids-file f]
@@ -36,12 +40,21 @@ from p8 import variants as V
 OUT = K.LAB / "runs8" / "hunt9"
 
 
+def parse_long(text: str, nv: int, cap: int = 8000):
+    """clausedsl6.parse_program without its limit of 600 characters (repair programs grow: the same grammar, the same
+    parser; 2026-11-17: a third of the random-repair checks were 'too long' at 600)."""
+    s = (text or "").strip().split("\n")[0].strip().rstrip(".")
+    if not s or len(s) > cap:
+        raise D.ParseError("empty or too long")
+    return D._P(D._tokens(s), nv).program()
+
+
 def check_state(law_text: str, program_text: str, mb: int) -> dict:
     """one exact check of a program text for an (already oriented) law text."""
     L = parse_law(law_text)
     nv = D.nvars(L)
     try:
-        prog = D.parse_program(program_text, nv) if program_text else []
+        prog = parse_long(program_text, nv) if program_text else []
     except D.ParseError as e:
         return {"status": "unparsable", "why": str(e)[:80]}
     try:
@@ -142,12 +155,14 @@ def cmd_run(a):
             law = parse_law(laws_all[i])
             for o, L in (("law", law), ("dual", dual(law))):
                 if D.x_ok(L):
-                    st[f"{i}|{o}"] = {"law": show_law(L), "prog": [], "status": "active", "checks": 0}
+                    for r in range(a.restarts):
+                        st[f"{i}|{o}|{r}"] = {"law": show_law(L), "prog": [], "status": "active", "checks": 0}
     if not (d / "prov.json").exists():
         (d / "prov.json").write_text(json.dumps({
             "name": a.name, "set": a.set, "laws": len(ids), "policy": a.policy, "model": a.model if a.policy == "lora" else None,
             "adapter": a.adapter, "adapter_sha256": K.sha_file(K.LAB / a.adapter / "lora.pt") if a.policy == "lora" and a.adapter else None,
             "arm": a.arm, "k": a.k, "T": a.T, "depth": a.depth, "mb": a.mb, "check_secs": a.check_secs, "prompt": deep8.PROMPT_ID,
+            "restarts": a.restarts, "seed": a.seed,
             "started": K.now(), "code_sha256": K.sha_file(Path(__file__))}, indent=1))
     m = None
     hits = d / "hits.jsonl"
@@ -158,77 +173,112 @@ def cmd_run(a):
         act = [k for k, s in st.items() if s["status"] == "active" and k.split("|")[0] not in solved]
         if not act:
             break
-        jobs = [{"id": k, "law": st[k]["law"], "program": " ; ".join(st[k]["prog"])} for k in act]
+        rep, groups = {}, {}                      # trajectories of one law and orientation with the same program:
+        for k in act:                             # one check (counted on the first of them), then distinct proposals
+            key = (k.rsplit("|", 1)[0], " ; ".join(st[k]["prog"]))
+            groups.setdefault(rep.setdefault(key, k), []).append(k)
+        jobs = [{"id": k, "law": st[k]["law"], "program": " ; ".join(st[k]["prog"])} for k in groups]
         res = run_checks(jobs, d / "legs", f"r{rnd}", a.workers, a.mb, a.check_secs)
         need = []
         n_acc = 0
-        for k in act:
+        for k, members in groups.items():
             s, r = st[k], res.get(k, {"status": "missing"})
             s["checks"] += 1
-            s["round"] = rnd
+            for q in members:
+                st[q]["round"] = rnd
+                if r["status"] != "fail":
+                    st[q]["status"] = r["status"]
             if r["status"] == "accepted":
-                s["status"] = "accepted"
                 i = k.split("|")[0]
                 if i not in solved:
                     solved.add(i)
                     n_acc += 1
                     with hits.open("a") as fh:
-                        fh.write(json.dumps({"id": i, "o": k.split("|")[1], "law": s["law"], "program": " ; ".join(s["prog"]),
-                                             "clauses": len(s["prog"]), "checks": s["checks"], "round": rnd, "time": K.now()}) + "\n")
+                        fh.write(json.dumps({"id": i, "o": k.split("|")[1], "r": k.split("|")[2], "law": s["law"],
+                                             "program": " ; ".join(s["prog"]), "clauses": len(s["prog"]),
+                                             "off_grammar": s.get("off_grammar", []),
+                                             "law_checks": sum(x["checks"] for kk, x in st.items() if kk.split("|")[0] == i),
+                                             "checks": s["checks"], "round": rnd, "time": K.now()}) + "\n")
             elif r["status"] == "fail":
                 s["node"] = {x: r[x] for x in ("obstruction", "k", "options", "facts")}
                 need.append(k)
-            else:
-                s["status"] = r["status"]
         need = [k for k in need if k.split("|")[0] not in solved]
         props = {}
         if need and rnd < a.depth:
+            import random
+            ranked = {}                           # representative -> distinct proposals, best first
             if a.policy == "lora":
                 from src import qwen5
-                import random
                 if m is None:
                     K.high_priority()
                     m = qwen5.load(a.model, str(K.LAB / a.adapter) if a.adapter else None)
                 prompts = [deep8.prompt(a.arm, st[k]["law"], " ; ".join(st[k]["prog"]), st[k]["node"], st[k]["node"],
                                         random.Random(k)) for k in need]
-                for c0 in range(0, len(need), 32):
-                    part = need[c0:c0 + 32]
-                    outs = qwen5.generate(m, prompts[c0:c0 + 32], a.k, T=a.T, top_p=0.95, max_new=120, seed=a.seed * 100 + rnd,
-                                          alphabet=deep8.ALPHABET, budget=30000)
+                for c0 in range(0, len(need), a.gen_batch):
+                    part = need[c0:c0 + a.gen_batch]
+                    outs = qwen5.generate(m, prompts[c0:c0 + a.gen_batch], a.k, T=a.T, top_p=0.95, max_new=120,
+                                          seed=a.seed * 100 + rnd, alphabet=deep8.ALPHABET, budget=30000)
                     for k, o in zip(part, outs):
                         texts = [x.strip().split("\n")[0].strip() for x in o]
                         ok = []
                         for x in texts:
                             try:
-                                cs = D.parse_program(x, D.nvars(parse_law(st[k]["law"])))
+                                cs = parse_long(x, D.nvars(parse_law(st[k]["law"])), 2000)
                                 if len(cs) == 1:
                                     ok.append(x)
                             except D.ParseError:
                                 pass
-                        props[k] = {"texts": texts, "pick": Counter(ok).most_common(1)[0][0] if ok else None}
+                        ranked[k] = [t for t, _ in Counter(ok).most_common()]      # the mode first, then rarer draws
+                        props[k] = {"texts": texts}
             else:
                 for k in need:
-                    opts = st[k]["node"]["options"]
-                    j = 0 if a.policy == "none" else (1 if len(opts) > 1 else 0)
-                    props[k] = {"texts": [], "pick": opts[j]["clause"]}
-            (d / f"round_{rnd}.json").write_text(json.dumps({"round": rnd, "written": K.now(), "proposals": props}))   # A5
+                    opts = [x["clause"] for x in st[k]["node"]["options"]]
+                    if a.policy == "rand":
+                        random.Random(f"{a.seed}|{k}|{rnd}").shuffle(opts)
+                    else:
+                        opts = [opts[0 if a.policy == "none" else (1 if len(opts) > 1 else 0)]]
+                    ranked[k] = opts
+                    props[k] = {"texts": []}
+            # the beam of a law and orientation for the next round: at most --restarts distinct programs, the children
+            # of its failing states, taken round-robin (every state's first proposal, then every state's second, ...)
+            by_lo, beam = {}, {}
             for k in need:
-                pk = props.get(k, {}).get("pick")
-                if pk is None:
-                    st[k]["status"] = "no_proposal"
-                else:
-                    grammar = {x["clause"] for x in st[k]["node"]["options"]}
-                    st[k].setdefault("off_grammar", []).append(pk not in grammar)
-                    st[k]["prog"].append(pk)
+                by_lo.setdefault(k.rsplit("|", 1)[0], []).append(k)
+            for lo, reps in by_lo.items():
+                children, seen, n = [], set(), 0
+                while len(children) < a.restarts and any(n < len(ranked[k]) for k in reps):
+                    for k in reps:
+                        if n < len(ranked[k]) and len(children) < a.restarts:
+                            prog = list(st[k]["prog"]) + [ranked[k][n]]
+                            if " ; ".join(prog) not in seen:
+                                seen.add(" ; ".join(prog))
+                                grammar = {x["clause"] for x in st[k]["node"]["options"]}
+                                children.append({"parent": k, "pick": ranked[k][n], "prog": prog,
+                                                 "off": list(st[k].get("off_grammar", [])) + [ranked[k][n] not in grammar]})
+                    n += 1
+                beam[lo] = children
+            (d / f"round_{rnd}.json").write_text(json.dumps({"round": rnd, "written": K.now(), "proposals": props,
+                                                              "beam": {lo: [[c["parent"], c["pick"]] for c in cs]
+                                                                       for lo, cs in beam.items()}}))        # A5
+            for lo, children in beam.items():
+                for j in range(a.restarts):
+                    q = f"{lo}|{j}"
+                    if j < len(children):
+                        st[q].update(prog=children[j]["prog"], off_grammar=children[j]["off"], status="active")
+                    else:
+                        st[q]["status"] = "idle" if children else "no_proposal"
         elif need:
             for k in need:
-                st[k]["status"] = "depth"
+                for q in groups[k]:
+                    st[q]["status"] = "depth"
         for k in act:
             st[k].pop("node", None)
         tmp = sf.with_name("states.json.tmp")
         tmp.write_text(json.dumps(st))
         tmp.replace(sf)
-        rec = {"round": rnd, "active": len(act), "accepted_now": n_acc, "solved_total": len(solved), "proposed": len(props),
+        rec = {"round": rnd, "active": len(act), "checked": len(groups), "accepted_now": n_acc, "solved_total": len(solved),
+               "proposed": len(props), "checks_total": sum(s["checks"] for s in st.values()),
+               "off_grammar": sum(1 for k in act if st[k]["status"] == "active" and (st[k].get("off_grammar") or [False])[-1]),
                "secs": round(time.time() - t0, 1), "time": K.now()}
         with (d / "log.jsonl").open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
@@ -240,14 +290,16 @@ def cmd_run(a):
 
 
 def cmd_table(a):
-    print(f"{'run':<18}{'policy':<8}{'laws':>6}{'solved':>8}{'clauses of the certified programs':>36}{'off-grammar steps in hits':>28}")
+    print(f"{'run':<22}{'policy':<7}{'laws':>6}{'restarts':>9}{'checks':>9}{'solved':>7}  {'clauses of the certified programs':<34}"
+          f"{'hits with an off-grammar step':>30}")
     for pf in sorted((OUT / a.set).glob("*/prov.json")):
         pv = json.loads(pf.read_text())
         hf = pf.parent / "hits.jsonl"
         hs = [json.loads(l) for l in hf.read_text().splitlines()] if hf.exists() else []
         st = json.loads((pf.parent / "states.json").read_text()) if (pf.parent / "states.json").exists() else {}
-        off = sum(1 for h in hs if any(st.get(f"{h['id']}|{h['o']}", {}).get("off_grammar", [])))
-        print(f"{pf.parent.name:<18}{pv['policy']:<8}{pv['laws']:>6}{len(hs):>8}{str(dict(sorted(Counter(h['clauses'] for h in hs).items()))):>36}{off:>28}")
+        off = sum(1 for h in hs if any(h.get("off_grammar", [])))
+        print(f"{pf.parent.name:<22}{pv['policy']:<7}{pv['laws']:>6}{pv.get('restarts', 1):>9}{sum(s['checks'] for s in st.values()):>9}"
+              f"{len(hs):>7}  {str(dict(sorted(Counter(h['clauses'] for h in hs).items()))):<34}{off:>30}")
     return 0
 
 
@@ -258,7 +310,9 @@ def main(argv=None):
     ap.add_argument("--ids-file", dest="ids_file", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--name", default="L1")
-    ap.add_argument("--policy", default="lora", choices=["lora", "none", "all"])
+    ap.add_argument("--policy", default="lora", choices=["lora", "none", "all", "rand"])
+    ap.add_argument("--restarts", type=int, default=1)
+    ap.add_argument("--gen-batch", dest="gen_batch", type=int, default=32)
     ap.add_argument("--arm", default="act", choices=list(deep8.ARMS))
     ap.add_argument("--model", default="Qwen3-1.7B")
     ap.add_argument("--adapter", default=None)

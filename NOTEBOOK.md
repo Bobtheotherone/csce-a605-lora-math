@@ -1225,3 +1225,53 @@ updated for the restored git and snapshotted into handoff/ (frontier_v3_snapshot
   (a) Construction side (p8/obs8.py, runs8/obs/episodes_sample60.jsonl): 60 laws, 779 obstructions (failing branches of the clause checker); the repair grammar of spec 4.2 (premise subsets of the failing branch) has at most 2^3 = 8 candidates per obstruction (median 1 exceptional product); 21 obstructions have a certified one-clause repair, in all 21 the repair without premises is certified, none needs a proper subset. On this grammar CEGIS without learning (baseline 8) reaches every certified repair within two checker calls, so a learned order has nothing to gain there; a 600-law run is in progress to confirm.
   (b) Proof side, obstruction = failed saturation state (p8/gen8.py, runs8/gen/episodes.jsonl): attempt E = [law] with ALPS's judge query (B) (Vampire, otter loop, 1 s); repairs = one-step generalisations G (E = [G]). First 100 laws: ALPS non-target statuses: 39 laws do not saturate alone, 445 candidate repairs: 390 collapse, 54 undecided, 1 certified (1 law); phase-5 development laws: 27 do not saturate, 323 candidates: 282 collapse, 25 undecided, 16 certified (4 laws). Mining of the whole non-target pool (2,188 laws) started 01:33:59.
   Governance from here (the brief, section 4): proposers propose and exact checkers accept; provenance before checking; I7; the frozen dated open list; no answer files; every certified artifact is checked automatically against the whole frozen list. A generalisation that the symbolic miner certifies and that settles an open entry is a symbolic by-product: it goes to the ledger with that label.
+
+## 2026-11-17 02:32:29 — Phase 8, pivot: math-first LoRA augmentation (user directive); first finding: certified cones and the L3 ledger
+
+**Directive.** At about 02:17 the user stopped the night run ("STOP WORK, PIVOT TO THIS IMMEDIATELY") and gave a new
+phase directive, saved unchanged as `research/LORA_PHASE_DIRECTIVE.md`. All my jobs were stopped at 02:18:26: the
+C14.1 cycle c3 (the `act` adapter `artifacts/phase8/rep_c3_act` is trained, 120 steps, held-out loss 0.0128 at step
+100; its evaluation had not finished; the other three arms never started) and the one-step generalisation control on
+the hard-tier targets (`runs8/gen/episodes_hard_all.jsonl`, 600 of 2,969 laws; not read, not continued).
+Re-read before starting, as the directive asks: `handoff/framework/lora_discovery_specification.md`,
+`work/blueprint.md`, paper sections 6 (D6.3 to P6.14), 12 (D12.1 to P12.9) and 14 (C14.1), and D9.8 (obstruction arms),
+and the lab's own `proofs/EffortSharp.lean`.
+
+**Earlier results of this night that the new work builds on (all without a LoRA claim).**
+- Construction side: breadth-first CEGIS over the fixed repair grammar (depth 5, 130 checker calls per law) on the
+  2,969 hard-tier targets: 0 certified programs, 188,322 obstructions (`python -m p8.deep8 stats --set hard_all`).
+- The repair grammar's programs grow past 8,000 characters by depth 5 to 8 (random-repair test, 60 pool laws, beam 4,
+  depth 10: 2 laws certified, both with 2 clauses; 375 of 3,006 checks ended at the size limit).
+- `act` arm of the clause-repair task (Qwen3-0.6B, 120 steps): held-out certified cross-entropy 0.0128 nats per token,
+  about 0.8 nats per repair: the repair is a copy of the failing branch plus one binary choice. On that channel the
+  comparison "actual obstruction against none" is not informative.
+
+**Finding X1 (02:24 to 02:30, CPU only, stored certified data).** Objects: a law G is more general than L when
+L = G sigma. (down) a model of G with two elements is a model of every instance; (up) G |- x = y implies the same
+for every generalisation of G.
+- Cone identity on the stored one-step episodes (`python -m p8.cone9 cones`): 18,268 certified verdicts, 25,486
+  comparable pairs G2 >= G1, 0 violations of (up); 3 undecided candidates lie above a collapsed one (their verdict
+  is free).
+- L3 mechanism on dev laws (`python -m p8.cone9 l3`, file `runs8/cone/l3_dev.json`): of 284 certified generalisations
+  (from 85 pool laws), 167 settle at least one OTHER pool law (by instance, or by rewriting with the rule T_G -> x);
+  2,513 (artifact, law) pairs; 132 distinct other laws, 88 of them laws whose own saturation did not end. Mean 8.8
+  other laws per artifact, maximum 39. By pool of the settled law: A (ALPS statuses, the population of the open list)
+  42 laws, 8 of them not saturating alone; D 90 laws, 80 not saturating alone. 62 distinct artifact laws carry the
+  transfer.
+- Automatic ledger check against the frozen open sets (matches written to `runs8/cone/ledger_matches.json` at 02:28
+  before any judge call; `python -m p8.ledger9 confirm --t 5`, 02:29:37 to 02:30:02, file
+  `runs8/cone/ledger_confirmed.json`): 19 hard-tier entries and 31 ALPS-OPEN entries are instances (of the law or its
+  dual) of a certified artifact; ALPS's construction judge as reproduced by `p8.saturate8` (Vampire 5.1.0: (A) E |-
+  law in casc mode, (B) E plus two distinct elements saturates under a complete strategy) accepts all 50 with
+  E = [G]; judge times at most 0.11 s. 13 distinct E; `x = (y*(x*x))*((y*z)*y)` alone covers 8 hard-tier and 14
+  ALPS-OPEN entries. None of the 31 ALPS-OPEN entries is among the 407 with a finite model from the earlier sweep.
+  STATUS OF THIS: checker-accepted by the benchmark's ATP judge, not Lean-verified. Proposer: the fixed one-step
+  generalisation grammar (CEGIS without learning) on non-target laws, then the ledger. The LoRA has no part in it.
+  Not yet done: public-record check, `tools.tt_check`, Twee cross-check, a second look at whether ALPS already
+  treats instances of proven laws as settled. No claim until those are done.
+
+**What this changes.** The directive's third escalation condition (a certified artifact that settles dev laws it
+was not asked on) holds on stored data, also inside pool A. The repair menu of the proof side is a poset with two
+certified cones, and the same structure is in David's own menu NGen (D6.5): sufficiency (R1) is closed under
+strengthening, non-vacuity (R2) and nontriviality (R3) under weakening. The mathematics of this phase is written in
+`research/PHASE8_CONE_CALCULUS.md`; every run from now on has its prediction in this notebook first.

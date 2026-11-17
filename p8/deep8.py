@@ -246,8 +246,17 @@ def cmd_build(a):
                     other = rng.choice(pool_nodes)
                 rows.append({"prompt": prompt(arm, law_of(t, node["o"]), node["program"], node, other, rng),
                              "target": node["options"][j]["clause"], "law": t["law"]})
+        rows = [e for e in rows if len(e["prompt"]) + len(e["target"]) <= a.max_chars]      # long rows cost GPU memory
         (OUT / f"rows_{arm}.json").write_text(json.dumps(rows))
-        info["rows"][arm] = {"n": len(rows), "sha256": K.sha_file(OUT / f"rows_{arm}.json")}
+        held = []                      # the same rows for the held-out laws: their cross-entropy is the T12.3 quantity
+        for t in test:
+            for node, j in certified_steps(t):
+                other = rng.choice(pool_nodes)
+                held.append({"prompt": prompt(arm, law_of(t, node["o"]), node["program"], node, other, rng),
+                             "target": node["options"][j]["clause"], "law": t["law"]})
+        held = [e for e in held if len(e["prompt"]) + len(e["target"]) <= a.max_chars]
+        (OUT / f"rows_{arm}_test.json").write_text(json.dumps(held))
+        info["rows"][arm] = {"n": len(rows), "sha256": K.sha_file(OUT / f"rows_{arm}.json"), "held_out": len(held)}
     (OUT / "test_ids.json").write_text(json.dumps([t["id"] for t in test]))
     (OUT / "build_info.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info))
@@ -337,6 +346,7 @@ def main(argv=None):
     ap.add_argument("--proper", action="store_true")
     ap.add_argument("--wall", type=float, default=40)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--max-chars", dest="max_chars", type=int, default=1000, help="build: longest row kept (prompt + target)")
     ap.add_argument("--arm", default="act", choices=list(ARMS))
     ap.add_argument("--name", default="")
     ap.add_argument("--model", default="Qwen3-1.7B")
