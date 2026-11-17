@@ -2,7 +2,7 @@
 # then the exact held-out evaluation (closed form E5 on the scored menus, four obstruction arms).
 #   powershell -NoProfile -ExecutionPolicy Bypass -File p8\cone_cycle.ps1 -Seed 0 -Steps 200 -Losses "ce;mass;cost"
 param([string]$Model = "Qwen3-0.6B", [int]$Steps = 200, [int]$Seed = 0, [string]$Losses = "ce;mass;cost", [string]$Eps = "0.1",
-      [string]$Tag = "", [int]$Base = 0)
+      [string]$Tag = "", [int]$Base = 0, [int]$Prefilter = 1)
 Set-Location D:\Claude\Project_LoRA\lab
 $env:PYTHONPATH = "D:\Claude\Project_LoRA\lab\compat;D:\Claude\Project_LoRA\lab"
 $py = "C:\Users\dimen\mdtools\venv-lab\Scripts\python.exe"
@@ -20,7 +20,7 @@ foreach ($loss in $Losses.Split(";")) {
     $name = "${loss}${Tag}_s$Seed"
     $ad = "artifacts/phase8/cone_$name"
     Say "TRAIN $name ($Model, $Steps steps, eps $Eps)"
-    Run "train_$name" @("-u","-m","p8.conelora9","train","--model",$Model,"--loss",$loss,"--eps",$Eps,"--steps","$Steps","--seed","$Seed","--out",$ad)
+    Run "train_$name" @("-u","-m","p8.conelora9","train","--model",$Model,"--loss",$loss,"--eps",$Eps,"--steps","$Steps","--seed","$Seed","--prefilter","$Prefilter","--out",$ad)
     Say "EVAL $name"
     Run "eval_$name" @("-u","-m","p8.conelora9","eval","--model",$Model,"--adapter",$ad,"--name",$name)
 }

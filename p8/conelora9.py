@@ -13,6 +13,10 @@ Losses (same states, same steps):
   ce     token-mean cross-entropy of one certified repair drawn uniformly from V          (plain LoRA, T12.3)
   mass   -ln q(V)            the certified-mass loss                                      (sampling effort 1/q(V))
   cost   ln C(q; s)          the cone cost: gradient through every menu probability       (the augmentation)
+  point  ln C with the effort of point memory in place of E5      } the same menu scored, the same eps term:
+  list   ln C with the effort without memory, 1 / (share of V)    } they isolate what the cone structure adds
+  l3     ln C - ln E[Y of the first certified artifact]   cost per settled law (Y1, Y4): the first hit is distributed
+         as q on V, so E[Y] = sum_V q(v) Y(v) / q(V); Y(v) = 1 + other TRAINING laws settled by the down-cone of v
 Arms of C14.1 at evaluation, one adapter: act (F shown as collapsed), facts (the same laws without the verdict),
 unrel (the collapsed laws of another law), none.  Training uses act, facts and none inputs ('obstruction dropout').
 I7: targets and failures are certified artifacts only; undecided nodes enter the cost only as spent checker calls.
@@ -80,8 +84,17 @@ def cmd_menus(a):
 
 def load_menus(depth: int = 3) -> list:
     ms = json.loads((OUT / f"menus_d{depth}.json").read_text())["menus"]
+    f = OUT / f"l3_dev_d{depth}.json"            # (artifact law, other pool law it settles) pairs of p8.cone9 l3
+    cover = {}
+    if f.exists():
+        for p in json.loads(f.read_text())["pairs"]:
+            cover.setdefault(p["G"], set()).add(p["settles"])
     for m in ms:
         n = len(m["G"])
+        # yield of a certified node: the law itself plus the OTHER pool laws its down-cone settles (Y1); Ytrain counts
+        # training laws only, so that no held-out law enters a training weight
+        m["Y"] = [1 + len(cover.get(g, set()) - {m["id"]}) for g in m["G"]]
+        m["Ytrain"] = [1 + sum(1 for j in cover.get(g, set()) if j != m["id"] and not is_test(j)) for g in m["G"]]
         m["V"] = [i for i in range(n) if m["status"][i] == "saturates"]
         m["Z"] = [i for i in range(n) if m["status"][i] == "collapses"]
         m["U"] = [i for i in range(n) if m["status"][i] == "open"]
@@ -193,12 +206,14 @@ def menu_logprob(m, enc_prompt, enc_targets, idx, grad, chunk=96):
     return torch.cat(out)
 
 
-def state_loss(model, mn, enc_t, arm, F, loss, eps, rng):
-    """the loss of one state; returns (loss tensor, info)"""
+def state_loss(model, mn, enc_t, arm, F, loss, eps, rng, prefilter=True):
+    """the loss of one state; returns (loss tensor, info).  prefilter: in an act state the cones of the trace are
+    skipped by the search system (free).  With prefilter False the adapter itself has to keep its mass off the cones
+    of the failures it is shown: it must learn the cone lemma from the text of the trace."""
     import torch
     pr = prompt(arm, mn["law"], [mn["G"][f] for f in F])
     ep = model.encode(pr)
-    pruned = pruned_by(mn, F) if arm == "act" else set()
+    pruned = pruned_by(mn, F) if (arm == "act" and prefilter) else set()
     V = [i for i in mn["V"] if i not in pruned]
     if not V:
         return None, {}
@@ -217,24 +232,34 @@ def state_loss(model, mn, enc_t, arm, F, loss, eps, rng):
     QV = w[vi].sum()
     calls = torch.ones((), dtype=torch.float64, device=lp.device)
     Zs = [i for i in mn["Z"] if i not in pruned]
+    Us = [i for i in mn["U"] if i not in pruned]
+    if loss == "list":                              # the same menu, effort without memory: 1 / (certified share)
+        calls = 1.0 / QV
+        Zs, Us = [], []
     if Zs:
         zi = torch.tensor([pos[i] for i in Zs], device=lp.device)
-        zset = set(Zs)
-        B = torch.zeros((len(Zs), len(Zs)), dtype=torch.float64, device=lp.device)
-        zpos = {i: k for k, i in enumerate(Zs)}
-        for i in Zs:
-            for b in mn["below"][i]:
-                if b in zset:
-                    B[zpos[i], zpos[b]] = 1.0
         wz = w[zi]
-        calls = calls + (wz / (QV + B @ wz)).sum()
-    Us = [i for i in mn["U"] if i not in pruned]
+        if loss == "point":                         # memory of tried candidates, no cone inference
+            calls = calls + (wz / (QV + wz)).sum()
+        else:
+            zset = set(Zs)
+            B = torch.zeros((len(Zs), len(Zs)), dtype=torch.float64, device=lp.device)
+            zpos = {i: k for k, i in enumerate(Zs)}
+            for i in Zs:
+                for b in mn["below"][i]:
+                    if b in zset:
+                        B[zpos[i], zpos[b]] = 1.0
+            calls = calls + (wz / (QV + B @ wz)).sum()
     if Us:
         wu = w[torch.tensor([pos[i] for i in Us], device=lp.device)]
         calls = calls + (wu / (wu + QV)).sum()
     logQ = torch.logsumexp(lp[vi], 0)
     cost = calls + eps * torch.exp(-logQ)
-    return torch.log(cost), {"n_seq": len(live), "calls": float(calls.detach()), "QV": float(torch.exp(logQ).detach())}
+    out = torch.log(cost)
+    if loss == "l3":                                # cost per unit of expected yield of the first certified artifact:
+        y = torch.tensor([float(mn["Ytrain"][i]) for i in V], dtype=torch.float64, device=lp.device)
+        out = out - torch.log((w[vi] * y).sum() / QV)      # E[Y of the first hit] = sum_V q(v) Y(v) / q(V)
+    return out, {"n_seq": len(live), "calls": float(calls.detach()), "QV": float(torch.exp(logQ).detach())}
 
 
 def cmd_train(a):
@@ -253,7 +278,8 @@ def cmd_train(a):
     model.add_lora(a.r, 2 * a.r, 0.05)
     model.train()
     enc = {m["id"]: [model.encode(" " + g + "\n") for g in m["G"]] for m in menus}
-    cfg = {"prompt": PROMPT_ID, "model": a.model, "loss": a.loss, "eps": a.eps, "steps": a.steps, "states": a.states, "lr": a.lr,
+    cfg = {"prompt": PROMPT_ID, "model": a.model, "loss": a.loss, "eps": a.eps, "prefilter": a.prefilter, "steps": a.steps,
+           "states": a.states, "lr": a.lr,
            "seed": a.seed, "r": a.r, "train_laws": len(menus), "depth": a.depth, "started": K.now(),
            "menus_sha256": K.sha_file(OUT / f"menus_d{a.depth}.json"), "code_sha256": K.sha_file(K.LAB / "p8" / "conelora9.py")}
     (out / "train_cfg.json").write_text(json.dumps(cfg, indent=1))
@@ -270,7 +296,7 @@ def cmd_train(a):
             arm = rng.choice(["act", "act", "act", "facts", "none"])
             F = draw_trace(mn, rng)
             sub = random.Random(rng.random())
-            ls, info = state_loss(model, mn, enc[mn["id"]], arm, F, a.loss, a.eps, sub)
+            ls, info = state_loss(model, mn, enc[mn["id"]], arm, F, a.loss, a.eps, sub, bool(a.prefilter))
             if ls is None:
                 continue
             (ls / a.states).backward()
@@ -339,6 +365,8 @@ def cmd_eval(a):
                 q = [math.exp(x) for x in lps[arm]]
                 rec[f"mass_{arm}"] = sum(q)                                       # mass on the menu (rest: other text)
                 rec[f"QV_{arm}"] = sum(q[i] for i in mn["V"])
+                # expected yield of the first certified artifact found (the first hit is distributed as q on V)
+                rec[f"EY_{arm}"] = sum(q[i] * mn["Y"][i] for i in mn["V"]) / max(rec[f"QV_{arm}"], 1e-300)
                 # (1) the arm as a system: only act knows that F failed and may prune its cones
                 rec[f"calls_{arm}"] = cost_terms(q, mn, pF if arm == "act" else set(), "cones")["calls"]
                 # (2) the same filter for every arm: what the proposer adds beyond the filter
@@ -374,6 +402,9 @@ def print_summary(name, res):
         print(f"     {label:<52}" + "  ".join(f"{arm} {_mean([r[f'{key}_{arm}'] for r in tr]):.3f}" for arm in ARMS))
     print("   certified mass q(V):                                  " + "  ".join(f"{arm} {_mean([r[f'QV_{arm}'] for r in tr]):.3f}" for arm in ARMS))
     print("   mean log effort ln(calls), same filter:               " + "  ".join(f"{arm} {_mean([math.log(r[f'callsF_{arm}']) for r in tr]):.4f}" for arm in ARMS))
+    if "EY_act" in rows[0]:
+        print("   laws settled by the first certified artifact (E[Y]):  " + "  ".join(f"{arm} {_mean([r[f'EY_{arm}'] for r in tr]):.3f}" for arm in ARMS)
+              + f"   per checker call (act): {_mean([r['EY_act'] / r['calls_act'] for r in tr]):.3f}")
     e0 = [r for r in rows if r["trace"] == 0]
     print(f"   states without a trace ({len(e0)}): calls {_mean([r['calls_none'] for r in e0]):.3f}, q(V) {_mean([r['QV_none'] for r in e0]):.3f}, "
           f"mass on the menu {_mean([r['mass_none'] for r in e0]):.3f}")
@@ -394,8 +425,9 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["menus", "train", "eval", "table"])
     ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--model", default="Qwen3-0.6B")
-    ap.add_argument("--loss", default="cost", choices=["ce", "mass", "cost"])
+    ap.add_argument("--loss", default="cost", choices=["ce", "mass", "list", "point", "cost", "l3"])
     ap.add_argument("--eps", type=float, default=0.1, help="cost of one draw in checker calls")
+    ap.add_argument("--prefilter", type=int, default=1, help="train: 1 = the cones of the trace are free in act states")
     ap.add_argument("--steps", type=int, default=150)
     ap.add_argument("--states", type=int, default=2, help="states per step")
     ap.add_argument("--lr", type=float, default=2e-4)

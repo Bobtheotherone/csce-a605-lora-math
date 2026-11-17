@@ -1359,3 +1359,60 @@ the scored menus plus 300 simulated searches per state).
   expected calls than facts, unrel and none. With the same filter in every arm the proposer part (act against
   facts) is predicted between 0 and 0.05 nats. A clearly negative value means the adapter reads the trace wrongly.
 Refutation: (a) fails if the difference exceeds 0.05; (c) fails if `cost` is not below both comparators.
+
+## 2026-11-17 03:08:18 — Ledger entries: Trace-Tree check does not discriminate; Twee cross-check; frozen-model reference
+
+**Novelty check of the 50 ledger entries (03:06 to 03:08).** `tools.tt_check` (quarantined index only) returns
+"settled" for all 19 hard-tier entries, and also for every one of the 2,969 entries of `runs8/sets/hard_all.json`;
+it returns "listed" for all 31 ALPS-OPEN entries and for every one of the 1,702 entries of `open_all.json`
+(`runs8/cone/ledger_tt.json`; ids of `hard_all` equal those of `research/hunt_open_list.json`, 2,969 of 2,969).
+A verdict that is the same for a whole open set carries no information about one entry: the tool recognises
+"results" by structure and was calibrated on the 32 order-five laws only; a file of the quarantined repository that
+lists the ALPS laws next to its known results would produce exactly this. Consequence: novelty against Trace-Tree
+is UNDETERMINED for every ALPS entry, for these 50 and for the 995 clause-program entries of the earlier sweep alike.
+I do not open the quarantine. The entries stay "open on the frozen ALPS record, checker-accepted by ALPS's ATP
+judge, proposer = fixed grammar plus ledger, novelty against Trace-Tree not established".
+Deeper artifacts change nothing on the open sets: with the 1,950 distinct certified artifacts of the depth-3 lattice
+the ledger matches the same 19 and 31 entries (`runs8/cone/ledger_matches_d3.json`); dev transfer with them: 140
+other pool laws settled, 98 of them not saturating alone.
+Twee 2.6.1 on "E |- x = y" for the 14 distinct E of the entries: status GaveUp after 0.01 to 0.02 s for all 14
+(`runs8/cone/ledger_twee.json`): no proof of a collapse and an immediate stop, consistent with the judge, but not
+an independent certificate of a model.
+
+**Frozen base model on the lattice task** (`python -m p8.conelora9 eval --adapter none`, 32 held-out laws, 128
+states, 96 with a trace; `runs8/cone/eval_base.json`): simulated cone search minus closed form E5 = +0.0037 calls
+(P3(a) holds for this proposer). Expected checker calls, arms as systems: act 4.686, facts 6.091, unrel 5.066, none
+5.185; same filter in every arm: act 4.686, facts 4.713, unrel 4.059, none 4.536; q(V) about 0.001 (the untrained
+model puts almost no mass on menu texts; E5 depends on ratios only).
+
+## 2026-11-17 03:12:19 — P3 partial outcome (plain LoRA); predictions P4 and P5 (before the runs)
+
+**P3, plain LoRA `ce_s0`** (200 steps, 3.5 min; `runs8/cone/eval_ce_s0.json`; 32 held-out laws, 96 states with a trace).
+| expected checker calls (closed form E5) | act | facts | unrel | none |
+|---|---|---|---|---|
+| arms as systems (only act prunes the cones of the trace) | 1.934 | 2.193 | 2.229 | 2.197 |
+| same cone filter in every arm | 1.934 | 1.931 | 1.972 | 1.930 |
+| point memory, no filter | 2.459 | 2.476 | 2.513 | 2.490 |
+q(V): 0.316, 0.313, 0.296, 0.306; mass on menu texts 0.49. Simulated minus closed form: +0.0027 calls (P3(a) holds).
+P3(b) holds (1.934 with the filter against 2.19 for the same adapter without the record). P3(d): as systems act
+beats facts by 0.26 calls; with the same filter the proposer part is act minus facts = +0.003 calls and, in log
+effort, none 0.4801 against act 0.4924: the plain adapter gains nothing from reading the trace; the whole C14.1
+gap of this system is the checker's cone filter (I_filter), as the decomposition allows.
+
+**Prediction P4** (`p8/conehunt9.py`, adapters `cost_s0`, `ce_s0` and the frozen model; act arm; k = 8 samples, 2
+rounds; tasks: the non-saturating pool laws with no certified node in the depth-3 lattice and not settled by another
+law's artifact, about 1,390 laws). No derivation gives the off-lattice certified mass, so these are stated guesses.
+- (a) At least 60 % of the parsed proposals that imply their law are already labelled in the lattice or lie in a
+  certified cone: no checker call.
+- (b) Of the proposals that reach the judge, at most 5 % are certified. Laws settled by an adapter-proposed artifact
+  outside the fixed grammar: between 1 and 30. Zero means: no reach beyond the grammar on dev laws at this size.
+- (c) The frozen model settles none.
+- (d) Open-list matches of the new artifacts (automatic check): 0.
+
+**Prediction P5** (losses `list`, `point`, `l3`; same states and steps as P3).
+- Ordering forced by the definitions: on the cone-search metric, cost <= point <= list is the expected direction;
+  size unknown, guessed 1 to 5 % per step of the ladder.
+- L3 loss (cost per settled law; Y4 and "the first hit is distributed as q on V"): yields on the held-out menus
+  are 9.5 laws for a uniformly drawn certified artifact and 24.9 for the best one per law. Prediction: the `l3`
+  adapter has E[Y of the first hit] at least 1.3 times that of the `cost` adapter, with expected calls at most 1.15
+  times, so at least 1.15 times more laws settled per checker call.
