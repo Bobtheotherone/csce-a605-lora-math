@@ -30,7 +30,7 @@ def cmd_confirm(a):
     if not K.on_ac():
         K.log("on battery: not starting")
         return 2
-    ms = json.loads((OUT / "ledger_matches.json").read_text())["matches"]
+    ms = json.loads((OUT / f"ledger_matches{a.tag}.json").read_text())["matches"]
     sets = cone9.open_sets()
     first = {}
     for m in ms:                                   # one proposal per entry: prefer an instance, then a rewrite
@@ -46,19 +46,19 @@ def cmd_confirm(a):
         items.append((jid, E, sets[sname][oid]))
         meta[jid] = m
     K.log(f"ledger confirmation: {len(items)} matched open entries, judge queries (A) and (B) at {a.t} s")
-    res = S8.check_many(items, OUT / "ledger_confirm.jsonl", a.t, a.workers, exclude=None, log=K.log)
+    res = S8.check_many(items, OUT / f"ledger_confirm{a.tag}.jsonl", a.t, a.workers, exclude=None, log=K.log)
     rows = []
     for jid, m in meta.items():
         r = res[jid]
         rows.append({"set": m["set"], "open_id": m["open_id"], "E": r["E"], "how": m["how"], "artifact_from": m["artifact_from"],
                      "cand": m["cand"], "proves_law": r["proves_law"], "saturates": r["saturates"], "certified": r["certified"],
                      "a_status": r["a_status"], "b_status": r["b_status"], "a_secs": r["a_secs"], "b_secs": r["b_secs"]})
-    (OUT / "ledger_confirmed.json").write_text(json.dumps({"written": K.now(), "timeout": a.t, "rows": rows}, indent=0))
+    (OUT / f"ledger_confirmed{a.tag}.json").write_text(json.dumps({"written": K.now(), "timeout": a.t, "rows": rows}, indent=0))
     return cmd_table(a)
 
 
 def cmd_table(a):
-    rows = json.loads((OUT / "ledger_confirmed.json").read_text())["rows"]
+    rows = json.loads((OUT / f"ledger_confirmed{a.tag}.json").read_text())["rows"]
     for sname in sorted({r["set"] for r in rows}):
         part = [r for r in rows if r["set"] == sname]
         ok = [r for r in part if r["certified"]]
@@ -80,6 +80,7 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["confirm", "table"])
     ap.add_argument("--t", type=float, default=5.0)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--tag", default="", help="suffix of the match file, e.g. _d3 for the lattice artifacts")
     a = ap.parse_args(argv)
     return globals()["cmd_" + a.cmd](a)
 

@@ -109,8 +109,9 @@ def settles(G, B) -> str:
     return ""
 
 
-def certified(set_name: str = "") -> list:
-    """[(source law id, candidate name, G)] for the certified artifacts of the episodes of a set."""
+def certified(set_name: str = "", depth: int = 0) -> list:
+    """[(source law id, candidate name, G)] for the certified artifacts of the episodes of a set; with depth > 1 also
+    the certified nodes of the explored lattice (p8.lattice9) above level 1."""
     out = []
     for r in gen8.records(set_name):
         for c in r["cands"]:
@@ -118,6 +119,13 @@ def certified(set_name: str = "") -> list:
                 out.append((r["id"], c["name"], parse_law(c["G"])))
         if r["alone"]["status"] == "saturates":
             out.append((r["id"], "L", parse_law(r["law"])))
+    if depth > 1:
+        f = K.LAB / "runs8" / "lattice" / f"{set_name or 'pool'}_d{depth}.jsonl"
+        for line in f.read_text().splitlines():
+            r = json.loads(line)
+            for n in r["nodes"]:
+                if n["status"] == "saturates" and n["depth"] > 1:
+                    out.append((r["id"], f"d{n['depth']}", parse_law(n["G"])))
     return out
 
 
@@ -134,7 +142,15 @@ def cmd_l3(a):
     OUT.mkdir(parents=True, exist_ok=True)
     pool = {r["id"]: parse_law(r["law"]) for r in gen8.records("")}
     alone = {r["id"]: r["alone"]["status"] for r in gen8.records("")}
-    arts = certified("")
+    arts = certified("", a.depth)
+    seen, uniq = set(), []
+    for src, name, G in arts:                      # one entry per distinct artifact law (the first source is kept)
+        k = show_law(G)
+        if k not in seen:
+            seen.add(k)
+            uniq.append((src, name, G))
+    print(f"certified artifacts: {len(arts)}, distinct laws: {len(uniq)}")
+    arts_all, arts = arts, uniq
     gens = [(i, n, G) for i, n, G in arts if n != "L"]
     print(f"non-target pool: {len(pool)} laws; certified artifacts: {len(arts)} "
           f"({len(gens)} generalisations from {len({i for i, _, _ in gens})} laws, {len(arts) - len(gens)} laws that saturate alone)")
@@ -161,7 +177,8 @@ def cmd_l3(a):
     for r in rows:
         by_how[r["how"]] = by_how.get(r["how"], 0) + 1
     print(f"    by mechanism: {by_how};  laws settled per artifact: mean {sum(per_art) / max(1, n_art):.3f}, max {max(per_art, default=0)}")
-    (OUT / "l3_dev.json").write_text(json.dumps({"written": K.now(), "artifacts": n_art, "pairs": rows}, indent=0))
+    tag = f"_d{a.depth}" if a.depth > 1 else ""
+    (OUT / f"l3_dev{tag}.json").write_text(json.dumps({"written": K.now(), "artifacts": n_art, "pairs": rows}, indent=0))
     # (b) the automatic ledger check against the frozen open sets: counts and ids only
     led = []
     for sname, laws in open_sets().items():
@@ -173,8 +190,8 @@ def cmd_l3(a):
         ids = sorted({x["open_id"] for x in led if x["set"] == sname})
         print(f"(b) ledger check, {sname} ({len(laws)} open entries): {len(ids)} entries matched by a certified artifact "
               f"{ids[:12]}{' ...' if len(ids) > 12 else ''}")
-    (OUT / "ledger_matches.json").write_text(json.dumps({"written": K.now(), "note": "matches by instance or rewriting only; "
-                                                         "each needs the judge's two queries before any claim", "matches": led}, indent=0))
+    (OUT / f"ledger_matches{tag}.json").write_text(json.dumps({"written": K.now(), "note": "matches by instance or rewriting only; "
+                                                               "each needs the judge's two queries before any claim", "matches": led}, indent=0))
     return 0
 
 
@@ -202,6 +219,7 @@ def cmd_cones(a):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["l3", "cones"])
+    ap.add_argument("--depth", type=int, default=0, help="l3: also the certified lattice nodes of p8.lattice9 to this depth")
     a = ap.parse_args(argv)
     return globals()["cmd_" + a.cmd](a)
 

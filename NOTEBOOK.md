@@ -1275,3 +1275,87 @@ was not asked on) holds on stored data, also inside pool A. The repair menu of t
 certified cones, and the same structure is in David's own menu NGen (D6.5): sufficiency (R1) is closed under
 strengthening, non-vacuity (R2) and nontriviality (R3) under weakening. The mathematics of this phase is written in
 `research/PHASE8_CONE_CALCULUS.md`; every run from now on has its prediction in this notebook first.
+
+## 2026-11-17 02:37:13 — Prediction P1 (before the run): the cone effort formula E5 is exact
+
+Equation E5 (`p8/effort9.py`, derivation in `research/PHASE8_CONE_CALCULUS.md`): for a poset menu with certified set
+V, certified-collapsed up-set Z, undecided rest U and proposer q, cone search (draws above a checked collapsed
+element are skipped at no checker cost) has
+E[calls] = 1 + sum_{a in U} q(a)/(q(a)+q(V)) + sum_{a in Z} q(a)/(q(V)+q(Z n down(a))); with memory of tried points
+only the last sum is sum_{a in Z} q(a)/(q(V)+q(a)); with no memory E[calls] = 1/q(V).
+Prediction: on 40 random poset instances (subset lattices of 3 to 5 atoms, random up-set Z, random V, random q),
+20,000 simulated searches per instance and mode, every |z| between simulation mean and closed form is below 3.5
+(120 comparisons; an exact identity should give about 0 to 1 values above 2.6). A larger |z| refutes the formula.
+Second prediction, stored one-step menus with a uniform proposer: effort(cones) <= effort(points) <= effort(none)
+on every law (ordering forced by the formula), and the mean saving of cones over points is small (below 10 %),
+because one-step menus have few comparable pairs per collapsed candidate (25,486 pairs over 18,268 candidates).
+
+## 2026-11-17 02:54:13 — P1 outcome; prediction P2 (before the run): cones in the deeper lattice, certified ascent
+
+**P1 outcome** (`python -m p8.effort9 check`, `stored`; 02:48 to 02:53). Exact check: on 200 random instances
+(7 or 15 menu elements, rational q, some mass on unparsable outputs) the closed forms of E5 for cone search and for
+point memory EQUAL the recursion of the search protocol itself as rational numbers in 400 of 400 cases. The Monte
+Carlo part of the first version was too slow in pure Python (stopped twice, no result used); the exact check
+replaces it. Stored one-step menus with a certified element (85 pool laws), uniform proposer: expected checker
+calls cones 3.362, points 3.677, none 5.354; cones save 8.6 % over points (predicted: below 10 %), and the forced
+ordering holds. P1 is confirmed. E5 is "numerically checked exactly", not yet formalised.
+
+**Prediction P2** (lattice above each pool law to depth 3, `python -m p8.lattice9 explore --depth 3`): derived from
+the cone lemmas and the measured level-1 rates (collapse 89 %, undecided 9.7 %, certified 1.6 %).
+- (a) Share of new level-2 nodes labelled by cone inference without a checker call: at least 50 %. Reason: a level-2
+  node above a non-collapsed atom is usually also above another atom of the same law, and 89 % of atoms collapse.
+- (b) No violation of the cone lemma can occur among checked nodes (it is a theorem; a violation is a bug).
+- (c) Certified ascent: at least 25 % of the 85 laws with a level-1 artifact have a certified artifact at level 2
+  or 3 that is strictly more general than a level-1 one; the mean number of other pool laws settled per MAXIMAL
+  artifact is at least 1.3 times the level-1 mean of 8.8 (the yield is monotone under generalisation by the down
+  lemma; the factor is the guess).
+- (d) Depth adds reach: at least 5 laws with no certified node at level 1 get one at level 2 or 3.
+A result below (a) 50 %, (c) 1.3 times or (d) 5 laws counts against the corresponding guess, not against the lemmas.
+
+## 2026-11-17 03:02:58 — P2 outcome; Lean; prediction P3 (before the run): the cone cost as a LoRA loss, C14.1 arms
+
+**P2 outcome** (`python -m p8.lattice9 explore --depth 3`, 02:54:13 to 02:56:19, 3,731 checker calls;
+`runs8/lattice/pool_d3.jsonl`; `python -m p8.lattice9 ascent`).
+| level | nodes | labelled by cone inference | collapses | saturates | undecided |
+|---|---|---|---|---|---|
+| 1 | 18,268 | 0 | 16,215 | 284 | 1,769 |
+| 2 | 13,538 | 11,196 (83 %) | 11,847 | 1,011 | 680 |
+| 3 | 5,301 | 3,912 (74 %) | 3,913 | 1,210 | 178 |
+(a) predicted at least 50 % of new level-2 nodes labelled without a call: 83 %. (b) no violation. (c) laws with a
+level-1 artifact that also have a certified strictly more general artifact: 28 of 85 (33 %, predicted at least
+25 %); other pool laws settled per artifact: 8.85 for the 284 level-1 artifacts, 12.38 for the 203 maximal
+artifacts, factor 1.40 (predicted at least 1.3); distinct other laws settled 132 to 144. (d) laws with a certified
+node only above level 1: 24 (predicted at least 5); 109 laws have a certified generalisation (85 at level 1).
+All four parts of P2 hold.
+
+**Lean** (`proofs/phase8/ConeLemmas.lean`, core Lean 4.35.0, compiled here at 02:56, exit code 0, no sorry, axioms
+propext only, sha256 12ABAB30A81124FEC100519F96282A9C80804DD576824190DEBDFC468859F62B): `holds_instance`,
+`nontrivial_down`, `collapses_up`, `cone_disjoint`, `subst_subst`; for the repair menu of D6.3 and D6.5:
+`r1_stronger`, `r2_weaker`, `r3_weaker`, `certified_convex`, `r2_fail_stronger`, `r1_fail_weaker`, `refuter_prunes`,
+`ng_mono`, `ng_excludes`.
+
+**Literature pulled** to `research/papers/` (02:57): Mannila and Toivonen 1997 (borders of theories), Golovin and
+Krause 2011 (adaptive submodularity, arXiv 1003.3967), Sundaresan 2006 (guessing under source uncertainty,
+cs/0603064), arXiv 2403.03997 (LLM-guided enumerative synthesis in a CEGIS loop), arXiv 2512.07087 (Equational
+Theories Project).
+
+**Engineering** (`p8/conelora9.py`). Menu of a law: its lattice to depth 3 with certified verdicts (109 laws, 77 for
+training, 32 held out, 8,883 nodes; median 88 nodes and 15 certified per law). The adapter generates the text of a
+node; q(a) is the probability of that text. Loss of the augmentation: ln C(q; s), C = E5(q) + eps / q(V), eps = 0.1
+(expected checker calls of cone search plus the cost of the draws), differentiated through every menu probability.
+Comparators on the same stream of states and the same number of steps: `ce` (token-mean cross-entropy of one
+certified repair, the plain LoRA) and `mass` (-ln q(V)). One adapter serves the four obstruction arms; training
+inputs are act, facts and none.
+
+**Prediction P3** (Qwen3-0.6B, 200 steps of 2 states, seed 0; evaluation on the 32 held-out laws, closed form on
+the scored menus plus 300 simulated searches per state).
+- (a) Exactness on a real proposer: the mean of the simulated cone searches differs from the closed form E5 by less
+  than 0.05 checker calls on average over the held-out states.
+- (b) For the same q the filter can only help (theorem): calls(arm as a system, act) <= calls(act without pruning).
+- (c) Augmentation against plain LoRA (direction from the gradient of E5, size is a guess): expected checker calls
+  with the cone filter, held-out states with a trace: cost < mass and cost < ce, each by at least 3 %. The certified
+  mass q(V) of `cost` may be lower than that of `mass`.
+- (d) C14.1 on this channel (identity: log effort gain = filter part + proposer part): as systems, act needs fewer
+  expected calls than facts, unrel and none. With the same filter in every arm the proposer part (act against
+  facts) is predicted between 0 and 0.05 nats. A clearly negative value means the adapter reads the trace wrongly.
+Refutation: (a) fails if the difference exceeds 0.05; (c) fails if `cost` is not below both comparators.
