@@ -2260,3 +2260,38 @@ a novelty claim.
    26 (deep). No stable gap. A wrong obstruction costs 20 to 29 laws of 182.
 3. LoRA-only open settlements that survive the checks: 0.
 Open entries settled in any way: 73; kernel-checked 70; none by the adapter alone; novelty not established.
+
+## 2026-11-17 21:35:48 — Second machine: the rewrite-system adapter runs on the AMD Strix Halo box (user's request)
+
+**Access.** The user's Linux box (Ryzen AI Max+ 395, Radeon 8060S, ROCm; an LXD container, Ubuntu 26.04.1) is driven
+from this PC through one SSH connection the user logged in to (WSL ControlMaster). No agent, key or service on the
+box. Every command is a script under `D:\Claude\Project_LoRA\strix_audit\`, sent by `run_remote.ps1` in a visible
+terminal tab and logged in `strix_audit\logs\` (commands.log has script, hash, time, exit code).
+Sent to `/home/user/strix_lora`: lab code (p8, src, protected/phase5, compat), `runs8/tm/tasks.json` and the lean
+rows, and Qwen3-0.6B (1.5 GB, 190 s). The frozen open list was NOT sent.
+
+**Port (backward compatible; laptop behaviour unchanged).** `src/qwen5.py`: model folder from `MDLAB_MODELS`; on ROCm
+the math kernel of scaled_dot_product_attention is forced (the default kernels fail with hipErrorInvalidValue in a
+four-line test on this GPU); the fp16-accumulation switch is optional. `p8/common.py`: the power check and the
+priority calls are Windows-only (the box has no battery). New: `p8/strix_check.py` (exact acceptance without torch),
+`p8/strix_bench.py` (train, propose, exact checks on a CPU pool while the GPU generates, hardware sampled each second).
+
+**Run 1 (`run1_replica.sh`, log `run1_replica_20261117-213200.log`): the lean configuration of P15, no-obstruction
+arm, seed 0, on the box.** Qwen3-0.6B bf16, rank 32, 120 steps, batch 16, gradient checkpointing OFF (the laptop
+trainer has it on). Training 44.1 s (0.36 s per step, 43.6 rows/s, 2,498 tokens/s; GPU busy 93 % mean, 114 W, 64 C,
+peak 5.9 GiB). Proposals for the 921 held-out laws, 2 each: 60.8 s; 1,679 exact checks, 119 CPU-seconds on 28
+workers, finished 0.9 s after the generation. Settled 473 of 921 (51.4 %), 29 of 40 targets. The laptop's three
+clean seeds of the same arm: 386 / 405 / 365. Not the same trainer (no checkpointing, other batch order), one seed.
+
+**Run 2 (`run2_batch_sweep.sh`): does a bigger batch turn memory into throughput? No.**
+
+| micro-batch | s/step | rows/s | tokens/s | peak GiB | GPU busy % | W |
+|---|---|---|---|---|---|---|
+| 8 | 0.20 | 39.4 | 2,223 | 3.6 | 53 | 88 |
+| 16 | 0.38 | 41.7 | 2,346 | 5.6 | 92 | 124 |
+| 32 | 0.87 | 36.9 | 2,153 | 10.2 | 100 | 127 |
+| 64 | 1.93 | 33.1 | 1,910 | 17.9 | 100 | 121 |
+| 128 | 3.98 | 32.2 | 1,840 | 34.3 | 100 | 115 |
+
+The GPU is compute-bound from batch 16 on; more memory in use gives no more rows per second. Memory grows by about
+0.26 GiB per row. What the 64 GiB buys is a larger model, not a larger batch. No larger model is on the box yet.

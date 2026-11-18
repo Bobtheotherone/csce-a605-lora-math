@@ -29,7 +29,14 @@ class _SPS(ctypes.Structure):
                 ("BatteryFullLifeTime", ctypes.c_ulong)]
 
 
+WINDOWS = hasattr(ctypes, "windll")
+
+
 def on_ac() -> bool:
+    """The power rule is about the lab laptop.  On another machine (2026-11-17: the mains-powered Linux workstation)
+    there is no battery to protect and this returns True."""
+    if not WINDOWS:
+        return True
     s = _SPS()
     if not ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(s)):
         return False
@@ -38,6 +45,8 @@ def on_ac() -> bool:
 
 def low_priority():
     """BELOW_NORMAL for this process (children started afterwards inherit it)."""
+    if not WINDOWS:
+        return
     k = ctypes.windll.kernel32
     k.GetCurrentProcess.restype = ctypes.c_void_p
     k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
@@ -48,6 +57,8 @@ def high_priority():
     """HIGH for this process: the Python thread that feeds the GPU.  On this 6P+8E+2LPE machine, with the prover
     workers busy, a normal-priority sampling loop ran on slow cores and the GPU sat at 25-35 % (2026-11-16 23:47);
     with HIGH it ran at 75-80 %.  It is the priority of our own process, not a system setting."""
+    if not WINDOWS:
+        return
     k = ctypes.windll.kernel32
     k.GetCurrentProcess.restype = ctypes.c_void_p
     k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]

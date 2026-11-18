@@ -22,7 +22,16 @@ import torch.utils.checkpoint
 from safetensors.torch import load_file
 from tokenizers import Tokenizer
 
-MODELS = Path(r"C:\Users\dimen\mdtools\models")
+import os
+
+MODELS = Path(os.environ.get("MDLAB_MODELS", r"C:\Users\dimen\mdtools\models"))    # 2026-11-17: other machines set MDLAB_MODELS
+ROCM = getattr(torch.version, "hip", None) is not None
+if ROCM:
+    # AMD ROCm (measured on gfx1151, torch 2.13.0+rocm10.0.0): the flash and memory-efficient kernels of
+    # scaled_dot_product_attention fail with hipErrorInvalidValue; the math kernel is the one that works.
+    torch.backends.cuda.enable_flash_sdp(False)
+    torch.backends.cuda.enable_mem_efficient_sdp(False)
+    torch.backends.cuda.enable_math_sdp(True)
 
 
 # ------------------------------------------------------------------ model
@@ -177,7 +186,10 @@ _RT = {}
 
 def load(name="Qwen3-4B", adapter=None):
     """fp16 weights, fp16 GEMM accumulation (phase-4 fastest mode), optional merged LoRA (cached)."""
-    torch.backends.cuda.matmul.allow_fp16_accumulation = True
+    try:
+        torch.backends.cuda.matmul.allow_fp16_accumulation = True
+    except Exception:                                   # not every build has this switch (ROCm)
+        pass
     key = (name, adapter)
     if key not in _RT:
         _RT.clear()
