@@ -2295,3 +2295,20 @@ clean seeds of the same arm: 386 / 405 / 365. Not the same trainer (no checkpoin
 
 The GPU is compute-bound from batch 16 on; more memory in use gives no more rows per second. Memory grows by about
 0.26 GiB per row. What the 64 GiB buys is a larger model, not a larger batch. No larger model is on the box yet.
+﻿
+## 2026-11-17 21:58:59 — Strix Halo box: memory ceiling measured, Qwen3.5 path, detached 27B run started
+
+- Run 3 (`run3_mem_probe.sh`): 60 GiB of 4 GiB blocks went onto the GPU, the next failed at a hard 64 GiB; the
+  driver's shared memory stayed at 0.1 GiB and system RAM available stayed at 58.7 GiB. Two fixed pools (64 GiB GPU,
+  61 GiB system); ROCm does not spill.
+- `p8/strix_q35.py`: the same task through Unsloth for Qwen3.5 (the lab runtime loads Qwen3 only). Run 4 on the cached
+  Qwen3.5-2B: 69 steps in 60 s (1,098 tokens/s, peak 8.9 GiB), loss 1.23 to 0.14; 200 held-out laws, 2 proposals:
+  31.8 s, 66 settled (33 %). Generation falls back to slow reference kernels (flash-linear-attention and
+  causal_conv1d are not installed on the box; not installed by me).
+- User approved the download of Qwen/Qwen3.5-27B (55.6 GB, Apache-2.0 per the repo card; 33 GB of disk remain).
+- The laptop's battery is nearly empty. At the user's request the rest runs DETACHED on the box (tmux session
+  `strix_lora`, `~/strix_lora/pipeline.sh`, log `~/strix_lora/logs/pipeline.log`): finish the download; then
+  Qwen3.5-27B bf16 LoRA rank 32, 15 minutes of training on `rowsL_facts_f0.json`; then 2 proposals per law for 150
+  held-out dev laws and then the 4,599 open laws left by every control, for at most 90 minutes, each proposal
+  checked exactly on 28 CPU workers. No prediction was written for this run: it was launched in haste before the
+  laptop died. Its results are NOT yet checked against the frozen open list (that check lives on the laptop).
