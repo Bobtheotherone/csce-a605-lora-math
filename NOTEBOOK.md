@@ -2312,3 +2312,19 @@ The GPU is compute-bound from batch 16 on; more memory in use gives no more rows
   held-out dev laws and then the 4,599 open laws left by every control, for at most 90 minutes, each proposal
   checked exactly on 28 CPU workers. No prediction was written for this run: it was launched in haste before the
   laptop died. Its results are NOT yet checked against the frozen open list (that check lives on the laptop).
+﻿
+## 2026-11-18 09:55:57 — Detached 27B run on the Strix Halo box: trained, then out of GPU memory before any proposal
+
+Log `~/strix_lora/logs/pipeline.log` (box), digest in `strix_audit\logs\log_digest_*.log`.
+- Download of Qwen/Qwen3.5-27B: 06:58 to 08:23 UTC, 11 files, 55,586,166,412 bytes (about 11 MB/s on average).
+- Load: 129 s, 51.0 GiB on the GPU; LoRA rank 32 on the seven projections: 159.4 M parameters.
+- Training, 900 s box: 110 steps of batch 16 (micro 4), 7.4 s per step after a 93 s first step, 117 tokens/s,
+  1.95 rows/s; loss 1.07 (first 3 steps) to 0.14 (last 3); peak 58.9 GiB allocated, 61.4 GiB in use on the GPU;
+  GPU 92 % busy on average, 114 W mean, 132 W max, **temperature up to 90 C**. Adapter saved
+  (`runs8/strix/r5_q35_27B/lora`, 638 MB).
+- Proposals: none. The first generation batch (32 laws x 2 samples) ran out of GPU memory at 08:41:06 inside the
+  gated-delta-rule kernel: the optimizer state and gradients of training were still on the GPU (62.5 GiB allocated).
+  My error: the script did not free them before generating. The pipeline then ended (exit code 1); nothing of mine
+  is running on the box. No law was proposed for, so there is no result on development or open laws.
+- The process using one CPU core on the box (pid 25504, 99.7 % for 18 h 40 min) is the stuck notebook kernel seen
+  on 2026-11-17, not this job.
