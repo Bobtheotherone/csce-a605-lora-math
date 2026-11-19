@@ -2563,3 +2563,31 @@ Afterwards on the laptop: Level 3 of every accepted system, comparison with the 
   settled by the fixed rule either: 0 to 4, median guess 1.**
 - (c) new open entries through adapter-written systems only (Level 3 included): 0 to 5; at least one: odds 40 %.
 - (d) per second the fixed rule stays ahead on the open laws (it cost 8,442 CPU s for 47 laws: 5.6 per 1,000 s).
+## 2026-11-19 08:36:32 — Box run 7 changed by the user: short, large model only; prediction P21 replaced
+
+User, just before 08:36: "only doing short quick runs with the large model from here on". The 75-minute 2B plan of P21 is
+withdrawn before it ran. New run 7 (`strix_audit/run7_repair_27b_short.sh`): Qwen3.5-27B, trace arm only, 6 min of
+training (micro-batch 2; about 45 steps of 16 rows, less than one pass over the 1,104 rows), 4 proposals per law,
+64 new tokens at most, 15 min of proposing: 16 held-out development laws, then open targets in a fixed random order.
+Hard limit 30 min.
+
+**Prediction P21' (replaces P21).** Generation of the 27B at 4 proposals of up to 64 tokens: about 0.15 to 0.3 laws per
+second, so 130 to 270 laws reached. (a) development laws: 5 to 12 of 16. (b) open laws reached: the fixed rule repairs
+about 1 %, so 0 to 4 settled, and **0 to 1 not settled by the fixed rule (median 0)**: a run this short is a
+check that the 27B learns the repair task, not a fair shot at an adapter-only win.
+## 2026-11-19 08:41:49 — Run 7q: a quick experiment of the repair task on the 27B (user, 08:40: "a quick ~3-5 min experiment"); prediction P22
+
+Script `strix_audit/run7q_repair_27b_quick.sh` (the user pastes it; package `strix_out/repair_pkg.tgz`, strix_q35.py
+md5 114a362d...). Qwen3.5-27B, trace arm, LoRA rank 32. Training: 150 s time box, steps of 4 rows (micro-batch 1),
+learning rate 3e-4 with 2 warm-up steps (new option `--warmup`) and a cosine over 24 steps. Proposing: 120 s time box,
+4 proposals of at most 64 tokens per law, 8 laws per batch; 16 held-out development laws first, then open targets.
+Hard limit 11 min. The 27B load (about 3 min) and the first-step compile (about 1.5 min, run 5) are fixed costs: the
+whole run takes about 8 to 9 minutes, of which about 4.5 are training and proposing.
+
+**Prediction P22.**
+- (a) the run ends without running out of GPU memory: training peak 56 to 60 GiB, generation peak 54 to 58 GiB;
+- (b) training: 10 to 16 steps (40 to 64 rows, about 5 % of the 1,104); loss of the last 3 steps under half that of
+  the first 3;
+- (c) laws reached: 30 to 50 (16 development, the rest open);
+- (d) development laws settled: 2 to 8 of 16;
+- (e) open laws settled: 0 (0 to 1). This run tests that the path works and that the 27B starts to learn the task.

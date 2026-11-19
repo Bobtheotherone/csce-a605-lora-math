@@ -47,6 +47,7 @@ def main(argv=None):
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--micro", type=int, default=8)
     ap.add_argument("--lr", type=float, default=2e-4)
+    ap.add_argument("--warmup", type=int, default=20, help="steps of linear warm-up (a quick run of about a dozen steps needs 2)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--train-secs", dest="train_secs", type=float, default=0.0)
     ap.add_argument("--adapter", default="", help="load this saved LoRA and skip training")
@@ -141,7 +142,7 @@ def main(argv=None):
             batch = sorted(rng.sample(enc, min(a.batch, len(enc))), key=lambda ab: len(ab[0]) + len(ab[1]))
             n_tok = sum(len(b) for _, b in batch)
             for g in opt.param_groups:
-                g["lr"] = lr_at(step, a.steps, a.lr)
+                g["lr"] = lr_at(step, a.steps, a.lr, a.warmup)
             opt.zero_grad(set_to_none=True)
             tot = 0.0
             s0 = 0
