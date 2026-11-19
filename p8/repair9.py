@@ -952,6 +952,84 @@ def _check_chain(args):
 
 check_chain_text = _check_chain
 
+WEAKEN = ("ident", "grow", "graft")        # edits that give an INSTANCE of a rule: a weaker conjecture
+
+
+def _check_seed(args):
+    """The LoRA's rule seeds a search on the CPU (run 9).  A rule that collapses the theory is a certified failure; by
+    the cone lemma every generalisation of it collapses too, so only its INSTANCES are tried (identify two
+    variables, grow a variable into a product, graft a subterm of the trace).  Every state that stays open (the
+    LoRA's rule, or a surviving instance) gets the fixed repair classes on its NEW trace and random edits of them.
+    (key, text, law, t_each, budget) -> (key, how, rules, secs)."""
+    key, s, law, t_each, budget = args
+    t0 = time.perf_counter()
+    left = lambda: budget - (time.perf_counter() - t0)
+    try:
+        L = parse_law(law)
+        E = parse_eqs(s)
+        if not E:
+            return key, "", None, time.perf_counter() - t0
+        st, rs, why = step_check(E, L, t_each)
+        if st == "ok":
+            return key, "all", [text(a, b) for a, b in rs], time.perf_counter() - t0
+        rng = random.Random(f"seed|{key}|{s}")
+        o = kb9.orient(*E[0])
+        g0 = kb9.canon_pair(*o) if o else None
+        states = []
+        if st == "open" and rs:
+            states.append((list(E), rs, 0))
+        if g0 is not None and (st == "dead" or not states):
+            c = trace(L)
+            terms = sorted({t for (l, r) in c["rules"][:4] for t in obgram9.subterms(l, set()) if kb9.size(t) <= 4}, key=str)
+            seen = {g0}
+            tries = 0
+            while left() > budget * 0.6 and tries < 400 and len(states) < 6:
+                tries += 1
+                h = g0
+                for _ in range(rng.choice((1, 1, 2))):
+                    h2, _k = _edit(h, rng, terms)
+                    if _k not in WEAKEN:
+                        continue
+                    h = h2 if h2 is not None else h
+                if h is None or h in seen:
+                    continue
+                seen.add(h)
+                st2, rs2, _ = step_check([h], L, 0.3)
+                if st2 == "ok":
+                    return key, f"lora-weakened|{text(*h)}", [text(a, b) for a, b in rs2], time.perf_counter() - t0
+                if st2 == "open" and rs2:
+                    states.append(([h], rs2, 1))
+        states.sort(key=lambda z: sum(kb9.size(a) + kb9.size(b) for a, b in z[1][:8]))
+        for G, rules, weak in states[:6]:
+            m = candidates(rules)
+            menu_ = m["lgg"] + m["law1"] + m["der1"][:20]
+            for cls_, g in [("lgg", g) for g in m["lgg"]] + [("law1", g) for g in m["law1"]] + [("der1", g) for g in m["der1"][:20]]:
+                if left() <= 0:
+                    return key, "", None, time.perf_counter() - t0
+                st3, rs3, _ = step_check(G + [g], L, 0.3)
+                if st3 == "ok":
+                    tag = "lora-weakened+" if weak else "lora+"
+                    return key, f"{tag}{cls_}|{text(*G[0])} ; {text(*g)}", [text(a, b) for a, b in rs3], time.perf_counter() - t0
+            terms2 = sorted({t for (l, r) in rules[:4] for t in obgram9.subterms(l, set()) if kb9.size(t) <= 4}, key=str)
+            seen2 = set(menu_)
+            for _ in range(60):
+                if left() <= 0 or not menu_:
+                    break
+                g2, _k = _edit(rng.choice(menu_), rng, terms2)
+                if g2 is None or g2 in seen2:
+                    continue
+                seen2.add(g2)
+                st4, rs4, _ = step_check(G + [g2], L, 0.3)
+                if st4 == "ok":
+                    tag = "lora-weakened+" if weak else "lora+"
+                    return key, f"{tag}edit|{text(*G[0])} ; {text(*g2)}", [text(a, b) for a, b in rs4], time.perf_counter() - t0
+    except RecursionError:
+        pass
+    return key, "", None, time.perf_counter() - t0
+
+
+check_seed_text = _check_seed
+
 
 def laws_of(a) -> list:
     """[{id, law, derived}] of a set: 'syn' (test laws of the fold), a development split (needs its land file), or a json file"""

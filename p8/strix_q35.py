@@ -41,6 +41,8 @@ def main(argv=None):
                     help="repair (2026-11-19, p8.repair9): the proposal is one more rule; accepted when the completion of law + rule ends")
     ap.add_argument("--rows-dir", dest="rows_dir", default="", help="folder of the rows file (default runs8/tm, or runs8/repair for --task repair)")
     ap.add_argument("--t-each", dest="t_each", type=float, default=1.0)
+    ap.add_argument("--seed-secs", dest="seed_secs", type=float, default=0.0,
+                    help="repair task: every LoRA rule seeds a CPU search of up to this many seconds (p8.repair9._check_seed)")
     ap.add_argument("--chain-secs", dest="chain_secs", type=float, default=0.0,
                     help="repair task: when the LoRA's rule leaves the completion open, apply the fixed repair classes to the new trace for up to this many CPU seconds")
     ap.add_argument("--max-seq", dest="max_seq", type=int, default=256, help="max_seq_length given to the loader (repair prompts are longer)")
@@ -85,7 +87,7 @@ def main(argv=None):
     if a.task == "repair":
         from p8 import repair9 as R
         make_prompt = lambda r: R.prompt(a.arm, r["law"], r.get("derived") or [])
-        check_fn = R.check_chain_text if a.chain_secs else R.check_text
+        check_fn = R.check_seed_text if a.seed_secs else (R.check_chain_text if a.chain_secs else R.check_text)
         rows_dir = LAB / (a.rows_dir or "runs8/repair")
     else:
         make_prompt = lambda r: C.prompt(a.arm, r["law"], r.get("obst") or [])
@@ -273,7 +275,7 @@ def main(argv=None):
             plog.flush()
             for i, r in enumerate(part):
                 xs = props[r["id"]]
-                extra = ((a.t_each,) + ((a.chain_secs,) if a.chain_secs else ())) if a.task == "repair" else ()
+                extra = ((a.t_each,) + ((a.seed_secs,) if a.seed_secs else ((a.chain_secs,) if a.chain_secs else ()))) if a.task == "repair" else ()
                 jobs = [((r["id"], n), x, r["law"]) + extra for n, x in enumerate(dict.fromkeys(xs)) if x]
                 pending.append(pool.map_async(check_fn, jobs))
             if a.gen_secs and time.time() - t_gen > a.gen_secs:

@@ -2743,3 +2743,23 @@ settled so far are left out), fixed random order; each run takes the next 50 (sl
 first step (0.05 to 1.75 s).
 
 **Prediction P26.** Per run: 35 to 50 laws reached; settled 0 to 2 (median 0); over five runs 0 to 5 (median 1).
+## 2026-11-19 12:42:21 — Run 8 slice 0: 0 settled; diagnosis; seeded CPU search (run 9); prediction P27
+
+**Run 8 slice 0** (box 21:28 to 21:33 UTC, read from the user's terminal): load 135.6 s; adapter 0 unexpected keys;
+110 s of proposing reached only **24** open laws (0.22 laws/s, 10 new tokens/s; the first batch includes about 50 s of
+warm-up); 81 distinct checks used **8.9 CPU s** of about 3,000 available on 28 workers; settled 0. User: "0 settled!
+That is your engineering failure mode to fix!" Diagnosis: (1) the GPU writes too few rules in a short run; (2) the CPU
+side did almost nothing, because most of the LoRA's rules collapse or do not parse, so the anti-unification step had
+no open state to work on. A run of that size had a median of 0 by my own prediction P26.
+
+**Fix: every LoRA rule seeds a CPU search** (`p8.repair9._check_seed`): a collapsing rule is a certified failure and,
+by the cone lemma, so is every generalisation of it, so only its instances are tried (identify variables, grow a
+variable, graft a trace subterm); every open state gets lgg / law1 / der1 on its new trace and random edits of those.
+Local tests on development laws (scratch scripts): (a) seeded search, 60 hard order-7 laws, 233 rules of the 0.6B
+policy, 20 s each: 1 law settled (train:533, a weakened LoRA rule `x = (y*x)*y`), 628 CPU s: about 10 CPU s per law,
+against about 128 for blind edits with a similar hit rate. (b) Broadcasting 600 distinct LoRA rules as the extra rule
+for all 466 hard laws: 1 law (train:522 by `x = (y*x)*(x*z)`, written for another law), 1,935 CPU s.
+
+**Run 9** (`strix_audit/run9_seeded.sh`, package `repair_pkg3.tgz`): 27B adapter of run 7q, 3 rules per law, 48 new
+tokens, 10 laws per batch, 100 s of proposing, seeded search 20 s per rule; next 40 fresh open laws per slice.
+**Prediction P27.** Per run 30 to 45 laws reached, settled 0 to 1 (expected about 0.2); over five runs 0 to 3.
