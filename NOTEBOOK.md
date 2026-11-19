@@ -2694,3 +2694,38 @@ fixed menus. There are no supervised rows for that: such a proposer has to be tr
 record here). That needs many thousands of proposals per round. The 27B on the box writes about one per second in
 short runs, so the rounds belong on the laptop GPU with a small model, which `tools.gpu_preflight` reports as
 capped (09:11, after the restart).
+## 2026-11-19 10:50:28 — First round of the step policy (small model, laptop GPU at 33 W); prediction P25 (before the run)
+
+The user (about 10:45): "done, be quick, i am in class and the fans are annoying". `tools.gpu_preflight` at 10:46
+still reports a cap (enforced power limit 33 W, P5, about 280 MHz; AC power on, Windows scheme High performance).
+**Deviation from the lab's power rule, logged here:** the user asked for a quick run now, and a 0.6B model runs
+acceptably at 33 W (11.5 TFLOPS bf16 measured by the preflight); timings of this run are NOT comparable with uncapped
+runs and are not used in any per-second comparison with earlier results.
+
+**Round 0 of the step policy.** Qwen3-0.6B, LoRA rank 32, 120 steps of 16 rows on `rows2_trace.json` (1,104 rows of
+certified single-step repairs of development laws, none of them a law of the test set below); training started
+10:47:44, about 4.1 s per step. Then `python -m p8.repair9 policy`: 240 of the 466 order-7 development laws that no
+single fixed-class rule repairs (the laws of P24); depth 1: 16 proposals per law; depth 2: the 2 best open states
+per law (still deriving first, then least explosive), 8 proposals each; exact check 0.3 s.
+Every depth-1 hit is a single-step repair beyond the fixed classes; a depth-2 hit is a two-step repair.
+
+**Prediction P25.** (a) laws solved: 0 to 6 of 240 (median 2); (b) more than 40 % of the proposals collapse the theory
+or do not parse; (c) per checked proposal the hit rate is at least that of random edits (2 per 92,976 = 0.002 %).
+## 2026-11-19 11:04:58 — P25 outcome: round 0 of the step policy solves 0 of 240; the sample is too small to compare with random edits
+
+`python -m p8.repair9 policy` (`runs8/repair/pol0_0p6_s0`; depth 1 generated 10:55 to 10:59, a bug in building
+the depth-2 prompts for an empty trace stopped the first start; fixed, and the second start (11:01 to 11:04) reused
+the depth-1 proposals on file). GPU capped at 33 W throughout; idle since 11:04.
+
+| | depth 1 | depth 2 |
+|---|---|---|
+| states | 240 | 421 |
+| distinct proposals checked | 1,777 | 1,691 |
+| laws solved | 0 | 0 |
+
+In all: 7,208 proposals (3,468 distinct), 1,225 dead states (collapse; 35 % of the checked), 105 unparsable;
+generation 431 s (about 17 proposals per second at 33 W), checks 55.7 CPU s. Training: 120 steps, dev loss 0.116.
+Against P25: (a) 0, inside 0 to 6 (median 2); (b) WRONG by a little: 38 % collapse or unparsable (I said over 40 %);
+(c) NOT DECIDED: at the random-edit rate (2 per 92,976 checks) 3,468 checks give 0.07 expected hits, so 0 hits says
+nothing about whether the adapter is better or worse than random edits per check. Telling a tenfold advantage apart
+needs about 50,000 distinct checks, about 100,000 proposals: about 100 minutes at 33 W.

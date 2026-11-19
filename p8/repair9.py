@@ -1062,6 +1062,157 @@ def cmd_l3(a):
     return 0
 
 
+# ------------------------------------------------------------------ policy: the adapter as the step policy of the repair loop
+def canon_text(s: str) -> str:
+    a, b = parse_law(s)
+    o = kb9.orient(a, b) or (a, b)
+    return text(*kb9.canon_pair(*o))
+
+
+def prompt_state(law: str, added: list, derived: list) -> str:
+    """the prompt of a state: the law, the rules added so far, the rules the failed completion of both derived"""
+    if not added:
+        return prompt("trace", law, derived)
+    skip = {law}
+    for s in added:
+        try:
+            skip.add(canon_text(s))
+        except Exception:
+            pass
+    ds = []
+    for d in derived or []:
+        if d in skip or len(d) > 90:
+            continue
+        if len(" ; ".join(ds + [d])) > 240:
+            break
+        ds.append(d)
+    s = HEAD + f"Law: {law}\nAdded rules: " + " ; ".join(added) + "\n"
+    if ds:
+        s += "Derived rules: " + " ; ".join(ds) + "\n"
+    return s + "Rule:"
+
+
+def _check_state(args):
+    """(key, chain of proposal texts, law, seconds) -> (key, 'ok' / 'dead' / 'open' / 'bad', rules, why, seconds, score)"""
+    key, chain, law, t_each = args
+    t0 = time.perf_counter()
+    try:
+        L = parse_law(law)
+        G = []
+        for s in chain:
+            E = parse_eqs(s)
+            if not E:
+                return key, "bad", None, "unparsable", time.perf_counter() - t0, None
+            G += E
+        st, rs, why = step_check(G, L, t_each)
+    except RecursionError:
+        return key, "bad", None, "recursion", time.perf_counter() - t0, None
+    rules = [text(a, b) for a, b in rs] if rs is not None else None
+    score = [int(why == "unorientable equation"), sum(kb9.size(a) + kb9.size(b) for a, b in rs[:8])] if st == "open" else None
+    return key, st, rules, why, time.perf_counter() - t0, score
+
+
+def cmd_policy(a):
+    """the adapter proposes the next rule from the state (law, rules added so far, current trace); the checker answers
+    exactly; open states go on (beam), dead ones stop.  Laws: those of a chain file (no single fixed-class rule repairs
+    them), so every depth-1 hit is a repair beyond the fixed classes."""
+    if not K.on_ac():
+        K.log("on battery: not starting")
+        return 2
+    from src import qwen5
+    land = {r["id"]: r for r in (json.loads(x) for x in (OUT / f"land_{a.set}.jsonl").read_text().splitlines())}
+    ids = [json.loads(x)["id"] for x in (OUT / f"chain_{a.set}.jsonl").read_text().splitlines()]
+    tasks = [{"id": i, "law": land[i]["law"], "derived": land[i]["derived"]} for i in ids if not land[i].get("direct")]
+    tasks = tasks[:a.limit] if a.limit else tasks
+    d = OUT / a.name
+    d.mkdir(parents=True, exist_ok=True)
+    K.high_priority()
+    m = qwen5.load(a.model, str(K.LAB / a.adapter))
+    pool = mp.Pool(a.workers)
+    states = {t["id"]: [((), t["derived"])] for t in tasks}
+    solved, cost = {}, {"gen_secs": 0.0, "check_cpu_secs": 0.0, "proposals": 0, "checks": 0, "dead": 0, "bad": 0}
+    old = {}
+    if a.resume and (d / "proposals.jsonl").exists():             # depth-1 proposals written by an earlier start
+        for x in (d / "proposals.jsonl").read_text().splitlines():
+            r = json.loads(x)
+            if r["depth"] == 1:
+                old[r["id"]] = r["proposals"]
+        cost["gen_secs"] = float(a.resume)
+    plog = (d / "proposals.jsonl").open("w")
+    for depth in range(1, a.depth + 1):
+        items = [(t, G, D) for t in tasks if t["id"] not in solved for G, D in states[t["id"]]]
+        if not items:
+            break
+        k = a.k if depth == 1 else a.k2
+        prompts = [prompt_state(t["law"], list(G), D) for t, G, D in items]
+        t0 = time.time()
+        outs = []
+        if depth == 1 and old and all(t["id"] in old for t, _, _ in items):
+            outs = [old[t["id"]] for t, _, _ in items]
+        else:
+            for c0 in range(0, len(prompts), a.gen_batch):
+                outs += qwen5.generate(m, prompts[c0:c0 + a.gen_batch], k, T=a.T, top_p=0.95, max_new=a.max_new,
+                                       seed=a.seed * 1000 + depth * 100 + c0, alphabet=ALPHABET, budget=30000)
+            cost["gen_secs"] += time.time() - t0
+        jobs, chain_of = [], {}
+        for i, ((t, G, D), o) in enumerate(zip(items, outs)):
+            xs = [x.strip().split("\n")[0].strip() for x in o]
+            cost["proposals"] += len(xs)
+            plog.write(json.dumps({"id": t["id"], "depth": depth, "added": list(G), "proposals": xs}) + "\n")
+            for n, x in enumerate(dict.fromkeys(xs)):
+                if x:
+                    key = (t["id"], i, n)
+                    chain_of[key] = list(G) + [x]
+                    jobs.append((key, chain_of[key], t["law"], a.t_each))
+        plog.flush()                                                     # provenance before any check
+        nxt = {}
+        for key, st, rules, why, secs, score in pool.imap_unordered(_check_state, jobs, chunksize=8):
+            cost["check_cpu_secs"] += secs
+            cost["checks"] += 1
+            tid = key[0]
+            if st == "ok":
+                if tid not in solved:
+                    solved[tid] = {"id": tid, "depth": depth, "chain": chain_of[key], "rules": rules}
+            elif st == "dead":
+                cost["dead"] += 1
+            elif st == "bad":
+                cost["bad"] += 1
+            else:
+                nxt.setdefault(tid, []).append((score, tuple(chain_of[key]), rules))
+        for t in tasks:
+            lst = sorted(nxt.get(t["id"], []), key=lambda z: z[0])
+            states[t["id"]] = [(G, rs) for _, G, rs in lst[:a.beam]] if t["id"] not in solved else []
+        K.log(f"depth {depth}: {len(items)} states, {len(jobs)} distinct proposals checked; solved so far {len(solved)} of {len(tasks)}; "
+              f"dead {cost['dead']}, unparsable {cost['bad']}")
+    plog.close()
+    pool.close()
+    L_ = {t["id"]: parse_law(t["law"]) for t in tasks}
+    for s in solved.values():
+        if s["depth"] > 1:
+            E = parse_eqs(s["chain"][-1]) or []
+            s["last_alone"] = bool(E) and step_check(E, L_[s["id"]], a.t_each)[0] == "ok"
+    ch = {r["id"]: r for r in (json.loads(x) for x in (OUT / f"chain_{a.set}.jsonl").read_text().splitlines())}
+    ex = {}
+    ef = OUT / f"explore_{a.set}.jsonl"
+    if ef.exists():
+        ex = {r["id"]: r for r in (json.loads(x) for x in ef.read_text().splitlines())}
+    for s in solved.values():
+        s["chain_control"] = bool(ch.get(s["id"], {}).get("hit"))
+        s["edit_control"] = None if s["id"] not in ex else bool(ex[s["id"]]["hits"])
+    summ = {"name": a.name, "adapter": a.adapter, "model": a.model, "laws": len(tasks), "solved": len(solved),
+            "by_depth": {str(k): sum(1 for s in solved.values() if s["depth"] == k) for k in range(1, a.depth + 1)},
+            "also_by_chain_control": sum(1 for s in solved.values() if s["chain_control"]),
+            **{k: round(v, 1) if isinstance(v, float) else v for k, v in cost.items()}, "k": a.k, "k2": a.k2, "beam": a.beam,
+            "finished": K.now()}
+    (d / "wins.json").write_text(json.dumps(list(solved.values()), indent=0))
+    (d / "summary.json").write_text(json.dumps(summ, indent=1))
+    print(json.dumps(summ))
+    for s in solved.values():
+        print(f"   {s['id']:<14}depth {s['depth']}{' (last alone)' if s.get('last_alone') else ''}{' [chain control also]' if s['chain_control'] else ''}: "
+              f"{' | '.join(s['chain'])[:150]}  ({len(s['rules'])} rules)")
+    return 0
+
+
 def control_hits(set_name: str) -> dict:
     """{law id: {class: hit or None}} from the land file of a set, when it exists"""
     f = OUT / f"land_{set_name}.jsonl"
@@ -1085,7 +1236,9 @@ def cmd_runs(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore", "chain"])
+    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore", "chain", "policy"])
+    ap.add_argument("--k2", type=int, default=8, help="policy: proposals per state after the first step")
+    ap.add_argument("--resume", type=float, default=0.0, help="policy: reuse the depth-1 proposals on file; the value is their generation seconds")
     ap.add_argument("--beam", type=int, default=10)
     ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--n-cand", dest="n_cand", type=int, default=250, help="explore: random edits per law")
