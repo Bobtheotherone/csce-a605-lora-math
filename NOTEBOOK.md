@@ -2729,3 +2729,17 @@ Against P25: (a) 0, inside 0 to 6 (median 2); (b) WRONG by a little: 38 % collap
 (c) NOT DECIDED: at the random-edit rate (2 per 92,976 checks) 3,468 checks give 0.07 expected hits, so 0 hits says
 nothing about whether the adapter is better or worse than random edits per check. Telling a tenfold advantage apart
 needs about 50,000 distinct checks, about 100,000 proposals: about 100 minutes at 33 W.
+## 2026-11-19 11:30:03 — New win criterion; run 8: quick box runs of the two-proposer repair loop; prediction P26
+
+**Criterion (user, after talking with the professor and the lab partner, just before this entry):** a win need not be
+LoRA-only; it must come from David's system, with the LoRA as a major component. Results are reported per component.
+
+**Run 8** (`strix_audit/run8_quick.sh`, package `strix_out/repair_pkg2.tgz`). The 27B repair adapter of run 7q
+(loaded, no training) writes a rule for an open law; if the completion of law + rule neither ends nor collapses, the
+fixed classes (lgg, law1, der1) are applied to the NEW trace and checked exactly (`p8.repair9._check_chain`, 6 CPU s
+per proposal). Laws: `runs8/repair/open_fresh.json`, the 4,552 open targets that nothing has settled (119 entries
+settled so far are left out), fixed random order; each run takes the next 50 (slice argument). 4 proposals per law,
+110 s of proposing, hard limit 330 s. Local test: the chain check recovers all four two-step repairs of P24 from their
+first step (0.05 to 1.75 s).
+
+**Prediction P26.** Per run: 35 to 50 laws reached; settled 0 to 2 (median 0); over five runs 0 to 5 (median 1).

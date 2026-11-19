@@ -916,6 +916,43 @@ def _check(args):
 check_text = _check          # name used by p8.strix_q35 --task repair
 
 
+def _check_chain(args):
+    """David's loop with two proposers (2026-11-19): the LoRA writes the first repair g1; when the completion of
+    law + g1 neither ends nor collapses, the fixed classes (anti-unification lgg, law1, der1) are applied to the NEW
+    trace and each candidate g2 is checked exactly.  (key, text, law, t_each, chain_secs) -> (key, how, rules, secs);
+    how: 'all' / 'first' (the LoRA's rule alone), 'lora+<class>|<g2>' (two steps), '' (nothing certified)."""
+    key, s, law, t_each, chain_secs = args
+    t0 = time.perf_counter()
+    try:
+        L = parse_law(law)
+        E = parse_eqs(s)
+        if not E:
+            return key, "", None, time.perf_counter() - t0
+        st, rs, why = step_check(E, L, t_each)
+        if st == "ok":
+            return key, "all", [text(a, b) for a, b in rs], time.perf_counter() - t0
+        if len(E) > 1:
+            st1, rs1, _ = step_check(E[:1], L, t_each)
+            if st1 == "ok":
+                return key, "first", [text(a, b) for a, b in rs1], time.perf_counter() - t0
+        if st != "open" or not rs:
+            return key, "", None, time.perf_counter() - t0
+        m = candidates(rs)
+        for cls in ("lgg", "law1", "der1"):
+            for g in m[cls][:40 if cls != "der1" else 20]:
+                if time.perf_counter() - t0 > chain_secs:
+                    return key, "", None, time.perf_counter() - t0
+                st2, rs2, _ = step_check(list(E) + [g], L, 0.3)
+                if st2 == "ok":
+                    return key, f"lora+{cls}|{text(*g)}", [text(a, b) for a, b in rs2], time.perf_counter() - t0
+    except RecursionError:
+        pass
+    return key, "", None, time.perf_counter() - t0
+
+
+check_chain_text = _check_chain
+
+
 def laws_of(a) -> list:
     """[{id, law, derived}] of a set: 'syn' (test laws of the fold), a development split (needs its land file), or a json file"""
     if a.set == "syn":
@@ -1213,6 +1250,28 @@ def cmd_policy(a):
     return 0
 
 
+def cmd_export_fresh(a):
+    """the open targets that NOTHING has settled yet (systems on record, the P16 stage, the grammar, the law's own
+    completion, every repair system of runs8/repair/l3.json), each with its trace, in a fixed random order ->
+    runs8/repair/open_fresh.json (law texts, ids and derived rules only)"""
+    from p8 import harvest9
+    kn = {(n, str(j)) for (n, j) in harvest9.known()}
+    l3 = OUT / "l3.json"
+    if l3.exists():
+        kn |= {(r["set"], str(r["open_id"])) for r in json.loads(l3.read_text())["rows"]}
+    recs = [json.loads(x) for x in (OUT / "land_open.jsonl").read_text().splitlines()]
+    out = []
+    for r in sorted(recs, key=lambda r: r["id"]):
+        s, j = r["id"].split(":")
+        if (s, j) in kn or r.get("direct"):
+            continue
+        out.append({"id": r["id"], "law": r["law"], "derived": r["derived"]})
+    random.Random("fresh").shuffle(out)
+    (OUT / "open_fresh.json").write_text(json.dumps(out))
+    print(f"open targets {len(recs)}; settled in some way already {len(kn)} entries; fresh targets written: {len(out)}")
+    return 0
+
+
 def control_hits(set_name: str) -> dict:
     """{law id: {class: hit or None}} from the land file of a set, when it exists"""
     f = OUT / f"land_{set_name}.jsonl"
@@ -1236,7 +1295,7 @@ def cmd_runs(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore", "chain", "policy"])
+    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore", "chain", "policy", "export_fresh"])
     ap.add_argument("--k2", type=int, default=8, help="policy: proposals per state after the first step")
     ap.add_argument("--resume", type=float, default=0.0, help="policy: reuse the depth-1 proposals on file; the value is their generation seconds")
     ap.add_argument("--beam", type=int, default=10)
