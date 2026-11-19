@@ -132,6 +132,144 @@ def deep_candidates(L, rules8, per: int = 12) -> dict:
     return out
 
 
+def _edit(g, rng, extra_terms):
+    """one random edit of an oriented equation g = (l, r): the result (canonical, oriented) or None.
+      cut    one occurrence of a proper non-variable subterm of l becomes a fresh variable
+      all    every occurrence of a proper subterm (both sides) becomes a fresh variable
+      ident  two variables become one
+      grow   a variable becomes a product of two variables (old or fresh)
+      graft  a variable becomes a subterm of the law or of a derived rule"""
+    l, r = g
+    vs = sorted(set(kb9.occ(l)) | set(kb9.occ(r)))
+    fresh = 1 + max(vs + [0])
+    kind = rng.choice(("cut", "all", "ident", "grow", "graft"))
+    if kind == "cut":
+        pos = [p for p, _ in kb9.positions(l) if p]
+        if not pos:
+            return None, kind
+        l2, r2 = kb9.put(l, rng.choice(pos), fresh), r
+    elif kind == "all":
+        subs = [s for s in obgram9.subterms(l, set()) | obgram9.subterms(r, set()) if s != l]
+        if not subs:
+            return None, kind
+        S = rng.choice(sorted(subs, key=str))
+        l2, r2 = obgram9.replace(l, S, fresh), obgram9.replace(r, S, fresh)
+    elif kind == "ident":
+        if len(vs) < 2:
+            return None, kind
+        u, v = rng.sample(vs, 2)
+        l2, r2 = kb9.subst(l, {v: u}), kb9.subst(r, {v: u})
+    elif kind == "grow":
+        v = rng.choice(vs)
+        pool = vs + [fresh]
+        s = {v: (rng.choice(pool), rng.choice(pool))}
+        l2, r2 = kb9.subst(l, s), kb9.subst(r, s)
+    else:
+        if not extra_terms:
+            return None, kind
+        v = rng.choice(vs)
+        T = kb9.shift(rng.choice(extra_terms), fresh + 1)
+        l2, r2 = kb9.subst(l, {v: T}), kb9.subst(r, {v: T})
+    if kb9.size(l2) + kb9.size(r2) > 60:
+        return None, kind
+    o = kb9.orient(l2, r2)
+    return (kb9.canon_pair(*o) if o else None), kind
+
+
+BIG_KW = dict(max_rules=25, max_steps=800, nf_cap=8000)
+
+
+def _explore(args):
+    """a development law that no fixed class repairs: (1) random edits (1 or 2) of its lgg / law1 / der1 candidates,
+    each checked exactly (0.3 s); edits that land back in a fixed class are not counted; (2) its lgg candidates again
+    with larger completion limits (25 rules, 800 steps, 1.5 s)"""
+    tid, law, n_cand, seed = args
+    rng = random.Random(f"explore|{seed}|{tid}")
+    L = parse_law(law)
+    t0 = time.perf_counter()
+    c = trace(L)
+    rec = {"id": tid, "law": law, "tried": 0, "hits": [], "big_tried": 0, "big_hit": None, "by_kind": {}}
+    if c["ok"]:
+        rec["direct"] = True
+        return rec
+    menus = candidates(c["rules"])
+    inclass = set().union(*[set(v) for v in menus.values()])
+    base = menus["lgg"] * 3 + menus["law1"] + menus["der1"][:40]
+    terms = sorted({s for (l, r) in c["rules"][:4] for s in obgram9.subterms(l, set()) if kb9.size(s) <= 4}, key=str)
+    seen = set(inclass)
+    if base:
+        for _ in range(n_cand * 3):
+            if rec["tried"] >= n_cand or len(rec["hits"]) >= 3:
+                break
+            g = rng.choice(base)
+            g2, kind = _edit(g, rng, terms)
+            if g2 is not None and rng.random() < 0.4:
+                g2, k2 = _edit(g2, rng, terms)
+                kind += "+" + k2
+            if g2 is None or g2 in seen:
+                continue
+            seen.add(g2)
+            rec["tried"] += 1
+            k0 = kind.split("+")[0]
+            st = rec["by_kind"].setdefault(k0, [0, 0])
+            st[0] += 1
+            rules = repaired(g2, L, 0.3)
+            if rules is not None:
+                st[1] += 1
+                rec["hits"].append({"g": text(*g2), "kind": kind, "rules": [text(a, b) for a, b in rules]})
+    t1 = time.perf_counter()
+    rec["edit_secs"] = round(t1 - t0, 2)
+    for g in menus["lgg"]:
+        rec["big_tried"] += 1
+        cc = kb9.complete([g, (L[1], L[0])], time_limit=1.5, **BIG_KW)
+        if cc["ok"] and cc["rules"]:
+            rec["big_hit"] = {"g": text(*g), "rules": len(cc["rules"])}
+            break
+    rec["big_secs"] = round(time.perf_counter() - t1, 2)
+    return rec
+
+
+def cmd_explore(a):
+    """is there anything beyond the fixed classes?  development laws only (land_<set>.jsonl, no class repaired them)"""
+    if not K.on_ac():
+        K.log("on battery: not starting")
+        return 2
+    src = [json.loads(x) for x in (OUT / f"land_{a.set}.jsonl").read_text().splitlines()]
+    todo = [r for r in src if not r.get("direct") and not any(v["hit"] for v in r.get("classes", {}).values())]
+    random.Random("explore").shuffle(todo)
+    todo = todo[:a.limit or 200]
+    jobs = [(r["id"], r["law"], a.n_cand, a.seed) for r in todo]
+
+    def show(rec):
+        if rec["hits"] or rec["big_hit"]:
+            K.log(f"BEYOND {rec['id']}: edits {[h['kind'] for h in rec['hits']]} big-limits {'yes' if rec['big_hit'] else 'no'}")
+    _pool_run(_explore, jobs, OUT / f"explore_{a.set}.jsonl", a.workers, a.minutes, show)
+    return explore_table(a.set)
+
+
+def explore_table(name):
+    recs = [json.loads(x) for x in (OUT / f"explore_{name}.jsonl").read_text().splitlines()]
+    recs = [r for r in recs if not r.get("direct")]
+    eh = [r for r in recs if r["hits"]]
+    bh = [r for r in recs if r["big_hit"]]
+    es = sum(r["edit_secs"] for r in recs)
+    bs = sum(r["big_secs"] for r in recs)
+    kinds = {}
+    for r in recs:
+        for k, (n, h) in r["by_kind"].items():
+            kinds.setdefault(k, [0, 0])
+            kinds[k][0] += n
+            kinds[k][1] += h
+    print(f"explore_{name}: {len(recs)} development laws that no fixed class repairs")
+    print(f"  random edits of class candidates: {sum(r['tried'] for r in recs)} tried, laws repaired {len(eh)} ({len(eh) / max(1, len(recs)):.1%}), "
+          f"{es:.0f} CPU s, {1000 * len(eh) / max(es, 1e-9):.2f} laws per 1,000 CPU s; tried / repairing edits by kind {kinds}")
+    print(f"  lgg candidates with larger limits (25 rules, 1.5 s): laws repaired {len(bh)} ({len(bh) / max(1, len(recs)):.1%}), {bs:.0f} CPU s")
+    for r in eh[:12]:
+        h = r["hits"][0]
+        print(f"   {r['id']:<14}[{h['kind']}] {h['g'][:90]}  ({len(h['rules'])} rules)")
+    return 0
+
+
 def repaired(g, L, t_each: float):
     """the completed system of {L, g} (list of rules) when the exact completion ends, else None"""
     c = kb9.complete([g, (L[1], L[0])], time_limit=t_each, **CHECK_KW)
@@ -839,7 +977,8 @@ def cmd_runs(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3"])
+    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore"])
+    ap.add_argument("--n-cand", dest="n_cand", type=int, default=250, help="explore: random edits per law")
     ap.add_argument("--split", default="train", choices=["train", "search", "reserve"])
     ap.add_argument("--from", dest="src", default="train", help="rows2: land files (names after land_) with certified repairs, comma-separated")
     ap.add_argument("--family-weight", dest="family_weight", type=int, default=4)

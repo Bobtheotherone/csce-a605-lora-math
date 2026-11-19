@@ -2591,3 +2591,57 @@ whole run takes about 8 to 9 minutes, of which about 4.5 are training and propos
 - (c) laws reached: 30 to 50 (16 development, the rest open);
 - (d) development laws settled: 2 to 8 of 16;
 - (e) open laws settled: 0 (0 to 1). This run tests that the path works and that the 27B starts to learn the task.
+## 2026-11-19 09:14:45 — P22 outcome (run 7q on the box: 0 open again); why; prediction P23 (before the run): is there anything beyond the fixed classes?
+
+**Run 7q** (box log `~/strix_lora/logs/run7q.log`, read from the user's terminal; box clock 17:54 to 18:02 UTC).
+Load 129.5 s, 50.99 GiB. Training: 12 steps (time box 150 s; first step 99.9 s with compile, then 4.9 s per step;
+42 tokens/s), loss 0.651 (first 3) to 0.144 (last 3), peak 57.33 GiB; 51.7 GiB after freeing the optimizer.
+Proposing: 135 s, 40 laws (16 development, 24 open), 138 exact checks, generation peak 58.37 GiB. **Settled 11, all
+development (11 of 16); open 0.** Exit code 0: the path works end to end on the 27B.
+Against P22: (a) training peak HELD (57.3; I said 56 to 60), generation peak 58.4 just above my 54 to 58; (b) HELD
+(12 steps; loss down to 22 %); (c) HELD (40 laws); (d) WRONG, better: 11 of 16 (I said 2 to 8); (e) HELD (0 open).
+**Every one of the 11 is a one-step generalisation of the law** (the class the one-step grammar has exhausted on the
+open laws). Of the 16 development laws, 15 had only that kind of repair on record and 1 (p8t:12281) had another kind;
+the adapter did not settle p8t:12281. The training rows are 441 such repairs against 58 others, and the 58 others are
+themselves members of fixed classes (lgg, der1). **So the adapter learned to imitate the fixed classes; whatever it
+writes there, a control has already written. On the open laws it cannot win this way, however long it trains.**
+
+The user's verdict (received before 09:11:55): "we ended with 0 open again... your fix from last night didnt actually solve anything".
+Correct for the adapter: LoRA-only open settlements are still 0. Last night's 47 new open entries are all control.
+
+**The real question: is there anything beyond the fixed classes at all?** On the development laws so far: wider menus
+around lgg 0 of 192; equations with a left side of at most 4 leaves 1 of 60. If single-rule repairs outside the
+classes are that rare, no proposer can win on the open laws with this certificate; if they exist at a useful rate,
+that region is where an adapter must be trained (by certified self-training, since no supervised rows exist there).
+
+**Prediction P23** (`python -m p8.repair9 explore --set train`; 240 order-7 development laws that lgg, law1 and der1
+all fail on; per law up to 1,000 random edits (1 or 2 of: cut a subterm occurrence, generalise all occurrences,
+identify two variables, grow a variable into a product, graft a small subterm of the trace) of its class
+candidates, edits that fall back into a class not counted, exact check 0.3 s; and its lgg candidates again with 25
+rules, 800 steps, 1.5 s):
+- (a) random edits repair 1 to 6 % of these laws (median 2.5 %), at 0.2 to 2 laws per 1,000 CPU s;
+- (b) larger limits on lgg candidates repair 0 to 3 %.
+If (a) is under 1 %, the single-rule region beyond the classes is close to empty and the next step is a wider
+certificate (two-rule repairs or ordered completion), not more adapter training.
+## 2026-11-19 09:33:37 — P23 outcome: the region beyond the fixed classes exists (about 2 %), and brute force pays dearly for it
+
+`python -m p8.repair9 explore --set train` (09:14 to 09:33, 12 workers, 18-minute time box; file
+`runs8/repair/explore_train.jsonl`). 93 order-7 development laws that lgg, law1 and der1 all fail on.
+
+| probe | tried | laws repaired | CPU s | laws per 1,000 CPU s |
+|---|---|---|---|---|
+| random edits (1 or 2) of class candidates, 0.3 s each | 92,976 | 2 (2.2 %) | 11,881 | 0.17 |
+| lgg candidates with 25 rules, 800 steps, 1.5 s | | 0 | 414 | 0 |
+
+Repairing edits by kind (tried / repairing): graft 24,692 / 1; ident 21,575 / 1; grow 26,154 / 0; cut 11,115 / 0;
+all 9,440 / 0. The two repairs: train:522 `x = (y*((y*x)*z))*(x*w)` (graft then cut; completed system 6 rules) and
+train:533 `x = (y*x)*y` (ident; 10 rules, at the rule limit). Both are SMALL laws added to the law.
+Against P23: (a) HELD on the share (2.2 %; I said 1 to 6, median 2.5) and WRONG on the cost (0.17 per 1,000 CPU s;
+I said 0.2 to 2); (b) HELD (0).
+
+**Reading.** Single-rule repairs outside the fixed classes exist at about 2 % on these development laws, but blind
+search pays about 5,900 CPU s for each one (about 1,000 edits per law). That is the regime where a proposer that has
+learned where repairs lie can win per unit cost: a few guesses instead of a thousand. Bigger completion limits do
+not help (0 of 93). With 2 examples there is nothing to train on yet: certified beyond-class repairs have to be
+mined first on development laws (CPU), then the adapter trained on them and tested on held-out development laws
+whose only known repairs are beyond the classes, against the random-edit control at matched cost.
