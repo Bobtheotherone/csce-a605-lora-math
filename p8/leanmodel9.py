@@ -40,6 +40,7 @@ class Unsupported(Exception):
 
 
 ORDER = {"name": "given"}
+THEOREM_ONLY = {"on": False}
 
 
 def is_op(t) -> bool:
@@ -284,7 +285,13 @@ class Gen:
 def emit(law_text: str, ns: str, extra=()):
     """(lean text, info) or raises Unsupported.  extra: further equations of the system (texts); the theorem is the law"""
     G = parse_law(law_text)
-    c = kb9.complete([(G[1], G[0])] + [parse_law(e) for e in extra], max_rules=10, max_steps=400, time_limit=10.0)
+    if THEOREM_ONLY["on"]:
+        # 2026-11-19 (Level-3 entries of p8.repair9): the system is the completion of the extra equations alone; the
+        # law is only the theorem.  (With the law among the inputs, basic completion can stop on an intermediate
+        # equation although the law already holds in the system by normal forms.)
+        c = kb9.complete([parse_law(e) for e in extra], max_rules=12, max_steps=400, time_limit=10.0)
+    else:
+        c = kb9.complete([(G[1], G[0])] + [parse_law(e) for e in extra], max_rules=10, max_steps=400, time_limit=10.0)
     if not (c["ok"] and c["rules"]):
         raise Unsupported("the completion does not end: " + c["why"])
     rules = list(c["rules"])
@@ -308,7 +315,7 @@ def emit(law_text: str, ns: str, extra=()):
 
 def check(law_text: str, timeout: int = 300, extra=()) -> dict:
     PROOFS.mkdir(parents=True, exist_ok=True)
-    tag = hashlib.sha256((law_text + "|" + "|".join(extra)).encode()).hexdigest()[:10] if extra else \
+    tag = hashlib.sha256((law_text + "|" + "|".join(extra) + ("|theorem-only" if THEOREM_ONLY["on"] else "")).encode()).hexdigest()[:10] if extra else \
         hashlib.sha256(law_text.encode()).hexdigest()[:10]
     ns = f"MDLab.TermModel.A{tag}"
     rec = {"law": law_text, "ns": ns, "file": f"TM_{tag}.lean", "ok": False, "extra": list(extra)}

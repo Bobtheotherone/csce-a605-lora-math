@@ -89,6 +89,7 @@ def cmd_l3(a):
             continue
         B = opens[r["set"]][r["open_id"]] if r["open_id"] in opens[r["set"]] else opens[r["set"]][int(r["open_id"])]
         best = None
+        leanmodel9.THEOREM_ONLY["on"] = True       # the model is the system on record; the entry is only the theorem
         for side, law in (("entry", show_law(B)), ("mirror", show_law((B[0], leanmodel9.mirror(B[1]))))):
             for order in ORDERS:
                 leanmodel9.ORDER["name"] = order
@@ -96,8 +97,8 @@ def cmd_l3(a):
                 rec["order"], rec["side"] = order, side
                 if best is None or rec["ok"]:
                     best = rec
-                if rec["ok"] or str(rec.get("why", "")).startswith("unsupported"):
-                    break
+                if rec["ok"] or str(rec.get("why", "")).startswith("unsupported: the completion"):
+                    break                                  # another rule priority can still give a model
             if best["ok"]:
                 break
         res[key] = {"id": key, "ok": best["ok"], "side": best["side"], "order": best["order"], "system": r["smallest"],
