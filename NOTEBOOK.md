@@ -2328,3 +2328,190 @@ Log `~/strix_lora/logs/pipeline.log` (box), digest in `strix_audit\logs\log_dige
   is running on the box. No law was proposed for, so there is no result on development or open laws.
 - The process using one CPU core on the box (pid 25504, 99.7 % for 18 h 40 min) is the stuck notebook kernel seen
   on 2026-11-17, not this job.
+
+## 2026-11-19 00:14:08 — Why the 27B adapter settles dev laws and no open law; new task: completion repair; prediction P17 (before the run)
+
+**Run 6 on the box (2026-11-19 08:00 to 08:39 UTC, read from the user's terminal; the user ran every command).**
+Qwen3.5-27B with the adapter trained on 2026-11-18 (110 steps, `runs8/strix/r5_q35_27B/lora`), no new training,
+2 proposals per law, 20 minutes of proposing: 896 laws reached (30 held-out dev laws, then 866 open laws), 19 settled.
+The user printed the win file: all 19 are dev laws (19 of 30, 63 %); **open laws settled 0 of 866**. Two crashes
+before it ran, both from my launch settings on the box's new stack (torch 2.14 + ROCm 10.1): hipBLASLt on
+(segfault), then `HSA_OVERRIDE_GFX_VERSION=11.5.0` (rocPRIM kernel not found). Fixed with hipBLASLt off and the
+override at 11.5.1 (the GPU's own model). My prediction for the open laws was 0 to 2 candidate wins: held at 0.
+
+**Diagnosis (aggregates of files on record; no open law was read).**
+- The open targets have 6 to 9 leaves (5 / 452 / 1,896 / 2,264 laws). Their own exact completion fails by DIVERGING:
+  rule limit 4,066 of 4,617, term size limit 402, unorientable 144, time limit 5.
+- The adapter's training tasks are instances of exact systems: 4 to 16 leaves, median 11, and the target is the
+  system's law, a GENERALISATION of the task law. The adapter learned to undo instantiation. On the open laws that
+  menu has been walked by the one-step grammar (17 settled); P16's adapter wrote the same 11 of them and nothing else.
+- So the open laws ask a different question from the one the adapter was trained on: not "which law is this an
+  instance of" but "which extra rule makes this diverging completion end". That is finding A16 (spec section 4.2 in
+  rewriting terms), the one place where the record of the failure is needed to state the answer; its fixed grammar
+  found 1 repair on 131 open laws, and no adapter was built for it.
+
+**Task from now on: completion repair.** Input: a law L whose completion does not end, and the trace (the rules the
+failed completion derived, all certified consequences of L). Output: an equation g. Accepted exactly when the
+completion of {L, g} ends (terminating, confluent, contains L: a model of L with two elements; p8.kb9, no prover).
+g is a conjecture and need not follow from L.
+
+**Statements to test (new to this lab; classical sources named).**
+- R1 (anti-unification repair). When a completion diverges through a family d_n whose members differ in a growing
+  context, the least general generalisation lgg(d_n, d_n+1) replaces the growing part by one variable and subsumes
+  the family (Thomas and Jantke 1989; Hermann 1990, crossed systems). As a candidate class it has at most
+  C(8,2) = 28 members per law against about 150 for one-step generalisations of every derived rule.
+- R2 (the positive class is closed under backward rewriting). For a complete system R the laws x = T that hold in
+  its normal-form model are exactly those with T ->* x, so they are generated from x by backward rewrite steps
+  (r sigma replaced by l sigma). Instances of the system's law are the depth-1 part of this class; the one-step
+  grammar inverts only that part. Laws at backward depth 2 or more are certified training tasks whose repair is a
+  rule of R and is NOT a generalisation of the task law.
+
+**Prediction P17 (repair landscape; `python -m p8.repair9 land --split train`).** 546 development laws of the open
+list's population (order 6 and 7, status HARD, split train, firewall applied); per law the trace (at most 8 rules)
+and, for each class, the first candidate whose completion with the law ends (0.3 s per candidate).
+- (a) the law's own completion does not end for at least 95 % of the laws;
+- (b) law1 (one-step generalisation of the law): 0 to 2 % of the laws (open list: 0.4 %);
+- (c) der1 (one-step generalisation of a derived rule): 0.5 to 4 %, median guess 1.5 %;
+- (d) lgg: 0.5 to 5 %, median guess 1.5 %, and at least 3 times der1's repairs per CPU-second;
+- (e) some class: 1 to 7 % (5 to 40 certified repairs, the first real training rows for the repair adapter).
+
+## 2026-11-19 00:30:14 — P17 outcome (repair landscape on development laws); tiny-equation probe; prediction P18 (before the run): Level-3 harvest of every proposal on record
+
+**P17 outcome** (`python -m p8.repair9 land`, 00:14 to 00:29, 12 workers, 915 s wall; file
+`runs8/repair/land_train.jsonl`). 546 development laws (order 6 and 7, HARD, split train).
+
+| class | laws repaired | share | candidates per law | CPU s | repairs per 1,000 CPU s |
+|---|---|---|---|---|---|
+| lgg (anti-unification of two derived rules) | 26 | 4.8 % | 16.0 | 435 | 59.8 |
+| law1 (one-step generalisation of the law) | 28 | 5.1 % | 11.5 | 93 | 300.0 |
+| der1 (one-step generalisation of a derived rule) | 27 | 5.0 % | 101.1 | 10,086 | 2.7 |
+| some class | 32 of 545 | 5.9 % | | | |
+
+Own completion: ends for 1 law; does not end for 545 (rule limit 445, unorientable 62, term size 28, time 10).
+Repaired by one class only: law1 2, der1 1, lgg 0. Beyond law1: 4 laws (0.7 %).
+- (a) HELD (99.8 % do not end). (b) WRONG: law1 repairs 5.1 %, I said 0 to 2 %. The development pool was never
+  filtered by a one-rule confluence check; the open list was (0.4 % there). For a population like the open list the
+  development laws must first lose the law1-repairable ones. (c) der1 5.0 % in all, but 0.7 % beyond law1, close to
+  the 1 of 131 on the open laws. (d) lgg reaches 22 times der1's repairs per CPU-second (HELD, I said at least 3)
+  and repairs NO law that law1 or der1 does not: R1 gives a cheaper route to the same repairs, not new ones.
+  (e) HELD (5.9 %).
+- Tiny-equation probe (scratch script, 60 development laws with no fixed-class repair, all 1,945 orientable
+  equations whose left side has at most 4 leaves, 0.2 s each, 1,413 CPU s): 1 law repaired, by one equation
+  (`((x*x)*x)*y = (y*x)*x`). So a small extra equation repairs about 1.7 % of such laws at 23.5 CPU s per law.
+- Reading: on laws like the open ones, each fixed repair class settles about 1 % at 20 to 30 CPU-seconds per law.
+  Certified repairs exist but are rare and expensive to enumerate; that is the regime of T12.3 where a proposer
+  with mass on the right repair pays (rank of the first certified repair), and where real training rows are scarce.
+
+**Synthetic repair tasks (R2), smoke test.** `p8.repair9` builds laws by backward rewriting from an exact system
+and keeps those whose own completion does not end: 51 tasks from 344 draws in 24 s; but 44 of 51 have a model with
+two elements (the laws that follow from a system are much weaker than the system). 389 of the 473 systems on record
+have no model up to size 3; the tasks must be filtered the same way to resemble the open population.
+
+**Gap found in the Level-3 check.** The directive asks that every certified artifact be checked against the whole
+frozen open list. Only proposals that settled their OWN target went through it (11 systems of P16; the grammar's
+hits). On record and never scanned: 51,240 adapter proposals (arms act, facts, unrel; 26 runs on development and
+open laws), 1,456 of the frozen model and 80,954 of controls. A proposal that fails its own target can still be a
+complete system, hence a certified artifact, and may settle another open entry.
+
+**Prediction P18** (`python -m p8.harvest9 scan`: exact completion of every distinct proposal alone, 1 s limit; scan
+of each complete system against the 4,671 open entries by normal forms; attribution by writer).
+- (a) 20 to 50 % of the distinct adapter proposals are complete systems;
+- (b) open entries that hold in some harvested system and are not among the 73 settled before: 0 to 15, median 3;
+- (c) of these, settled only by adapter-written systems: 0 to 6, median 1; at least one: odds 45 %.
+Any such entry is a CANDIDATE until the judge, the kernel replay and the record checks have run.
+## 2026-11-19 00:50:28 — P18 outcome (Level-3 harvest: nothing new); two dead ends closed; prediction P19 (before the run): anti-unification control on the open laws
+
+**P18 outcome** (`python -m p8.harvest9 scan`, 00:30 to 00:49, 12 workers; `runs8/harvest/scan.jsonl`).
+50,121 distinct proposals of 48 runs completed alone (1 s limit): 3,505 complete systems (7.0 %; written by an
+adapter 1,930, by a control 1,831, by the frozen model 32; some by more than one). Not complete: unorientable
+equation 25,664, rule limit 11,925, time limit 6,583, term size limit 2,441, step limit 3.
+Open entries that hold in some harvested system: 62;
+settled before: 62; **new: 0; adapter-only: 0.** Against P18: (a) WRONG, far fewer proposals are complete systems
+than the 20 to 50 % I guessed (about 7 %); (b) 0, inside 0 to 15 but below my median of 3; (c) 0: the 45 % I gave
+to "at least one adapter-only entry" did not happen. The gap in the Level-3 check is closed: every proposal on
+record has now been through it, and it holds nothing new.
+
+**Dead end 1: synthetic repair tasks by backward rewriting (R2).** 1,261 tasks without a model up to size 3 came
+from 97 systems but have only 11 distinct targets; 1,146 of them have the target `x = (y*x)*(x*z)` (4 leaves, one of
+the enumerated tiny systems). Reason: a law with at most 10 leaves can hold two nested instances only of a rule
+with at most about 5 leaves. R2 is true and useless at the size of the open laws: stopped (job killed at 00:39).
+
+**Dead end 2: a wider term order.** What stops a completion as "unorientable"? Sample of 1,500 adapter proposals
+for open laws (P16), completed alone: collapse (a variable equals another variable or a term without it) 49.8 %;
+rule limit 16.6 %; variable condition 9.1 %; equal size and not orientable by Knuth-Bendix with lexicographic
+tie-break 8.9 %; time limit 7.4 %; unparsable 3.9 %; term size 2.9 %; complete 1.2 %; equal size and orientable
+with the lexicographic tie-break 0.2 %. Order-8 development laws, own completion (600): rule limit 46.7 %, collapse
+16.2 %, variable condition 15.0 %, time 13.2 %, permutative 4.5 %, term size 3.3 %, complete 0.8 %, lexicographic
+0.3 %. A lexicographic tie-break in p8.kb9 would rescue 0.2 to 0.3 %: not worth changing the trusted checker.
+**Half of what the adapter proposes for an open law is an over-generalisation that collapses.**
+
+**Order-8 development pool** (`python -m p8.repair9 pool`): ALPS-style extensions of the 1,154 order-7 development
+laws with status MODEL or HARD; own split train; no firewall class; no model up to size 3: 16,452 laws
+(`runs8/repair/pool8_train.json`). Mining with lgg and law1 started 00:42 (first 806 laws: law1 1.9 %, lgg 1.1 %,
+repaired by lgg and not by law1: 0).
+
+**Prediction P19** (CONTROL, no adapter: `python -m p8.repair9 land --set open --classes lgg,law1`; law texts and ids
+only). On the 4,617 open targets of `runs8/tmopen/tasks.json`:
+- (a) law1 reproduces the grammar's 17 settlements (15 to 19; the candidate generator is p8.obgram9's, as then);
+- (b) lgg repairs 15 to 45 laws in all;
+- (c) laws repaired by lgg and not among the 73 entries settled before: 2 to 30, median guess 10. Basis: 0.55 % of
+  the order-7 development laws had such a repair, 0 of 806 order-8 laws so far, 1 of 131 open laws for der1.
+Whatever this control settles is a CONTROL settlement; it is the baseline the repair adapter has to beat.
+## 2026-11-19 00:54:40 — First certified repairs on OPEN laws by the anti-unification control (partial); repair adapter v1; prediction P20 (before the runs)
+
+**P19, partial at 00:53 (543 of 4,617 open targets examined; the run continues).** Repaired 7: by lgg 6, by law1 4.
+Four were settled before (H3321, O0994, H2928, O0447: systems on record). **Three are not among the 72 entries
+settled before tonight: O1490, H2641, O1018, each repaired by lgg only** (completed systems of 6, 5 and 2 rules;
+the added rule has 28, 18 and 18 leaves). Exact acceptance by p8.kb9; judge and kernel replay not yet run.
+These are CONTROL settlements: no adapter wrote them. They come from statement R1 (written at 00:14).
+
+**Certified repairs of development laws so far** (`python -m p8.repair9 rows2 --from train,pool8_train`): 172
+repairs on 133 laws (order-7 split train, all three classes; 4,167 of the 16,452 order-8 laws, lgg and law1):
+140 are one-step generalisations of the law, 32 are not ("family"). A tenth of the laws held out by id (16 laws, 3
+with a family repair). Training rows: family repairs 3 times, law repairs once, each with its mirror image: 414 rows
+per arm. Arms: trace (law and derived rules in the prompt) and facts (law only).
+
+**Repair adapter v1.** Qwen3-0.6B, rank 32, 150 steps of batch 16 on these 414 rows; 8 proposals per law; a proposal
+is accepted when the exact completion of the law with it ends (1 s).
+
+**Prediction P20.**
+- (a) held-out repaired development laws (16): trace arm settles 5 to 11; facts arm at least 2 fewer.
+- (b) order-7 development laws, split search (about 300, never mined): lgg and law1 repair about 5.5 %; the trace
+  arm settles 6 to 14 laws, 0 to 2 of them not repaired by lgg or law1.
+- (c) open targets (4,617, 8 proposals each): the trace arm settles 8 to 30 laws; not settled before tonight: 2 to
+  15; not settled by tonight's lgg control either: 0 to 4, median guess 1.
+With 414 rows this is a first reading of the task, not a trained proposer: I expect it to copy the law-type repairs
+and to write few generalised derived rules.
+## 2026-11-19 01:06:19 — Anti-unification repair settles new open entries (CONTROL, partial); Level 3 through repair systems; first kernel certificates; no headroom for nearby menus; laptop GPU capped
+
+**P19 so far (2,368 of 4,617 open targets examined at 01:05; the run continues under `p8/repair_night.ps1`).**
+- Own-target repairs not settled before tonight: O1490, H2641, O1018, H1920, H2704, H1829, H1198, O0444 (8 at
+  1,440 laws; 0.56 %), all by lgg (the least general generalisation of two rules of the law's own failed
+  completion), none by law1. Exact acceptance (p8.kb9): the completion of the law with the added rule ends.
+- **Level 3** (`python -m p8.repair9 l3`, 01:03; the 77 distinct repair systems on record, from development laws
+  and from open laws, against all 4,671 open entries by normal forms): 76 entries hold in some repair system; 47
+  were settled before tonight; **29 are new**. 8 are the own targets above; **21 hold in a system made for another
+  law**: 19 hard-tier entries (H0016, H0280, H0499, H1200, H1566, H1620, H1768, H1936, H2364, H2771, H2872, H2966,
+  H3000, H3226, H3339, H3376, H3430, H3487, H3768) in the 5-rule system found for H1198 and H1829, and O0455 and O0456 in a 6-rule system found for two
+  DEVELOPMENT laws (order-8 pool law 3134 and order-7 law train:305). The last two are Level 3 in David's sense:
+  an artifact made for a law that is not a target settles open entries, detected automatically.
+- **Attribution: every one of the 29 is a CONTROL settlement** (fixed rule lgg; for the development-law system
+  also der1). No adapter wrote any of them. Adapter-only open settlements tonight: 0.
+- Kernel replay (`python -m p8.repair_lean run`; p8.leanmodel9 writes the term model of the completed system, Lean
+  4.35 checks the law in it): O1490 OK (6 rules, 17 case splits, 123 s), O1018 OK (2 rules), H2704 OK (10 rules);
+  H2641 no certificate (a `grind` step fails), H1920 no certificate (timeout at isDefEq). The others are in the
+  queue. Until an entry has its Lean file it is EXACT-checked only. Judge (Vampire under WSL) not run: the project's
+  permission rules now deny me `wsl` commands; the user can run `python -m p8.obgram9 harvest`-style confirmation.
+- Trace-Tree and public-record checks: not done. No novelty is claimed.
+
+**P19 against the prediction (interim).** (c) I guessed 2 to 30 new own-target repairs, median 10; 8 after 31 % of
+the list points to about 25. Not predicted at all: the Level-3 yield of the repair systems (21 more entries).
+
+**Headroom beyond lgg (development laws; `land --set train --classes lggd,lgg2,lgg1 --skip train`).** 192 order-7
+development laws that no fixed class repairs: lgg over a 14-rule trace 0; lgg of an lgg candidate with a third rule
+0; one-step generalisations of lgg candidates (112 per law) 0. So around the anti-unification repair there is
+nothing for a proposer to add on these laws: the fixed rule already takes what that neighbourhood holds.
+
+**Laptop GPU.** `python -m tools.gpu_preflight` at 00:56: capped (power limit 33 W, 375 MHz, P5). By the lab rule I
+start no GPU work and change no power setting. The repair adapter v1 (P20) is therefore NOT trained; P20 stands
+unrun. CPU work only since 00:54.

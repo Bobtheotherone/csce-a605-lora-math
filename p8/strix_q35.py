@@ -12,9 +12,11 @@ from __future__ import annotations
 
 import os
 
-os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.5.0")
+# 2026-11-19 (box stack torch 2.14 + ROCm 10.1): the override 11.5.0 made hipBLASLt segfault and rocPRIM miss its
+# kernel at the first generation step; 11.5.1 is the GPU's own model (gfx1151) and ran with hipBLASLt off (run 6).
+os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.5.1")
 os.environ.setdefault("FLASH_ATTENTION_TRITON_AMD_ENABLE", "FALSE")
-os.environ.setdefault("TORCH_BLAS_PREFER_HIPBLASLT", "1")
+os.environ.setdefault("TORCH_BLAS_PREFER_HIPBLASLT", "0")
 
 import argparse
 import functools
@@ -34,7 +36,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="unsloth/Qwen3.5-2B")
     ap.add_argument("--rows", default="rowsL_facts_f0.json")
-    ap.add_argument("--arm", default="facts", choices=["facts", "act"])
+    ap.add_argument("--arm", default="facts", choices=["facts", "act", "trace"])
+    ap.add_argument("--task", default="system", choices=["system", "repair"],
+                    help="repair (2026-11-19, p8.repair9): the proposal is one more rule; accepted when the completion of law + rule ends")
+    ap.add_argument("--rows-dir", dest="rows_dir", default="", help="folder of the rows file (default runs8/tm, or runs8/repair for --task repair)")
+    ap.add_argument("--t-each", dest="t_each", type=float, default=1.0)
     ap.add_argument("--r", type=int, default=32)
     ap.add_argument("--steps", type=int, default=120)
     ap.add_argument("--batch", type=int, default=16)
@@ -72,6 +78,15 @@ def main(argv=None):
     from p8 import strix_check as C
     from p8.strix_bench import Monitor, test_laws
     from p8.lora8b import lr_at
+    if a.task == "repair":
+        from p8 import repair9 as R
+        make_prompt = lambda r: R.prompt(a.arm, r["law"], r.get("derived") or [])
+        check_fn = R.check_text
+        rows_dir = LAB / (a.rows_dir or "runs8/repair")
+    else:
+        make_prompt = lambda r: C.prompt(a.arm, r["law"], r.get("obst") or [])
+        check_fn = C.exact_text
+        rows_dir = LAB / a.rows_dir if a.rows_dir else TM
 
     out = LAB / "runs8" / "strix" / a.name
     out.mkdir(parents=True, exist_ok=True)
@@ -106,7 +121,7 @@ def main(argv=None):
         log(f"adapter loaded from {a.adapter}; unexpected keys {len(getattr(r_, 'unexpected_keys', []) or [])}")
         res["train"] = {"adapter": a.adapter}
     else:
-        rows = json.loads((TM / a.rows).read_text())
+        rows = json.loads((rows_dir / a.rows).read_text())
         enc = [(enc_s(e["prompt"]), enc_s(" " + e["target"] + "\n")) for e in rows]
         lens = sorted(len(x) + len(y) for x, y in enc)
         res["rows"] = len(enc)
@@ -184,10 +199,21 @@ def main(argv=None):
         log("train:", json.dumps({k: v for k, v in res["train"].items() if k != "loss_curve"}))
         model.save_pretrained(str(out / "lora"))                                    # the adapter is on disk before any proposal
         res["adapter_mb"] = round(sum(f.stat().st_size for f in (out / "lora").glob("*")) / 2 ** 20, 1)
+        # 2026-11-19: free the optimizer state and the gradients before generating (run 5 ran out of GPU memory here)
+        del opt
+        for p in params:
+            p.grad = None
+        import gc
+        gc.collect()
+        torch.cuda.empty_cache()
+        log(f"after training: {torch.cuda.memory_allocated() / 2 ** 30:.1f} GiB allocated on the GPU")
 
     # ---------------------------------------------------------------- propose (GPU) and check exactly (CPU workers)
     if a.laws:
         tests = json.loads(Path(a.laws).read_text())
+        tests = tests[a.offset:a.offset + a.ntest] if a.ntest else tests[a.offset:]
+    elif a.task == "repair":
+        tests = json.loads((rows_dir / f"test_syn_f{a.fold}.json").read_text())
         tests = tests[a.offset:a.offset + a.ntest] if a.ntest else tests[a.offset:]
     else:
         tests = test_laws(a.fold, 100000, a.ntest)
@@ -227,8 +253,7 @@ def main(argv=None):
             if c0 and (c0 // a.gen_batch) % 5 == 0:
                 done_now = sum(1 for p in pending if p.ready())
                 log(f"proposed for {c0} of {len(order)} laws in {time.time() - t_gen:.0f} s; exact checks finished for {done_now} of {len(pending)}")
-            enc_p = tok([C.prompt(a.arm, r["law"], r.get("obst") or []) for r in part], return_tensors="pt", padding=True,
-                        add_special_tokens=False).to(dev)
+            enc_p = tok([make_prompt(r) for r in part], return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
             torch.manual_seed(a.seed * 100003 + c0)
             gen = model.generate(**enc_p, do_sample=True, temperature=a.T, top_p=0.95, max_new_tokens=a.max_new,
                                  num_return_sequences=a.k, logits_processor=LogitsProcessorList([Mask()]),
@@ -239,27 +264,35 @@ def main(argv=None):
             for i, r in enumerate(part):
                 xs = [t.split("\n")[0].strip() for t in texts[i * a.k:(i + 1) * a.k]]
                 props[r["id"]] = xs
-                jobs = [((r["id"], n), x, r["law"]) for n, x in enumerate(dict.fromkeys(xs)) if x]
-                pending.append(pool.map_async(C.exact_text, jobs))
+                jobs = [((r["id"], n), x, r["law"]) + ((a.t_each,) if a.task == "repair" else ()) for n, x in enumerate(dict.fromkeys(xs)) if x]
+                pending.append(pool.map_async(check_fn, jobs))
             if a.gen_secs and time.time() - t_gen > a.gen_secs:
                 log(f"time box of {a.gen_secs} s reached after {len(props)} laws")
                 break
     torch.cuda.synchronize()
     gen_secs = time.time() - t_gen
     mon.mark = "check"
-    results, check_cpu = {}, 0.0
+    results, systems_of, check_cpu = {}, {}, 0.0
     for p in pending:
-        for key, how, secs in p.get():
+        for tup in p.get():
+            key, how, secs = tup[0], tup[1], tup[-1]
             results[key] = how
+            if len(tup) == 4 and how:
+                systems_of[key] = tup[2]                    # the completed system of law + proposal (a certified artifact)
             check_cpu += secs
     pool.close()
     done = [r for r in tests if r["id"] in props]
-    wins = []
+    wins, accepted = [], []
     for r in done:
+        first = True
         for n, x in enumerate(dict.fromkeys(props[r["id"]])):
             if results.get((r["id"], n)):
-                wins.append({"id": r["id"], "law": r["law"], "winner": x, "how": results[(r["id"], n)]})
-                break
+                w = {"id": r["id"], "law": r["law"], "winner": x, "how": results[(r["id"], n)], "rules": systems_of.get((r["id"], n))}
+                accepted.append(w)
+                if first:
+                    wins.append(w)
+                    first = False
+    (out / "accepted.json").write_text(json.dumps(accepted))    # every accepted proposal with its system: input of the Level-3 check
     settled = {w["id"] for w in wins}
     res["propose"] = {"laws": len(done), "k": a.k, "gen_secs": round(gen_secs, 1), "laws_per_sec": round(len(done) / max(gen_secs, 1e-9), 2),
                       "new_tokens_per_sec": round(new_tokens / max(gen_secs, 1e-9)), "gen_peak_alloc_gib": round(torch.cuda.max_memory_allocated() / 2 ** 30, 2),
