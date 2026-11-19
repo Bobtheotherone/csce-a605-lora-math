@@ -41,6 +41,7 @@ def main(argv=None):
                     help="repair (2026-11-19, p8.repair9): the proposal is one more rule; accepted when the completion of law + rule ends")
     ap.add_argument("--rows-dir", dest="rows_dir", default="", help="folder of the rows file (default runs8/tm, or runs8/repair for --task repair)")
     ap.add_argument("--t-each", dest="t_each", type=float, default=1.0)
+    ap.add_argument("--max-seq", dest="max_seq", type=int, default=256, help="max_seq_length given to the loader (repair prompts are longer)")
     ap.add_argument("--r", type=int, default=32)
     ap.add_argument("--steps", type=int, default=120)
     ap.add_argument("--batch", type=int, default=16)
@@ -99,7 +100,7 @@ def main(argv=None):
     mon.mark = "load"
     t0 = time.time()
     torch.manual_seed(a.seed)
-    model, tok = FastLanguageModel.from_pretrained(model_name=a.model, max_seq_length=256, dtype=torch.bfloat16, load_in_4bit=False)
+    model, tok = FastLanguageModel.from_pretrained(model_name=a.model, max_seq_length=a.max_seq, dtype=torch.bfloat16, load_in_4bit=False)
     tok = getattr(tok, "tokenizer", tok)        # Qwen3.5 comes with a multimodal processor; the text tokenizer is inside
     res["load_secs"] = round(time.time() - t0, 1)
     res["weights_gib"] = round(torch.cuda.memory_allocated() / 2 ** 30, 2)
@@ -243,6 +244,7 @@ def main(argv=None):
     tok.padding_side = "left"
     pool = mp.get_context("spawn").Pool(a.workers)
     pending, props = [], {}
+    plog = (out / "proposals.jsonl").open("w")            # every proposal is on disk before its check is asked for
     torch.cuda.reset_peak_memory_stats()
     t_gen = time.time()
     order = list(range(len(tests)))                       # file order, so that a time box keeps the first laws
@@ -264,12 +266,17 @@ def main(argv=None):
             for i, r in enumerate(part):
                 xs = [t.split("\n")[0].strip() for t in texts[i * a.k:(i + 1) * a.k]]
                 props[r["id"]] = xs
+                plog.write(json.dumps({"id": r["id"], "proposals": xs}) + "\n")
+            plog.flush()
+            for i, r in enumerate(part):
+                xs = props[r["id"]]
                 jobs = [((r["id"], n), x, r["law"]) + ((a.t_each,) if a.task == "repair" else ()) for n, x in enumerate(dict.fromkeys(xs)) if x]
                 pending.append(pool.map_async(check_fn, jobs))
             if a.gen_secs and time.time() - t_gen > a.gen_secs:
                 log(f"time box of {a.gen_secs} s reached after {len(props)} laws")
                 break
     torch.cuda.synchronize()
+    plog.close()
     gen_secs = time.time() - t_gen
     mon.mark = "check"
     results, systems_of, check_cpu = {}, {}, 0.0

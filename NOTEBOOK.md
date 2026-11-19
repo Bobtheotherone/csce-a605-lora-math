@@ -2515,3 +2515,51 @@ nothing for a proposer to add on these laws: the fixed rule already takes what t
 **Laptop GPU.** `python -m tools.gpu_preflight` at 00:56: capped (power limit 33 W, 375 MHz, P5). By the lab rule I
 start no GPU work and change no power setting. The repair adapter v1 (P20) is therefore NOT trained; P20 stands
 unrun. CPU work only since 00:54.
+## 2026-11-19 08:33:14 — P19 final (anti-unification control on all open targets): 47 new open entries, 20 kernel-checked; repair rows; prediction P21 (before the box run)
+
+The driver `p8/repair_night.ps1` ran from 01:06 to 01:33 (log `runs8/logs/repair_night.log`); all steps exit 0.
+
+**P19 outcome, all 4,617 open targets** (`runs8/repair/land_open.jsonl`, finished 01:20):
+
+| class | laws repaired | share | candidates per law | CPU s | repairs per 1,000 CPU s |
+|---|---|---|---|---|---|
+| lgg | 43 | 0.9 % | 14.3 | 5,724 | 7.5 |
+| law1 | 17 | 0.4 % | 11.7 | 2,718 | 6.3 |
+| some class | 47 | 1.0 % | | | |
+
+Repaired by lgg only 30, by law1 only 4. Own completion of the targets: rule limit 3,609, term size 485, time 342,
+unorientable 181; none ends. Against P19: (a) HELD (law1 17). (b) HELD (lgg 43, I said 15 to 45). (c) the lgg
+repairs not settled before number 30, the top of my range (2 to 30, median guess 10).
+
+**Level 3 after the full run** (`python -m p8.repair9 l3`, 01:33; 136 distinct repair systems from open and
+development laws): 97 open entries hold in some repair system; 50 were settled before tonight; **47 are new**:
+30 own targets and 17 through a system made for another law (16 hard-tier entries in the 5-rule system of H1198,
+H1566 and H1829; O0455 in the system of O0456 and of development law p8t:11778). Entries settled in any way: 72
+before tonight, 119 now. **All 47 are CONTROL settlements (fixed rule; no adapter). Adapter-only: 0.**
+
+**Kernel replay** (`p8/repair_lean.py`; own targets with the law in the system, and every new entry as a theorem in
+the system on record, entry or mirror image): kernel certificates for 20 of the 47: H0280, H1198, H1566, H1768,
+H2704, H2771, H3226, H3887, O0019, O0094, O0095, O0242, O0443, O0444, O0456, O1005, O1018, O1097, O1490, O1536.
+The other 27 are EXACT-checked only (p8.kb9): the program's one-step product is not a model under any of the four
+rule priorities, or a `grind` step fails, or Lean times out at isDefEq, or more than 150 case splits. Judge,
+Trace-Tree and public-record checks: not run. No novelty is claimed.
+
+**Order-8 development pool, mined** (16,452 laws; lgg and law1): repaired 357 (2.2 %): lgg 282, law1 343, lgg only 14.
+**Training rows** (`rows2`, 01:33): 499 certified repairs on 389 development laws (58 are not a one-step
+generalisation of the law); 41 laws held out (4 with such a repair); 1,104 rows per arm with mirror images.
+Prompt 134 tokens median (186 max) with the trace, 48 without; target 14 median (69 max). The control's repairs
+on open laws have 29 tokens median, 81 max.
+
+**Box run 7 (the user runs it; decided by the user at about 08:30: "Use the box").** Qwen3.5-2B through Unsloth,
+rank 32, at most 300 steps or 7 minutes on the 1,104 rows; 4 proposals per law, exact acceptance (completion of
+law + proposal ends, 1 s); laws: the 41 held-out development laws, then the 4,617 open targets in a fixed random
+order, 50 minutes of proposing at most. Then the facts arm (no trace in the prompt) on the first 1,041 laws.
+Afterwards on the laptop: Level 3 of every accepted system, comparison with the fixed rule, kernel replay.
+
+**Prediction P21.**
+- (a) held-out development laws (41 with a known repair): trace arm settles 15 to 30; trace minus facts between
+  -3 and +6 (37 of the 41 have a repair that generalises the law itself, which needs no trace).
+- (b) open targets reached: the trace arm settles 10 to 35; of these, not settled before tonight 4 to 20; **not
+  settled by the fixed rule either: 0 to 4, median guess 1.**
+- (c) new open entries through adapter-written systems only (Level 3 included): 0 to 5; at least one: odds 40 %.
+- (d) per second the fixed rule stays ahead on the open laws (it cost 8,442 CPU s for 47 laws: 5.6 per 1,000 s).
