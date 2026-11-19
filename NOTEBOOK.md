@@ -2645,3 +2645,52 @@ learned where repairs lie can win per unit cost: a few guesses instead of a thou
 not help (0 of 93). With 2 examples there is nothing to train on yet: certified beyond-class repairs have to be
 mined first on development laws (CPU), then the adapter trained on them and tested on held-out development laws
 whose only known repairs are beyond the classes, against the random-edit control at matched cost.
+## 2026-11-19 10:28:38 — The user's correction: the LoRA must not be stuck at one-step work; the repair becomes a multi-step loop; prediction P24 (before the run)
+
+User (after P23): "Thats bad LoRA engineering if we are making it get stuck at one step work!" Agreed. Every adapter
+so far was trained to write ONE answer that must finish the job alone (one system, or one added rule). Completion is
+itself a multi-step process, and David's mechanism is a loop: certified obstruction -> proposed repair -> the checker
+returns the NEW obstruction -> next repair. The adapter belongs inside that loop.
+
+**Multi-step repair (the task from now on).** State: the law L, the rules G = (g_1, ..., g_t) added so far, and the
+trace of the failed exact completion of L + G (the rules it derived). Action: one more rule g_{t+1}. The checker
+(p8.kb9) answers exactly: the completion of L + G + g ends (certificate: a model with two elements), or it collapses
+(the state is dead: a certified failure), or it derives a new trace (next state). Training rows (I7): every step of
+a chain that ends in a certificate, on development laws. Controls: the same loop with the fixed classes (lgg, law1,
+der1) at every step, beam search, and random edits. Why this is where an adapter can win: the number of chains
+grows as (menu size)^depth, so a control must cut the beam, while a proposer that has learned the step needs a few
+guesses per step.
+
+**First question: do chains repair laws that no single step repairs?** `python -m p8.repair9 chain --set train`:
+the order-7 development laws that no single fixed-class rule repairs (513); at every step the fixed classes on the
+current trace; beam 30 (states that are still deriving rules first, then the least explosive); depth 3; 0.3 s per
+completion. A hit at depth 2 or 3 is a certified multi-step repair; when its last rule alone also repairs the law it
+is counted apart (a single-step repair outside the classes that the chain found).
+
+**Prediction P24.** (a) chains repair 1 to 8 % of the 513 laws (median 3 %); (b) of these, the last rule alone
+suffices for 30 to 60 %; (c) depth 3 adds less than depth 2.
+## 2026-11-19 10:44:24 — P24 outcome: chains of fixed-class steps repair 0.9 % more; half of all conjectured steps collapse
+
+`python -m p8.repair9 chain --set train` (10:28 to 10:43, 12 workers, 15-minute time box; `runs8/repair/chain_train.jsonl`).
+466 of the 513 order-7 development laws that no single fixed-class rule repairs (own completion: rule limit 379,
+unorientable 59, term size 21, time 7). Beam 30, depth 3, the fixed classes on the current trace at every step.
+
+| | count |
+|---|---|
+| laws repaired by a chain | 4 (0.9 %): depth 2, genuinely two-step 3; depth 2 with the last rule alone sufficing 1; depth 3 0 |
+| completions checked | 735,595 (1,579 per law) |
+| dead states (the added rules collapse the theory) | 387,241 (52.6 %) |
+| open states by depth | 10,228 / 164,595 / 173,208 |
+| CPU | 10,613 s: 0.38 laws per 1,000 CPU s |
+
+The four: train:485, train:162, train:282 (two steps each) and train:522 (`x = (y*((y*x)*z))*(x*y)` then
+`x = (y*x)*(x*z)`; the random edits of P23 found another repair of the same law).
+Against P24: (a) WRONG, low (0.9 %; I said 1 to 8, median 3); (b) 1 of 4 (I said 30 to 60 %); (c) HELD.
+
+**Reading.** Multi-step repairs exist where single steps fail, but a beam over fixed menus finds few of them, at
+about 2,600 CPU s each. The loop is right; its steps must come from a learned proposer that is not tied to the
+fixed menus. There are no supervised rows for that: such a proposer has to be trained by certified self-training
+(propose, check exactly, learn from its own certified chains, and from the certified failures: 387,241 collapses on
+record here). That needs many thousands of proposals per round. The 27B on the box writes about one per second in
+short runs, so the rounds belong on the laptop GPU with a small model, which `tools.gpu_preflight` reports as
+capped (09:11, after the restart).

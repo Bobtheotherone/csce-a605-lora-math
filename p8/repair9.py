@@ -270,6 +270,114 @@ def explore_table(name):
     return 0
 
 
+# ------------------------------------------------------------------ chains: repairs in several steps (2026-11-19, user's point)
+def is_collapse(e) -> bool:
+    """an equation that forces every model to be trivial: var = other var, or var = a term without that var"""
+    a, b = e
+    if kb9.is_var(a) and kb9.is_var(b):
+        return a != b
+    for u, w in ((a, b), (b, a)):
+        if kb9.is_var(u) and u not in kb9.occ(w):
+            return True
+    return False
+
+
+def step_check(G, L, t_each: float, kw=None):
+    """the completion of L with the added equations G: ('ok', rules) when it ends (a certificate), ('dead', None)
+    when it derives a collapse (G is inconsistent with a nontrivial model of L), else ('open', the rules derived so
+    far = the trace the next step sees)"""
+    c = kb9.complete(list(G) + [(L[1], L[0])], time_limit=t_each, **(kw or CHECK_KW))
+    if c["ok"] and c["rules"]:
+        return "ok", c["rules"], ""
+    if c["why"] == "unorientable equation" and c["obstructions"] and is_collapse(c["obstructions"][-1]):
+        return "dead", None, c["why"]
+    return "open", c["rules"], c["why"]
+
+
+def menu(rules, n_der: int = 20) -> list:
+    m = candidates(rules)
+    return list(dict.fromkeys(m["lgg"] + m["law1"] + m["der1"][:n_der]))
+
+
+def _chain(args):
+    """beam search over chains of added rules, every step from the fixed classes applied to the CURRENT trace (the
+    rules derived by the failed completion of the law with the rules added so far).  States whose completion
+    collapses are dead; the others are kept, the least explosive first (smallest total size of the derived rules)."""
+    tid, law, beam, depth, t_each = args
+    L = parse_law(law)
+    t0 = time.perf_counter()
+    c = trace(L)
+    rec = {"id": tid, "law": law, "checks": 0, "dead": 0, "hit": None, "levels": []}
+    if c["ok"]:
+        rec["direct"] = True
+        return rec
+    states, seen = [((), c["rules"])], set()
+    for d in range(1, depth + 1):
+        nxt, n_open = [], 0
+        for G, rules in states:
+            for g in menu(rules):
+                key = frozenset(G + (g,))
+                if g in G or key in seen:
+                    continue
+                seen.add(key)
+                rec["checks"] += 1
+                st, rs, why = step_check(G + (g,), L, t_each)
+                if st == "ok":
+                    rec["hit"] = {"depth": d, "chain": [text(*x) for x in G + (g,)], "rules": [text(a, b) for a, b in rs]}
+                    if d > 1:
+                        rec["hit"]["last_alone"] = repaired(g, L, t_each) is not None
+                    rec["secs"] = round(time.perf_counter() - t0, 2)
+                    return rec
+                if st == "dead":
+                    rec["dead"] += 1
+                    continue
+                n_open += 1
+                # a state stuck on an equation it cannot orient comes after one that is still deriving rules
+                nxt.append((G + (g,), rs, (why == "unorientable equation", sum(kb9.size(a) + kb9.size(b) for a, b in rs[:8]))))
+        rec["levels"].append({"depth": d, "open": n_open})
+        nxt.sort(key=lambda z: z[2])
+        states = [(G, rs) for G, rs, _ in nxt[:beam]]
+        if not states:
+            break
+    rec["secs"] = round(time.perf_counter() - t0, 2)
+    return rec
+
+
+def cmd_chain(a):
+    """do repairs in several steps exist where one step fails?  development laws that no single fixed-class rule repairs"""
+    if not K.on_ac():
+        K.log("on battery: not starting")
+        return 2
+    src = [json.loads(x) for x in (OUT / f"land_{a.set}.jsonl").read_text().splitlines()]
+    todo = [r for r in src if not r.get("direct") and not any(v["hit"] for v in r.get("classes", {}).values())]
+    random.Random("chain").shuffle(todo)
+    todo = todo[:a.limit or 200]
+    jobs = [(r["id"], r["law"], a.beam, a.depth, a.t_each) for r in todo]
+
+    def show(rec):
+        if rec["hit"]:
+            h = rec["hit"]
+            K.log(f"CHAIN {rec['id']} depth {h['depth']}{' (last rule alone also repairs)' if h.get('last_alone') else ''}: {' | '.join(h['chain'])[:160]}")
+    _pool_run(_chain, jobs, OUT / f"chain_{a.set}.jsonl", a.workers, a.minutes, show)
+    return chain_table(a.set)
+
+
+def chain_table(name):
+    recs = [r for r in (json.loads(x) for x in (OUT / f"chain_{name}.jsonl").read_text().splitlines()) if not r.get("direct")]
+    hits = [r for r in recs if r["hit"]]
+    by = {}
+    for r in hits:
+        k = f"depth {r['hit']['depth']}" + (" (last rule alone suffices)" if r["hit"].get("last_alone") else "")
+        by[k] = by.get(k, 0) + 1
+    secs = sum(r["secs"] for r in recs)
+    print(f"chain_{name}: {len(recs)} development laws that no single fixed-class rule repairs; repaired by a chain {len(hits)} "
+          f"({len(hits) / max(1, len(recs)):.1%}) {by}; checks {sum(r['checks'] for r in recs)}, dead states {sum(r['dead'] for r in recs)}; "
+          f"{secs:.0f} CPU s, {1000 * len(hits) / max(secs, 1e-9):.2f} laws per 1,000 CPU s")
+    for r in hits[:15]:
+        print(f"   {r['id']:<14}depth {r['hit']['depth']}: {' | '.join(r['hit']['chain'])[:150]}  ({len(r['hit']['rules'])} rules)")
+    return 0
+
+
 def repaired(g, L, t_each: float):
     """the completed system of {L, g} (list of rules) when the exact completion ends, else None"""
     c = kb9.complete([g, (L[1], L[0])], time_limit=t_each, **CHECK_KW)
@@ -977,7 +1085,9 @@ def cmd_runs(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore"])
+    ap.add_argument("cmd", choices=["land", "table", "syn", "syn_finish", "rows", "run", "runs", "pool", "rows2", "export", "l3", "explore", "chain"])
+    ap.add_argument("--beam", type=int, default=10)
+    ap.add_argument("--depth", type=int, default=3)
     ap.add_argument("--n-cand", dest="n_cand", type=int, default=250, help="explore: random edits per law")
     ap.add_argument("--split", default="train", choices=["train", "search", "reserve"])
     ap.add_argument("--from", dest="src", default="train", help="rows2: land files (names after land_) with certified repairs, comma-separated")
