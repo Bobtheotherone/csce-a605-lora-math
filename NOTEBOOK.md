@@ -2808,7 +2808,8 @@ loss 1.37 over the first 3 steps, 0.19 over the last 3; peak 58.8 GiB; exit code
 (on the box).
 
 **Slice 0** (box 20:16 to 20:22 UTC). Load 123 s. The 90 s generation time box ended after 16 laws, not 40 (129 s,
-22 new tokens/s). The LoRA wrote 64 programs: 17 parse for the law as written, 33 distinct were checked over both
+22 new tokens/s). The LoRA sampled 64 programs. Identical samples are merged before the check (`dict.fromkeys` in
+`clause_job`); after that, 17 programs parse for the law as written, and 33 distinct checks ran over both
 orientations. Checker 365.5 CPU s; 2 laws killed at the wall. Full table (box terminal):
 - H0455, H0488, H1803, H2308, H2560, H3521: symbolic mask. These are check laws: the laptop budget probe accepted them
   before (`runs8/sweep/budget_probe.jsonl`).
@@ -2847,4 +2848,5 @@ exhaustive, affine family, local search on sizes 4 to 8) found no finite model f
 - LoRA share 1 of 9 = 11 % (predicted 20 to 60 %): REFUTED.
 - The premise of 30 to 40 laws per run failed. Generation, not the checker, limits a run to about 16 laws, and the
   28 CPU workers idle during the 129 s of generation.
-- The LoRA's programs parse 27 % of the time (17 of 64). The cause is not known yet: `proposals.jsonl` is on the box.
+- 17 parsed programs from 64 samples. This count comes after duplicates were merged, so it does not separate parse
+  failures from repeated samples. The raw samples are in `proposals.jsonl`, on the box.
