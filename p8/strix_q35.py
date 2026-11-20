@@ -37,7 +37,11 @@ def main(argv=None):
     ap.add_argument("--model", default="unsloth/Qwen3.5-2B")
     ap.add_argument("--rows", default="rowsL_facts_f0.json")
     ap.add_argument("--arm", default="facts", choices=["facts", "act", "trace"])
-    ap.add_argument("--task", default="system", choices=["system", "repair"],
+    ap.add_argument("--init-adapter", dest="init_adapter", default="", help="load this LoRA and continue TRAINING it")
+    ap.add_argument("--cap", type=float, default=40.0, help="clause task: seconds per law for the checker (LoRA programs, then the symbolic arm)")
+    ap.add_argument("--wall", type=float, default=55.0, help="clause task: hard wall-clock limit of one law's checker process")
+    ap.add_argument("--train-only", dest="train_only", action="store_true", help="save the adapter and stop (no proposing)")
+    ap.add_argument("--task", default="system", choices=["system", "repair", "clause"],
                     help="repair (2026-11-19, p8.repair9): the proposal is one more rule; accepted when the completion of law + rule ends")
     ap.add_argument("--rows-dir", dest="rows_dir", default="", help="folder of the rows file (default runs8/tm, or runs8/repair for --task repair)")
     ap.add_argument("--t-each", dest="t_each", type=float, default=1.0)
@@ -84,7 +88,14 @@ def main(argv=None):
     from p8 import strix_check as C
     from p8.strix_bench import Monitor, test_laws
     from p8.lora8b import lr_at
-    if a.task == "repair":
+    alphabet = C.ALPHABET
+    if a.task == "clause":
+        from p8 import clausebox as B
+        make_prompt = lambda r: B.prompt(r["law"])
+        check_fn = None                               # one checker process per law (B.solve via `p8.clausebox one`)
+        rows_dir = LAB / (a.rows_dir or "runs8/clause")
+        alphabet = B.DSL_CHARS
+    elif a.task == "repair":
         from p8 import repair9 as R
         make_prompt = lambda r: R.prompt(a.arm, r["law"], r.get("derived") or [])
         check_fn = R.check_seed_text if a.seed_secs else (R.check_chain_text if a.chain_secs else R.check_text)
@@ -127,6 +138,11 @@ def main(argv=None):
         log(f"adapter loaded from {a.adapter}; unexpected keys {len(getattr(r_, 'unexpected_keys', []) or [])}")
         res["train"] = {"adapter": a.adapter}
     else:
+        if a.init_adapter:                        # continue training an adapter of an earlier quick run
+            from safetensors.torch import load_file
+            from peft import set_peft_model_state_dict
+            r_ = set_peft_model_state_dict(model, load_file(str(Path(a.init_adapter) / "adapter_model.safetensors")))
+            log(f"training continues from {a.init_adapter}; unexpected keys {len(getattr(r_, 'unexpected_keys', []) or [])}")
         rows = json.loads((rows_dir / a.rows).read_text())
         enc = [(enc_s(e["prompt"]), enc_s(" " + e["target"] + "\n")) for e in rows]
         lens = sorted(len(x) + len(y) for x, y in enc)
@@ -213,6 +229,13 @@ def main(argv=None):
         gc.collect()
         torch.cuda.empty_cache()
         log(f"after training: {torch.cuda.memory_allocated() / 2 ** 30:.1f} GiB allocated on the GPU")
+        if a.train_only:
+            res["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            mon.stop_flag = True
+            (out / "summary.json").write_text(json.dumps(res, indent=1))
+            print("SUMMARY " + json.dumps({"name": a.name, "train": {k: v for k, v in res["train"].items() if k != "loss_curve" and k != "hw"},
+                                           "adapter": str(out / "lora")}), flush=True)
+            return 0
 
     # ---------------------------------------------------------------- propose (GPU) and check exactly (CPU workers)
     if a.laws:
@@ -231,10 +254,10 @@ def main(argv=None):
     t0 = time.time()
     for i, s in enumerate(tok.batch_decode([[j] for j in range(V)], skip_special_tokens=False)):
         if "\n" in s:
-            if set(s.replace("\n", "").replace("\r", "")) <= C.ALPHABET:
+            if set(s.replace("\n", "").replace("\r", "")) <= alphabet:
                 allow[i] = 0.0
                 stops.append(i)
-        elif s and set(s) <= C.ALPHABET:
+        elif s and set(s) <= alphabet:
             allow[i] = 0.0
     eos = [e for e in ([tok.eos_token_id] if isinstance(tok.eos_token_id, int) else list(tok.eos_token_id or [])) if e is not None]
     for e in eos:
@@ -247,7 +270,26 @@ def main(argv=None):
 
     mon.mark = "generate"
     tok.padding_side = "left"
-    pool = mp.get_context("spawn").Pool(a.workers)
+    if a.task == "clause":
+        import subprocess
+        from concurrent.futures import ThreadPoolExecutor
+
+        def clause_job(r, xs):
+            """one law: the LoRA's programs, then the symbolic arm, in a separate process with a hard wall clock"""
+            t1 = time.time()
+            try:
+                cp = subprocess.run([sys.executable, "-m", "p8.clausebox", "one", "--id", r["id"], "--law", r["law"],
+                                     "--progs", json.dumps([x for x in dict.fromkeys(xs) if x]), "--cap", str(a.cap)],
+                                    capture_output=True, text=True, timeout=a.wall, cwd=str(LAB))
+                line = next((l for l in cp.stdout.splitlines() if l.startswith("REC ")), None)
+                if line:
+                    return json.loads(line[4:])
+                return {"id": r["id"], "law": r["law"], "accepted": False, "error": (cp.stderr or "")[-300:], "secs": round(time.time() - t1, 1)}
+            except subprocess.TimeoutExpired:
+                return {"id": r["id"], "law": r["law"], "accepted": False, "killed": True, "secs": round(time.time() - t1, 1)}
+        pool = ThreadPoolExecutor(a.workers)
+    else:
+        pool = mp.get_context("spawn").Pool(a.workers)
     pending, props = [], {}
     plog = (out / "proposals.jsonl").open("w")            # every proposal is on disk before its check is asked for
     torch.cuda.reset_peak_memory_stats()
@@ -258,7 +300,7 @@ def main(argv=None):
         for c0 in range(0, len(order), a.gen_batch):
             part = [tests[i] for i in order[c0:c0 + a.gen_batch]]
             if c0 and (c0 // a.gen_batch) % 5 == 0:
-                done_now = sum(1 for p in pending if p.ready())
+                done_now = sum(1 for p in pending if (p.done() if hasattr(p, "done") else p.ready()))
                 log(f"proposed for {c0} of {len(order)} laws in {time.time() - t_gen:.0f} s; exact checks finished for {done_now} of {len(pending)}")
             enc_p = tok([make_prompt(r) for r in part], return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
             torch.manual_seed(a.seed * 100003 + c0)
@@ -275,7 +317,10 @@ def main(argv=None):
             plog.flush()
             for i, r in enumerate(part):
                 xs = props[r["id"]]
-                extra = ((a.t_each,) + ((a.seed_secs,) if a.seed_secs else ((a.chain_secs,) if a.chain_secs else ()))) if a.task == "repair" else ()
+                if a.task == "clause":
+                    pending.append(pool.submit(clause_job, r, xs))
+                    continue
+                extra =((a.t_each,) + ((a.seed_secs,) if a.seed_secs else ((a.chain_secs,) if a.chain_secs else ()))) if a.task == "repair" else ()
                 jobs = [((r["id"], n), x, r["law"]) + extra for n, x in enumerate(dict.fromkeys(xs)) if x]
                 pending.append(pool.map_async(check_fn, jobs))
             if a.gen_secs and time.time() - t_gen > a.gen_secs:
@@ -285,6 +330,29 @@ def main(argv=None):
     plog.close()
     gen_secs = time.time() - t_gen
     mon.mark = "check"
+    if a.task == "clause":
+        recs = [p.result() for p in pending]
+        pool.shutdown()
+        wins = [x for x in recs if x.get("accepted")]
+        by = {}
+        for x in wins:
+            k_ = x["by"].split(":")[0]
+            by[k_] = by.get(k_, 0) + 1
+        res["propose"] = {"laws": len(recs), "k": a.k, "gen_secs": round(gen_secs, 1), "laws_per_sec": round(len(recs) / max(gen_secs, 1e-9), 2),
+                          "new_tokens_per_sec": round(new_tokens / max(gen_secs, 1e-9)),
+                          "gen_peak_alloc_gib": round(torch.cuda.max_memory_allocated() / 2 ** 30, 2),
+                          "accepted": len(wins), "by": by, "killed": sum(1 for x in recs if x.get("killed")),
+                          "lora_parsed": sum(x.get("lora_parsed", 0) for x in recs), "lora_checked": sum(x.get("lora_checked", 0) for x in recs),
+                          "check_secs": round(sum(x.get("secs", 0) for x in recs), 1), "hw": mon.summary("generate")}
+        res["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+        mon.stop_flag = True
+        (out / "proposals.json").write_text(json.dumps(props))
+        (out / "checks.jsonl").write_text("".join(json.dumps(x) + "\n" for x in recs))
+        (out / "wins.json").write_text(json.dumps(wins, indent=0))
+        (out / "summary.json").write_text(json.dumps(res, indent=1))
+        log("propose:", json.dumps({k: v for k, v in res["propose"].items() if k != "hw"}))
+        print("SUMMARY " + json.dumps({"name": a.name, "load_secs": res["load_secs"], "accepted": len(wins), "by": by, "laws": len(recs)}), flush=True)
+        return 0
     results, systems_of, check_cpu = {}, {}, 0.0
     for p in pending:
         for tup in p.get():

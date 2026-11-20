@@ -2763,3 +2763,29 @@ for all 466 hard laws: 1 law (train:522 by `x = (y*x)*(x*z)`, written for anothe
 **Run 9** (`strix_audit/run9_seeded.sh`, package `repair_pkg3.tgz`): 27B adapter of run 7q, 3 rules per law, 48 new
 tokens, 10 laws per batch, 100 s of proposing, seeded search 20 s per rule; next 40 fresh open laws per slice.
 **Prediction P27.** Per run 30 to 45 laws reached, settled 0 to 1 (expected about 0.2); over five runs 0 to 3.
+## 2026-11-20 00:51:36 — Run 9 slice 0: 0; the clause channel is where the system's yield is; run 10 (27B LoRA + clause checker); prediction P28
+
+**Run 9 slice 0** (box 21:44 to 21:48 UTC): 40 open laws, 105 checks, 125.6 CPU s, settled 0. User: "still 0 settled.
+can you do MUCH stronger LoRA and other engineering ... This is a powerful station".
+
+**Measurements tonight (laptop CPU; law texts and ids only):**
+- Phase-5 engine (unfailing completion with inter-reduction, KBO and LPO both ways, 40 rules) on 140 fresh open
+  laws: 0 (every run stops on the term-size limit within a few steps). A stronger completion does not help.
+- The archive holds what the term-model work missed: the symbolic clause sweep of 2026-11-16 (masks + greedy repairs,
+  3 s per law) accepted clause programs for **995 of 4,016** hard-tier targets; 1,437 more were killed by its time
+  limit. The phase-7 hunt's clause LoRA (Qwen3-8B, L2c-8B) wrote checker-accepted programs for 63 of the 206 hard-tier
+  laws checked (31 %). None of these is kernel-checked; clause models have no automatic Lean replay yet.
+- Budget probe (`runs8/sweep/budget_probe.jsonl`): 56 time-capped hard-tier laws, 400 calls / 40 s: **7 accepted
+  (12.5 %)**, about 340 worker-seconds each.
+- ALPS-open laws without a finite model, never clause-swept (`runs8/clause/open_probe.jsonl`): 42 laws, 30 s each:
+  **10 accepted (23.8 %)**, 1,212 worker-seconds; every program passes 200 random concrete tests.
+
+**Run 10** (`strix_audit/run10_clause.sh`, `strix_out/clause_pkg.tgz`; module `p8/clausebox.py`). Training rows:
+353 certified programs of 238 non-open laws (phase-6 archive; 17 rows dropped as firewall classes, incident B2;
+every stored program models the law as written: checked on 160 rows). The 27B LoRA is trained in quick rounds
+(`run10.sh train`, 150 s each, continued from the previous round). Each quick run: 4 programs per law from the
+LoRA; per law one checker process (LoRA programs first, both orientations, then the symbolic arm), 35 s / 50 s wall.
+Targets (`runs8/clause/targets.json`): 7 check laws, then 1,234 ALPS-open laws, then 2,064 time-capped hard-tier laws.
+
+**Prediction P28.** Per propose run of about 30 to 40 laws: accepted 4 to 12; the 7 check laws of slice 0 all
+accepted; LoRA-written share of the acceptances 20 to 60 %.
