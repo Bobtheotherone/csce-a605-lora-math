@@ -2799,3 +2799,52 @@ INSIDE the except block, where the exception's frames still hold the activations
 freed and every retry failed. Fix: micro-batches by a budget of 320 padded positions (rows x longest row; steps 1 to 3
 used up to about 480), rows over 160 tokens dropped (10 of 353), clean-up outside the except block with garbage
 collection, and every micro-batch's logits and loss released before the next.
+
+## 2026-11-20 11:54:27 — Run 10 round 1 and slice 0: 9 accepted (8 symbolic, 1 LoRA); O1593 new to the lab, symbolic; outcome P28
+
+**Training round 1** (box 10:03 to 10:08 UTC; log in `runs8/clause/r10_s0_box_result.txt`): the fix held. 343 rows
+(10 over 160 tokens dropped); the 150 s time box stopped it after 23 of 40 steps (first step 25.3 s, then 5.6 s per step);
+loss 1.37 over the first 3 steps, 0.19 over the last 3; peak 58.8 GiB; exit code 0. Adapter `runs8/strix/r10_train1/lora`
+(on the box).
+
+**Slice 0** (box 20:16 to 20:22 UTC). Load 123 s. The 90 s generation time box ended after 16 laws, not 40 (129 s,
+22 new tokens/s). The LoRA wrote 64 programs: 17 parse for the law as written, 33 distinct were checked over both
+orientations. Checker 365.5 CPU s; 2 laws killed at the wall. Full table (box terminal):
+- H0455, H0488, H1803, H2308, H2560, H3521: symbolic mask. These are check laws: the laptop budget probe accepted them
+  before (`runs8/sweep/budget_probe.jsonl`).
+- H1066: written by the LoRA. Also a check law: the LoRA's text is identical to the mask program the budget probe
+  found in 3.2 s.
+- O0798: symbolic mask, the same program the laptop open probe accepted this morning (`runs8/clause/open_probe.jsonl`).
+- O1593 `x = y*(x*(y*((z*x)*((x*(w*y))*y))))`: symbolic mask
+  `S(z,x,h1) & S(w,y,h2) & S(x,h2,h3) & S(h3,y,h4) & S(h1,h4,h5) => C(y,<x,<y,h5>>,x)`. NEW to the lab: the open
+  probe killed it at 45 s.
+- Not accepted: O0172, O1554, O1509, O0354, O0178, O0810, O0229.
+
+**Vetting on the laptop** (`python -m tools.vet_clause_r10 all 3000`, records in `runs8/clause/r10_s0_vet.jsonl`).
+- `clause6.check_law` re-accepts all 9; O1593 alone takes 25 to 28 s.
+- `clause6.semantic_test`: 1,000 of 1,000 for each.
+- New independent evaluator `p8/clausever.py`. It has its own parsers, its own unifier with occurs check, and its own
+  SLD solver for the least fixed point. It shares no code with protected/phase5 or phase6. An undecided answer counts
+  as a failure.
+- Evaluator result: PASS for all 9, with 0 failures, 0 undecided and 0 cycles. Inputs: every assignment of trees with
+  at most two internal nodes over two atoms (234,256 for four variables); 3,000 random assignments from a pool that
+  holds clause-firing trees; and 474 to 1,496 targeted assignments per law in which an inner product of the law
+  receives a firing pair.
+- This is evidence; the proof is the checker's case analysis. No Lean.
+
+**What this settles.** ALPS (frozen extract) lists O1593 and O0798 as OPEN. Our finite sweep (sizes 2 and 3
+exhaustive, affine family, local search on sizes 4 to 8) found no finite model for either.
+- A nontrivial infinite model shows the law is not trivial: it does not imply x = y. In ALPS's labels: OPEN to
+  satisfiable.
+- Whether a nontrivial finite model exists stays open, so this is NOT an Austin classification.
+- Novelty against the Trace-Tree repository is undetermined: `tools.tt_check` gives the same verdict for every ALPS
+  entry, and the quarantine stands. Public-record check not done.
+- Credit: the symbolic arm (control). LoRA-only open settlements: still 0.
+
+**Outcome P28.**
+- Accepted 9 (predicted 4 to 12): held.
+- The 7 check laws all accepted: held.
+- LoRA share 1 of 9 = 11 % (predicted 20 to 60 %): REFUTED.
+- The premise of 30 to 40 laws per run failed. Generation, not the checker, limits a run to about 16 laws, and the
+  28 CPU workers idle during the 129 s of generation.
+- The LoRA's programs parse 27 % of the time (17 of 64). The cause is not known yet: `proposals.jsonl` is on the box.
