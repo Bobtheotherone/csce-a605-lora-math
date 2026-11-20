@@ -38,6 +38,9 @@ def main(argv=None):
     ap.add_argument("--rows", default="rowsL_facts_f0.json")
     ap.add_argument("--arm", default="facts", choices=["facts", "act", "trace"])
     ap.add_argument("--init-adapter", dest="init_adapter", default="", help="load this LoRA and continue TRAINING it")
+    ap.add_argument("--micro-tokens", dest="micro_tokens", type=int, default=0,
+                    help="micro-batches by a budget of padded positions (rows x longest row); 0 = by --micro rows")
+    ap.add_argument("--max-row-tokens", dest="max_row_tokens", type=int, default=0, help="drop training rows longer than this")
     ap.add_argument("--cap", type=float, default=40.0, help="clause task: seconds per law for the checker (LoRA programs, then the symbolic arm)")
     ap.add_argument("--wall", type=float, default=55.0, help="clause task: hard wall-clock limit of one law's checker process")
     ap.add_argument("--train-only", dest="train_only", action="store_true", help="save the adapter and stop (no proposing)")
@@ -145,6 +148,10 @@ def main(argv=None):
             log(f"training continues from {a.init_adapter}; unexpected keys {len(getattr(r_, 'unexpected_keys', []) or [])}")
         rows = json.loads((rows_dir / a.rows).read_text())
         enc = [(enc_s(e["prompt"]), enc_s(" " + e["target"] + "\n")) for e in rows]
+        if a.max_row_tokens:                      # 2026-11-20 run 10: a 274-token row in a micro-batch of 4 ran out of memory
+            n0 = len(enc)
+            enc = [(x, y) for x, y in enc if len(x) + len(y) <= a.max_row_tokens]
+            log(f"rows longer than {a.max_row_tokens} tokens dropped: {n0 - len(enc)}")
         lens = sorted(len(x) + len(y) for x, y in enc)
         res["rows"] = len(enc)
         res["tokens_per_row"] = {"mean": round(sum(lens) / len(lens), 1), "max": lens[-1],
@@ -167,7 +174,14 @@ def main(argv=None):
             tot = 0.0
             s0 = 0
             while s0 < len(batch):
-                part = batch[s0:s0 + a.micro]
+                if a.micro_tokens:                # micro-batch by a budget of padded positions, not by a row count
+                    e_ = s0 + 1
+                    while e_ < len(batch) and (e_ + 1 - s0) * max(len(x) + len(y) for x, y in batch[s0:e_ + 1]) <= a.micro_tokens \
+                            and e_ - s0 < a.micro:
+                        e_ += 1
+                    part = batch[s0:e_]
+                else:
+                    part = batch[s0:s0 + a.micro]
                 s0 += len(part)
                 L = max(len(x) + len(y) for x, y in part)
                 ids = torch.full((len(part), L), pad, dtype=torch.long, device=dev)
@@ -178,22 +192,36 @@ def main(argv=None):
                     ids[i, :len(z)] = torch.tensor(z, device=dev)
                     lab[i, len(x):len(z)] = torch.tensor(y, device=dev)
                     att[i, :len(z)] = 1
+                oom = False
                 try:
                     logits = model(input_ids=ids, attention_mask=att).logits[:, :-1]
                     tgt = lab[:, 1:]
                     sel = tgt != -100
                     loss = F.cross_entropy(logits[sel].float(), tgt[sel], reduction="sum") / n_tok
                     loss.backward()
+                    lv = float(loss.detach())
+                    del logits, loss, tgt, sel                # nothing of this micro-batch stays alive into the next
                 except torch.OutOfMemoryError:
-                    if a.micro == 1:
-                        raise
+                    oom = True
+                if oom:
+                    # the clean-up happens OUTSIDE the except block: inside it the exception's frames still hold the
+                    # activations of the failed forward pass, so emptying the cache there frees nothing (run 10)
+                    import gc
+                    logits = loss = tgt = sel = None
                     del ids, lab, att
+                    gc.collect()
                     torch.cuda.empty_cache()
-                    a.micro = max(1, a.micro // 2)
+                    if (a.micro_tokens and a.micro_tokens <= 64) or (not a.micro_tokens and a.micro == 1):
+                        raise RuntimeError("out of GPU memory even at the smallest micro-batch")
+                    if a.micro_tokens:
+                        a.micro_tokens = max(64, a.micro_tokens // 2)
+                    else:
+                        a.micro = max(1, a.micro // 2)
                     s0 -= len(part)                      # redo this part with the smaller micro-batch
-                    log(f"out of GPU memory: micro-batch is now {a.micro}")
+                    log(f"out of GPU memory: micro-batch is now {a.micro_tokens or a.micro} {'positions' if a.micro_tokens else 'rows'}; "
+                        f"{torch.cuda.memory_allocated() / 2 ** 30:.1f} GiB allocated after the clean-up")
                     continue
-                tot += float(loss.detach())
+                tot += lv
                 tok_real += int(att.sum())
             if not math.isfinite(tot):
                 log(f"non-finite loss at step {step + 1}: stopping")

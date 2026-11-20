@@ -2789,3 +2789,13 @@ Targets (`runs8/clause/targets.json`): 7 check laws, then 1,234 ALPS-open laws, 
 
 **Prediction P28.** Per propose run of about 30 to 40 laws: accepted 4 to 12; the 7 check laws of slice 0 all
 accepted; LoRA-written share of the acceptances 20 to 60 %.
+## 2026-11-20 01:01:21 — Run 10 training round 0: out of GPU memory at step 4; fix
+
+Box log (09:54 to 09:59 UTC): load 133.7 s; 353 rows (mean 86.1 tokens, max 274); steps 1 to 3 fine (loss 1.85, 1.14,
+0.81; 5.4 s per step after a 95.7 s first step; peak 59.7 GiB); step 4 drew the longest rows: out of memory with a
+micro-batch of 4, then 2, then 1 (62.6 GiB allocated at the end). Two faults of mine: (1) a fixed number of rows per
+micro-batch lets a 274-token row with three others exceed memory; (2) the clean-up after an out-of-memory error ran
+INSIDE the except block, where the exception's frames still hold the activations of the failed pass, so nothing was
+freed and every retry failed. Fix: micro-batches by a budget of 320 padded positions (rows x longest row; steps 1 to 3
+used up to about 480), rows over 160 tokens dropped (10 of 353), clean-up outside the except block with garbage
+collection, and every micro-batch's logits and loss released before the next.
