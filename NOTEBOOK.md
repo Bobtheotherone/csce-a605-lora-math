@@ -2850,3 +2850,62 @@ exhaustive, affine family, local search on sizes 4 to 8) found no finite model f
   28 CPU workers idle during the 129 s of generation.
 - 17 parsed programs from 64 samples. This count comes after duplicates were merged, so it does not separate parse
   failures from repeated samples. The raw samples are in `proposals.jsonl`, on the box.
+
+## 2026-11-20 12:22:25 — 20-agent swarm on the three objections (Austin, kernel, novelty); predictions P29
+
+**Request (user, after slice 0).** "Can we make this a much more serious engineering feat? ... a 20 subagent swarm.
+Each agent contributes meaningful engineering work and code ... all agents may work in parallel ... All agent use
+ultrathink and are Opus 5.5 with Max reasoning." This explicitly lifts the standing no-swarm preference for this task.
+
+**Facts that shape the plan (checked 12:10 to 12:20).**
+- Hard-tier entries (H, 4,027 on the frozen list) are "admissible and unresolved in the ALPS release of 2026-08-16".
+  ALPS's admissibility means a machine-checked proof that every finite model is trivial, so a nontrivial model of an H
+  entry is an Austin classification.
+- ALPS-OPEN laws (O) lack that proof, so O1593 needs a finite-collapse proof of its own.
+- The 2026-11-16 symbolic sweep already holds 995 checker-accepted H programs (994 masks, 1 greedy repair). With 7
+  budget-probe programs, these are about 1,000 Austin candidates, none kernel-checked, novelty against Trace-Tree
+  undetermined.
+- The GPU preflight passes again (12:16, 162 W).
+
+**Roles (two workflows of ten, all concurrent).**
+- A1: equational finite-collapse prover with Mathlib certificates.
+- A2: SMT-guided ground finite-collapse proofs.
+- A3: exact finite-model hunter.
+- A4: theory of finite collapse.
+- B1: certificate-driven Lean replay of clause models.
+- B2: reflective (one-theorem) Lean replay of masks.
+- B3: Lean replay of the exact-only term models.
+- B4: candidate ledger and independent re-verification.
+- C1: models beyond the single mask.
+- C2: mask-hardness certificates.
+- C3: public-record check.
+- C4: ALPS judge integration.
+- D1: fast mask engine.
+- D2: box run 11 package.
+- D3: serendipity scan of clause models and TRIVIAL alarms.
+- E1: LoRA mask proposer trained on certified-valid sets.
+- E2: controls and attribution.
+- E3: LoRA proof proposer for finite collapse.
+- F1: mathematics of masks.
+- G1: complete Austin certificate format.
+
+Shared conventions: MASK FORMAT `<L|D>:<bits>` over post-order non-root inner nodes; HELD-OUT RULE: first hex digit of
+sha256(str(class_key)) in 0-3. Reports: `research/swarm_20261120/<ROLE>.md`; data: `runs8/swarm/<ROLE>/`; no agent
+edits existing files or runs git.
+
+**Predictions P29** (written before launch; guesses).
+- Kernel replay of clause models (B1 or B2): at least one route verifies 80 % or more of a 100-program sample of the
+  995 H masks; O1593 may fail on proof size.
+- Finite collapse (A1, A2, A4, E3):
+  - 6 or more of the 10 public Austin laws proved;
+  - 30 % or more of an H sample re-proved;
+  - 0 to 2 of the 11 ALPS-OPEN laws with models proved;
+  - 0 proofs on HAS_FINITE_MODEL controls (any proof there is a soundness bug).
+- A3 finds finite models for 0 to 2 of the 11 ALPS-OPEN laws and for none of the H candidates.
+- C2: 50 % or more of the term-model entries are mask-hard.
+- C3: no public record settles any candidate; Trace-Tree status stays undetermined for the agents.
+- D3: 10 or more Level-3 settlements beyond the laws the programs were made for; 0 TRIVIAL alarms.
+- D1: 5 times or fewer CPU-seconds per acceptance on the budget-probe laws.
+- E1: the LoRA's first 4 masks contain a valid one on 40 % or more of held-out laws; the symbolic order's first 4 on
+  15 % or fewer.
+- G1: one fully kernel-checked Austin certificate for a public law.
