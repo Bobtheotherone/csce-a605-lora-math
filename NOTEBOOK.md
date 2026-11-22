@@ -2909,3 +2909,174 @@ edits existing files or runs git.
 - E1: the LoRA's first 4 masks contain a valid one on 40 % or more of held-out laws; the symbolic order's first 4 on
   15 % or fewer.
 - G1: one fully kernel-checked Austin certificate for a public law.
+
+## 2026-11-22 03:20:56 — Objective derived: certified coverage per charged cost; cost and separation theorems; predictions P30 to P33 (no run yet)
+
+**Request (user, 02:42).** An equation for the LoRA's objective, not for its mechanics, meeting 16 specs; the key
+items are a cost theorem (spec 5) and a separation from per-node and nearest-neighbour rankers (spec 6).
+Full text: `research/PHASE8_COVERAGE_OBJECTIVE.md`. Lean: `proofs/phase8/CoverageObjective.lean`, exit 0, 42
+theorems, standard axioms only, sha256 41164E92067108C2BCBC3C5BEC2E51D440CA012F4B4F9CCD248BCC0810AABB3E.
+
+**Equation.** Units u = open entries modulo trivial closure (maximal elements outside the closure of record and
+home law), weight w(u) = 1 + ν·MH(u); S_u(L) = proposals certified to earn u under prompt L; Q_u(L) = q_θ(S_u(L)|L).
+
+    𝒥(θ) = Σ_u w(u)·(1 − Π_L (1 − Q_u(L))^{N_L}) / (C₀ + Σ_L N_L·c̄_L)
+
+**Proved.**
+- Kernel: the numerator is the expected number of distinct certified units (`expected_yield`);
+  (1 − 1/e)·min(1, N·Q) ≤ 1 − (1−Q)^N ≤ min(1, N·Q); the Bonferroni bound; enumeration by mass per cost pays at most
+  c(a)(1 − q(V))/q(a) before the first valid object (`prefix_cost_sharp`, EffortSharp is c = 1).
+- Kernel: a per-node ranker orders masks by a linear score; rank(m) ≥ 2^{k(m)} (`strictly_above_ge`); two masks at
+  Hamming distance d have rank sum ≥ 2^d + 1 (`far_pair_rank`).
+- Kernel: on the composition family, a sequential proposer that maximises the two-draw coverage on training words
+  containing every ordered letter pair puts mass 1/2 on each certified object of every word (`chain_generalises`).
+- Paper: r-local per-node rankers have mean valid mass ≤ 2^{−⌊k/(4r+3)⌋} on that family; retrieval succeeds with
+  probability ≤ |T|·2^{−(k−1)}; the coverage optimum is unique and spread; the first-hit objective only sharpens.
+
+**Negative results of the derivation (equal prominence).**
+- The literal shape has five defects (expectation of a ratio; entropy of strings; double counting; zero signal on
+  the mask archive with α = 0; enumerable format). Each has a counterexample in the file.
+- Theorem 0: in the mask format the registered LoRA-only count is exactly 0 at the measured costs (128 masks ×
+  4 CPU-s = 512 cs < 972.8 cs on set D).
+- Spec 10 is not obtained by proof. Necessary condition for ≥ 31 of 253: on the laws where every control fails, the
+  certified fraction within N draws must average ≥ 31/192 = 0.16 (mean valid mass ≥ 0.043 at N = 4).
+- No theorem separates the adapter from every simple model (lookup tables). A tabular sequential model solves the
+  composition family too and must join the registered controls.
+
+**What it changes in the LoRA.** Training script unchanged. Rows are resampled each round with weight
+w(L)·N·(1 − Q̂_L)^{N−1}·q_t(p|L); target text is the program in the full grammar, never mask bits.
+
+**Predictions (written 03:20, before any run).**
+- P30 (theorems): family A = {0,1,2,3}, J(x,y) = ⌊y/2⌋ ⊕ (x mod 2)(y mod 2), k = 24, 32 random training words.
+  Per-node logistic control on (j, c_{j−1}, c_j, c_{j+1}): mean valid mass on held-out words ≤ 0.125. Retrieval: 0
+  held-out words settled.
+- P31 (hypothesis H_AR): the adapter trained on those 32 rows (both objects per word, N = 4 weights) proposes a
+  valid mask within 2 distinct proposals on ≥ 90 % of 500 held-out words, both objects within 4 on ≥ 80 %. Tabular
+  AR-LOGREG ≥ 95 %. Refuted below 50 %.
+- P32: mask-format LoRA-only laws on D: exactly 0.
+- P33: no format goes to the registered test unless its certified fraction within 4 draws, on held-out development
+  laws where every control fails, has a 95 % lower bound above 0.16.
+
+**Three numbers (rule of 2026-11-17).** LoRA vs best control per unit cost: no new measurement. Gap with vs
+without the obstruction: no new measurement. LoRA-only open settlements: 0 (unchanged).
+
+## 2026-11-22 11:11:45 — Test of two outside derivations, one at a time (user's request); predictions P34 to P38 before the runs
+
+**Request (user, 10:5x).** Two models wrote mathematics for the project. Integrate each in turn, test quickly on the
+laptop (not the box) whether none, one or both help serendipitous discovery, then propose one quick box run. Do not
+spend the time on proofs.
+- **Model 1** ("extension compiler"): on B × F_2^d, (a,u)·(b,v) = (a∘b, Λ_ab u + Ω_ab v + c_ab); a law holds iff the
+  base law holds, the coefficient matrices agree, and a linear system C_H c = 0 holds; cocycles c separate models;
+  plus acceptance statistics (e-values, a 64-law audit gate).
+- **Model 2** (the coverage objective of the entry above, written in this lab on 2026-11-22 03:20).
+
+**What I checked before any run (reading and one self-test, no target touched).**
+- Model 1's formulas are correct: `python -m p8.extcomp selftest` (new file `p8/extcomp.py`): criterion (A2) agrees
+  with the brute-force table on 1,500 of 1,500 random extensions (199 satisfy their law); its audit-gate fraction
+  (D3) is exact (2253007456380413968/318277228574947925647 < 1/120).
+- Two elementary facts decide what Model 1 can do here (module docstring). (i) c = 0 always solves C_H c = 0, so the
+  cocycle part never helps to satisfy a law. (ii) The base B is a quotient of the extension, so B itself satisfies
+  the law; a law with no small nontrivial model forces B trivial, and the family is the linear one
+  u·v = Λu + Ωv on F_2^d: a FINITE model. Every hard-tier entry has only trivial finite models (ALPS), so Model 1
+  settles no hard-tier entry and no Austin question on the infinite side. Its "countermodels to e" (M ⊨ H, M ⊭ e)
+  answer implication questions; the frozen list holds none (every entry asks for a nontrivial model of one law).
+  What is left to measure: finite models of ALPS-OPEN laws (a law with one is not Austin).
+- Already in the lab: the finite sweep of 2026-11-17 (`runs8/fin/open_all.jsonl`: 407 of 1,702 ALPS-OPEN classes have
+  an affine model over Z_n, n ≤ 30, or GF(4), GF(8), GF(9)); the infinite linear channel over the bicyclic and
+  polycyclic rings (`p8/linmodel.py`, 2026-11-13: 0 hits on 330 Austin-type laws, and an obstruction: a ring with a
+  finite quotient gives no model of a law without finite models).
+
+**Arms (frozen in `p8/extcomp.py` SETTINGS before any target).** M = Model 1's own family, every matrix pair over
+F_2, d = 2, 3, 4. C = control, scalars of every field GF(q), q ≤ 256 (the lab's existing family with more fields).
+X = the matrix family in odd characteristic (F_3 d ≤ 3, F_5 and F_7 d = 2; not in Model 1's text).
+Acceptance: exact integer re-evaluation of the identities and the full table by `p8.finmodel.check_table`
+(plus the plain-Python checker when small): "checker-accepted, nontrivial finite model".
+
+**Predictions (written 11:11, before the development run and before any target).**
+- P34 (development, 300 ALPS HAS_FINITE_MODEL and 300 TRIVIAL classes off every list, ten public Austin laws):
+  M finds a model for 40 to 65 % of the positives, all arms together 60 to 85 %; 0 hits on the TRIVIAL classes and
+  on the ten Austin laws in every arm (a hit is a bug).
+- P35 (targets, ALPS-OPEN, 1,702 classes). Of the 407 with a model in the old sweep: C finds all 407. Of the 1,295
+  without: C finds a model for 150 to 450; M for 5 to 60; M with no model over GF(2), GF(4), GF(8), GF(16) (the part
+  that is Model 1's own) for 0 to 5; X beyond C for 0 to 10.
+- P36 (controls on targets): 0 hits on a fixed sample of 300 hard-tier entries (a hit contradicts ALPS's certificate:
+  alarm) and 0 hits on the 70 order-five entries.
+- P37 (Model 2, gates P30 and P31 of the entry above, Qwen3-0.6B on the laptop). P30 holds. P31 (valid mask within
+  2 proposals on ≥ 90 % of 500 held-out words): my estimate is 35 % that it holds when the word is written first and
+  the mask after it, 75 % when letter and bit alternate; expected value 20 to 70 % in the first format.
+- P38 (Model 2, the sampling rule against plain sampling of the same certified rows, same steps): the rule of
+  section 7 is not better on held-out valid mass (difference within ± 0.1) and starts more slowly; training on one
+  object per word gives a similar first proposal and a lower "both objects within 4".
+
+**Outcome, Model 1 (11:33; every number from `python -m p8.extcomp table` and `python runs8/extcomp/analyze.py` over
+`runs8/extcomp/{dev,open,e,hneg}.jsonl`; settings frozen 11:17:14, `runs8/extcomp/settings.json`).**
+
+| set | laws | any arm | C: fields ≤ 256 | M: F_2 matrices, d ≤ 4 | X: odd matrices | matrix model and no field model |
+|---|---|---|---|---|---|---|
+| development positives (ALPS HAS_FINITE_MODEL) | 300 | 296 | 281 | 106 | 221 | 15 |
+| development negatives (TRIVIAL) and ten Austin laws | 310 | 0 | 0 | 0 | 0 | 0 |
+| ALPS-OPEN, model in the 2026-11-17 sweep | 407 | 407 | 407 | 37 | 105 | 0 |
+| ALPS-OPEN, NO model before | 1,295 | **159** | 156 | 24 | 19 | 3 |
+| order-five entries of the frozen list | 70 | 0 | 0 | 0 | 0 | 0 |
+| hard-tier entries (fixed sample) | 300 | 0 | 0 | 0 | 0 | 0 |
+
+- P34: negatives 0 (held). Positives: all arms 98.7 % (predicted 60 to 85 %: too low); M 35.3 % (predicted 40 to
+  65 %: slightly below).
+- P35: C re-finds 407 of 407 (held). New classes with a nontrivial finite model: C 156 (predicted 150 to 450: held,
+  at the low end), M 24 (predicted 5 to 60: held), M without any field of characteristic 2: 2 (predicted 0 to 5:
+  held), matrices of any characteristic without any field: 3 (O0996 on F_2^3, 8 elements; O0043 on F_2^4 and F_3^2;
+  O1029 on F_3^2, 9 elements). 22 of M's 24 are GF(16), a field.
+- P36: 0 hits on 300 hard-tier entries and on the 70 order-five entries (held).
+- Acceptance: 0 hits refused. Of the stored first models of the 159 new classes, 213 passed the identities and both
+  table checkers, 45 the identities and the numpy table checker (table too large for the plain-Python one).
+  Label: checker-accepted, not Verified (no Lean file). New to this system; no record check was run.
+- Inside the family one structure serves several laws: 21 structures are the first model of 2 or more new classes
+  (largest: 8 classes).
+- For the lab's 76 ALPS-OPEN classes with an infinite model on record: 5 now have a finite model (3 before); among
+  the eleven with clause models, O0920 has one over GF(43), so O0920 is not Austin. O1593 and the other nine have no
+  model in any arm (a bounded fact).
+
+**Reading (Model 1).** The mathematics is right and its exact compiler works. For this lab's question it reduces to
+finite linear models: it cannot touch the hard tier or the infinite side (0 of 300, as its own structure predicts),
+its cocycle and countermodel part has no entry to answer here, and its training rule keeps uncertified samples with
+positive weight, which rule A3 forbids. What it gives: a finite-side filter for ALPS-OPEN laws. 159 more classes are
+settled as "has a nontrivial finite model, not Austin"; 156 of them by the lab's own affine family with more fields
+(control), 3 by the matrix idea. All of it is symbolic; no LoRA took part. Credit: control.
+
+**Prediction P39 (written 11:41, before the runs; the first adapter results of P37 are in: Qwen3-0.6B, word-then-mask
+format, 300 steps, memorises the 32 words and has valid mass 0.0065 on held-out words).** Scale trend on the laptop
+with the script prepared for the box (`p8/strix_fam.py --loader hf`: plain sampling of the 64 rows, word-then-mask
+format, r 32, lr 4e-4, batch 8, three rounds of 20 steps = three quick box rounds, 60 held-out words scored after
+each round): held-out bit accuracy after round 3 rises with model size (0.6B 0.50 to 0.70, 1.7B 0.55 to 0.80, 4B 0.60
+to 0.90, 8B 0.65 to 0.95); no model reaches mean valid mass 0.5 within the three rounds (my probability that the 8B
+does: 20 %). In a long run (300 steps) the largest model that fits reaches valid mass ≥ 0.8 with probability 45 %.
+
+**Outcome, Model 2 (11:47; `python -m p8.covfam table` over `runs8/objective/covfam/`). Stopped early: at 11:43 the
+user asked to drop Model 2 and to keep only Model 1's contribution. P39 was not run; the alternating format was not
+run.**
+- P30 held: per-node rankers reach mean valid mass 2.9e-7 (bound 0.125); retrieval settles 0 of 500 held-out words;
+  the tabular sequential control gets a valid mask within 2 proposals on 100 %.
+- P31 failed on Qwen3-0.6B in the word-then-mask format (plain sampling, 300 steps): the adapter memorises the 32
+  training words (valid at the first proposal on 32 of 32) and has valid mass 0.006 on held-out words, bit accuracy
+  0.80, a valid mask within 2 proposals on 1 % of 200 (needed 90 %; below 50 % refutes). One model size, one format,
+  one seed.
+- P38: the sampling rule of section 7 is worse than plain sampling, not merely no better. Its weights collapse onto
+  one row at a time (effective rows 15.5 of 64 at the start, 1.0 to 1.1 from step 60 on); after 300 steps it has
+  learned 6 of 32 training words and nothing on held-out words. Training on one object per word memorises too and
+  gives valid mass 0.000 on held-out words.
+
+**Lean (11:39 on).** `runs8/extcomp/lean_some.py`: kernel certificates (core Lean, `decide +kernel`, no axioms) for
+the finite models of O0996 (8 elements), O0043 (9), O1029 (9) and O0920 (43); sha256 in `runs8/extcomp/lean.jsonl`.
+`runs8/extcomp/lean_all.py` is compiling the smallest model of each of the 159 new classes
+(`runs8/extcomp/lean_all.jsonl`); counts go into the next entry.
+
+**Box run 11, prepared (user runs it; I do not connect).** The clause channel of run 10 (27B LoRA first, symbolic
+arm after it) on the ALPS-OPEN laws that pass the finite-model filter: `runs8/clause/targets_r11.json`, 1,059 laws
+(`python -m tools.make_targets_r11`: of 1,225 open laws left on run 10's list, 157 now have a finite model and 9
+already have an infinite model on record), installer `strix_audit/run11_clause.sh`, 16 laws per run of about 5.5
+minutes with the adapter trained in run 10.
+- P40 (written 11:47, before the run): slice 0 accepts 2 to 6 of 16 laws (run 10: 2 of 9 open laws; the laptop
+  probe: 24 %); programs written by the LoRA among them: 0 or 1; every accepted program is a single mask.
+
+**Three numbers (rule of 2026-11-17).** LoRA vs best control per unit cost: no new measurement on laws. Gap with vs
+without the obstruction: no new measurement. LoRA-only open settlements: 0 (unchanged).

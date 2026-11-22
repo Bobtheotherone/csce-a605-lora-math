@@ -1,0 +1,19 @@
+{
+ "written": "2026-11-22 11:46:33",
+ "rule": " (fixed before the file was built; no outcome of a clause check is read):\n  - start from runs8/clause/targets.json (run 10's list and order), entries `open_all:*`, after the first 16\n    entries (slice 0 of run 10 processed entries 0..15);\n  - drop every class with a nontrivial finite model: the sweep of 2026-11-17 (runs8/fin/open_all.jsonl) or an\n    accepted hit of the extension-compiler test of 2026-11-22 (runs8/extcomp/open.jsonl); such a law is not Austin;\n  - drop every class that already has an infinite model on record (runs8/swarm/B4/ledger.jsonl, O ids);\n  - keep the order.\nA law that remains has no nontrivial finite model with a field of at most 256 elements or the small matrix families\n(a bounded fact), so an infinite model found for it is an Austin CANDIDATE (a finite-collapse proof is still needed).\n  ",
+ "counts": {
+  "source_open": 1225,
+  "finite_old": 0,
+  "finite_new": 157,
+  "infinite_on_record": 9,
+  "not_swept": 0
+ },
+ "kept": 1059,
+ "sha256": "c2fcddefb5570953ff03ff93b52e8f4b1b501d5b2cdfe5a9fa356b926d2db02b",
+ "sources": {
+  "runs8/clause/targets.json": "b2c19cf3ae5b5c974ad1e7bcb619acd2bfda273b917f5c11e35d766c0868e72f",
+  "runs8/fin/open_all.jsonl": "87cacb2230293ab62b3cb6e62db4293e238ac4f6a64623f76e0b22f0a8b134cb",
+  "runs8/extcomp/open.jsonl": "811dbf9e8d2aa2f420a46643be6e8ad0bcff58eeb3eae8f47d51931226b8f23b",
+  "runs8/swarm/B4/ledger.jsonl": "9798e51de21d4a29b28cffd76a7530b622b985aa35531cc419eae6af750a33f8"
+ }
+}

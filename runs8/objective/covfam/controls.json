@@ -1,0 +1,33 @@
+{
+ "written": "2026-11-22 11:17:20",
+ "k": 24,
+ "train_words": 32,
+ "held_words": 500,
+ "per_node|both objects|pos=True|smooth=0.5": 1.1920928955078128e-07,
+ "per_node|both objects|pos=True|smooth=0.01": 1.1920928955078128e-07,
+ "per_node|both objects|pos=False|smooth=0.5": 1.1920928955078128e-07,
+ "per_node|both objects|pos=False|smooth=0.01": 1.1920928955078128e-07,
+ "per_node|one object|pos=True|smooth=0.5": 2.1959532708336318e-07,
+ "per_node|one object|pos=True|smooth=0.01": 2.870412115376066e-07,
+ "per_node|one object|pos=False|smooth=0.5": 1.543534697306469e-07,
+ "per_node|one object|pos=False|smooth=0.01": 1.852969909778882e-07,
+ "per_node_best_mean_valid_mass": 2.870412115376066e-07,
+ "per_node_bound": 0.125,
+ "retrieval_words_settled": 0,
+ "ar_tabular|both objects": {
+  "n": 500,
+  "valid_at_1": 1.0,
+  "valid_within_2": 1.0,
+  "both_within_4": 1.0,
+  "mean_valid_mass": 0.9503936690511356,
+  "cells_seen": 32
+ },
+ "ar_tabular|one object": {
+  "n": 500,
+  "valid_at_1": 1.0,
+  "valid_within_2": 1.0,
+  "both_within_4": 0.0,
+  "mean_valid_mass": 0.9023761734724182,
+  "cells_seen": 32
+ }
+}
