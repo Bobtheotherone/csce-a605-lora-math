@@ -14,3 +14,23 @@ external/
 runs7h/
 runs8/
 research/papers/*.pdf
+
+# Local tool settings
+.claude/
+
+# Phase 9 raw solver output, run logs and scratch files stay on the lab machines
+runs9/lean_remote/
+runs9/vmrun/
+runs9/qprover/lean/
+runs9/**/*.out
+runs9/**/*.done
+runs9/**/*.status
+runs9/**/*.p
+runs9/**/*.log
+runs9/**/*.ax
+runs9/**/*.pid
+runs9/**/*.err
+runs9/**/*.in
+runs9/**/*.bak*
+proofs/**/build/
+p9/tc/tcss
