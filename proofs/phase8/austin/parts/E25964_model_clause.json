@@ -1,0 +1,10 @@
+{
+ "half": "model",
+ "form": "alps",
+ "theorem": "solution",
+ "law": "x = (y*((x*x)*y))*(z*z)",
+ "producer": "p8/austin_lean_a.py (premise-free clause); program => C(<y,<<x,x>,y>>,<z,z>,x) (law)",
+ "file": "D:\\Claude\\Project_LoRA\\lab\\proofs\\phase8\\austin\\parts\\E25964_model_clause.lean",
+ "sha256": "c4b0dbd5ee001bf4d37c9617229e20929ccc7b424ac33cff71e4f7cf3b0a683f",
+ "written": "2026-11-20 12:44:00"
+}

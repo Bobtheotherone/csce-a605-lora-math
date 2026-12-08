@@ -1,0 +1,9 @@
+{
+ "half": "model",
+ "law": "x = (y*y)*((x*((y*z)*x))*(y*(x*y)))",
+ "form": "alps",
+ "theorem": "solution",
+ "file": "proofs/phase8/clause/open_open_all_O1083.lean",
+ "sha256": "b59d5c69a7c8b549862df7682524bbd4f658a652716716444a2925119a130b52",
+ "producer": "B1 p8/clauselean.py B1-clauselean-v3 (gen sha256 6864d10a0fe5ebf1); program S(y,z,h1) & S(h1,x,h2) & S(x,y,h3) => C(<y,y>,<<x,h2>,<y,h3>>,x) (law); proposer symbolic:mask; core Lean, axioms Classical.choice,Quot.sound,propext"
+}

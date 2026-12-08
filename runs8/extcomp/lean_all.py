@@ -15,6 +15,7 @@ from p8 import finmodel as F
 
 LAB = Path(__file__).resolve().parents[2]
 OUT = LAB / "runs8" / "extcomp"
+sys.set_int_max_str_digits(0)      # 11:52: a 64-element table is one numeral of more than 4,300 decimal digits
 
 
 def main():

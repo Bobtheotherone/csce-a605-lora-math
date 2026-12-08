@@ -1,0 +1,10 @@
+{
+ "half": "model",
+ "form": "alps",
+ "theorem": "solution",
+ "law": "x = (((y*y)*y)*x)*(y*z)",
+ "producer": "p8/austin_lean_b.py (clause with premises, depth 2); program S(y,z,h1) => C(<<<y,y>,y>,x>,h1,x) (law)",
+ "file": "proofs\\phase8\\austin\\parts\\E28770_model_clause.lean",
+ "sha256": "995e83ed91bbd03ac50f03df9b3796a17db6d72d4a87e6ee6678eef571da2013",
+ "written": "2026-11-20 12:43:01"
+}

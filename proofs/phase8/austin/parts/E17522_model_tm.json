@@ -1,0 +1,15 @@
+{
+ "half": "model",
+ "form": "magma",
+ "theorem": "TM.law",
+ "law": "x = (y*z)*(x*(z*(z*z)))",
+ "carrier": "TM.Tr",
+ "op": "TM.op",
+ "elem_a": "TM.Tr.leaf 0",
+ "elem_b": "TM.Tr.leaf 1",
+ "ne": "by decide",
+ "producer": "p8/leanmodel9.py term model {'rules': 2, 'splits': 2, 'steps': 25, 'vars': 3}",
+ "file": "proofs\\phase8\\austin\\parts\\E17522_model_tm.lean",
+ "sha256": "5c266a011e10f9926e9e23971cbbcfd306f3e094cc0cd8d4282cf0974359f73b",
+ "written": "2026-11-20 12:43:01"
+}

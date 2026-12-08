@@ -1,0 +1,11 @@
+{
+ "half": "model",
+ "form": "alps",
+ "theorem": "solution",
+ "law": "x = y*(x*(y*((y*(y*y))*(z*y))))",
+ "producer": "p8/austin_lean_b.py (clause with premises, depth 1); program S(z,y,h1) => C(y,<x,<y,<<y,<y,y>>,h1>>>,x) (law)",
+ "target_id": "H0170",
+ "file": "D:\\Claude\\Project_LoRA\\lab\\proofs\\phase8\\austin\\parts\\H0170_model_clause.lean",
+ "sha256": "872345e63333a16567081eff084a00445c28069ca04c3f1108947738944c83c7",
+ "written": "2026-11-20 13:36:06"
+}

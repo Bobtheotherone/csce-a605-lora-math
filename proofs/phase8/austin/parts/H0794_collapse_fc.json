@@ -1,0 +1,24 @@
+{
+ "half": "collapse",
+ "form": "canonical",
+ "theorem": "finite_collapse",
+ "law": "x = (((((y*y)*z)*x)*(x*y))*y)*y",
+ "producer": "p8/austincert.py fc v1 (G1)",
+ "target_id": "H0794",
+ "settings": {
+  "method": "p8.austincert.fc_search v1",
+  "levels": [
+   0,
+   1,
+   2
+  ],
+  "max_instances": 60000,
+  "time_limit": 20.0,
+  "truncate": false
+ },
+ "file": "D:\\Claude\\Project_LoRA\\lab\\proofs\\phase8\\austin\\parts\\H0794_collapse_fc.lean",
+ "sha256": "17c892dc3e322faa05052d51cb09cc3588d46ce6c6d29aa9cdd6a1abbfa202a1",
+ "written": "2026-11-20 13:05:41",
+ "sha256_before_narrowing": "eaa2572d4b8ab5ad7205f867de33a8cbcbe66ffc16a2906326d096490313b107",
+ "import_narrowed": "2026-11-20 13:20:33"
+}

@@ -1,0 +1,28 @@
+{
+ "half": "collapse",
+ "form": "canonical",
+ "theorem": "finite_collapse",
+ "law": "x = (((y*y)*y)*x)*(y*z)",
+ "producer": "p8/austincert.py fc (G1)",
+ "search": {
+  "ok": true,
+  "sides": {
+   "R": [
+    1,
+    2
+   ]
+  },
+  "level": 2,
+  "universe": 22,
+  "instances": 10648,
+  "nodes": 11594,
+  "merges": 11583,
+  "passes": 2,
+  "seconds": 0.17
+ },
+ "file": "proofs\\phase8\\austin\\parts\\E28770_collapse_fc.lean",
+ "sha256": "ce80ba54a03a22e9dffb7089c35ff248852eeff0fac107525c14b591314a3d38",
+ "written": "2026-11-20 12:42:45",
+ "sha256_before_narrowing": "81c869c5336305d1453ea35ed167fd1d879ee96f2dbd202d561a420e5deda263",
+ "import_narrowed": "2026-11-20 13:20:33"
+}

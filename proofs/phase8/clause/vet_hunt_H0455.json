@@ -1,0 +1,9 @@
+{
+ "half": "model",
+ "law": "x = (y*(((y*z)*(y*(y*(w*y))))*x))*y",
+ "form": "alps",
+ "theorem": "solution",
+ "file": "proofs/phase8/clause/vet_hunt_H0455.lean",
+ "sha256": "529a0c0bbb8d57757d59cdacc18ad4df95eb2f8896ebbbe067a7c0b91a650800",
+ "producer": "B1 p8/clauselean.py B1-clauselean-v2 (gen sha256 a7cc236c75bbf91d); program S(y,z,h1) & S(w,y,h2) & S(y,h2,h3) & S(y,h3,h4) => C(<y,<<h1,h4>,x>>,y,x) (law); proposer symbolic:mask; core Lean, axioms Classical.choice,Quot.sound,propext"
+}
