@@ -1,0 +1,5 @@
+20:57:58 E23337 n=11 case=A rc=0 secs=4082 found=0 last={"done": {"UNSAT": 296, "SAT": 0, "SPLIT": 62}, "secs": 4081.9}
+20:58:12 E23337 n=11 case=B rc=0 secs=14 found=0 last={"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 14.0}
+22:00:10 E23337 n=11 case=Aplain rc=0 secs=3718 found=0 last={"done": {"UNSAT": 288, "SAT": 0, "SPLIT": 61}, "secs": 3717.4}
+22:00:11 E23337 n=11 case=Bplain rc=0 secs=1 found=0 last={"done": {"UNSAT": 48, "SAT": 0, "SPLIT": 0}, "secs": 0.7}
+22:00:19 E23337 ladder stopped after n=11 (n=12 infeasible tonight, ~x40 per size)

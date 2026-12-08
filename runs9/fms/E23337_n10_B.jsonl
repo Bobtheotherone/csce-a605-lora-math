@@ -1,0 +1,8 @@
+{"header": {"n": 10, "theory": "runs9/night/E23337/reduced_AB.p", "law": "x = ((y*x)*x)*(z*(x*z))", "consts": {"e": 0}, "extra": ["m(e,e) = e"], "vars": 3300, "clauses": 167668, "build_secs": 1.6}}
+{"cube": [0, 2, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 1, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 1, 4], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 3, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 3, 4], "status": "UNSAT", "secs": 0.45}
+{"cube": [0, 2, 3, 1], "status": "UNSAT", "secs": 0.51}
+{"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 3.6}

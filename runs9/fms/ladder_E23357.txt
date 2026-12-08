@@ -1,0 +1,4 @@
+19:50:00 E23357 n=10 case=R rc=0 secs=4 found=0 last={"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 3.6}
+19:51:12 E23357 n=11 case=R rc=0 secs=72 found=0 last={"done": {"UNSAT": 17, "SAT": 0, "SPLIT": 3}, "secs": 72.5}
+20:40:50 E23357 n=12 case=R rc=0 secs=2978 found=0 last={"done": {"UNSAT": 337, "SAT": 0, "SPLIT": 62}, "secs": 2976.9}
+21:31:57 E23357 n=13 STOPPED by hand after ~3060 s: extrapolated ~33 h on 7 workers (x41 per size: 72 s -> 2977 s); records kept in E23357_n13_R.jsonl

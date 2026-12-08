@@ -1,0 +1,5 @@
+c_dchar2__hx
+c_st_C1__hx
+c_st_C1__hx2
+c_dchar2
+c_st_C1

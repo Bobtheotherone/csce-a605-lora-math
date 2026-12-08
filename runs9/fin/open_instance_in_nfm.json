@@ -1,0 +1,23 @@
+{
+ "written": "2026-11-30 17:40:41",
+ "rows": [
+  {
+   "id": "O0068",
+   "law": "x = ((((y*x)*(x*z))*x)*y)*(y*w)",
+   "instance_in_NFM": "x = ((((y*x)*(x*z))*x)*y)*(y*y)",
+   "instance_ids": [
+    "H2653"
+   ],
+   "finite_model_on_record": false
+  },
+  {
+   "id": "O1414",
+   "law": "x = y*((y*x)*(((z*x)*y)*(x*(w*y))))",
+   "instance_in_NFM": "x = y*((y*x)*(((y*x)*y)*(x*(z*y))))",
+   "instance_ids": [
+    "H3130"
+   ],
+   "finite_model_on_record": false
+  }
+ ]
+}

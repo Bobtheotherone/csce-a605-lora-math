@@ -1,0 +1,6 @@
+{"law": "x = ((y*x)*x)*(z*(x*z))", "theory": "runs9/semireg/E23337_A.p", "nf": 0, "k": 1, "m": 13, "n": 13, "extra": [], "vars": 6929, "clauses": 8203, "build_s": 0.0, "solve_s": 0.1, "status": "UNSAT"}
+{"law": "x = ((y*x)*x)*(z*(x*z))", "theory": "runs9/semireg/E23337_A.p", "nf": 0, "k": 2, "m": 10, "n": 20, "extra": [], "vars": 24810, "clauses": 58489, "build_s": 0.1, "solve_s": 85.4, "status": "UNSAT"}
+{"law": "x = ((y*x)*x)*(z*(x*z))", "theory": "runs9/semireg/E23337_B.p", "nf": 1, "k": 1, "m": 13, "n": 14, "extra": [], "vars": 9016, "clauses": 20884, "build_s": 0.2, "solve_s": 0.0, "status": "UNSAT"}
+{"law": "x = ((y*x)*x)*(z*(x*z))", "theory": "runs9/semireg/E23337_B.p", "nf": 1, "k": 2, "m": 10, "n": 21, "extra": [], "vars": 29558, "clauses": 122305, "build_s": 1.3, "solve_s": 0.0, "status": "UNSAT"}
+{"law": "x = ((y*x)*x)*(z*(x*z))", "theory": "runs9/semireg/E23337_B.p", "nf": 1, "k": 3, "m": 7, "n": 22, "extra": [], "vars": 33896, "clauses": 203259, "build_s": 2.1, "solve_s": 1.0, "status": "UNSAT"}
+{"law": "x = ((y*x)*y)*(x*(y*z))", "theory": "runs9/semireg/E23357.p", "nf": 0, "k": 1, "m": 13, "n": 13, "extra": [], "vars": 6760, "clauses": 11057, "build_s": 0.0, "solve_s": 0.1, "status": "UNSAT"}

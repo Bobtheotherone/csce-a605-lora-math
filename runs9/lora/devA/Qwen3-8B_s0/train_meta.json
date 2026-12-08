@@ -1,0 +1,41 @@
+{
+ "finished": "2026-11-30 14:54:52",
+ "name": "devA",
+ "model": "Qwen3-8B",
+ "seed": 0,
+ "rank": 32,
+ "steps": 300,
+ "batch": 16,
+ "rows": 352,
+ "rows_sha256": "c260894eb1a62912bd43f248532589e9297363d99aeb06efb287668121a7c380",
+ "adapter_sha256": "a498d257640eb516b0a56d1737d215f71ed358c40855b2991acfe1bd5fdd012c",
+ "train_seconds": 221.2,
+ "info": {
+  "steps": 300,
+  "r": 32,
+  "n_examples": 352,
+  "seconds": 218.3,
+  "loss_first10": 1.5284173965454102,
+  "loss_last10": 0.023014291748404504,
+  "peak_vram_gb": 20.3
+ },
+ "log": [
+  "{\"step\": 25, \"loss_last25\": 0.7977, \"seconds\": 17.8}",
+  "{\"step\": 50, \"loss_last25\": 0.1665, \"seconds\": 33.9}",
+  "{\"step\": 75, \"loss_last25\": 0.1215, \"seconds\": 50.9}",
+  "{\"step\": 100, \"loss_last25\": 0.087, \"seconds\": 72.1}",
+  "{\"step\": 125, \"loss_last25\": 0.0607, \"seconds\": 95.5}",
+  "{\"step\": 150, \"loss_last25\": 0.0609, \"seconds\": 114.1}",
+  "{\"step\": 175, \"loss_last25\": 0.0432, \"seconds\": 131.7}",
+  "{\"step\": 200, \"loss_last25\": 0.0378, \"seconds\": 148.2}",
+  "{\"step\": 225, \"loss_last25\": 0.0311, \"seconds\": 162.2}",
+  "{\"step\": 250, \"loss_last25\": 0.024, \"seconds\": 182.6}",
+  "{\"step\": 275, \"loss_last25\": 0.0255, \"seconds\": 200.1}",
+  "{\"step\": 300, \"loss_last25\": 0.0234, \"seconds\": 218.0}",
+  "{\"steps\": 300, \"r\": 32, \"n_examples\": 352, \"seconds\": 218.3, \"loss_first10\": 1.5284173965454102, \"loss_last10\": 0.023014291748404504, \"peak_vram_gb\": 20.3}"
+ ],
+ "code_sha256": {
+  "p9/lora9.py": "c40a2461140352f8636be68d7db0fede2907f3b7183b1301f57a82d684fbd58d",
+  "src/qwen5.py": "848fd75364cb18ded3394007860df7933a4d282598e64fcccb3ec76e07104c6b"
+ }
+}

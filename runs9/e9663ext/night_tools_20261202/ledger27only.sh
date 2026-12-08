@@ -1,0 +1,14 @@
+#!/bin/bash
+# ledger27only.sh: recompute the g27 ledger from the summaries already collected (no VM access)
+SP=/tmp/claude-1001/-home-<user>-Documents/35cffed7-2294-4883-996c-bef7da20816e/scratchpad/g9663
+E=/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/runs9/e9663ext
+SSHO="-i $HOME/.ssh/lean_gce_ed25519 -o BatchMode=yes -o ConnectTimeout=20"
+H=$(cat /home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/runs9/lean_remote/host.txt); H2=team@<vm2-ip>
+cd $E
+cat g24g/index.txt g24x/index.txt g24y/index.txt g27m/index.txt g27z/index.txt | sort -u > $SP/index_all27.txt
+SRCS="proofs $SP/out20/g20 $SP/out21/g20 $SP/out20/g21 $SP/out23 $SP/out23d $SP/out23e $SP/ax_g23b.txt $SP/ax_g23d.txt $SP/ax_g23ef.txt $SP/ax_g24b_A.txt $SP/ax_g24g.txt $SP/ax_g24x.txt $SP/ax_g24y.txt $SP/ax_g26g.txt $SP/ax_g26g_fyfb.txt $SP/ax_g27y_all.txt $SP/ax_g27m_all.txt $SP/ax_g27t_all.txt $SP/ax_g27z_all.txt $SP/ax_g27p_all.txt $SP/ax_g27L_all.txt $SP/ax_g27mt_all.txt $SP/ax_g27e_all.txt $SP/ax_g27n_all.txt $SP/ax_g27r_all.txt $SP/ax_g27x2_all.txt $SP/ax_g27x2c_all.txt $SP/ax_g27cs_all.txt $SP/ax_g27zc_all.txt $SP/ax_g27cx_all.txt $SP/ax_g27zs_all.txt $SP/ax_g27pxp_all.txt $SP/ax_g27rzp_all.txt $SP/ax_g27kc_all.txt $SP/ax_g27kc2_all.txt $SP/ax_g27kcs_all.txt $SP/ax_g27mc_all.txt $SP/ax_g27mq_all.txt $SP/ax_g27mf_all.txt $SP/ax_g27tf_all.txt"
+NO_CTS=1 MEMBERSOUT=$SP/members_nocts.txt python3 $SP/gledger27.py $SP/index_all27.txt $SRCS > /dev/null 2>&1
+CTS_ALLOWED=$SP/members_nocts.txt OPENOUT=$SP/open_now27.txt python3 $SP/gledger27.py $SP/index_all27.txt $SRCS > $SP/gledger27_now.txt 2>&1
+head -1 $SP/gledger27_now.txt
+grep "OPEN" $SP/gledger27_now.txt | awk '{print $1, $2, $3}' | tr '\n' ';'; echo
+echo "open sub-cases in the closure: $(wc -l < $SP/open_now27.txt)"

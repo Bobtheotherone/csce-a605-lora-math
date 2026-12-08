@@ -1,0 +1,724 @@
+{
+"laws": [
+{
+"id": "O0037",
+"law": "x = ((((y*(x*y))*z)*x)*(z*x))*z",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0038",
+"law": "x = ((((y*(x*z))*(x*z))*y)*x)*(y*w)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0045",
+"law": "x = ((((y*(x*z))*y)*z)*x)*z",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0066",
+"law": "x = ((((y*x)*(x*z))*(y*z))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0068",
+"law": "x = ((((y*x)*(x*z))*x)*y)*(y*w)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0143",
+"law": "x = ((((y*z)*(x*z))*(x*x))*(y*x))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0172",
+"law": "x = ((((y*z)*y)*x)*(y*w))*(y*(x*z))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0212",
+"law": "x = (((y*((x*(y*z))*(y*w)))*x)*y)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0213",
+"law": "x = (((y*((x*(y*z))*(w*w)))*x)*y)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0251",
+"law": "x = (((y*(x*(x*z)))*x)*y)*((y*w)*y)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0255",
+"law": "x = (((y*(x*(z*w)))*((x*w)*y))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0256",
+"law": "x = (((y*(x*(z*w)))*(x*(y*w)))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0257",
+"law": "x = (((y*(x*(z*w)))*(x*(y*z)))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0259",
+"law": "x = (((y*(x*(z*y)))*((x*y)*y))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0264",
+"law": "x = (((y*(x*y))*(x*z))*(y*(y*x)))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0272",
+"law": "x = (((y*(x*z))*((x*y)*y))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0274",
+"law": "x = (((y*(x*z))*(x*(x*z)))*y)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0278",
+"law": "x = (((y*(x*z))*x)*(x*y))*((y*w)*y)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0279",
+"law": "x = (((y*(x*z))*x)*(y*x))*((y*w)*y)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0359",
+"law": "x = (((y*x)*((x*x)*z))*y)*(y*y)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0377",
+"law": "x = (((y*x)*(x*z))*(x*y))*(y*y)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0389",
+"law": "x = (((y*x)*(y*z))*(((x*y)*y)*x))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0455",
+"law": "x = (((y*y)*y)*x)*((y*x)*(z*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0529",
+"law": "x = ((y*(((x*x)*z)*(x*w)))*(x*y))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0530",
+"law": "x = ((y*(((x*x)*z)*(x*x)))*(x*y))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0541",
+"law": "x = ((y*(((y*x)*(x*x))*z))*(x*y))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0549",
+"law": "x = ((y*((x*((z*x)*w))*x))*(x*y))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0566",
+"law": "x = ((y*((x*(z*w))*(x*y)))*(y*x))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0568",
+"law": "x = ((y*((x*(z*w))*x))*(x*y))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0579",
+"law": "x = ((y*((x*x)*x))*(x*(y*(z*x))))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0580",
+"law": "x = ((y*((x*x)*x))*(x*(y*(z*y))))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0590",
+"law": "x = ((y*((x*y)*((x*y)*(z*w))))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0599",
+"law": "x = ((y*((x*z)*(x*y)))*(y*x))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0634",
+"law": "x = ((y*(z*x))*(y*((x*w)*(w*z))))*w",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0658",
+"law": "x = ((y*(x*(y*z)))*(y*(y*x)))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0674",
+"law": "x = ((y*(x*x))*(x*(y*(z*w))))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0675",
+"law": "x = ((y*(x*y))*((x*((z*w)*w))*x))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0690",
+"law": "x = ((y*(x*z))*(y*(y*x)))*(y*y)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0693",
+"law": "x = ((y*(y*(((x*z)*y)*(z*w))))*x)*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0703",
+"law": "x = ((y*(y*((x*y)*z)))*(x*(w*w)))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0742",
+"law": "x = ((y*(y*x))*(y*(x*z)))*z",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0804",
+"law": "x = ((y*x)*((z*y)*(x*z)))*z",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0807",
+"law": "x = ((y*x)*(y*((x*(x*z))*z)))*z",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0870",
+"law": "x = ((y*z)*(y*(z*z)))*((x*x)*z)",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0874",
+"law": "x = (y*z)*(x*(z*(z*((w*x)*z))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0876",
+"law": "x = (y*z)*(x*(z*(z*(w*((z*x)*z)))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0882",
+"law": "x = (y*((((z*x)*x)*x)*(z*y)))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0886",
+"law": "x = (y*(((x*y)*(z*x))*(x*z)))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0898",
+"law": "x = (y*(((y*x)*(y*z))*(x*z)))*y",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0993",
+"law": "x = (y*(z*(x*z)))*(x*(z*(z*z)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1021",
+"law": "x = (y*x)*((x*(y*x))*((z*(w*z))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1142",
+"law": "x = (y*z)*((y*x)*((z*z)*(x*z)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1161",
+"law": "x = y*((((x*z)*y)*x)*((x*x)*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1170",
+"law": "x = y*((((y*z)*y)*x)*((x*x)*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1182",
+"law": "x = y*((((z*w)*w)*x)*(y*(x*(w*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1209",
+"law": "x = y*(((y*(y*(x*x)))*(x*z))*(z*z))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1217",
+"law": "x = y*(((y*(y*x))*(x*(z*z)))*(z*z))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1240",
+"law": "x = y*(((z*(x*y))*x)*((x*(w*x))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1250",
+"law": "x = y*(((z*(y*y))*x)*((x*(w*x))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1252",
+"law": "x = y*(((z*(z*y))*x)*((x*(w*x))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1268",
+"law": "x = y*(((z*y)*x)*(((x*x)*x)*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1272",
+"law": "x = y*(((z*y)*x)*((x*(w*(x*w)))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1323",
+"law": "x = y*((x*(x*x))*((((z*y)*x)*y)*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1361",
+"law": "x = y*((x*x)*((((z*w)*(w*x))*y)*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1400",
+"law": "x = y*((y*((y*z)*x))*(y*(x*(z*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1411",
+"law": "x = y*((y*(x*y))*(x*((z*y)*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1412",
+"law": "x = y*((y*(x*z))*(x*((z*y)*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1414",
+"law": "x = y*((y*x)*(((z*x)*y)*(x*(w*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1419",
+"law": "x = y*((y*x)*((x*((z*x)*x))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1424",
+"law": "x = y*((y*x)*((x*(z*x))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1430",
+"law": "x = y*((y*x)*((z*(x*y))*(x*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1433",
+"law": "x = y*((y*x)*((z*(z*x))*(x*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1444",
+"law": "x = y*((y*x)*(x*((z*(z*x))*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1445",
+"law": "x = y*((y*x)*(x*(y*((z*x)*z))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1448",
+"law": "x = y*((y*x)*(z*(z*(y*(x*z)))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1475",
+"law": "x = y*((z*x)*(y*(((w*z)*x)*(x*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1493",
+"law": "x = y*(x*(((z*y)*x)*((w*y)*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1513",
+"law": "x = y*(x*((x*y)*((z*x)*((x*y)*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1530",
+"law": "x = y*(x*((y*(z*x))*(((w*z)*y)*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1535",
+"law": "x = y*(x*((y*z)*(((w*(z*w))*x)*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1572",
+"law": "x = y*(x*(y*(((z*(w*z))*x)*(w*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1574",
+"law": "x = y*(x*(y*(((z*(z*w))*x)*(w*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1576",
+"law": "x = y*(x*(y*(((z*w)*(w*x))*(y*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1629",
+"law": "x = y*(y*(((x*(x*z))*(z*x))*y))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1666",
+"law": "x = y*(y*((z*(((w*w)*x)*x))*(x*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1667",
+"law": "x = y*(y*((z*(((w*z)*x)*x))*(x*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1668",
+"law": "x = y*(y*((z*((w*x)*x))*(x*(z*y))))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1671",
+"law": "x = y*(y*((z*(x*(x*z)))*(x*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1674",
+"law": "x = y*(y*((z*x)*((z*((w*x)*x))*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1684",
+"law": "x = y*(y*(x*((z*(((w*x)*x)*x))*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1686",
+"law": "x = y*(y*(x*((z*(((w*z)*x)*x))*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O1688",
+"law": "x = y*(y*(x*((z*(x*((w*z)*x)))*y)))",
+"set": "E finite half only (is the law trivial outright?)"
+},
+{
+"id": "O0095",
+"law": "x = ((((y*y)*(x*x))*(y*y))*(x*z))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0443",
+"law": "x = (((y*y)*x)*((y*y)*(x*(z*x))))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0447",
+"law": "x = (((y*y)*x)*y)*((y*x)*z)",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0456",
+"law": "x = (((y*y)*y)*x)*((y*x)*z)",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0673",
+"law": "x = ((y*(x*x))*((y*y)*(x*z)))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0972",
+"law": "x = (y*(x*x))*((y*((z*y)*(w*x)))*y)",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0029",
+"law": "x = (((((y*z)*y)*x)*z)*(z*x))*z",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0059",
+"law": "x = ((((y*z)*y)*((x*x)*w))*(y*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0061",
+"law": "x = ((((y*x)*((x*(y*z))*w))*x)*y)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0093",
+"law": "x = ((((y*y)*(x*(z*w)))*(x*y))*x)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0099",
+"law": "x = ((((y*y)*(x*z))*x)*(x*y))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0106",
+"law": "x = ((((y*y)*(y*z))*(x*y))*(x*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0107",
+"law": "x = ((((y*y)*(y*z))*(x*y))*x)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0133",
+"law": "x = ((((y*z)*((y*x)*(y*w)))*y)*x)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0234",
+"law": "x = (((y*((y*(x*y))*z))*y)*x)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0244",
+"law": "x = (((y*((y*z)*x))*y)*(y*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0528",
+"law": "x = ((y*(((x*x)*(x*z))*z))*y)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0554",
+"law": "x = ((y*((x*(x*z))*((x*x)*z)))*y)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0617",
+"law": "x = ((y*((y*y)*((x*y)*(z*w))))*x)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0769",
+"law": "x = ((y*(z*x))*((x*(y*y))*x))*(y*y)",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0840",
+"law": "x = ((y*y)*((((x*y)*x)*(y*z))*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0892",
+"law": "x = (y*(((y*(z*x))*(y*z))*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0903",
+"law": "x = (y*(((y*z)*(y*(z*y)))*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0915",
+"law": "x = (y*((x*y)*x))*((y*(z*x))*(y*y))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0921",
+"law": "x = (y*((y*((y*(y*z))*z))*(x*x)))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1126",
+"law": "x = (y*z)*(x*(y*(z*(x*z))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1152",
+"law": "x = (y*z)*(x*(z*((y*z)*(x*z))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1340",
+"law": "x = y*((x*(y*x))*((z*(x*(y*x)))*y))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1387",
+"law": "x = y*((x*y)*(x*(y*((z*y)*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1537",
+"law": "x = y*(x*((y*x)*((z*x)*((x*y)*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1538",
+"law": "x = y*(x*((y*x)*((z*x)*(y*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1539",
+"law": "x = y*(x*((y*x)*(y*((x*(z*x))*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1549",
+"law": "x = y*(x*((z*y)*((z*x)*(y*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1555",
+"law": "x = y*(x*(y*((((z*x)*(w*z))*x)*y)))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1589",
+"law": "x = y*(x*(y*((y*z)*(x*(z*y)))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1593",
+"law": "x = y*(x*(y*((z*x)*((x*(w*y))*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1614",
+"law": "x = y*(x*(y*(y*((x*(z*x))*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1615",
+"law": "x = y*(x*(y*(y*((x*(z*y))*(w*y)))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1619",
+"law": "x = y*(x*(y*(y*((z*(z*x))*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1621",
+"law": "x = y*(x*(y*(z*(x*((y*z)*y)))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1665",
+"law": "x = y*(y*((y*x)*((z*(x*x))*(x*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1673",
+"law": "x = y*(y*((z*(y*x))*(x*y)))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1700",
+"law": "x = y*(y*(x*((z*y)*((y*x)*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0030",
+"law": "x = ((((y*((x*z)*z))*x)*y)*y)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0074",
+"law": "x = ((((y*x)*(y*(z*w)))*y)*x)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0197",
+"law": "x = (((y*((((x*y)*y)*y)*z))*x)*y)*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O0642",
+"law": "x = ((y*(x*((y*z)*x)))*(y*x))*y",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1306",
+"law": "x = y*((x*((y*z)*x))*(y*((y*x)*y)))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1376",
+"law": "x = y*((x*y)*(((x*(z*y))*y)*y))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1541",
+"law": "x = y*(x*((y*z)*(y*((x*(y*z))*y))))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1553",
+"law": "x = y*(x*(y*((((x*z)*(w*z))*x)*y)))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+},
+{
+"id": "O1554",
+"law": "x = y*(x*(y*((((y*z)*(w*z))*x)*y)))",
+"set": "A candidate with a certified model (alarm: must not be proved without the finite rule)"
+}
+]
+}

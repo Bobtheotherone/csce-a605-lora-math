@@ -1,0 +1,1 @@
+[{"id": "E23357", "law": "x = ((y*x)*y)*(x*(y*z))", "tag": "order-5, infinite side open"}, {"id": "E23653", "law": "x = ((y*z)*x)*(z*(x*z))", "tag": "order-5, infinite side open"}, {"id": "E9663", "law": "x = y*((z*y)*(x*(x*y)))", "tag": "order-5, infinite side open"}, {"id": "E36487", "law": "x = (((y*x)*x)*(y*z))*y", "tag": "order-5, infinite side open"}]

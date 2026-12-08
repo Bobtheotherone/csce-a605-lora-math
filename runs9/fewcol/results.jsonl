@@ -1,0 +1,304 @@
+{"law": "E23337", "mode": "col", "c": 5, "n": 12, "case": "A", "vars": 3576, "clauses": 51572, "status": "UNSAT", "secs": 28.13}
+{"law": "E23337", "mode": "col", "c": 5, "n": 12, "case": "B", "vars": 3576, "clauses": 51572, "status": "UNSAT", "secs": 1.76}
+{"law": "E23337", "mode": "col", "c": 5, "n": 13, "case": "A", "vars": 4355, "clauses": 65321, "status": "UNSAT", "secs": 46.13}
+{"law": "E23337", "mode": "col", "c": 5, "n": 13, "case": "B", "vars": 4355, "clauses": 65321, "status": "UNSAT", "secs": 0.71}
+{"law": "E23337", "mode": "col", "c": 5, "n": 14, "case": "A", "vars": 5236, "clauses": 81322, "status": "UNSAT", "secs": 77.68}
+{"law": "E23337", "mode": "col", "c": 5, "n": 14, "case": "B", "vars": 5236, "clauses": 81322, "status": "UNSAT", "secs": 1.47}
+{"law": "E23337", "mode": "col", "c": 5, "n": 15, "case": "A", "vars": 6225, "clauses": 99746, "status": "UNSAT", "secs": 94.83}
+{"law": "E23337", "mode": "col", "c": 5, "n": 15, "case": "B", "vars": 6225, "clauses": 99746, "status": "UNSAT", "secs": 3.6}
+{"law": "E23337", "mode": "col", "c": 5, "n": 16, "case": "A", "vars": 7328, "clauses": 120764, "status": "UNSAT", "secs": 150.5}
+{"law": "E23337", "mode": "col", "c": 5, "n": 16, "case": "B", "vars": 7328, "clauses": 120764, "status": "UNSAT", "secs": 3.78}
+{"law": "E23357", "mode": "col", "c": 5, "n": 11, "case": "-", "vars": 3773, "clauses": 69978, "status": "UNSAT", "secs": 4.77}
+{"law": "E23357", "mode": "col", "c": 5, "n": 12, "case": "-", "vars": 4596, "clauses": 90044, "status": "UNSAT", "secs": 4.3}
+{"law": "E23357", "mode": "col", "c": 5, "n": 13, "case": "-", "vars": 5525, "clauses": 113629, "status": "UNSAT", "secs": 12.28}
+{"law": "E23357", "mode": "col", "c": 5, "n": 14, "case": "-", "vars": 6566, "clauses": 141018, "status": "UNSAT", "secs": 8.13}
+{"law": "E23357", "mode": "col", "c": 5, "n": 15, "case": "-", "vars": 7725, "clauses": 172496, "status": "UNSAT", "secs": 10.73}
+{"law": "E23357", "mode": "col", "c": 5, "n": 16, "case": "-", "vars": 9008, "clauses": 208348, "status": "UNSAT", "secs": 13.58}
+{"law": "E23357", "mode": "col", "c": 5, "n": 17, "case": "-", "vars": 10421, "clauses": 248859, "status": "UNSAT", "secs": 15.22}
+{"law": "E23357", "mode": "col", "c": 5, "n": 18, "case": "-", "vars": 11970, "clauses": 294314, "status": "UNSAT", "secs": 16.73}
+{"law": "E23337", "mode": "col", "c": 5, "n": 17, "case": "A", "vars": 8551, "clauses": 144547, "status": "UNSAT", "secs": 168.1}
+{"law": "E23337", "mode": "col", "c": 5, "n": 17, "case": "B", "vars": 8551, "clauses": 144547, "status": "UNSAT", "secs": 6.34}
+{"law": "E23357", "mode": "col", "c": 5, "n": 19, "case": "-", "vars": 13661, "clauses": 344998, "status": "UNSAT", "secs": 24.26}
+{"law": "E23357", "mode": "col", "c": 5, "n": 20, "case": "-", "vars": 15500, "clauses": 401196, "status": "UNSAT", "secs": 25.51}
+{"law": "E23357", "mode": "col", "c": 5, "n": 21, "case": "-", "vars": 17493, "clauses": 463193, "status": "UNSAT", "secs": 44.15}
+{"law": "E23357", "mode": "col", "c": 5, "n": 22, "case": "-", "vars": 19646, "clauses": 531274, "status": "UNSAT", "secs": 43.35}
+{"law": "E23357", "mode": "col", "c": 5, "n": 23, "case": "-", "vars": 21965, "clauses": 605724, "status": "UNSAT", "secs": 55.92}
+{"law": "E23337", "mode": "col", "c": 5, "n": 18, "case": "A", "vars": 9900, "clauses": 171266, "status": "UNSAT", "secs": 215.07}
+{"law": "E23337", "mode": "col", "c": 5, "n": 18, "case": "B", "vars": 9900, "clauses": 171266, "status": "UNSAT", "secs": 8.55}
+{"law": "E23357", "mode": "col", "c": 5, "n": 24, "case": "-", "vars": 24456, "clauses": 686828, "status": "UNSAT", "secs": 69.87}
+{"law": "E23357", "mode": "col", "c": 5, "n": 25, "case": "-", "vars": 27125, "clauses": 774871, "status": "UNSAT", "secs": 56.27}
+{"law": "E23357", "mode": "row", "c": 5, "n": 11, "case": "-", "vars": 5500, "clauses": 80439, "status": "UNSAT", "secs": 8.42}
+{"law": "E23357", "mode": "row", "c": 5, "n": 12, "case": "-", "vars": 6828, "clauses": 104132, "status": "UNSAT", "secs": 18.94}
+{"law": "E23357", "mode": "row", "c": 5, "n": 13, "case": "-", "vars": 8346, "clauses": 132076, "status": "UNSAT", "secs": 21.3}
+{"law": "E23357", "mode": "row", "c": 5, "n": 14, "case": "-", "vars": 10066, "clauses": 164622, "status": "UNSAT", "secs": 45.9}
+{"law": "E23357", "mode": "row", "c": 5, "n": 15, "case": "-", "vars": 12000, "clauses": 202121, "status": "UNSAT", "secs": 61.89}
+{"law": "E23357", "mode": "row", "c": 5, "n": 16, "case": "-", "vars": 14160, "clauses": 244924, "status": "UNSAT", "secs": 87.57}
+{"law": "E23337", "mode": "col", "c": 5, "n": 19, "case": "A", "vars": 11381, "clauses": 201092, "status": "UNSAT", "secs": 274.75}
+{"law": "E23337", "mode": "col", "c": 5, "n": 19, "case": "B", "vars": 11381, "clauses": 201092, "status": "UNSAT", "secs": 16.11}
+{"law": "E23357", "mode": "row", "c": 5, "n": 17, "case": "-", "vars": 16558, "clauses": 293382, "status": "UNSAT", "secs": 117.97}
+{"law": "E23357", "mode": "row", "c": 5, "n": 18, "case": "-", "vars": 19206, "clauses": 347846, "status": "UNSAT", "secs": 144.89}
+{"law": "E23337", "mode": "col", "c": 5, "n": 20, "case": "A", "vars": 17720, "clauses": 305766, "sb2": true, "status": "UNSAT", "secs": 8.18}
+{"law": "E23337", "mode": "col", "c": 5, "n": 20, "case": "B", "vars": 17720, "clauses": 305766, "sb2": true, "status": "UNSAT", "secs": 3.15}
+{"law": "E23337", "mode": "col", "c": 5, "n": 21, "case": "A", "vars": 19929, "clauses": 351778, "sb2": true, "status": "UNSAT", "secs": 10.09}
+{"law": "E23337", "mode": "col", "c": 5, "n": 21, "case": "B", "vars": 19929, "clauses": 351778, "sb2": true, "status": "UNSAT", "secs": 2.09}
+{"law": "E23337", "mode": "col", "c": 5, "n": 22, "case": "A", "vars": 22308, "clauses": 402190, "sb2": true, "status": "UNSAT", "secs": 6.91}
+{"law": "E23337", "mode": "col", "c": 5, "n": 22, "case": "B", "vars": 22308, "clauses": 402190, "sb2": true, "status": "UNSAT", "secs": 3.38}
+{"law": "E23337", "mode": "col", "c": 5, "n": 23, "case": "A", "vars": 24863, "clauses": 457203, "sb2": true, "status": "UNSAT", "secs": 8.9}
+{"law": "E23337", "mode": "col", "c": 5, "n": 23, "case": "B", "vars": 24863, "clauses": 457203, "sb2": true, "status": "UNSAT", "secs": 5.03}
+{"law": "E23337", "mode": "col", "c": 5, "n": 24, "case": "A", "vars": 27600, "clauses": 517018, "sb2": true, "status": "UNSAT", "secs": 9.25}
+{"law": "E23337", "mode": "col", "c": 5, "n": 24, "case": "B", "vars": 27600, "clauses": 517018, "sb2": true, "status": "UNSAT", "secs": 3.29}
+{"law": "E23337", "mode": "col", "c": 5, "n": 25, "case": "A", "vars": 30525, "clauses": 581836, "sb2": true, "status": "UNSAT", "secs": 6.86}
+{"law": "E23337", "mode": "col", "c": 5, "n": 25, "case": "B", "vars": 30525, "clauses": 581836, "sb2": true, "status": "UNSAT", "secs": 5.61}
+{"law": "E17260", "mode": "col", "c": 4, "n": 12, "case": "-", "vars": 7068, "clauses": 59857, "sb2": true, "status": "UNSAT", "secs": 0.47}
+{"law": "E17260", "mode": "col", "c": 4, "n": 13, "case": "-", "vars": 8593, "clauses": 74739, "sb2": true, "status": "UNSAT", "secs": 0.38}
+{"law": "E17260", "mode": "col", "c": 4, "n": 14, "case": "-", "vars": 10318, "clauses": 91899, "sb2": true, "status": "UNSAT", "secs": 1.53}
+{"law": "E17260", "mode": "col", "c": 4, "n": 15, "case": "-", "vars": 12255, "clauses": 111499, "sb2": true, "status": "UNSAT", "secs": 0.64}
+{"law": "E17260", "mode": "col", "c": 4, "n": 16, "case": "-", "vars": 14416, "clauses": 133701, "sb2": true, "status": "UNSAT", "secs": 0.8}
+{"law": "E17260", "mode": "row", "c": 4, "n": 12, "case": "-", "vars": 4140, "clauses": 46249, "sb2": true, "status": "UNSAT", "secs": 1.26}
+{"law": "E17260", "mode": "row", "c": 4, "n": 13, "case": "-", "vars": 4992, "clauses": 58268, "sb2": true, "status": "UNSAT", "secs": 1.12}
+{"law": "E17260", "mode": "row", "c": 4, "n": 14, "case": "-", "vars": 5950, "clauses": 72215, "sb2": true, "status": "UNSAT", "secs": 0.79}
+{"law": "E17260", "mode": "row", "c": 4, "n": 15, "case": "-", "vars": 7020, "clauses": 88234, "sb2": true, "status": "UNSAT", "secs": 0.28}
+{"law": "E17260", "mode": "row", "c": 4, "n": 16, "case": "-", "vars": 8208, "clauses": 106469, "sb2": true, "status": "UNSAT", "secs": 0.1}
+{"law": "E23337", "mode": "row", "c": 5, "n": 12, "case": "A", "vars": 5448, "clauses": 71950, "sb2": true, "status": "UNSAT", "secs": 3.76}
+{"law": "E23337", "mode": "row", "c": 5, "n": 12, "case": "B", "vars": 5448, "clauses": 71950, "sb2": true, "status": "UNSAT", "secs": 1.73}
+{"law": "E23337", "mode": "row", "c": 5, "n": 13, "case": "A", "vars": 6513, "clauses": 89998, "sb2": true, "status": "UNSAT", "secs": 4.07}
+{"law": "E23337", "mode": "row", "c": 5, "n": 13, "case": "B", "vars": 6513, "clauses": 89998, "sb2": true, "status": "UNSAT", "secs": 1.62}
+{"law": "E23337", "mode": "row", "c": 5, "n": 14, "case": "A", "vars": 7700, "clauses": 110838, "sb2": true, "status": "UNSAT", "secs": 3.06}
+{"law": "E23337", "mode": "row", "c": 5, "n": 14, "case": "B", "vars": 7700, "clauses": 110838, "sb2": true, "status": "UNSAT", "secs": 1.7}
+{"law": "E23337", "mode": "row", "c": 5, "n": 15, "case": "A", "vars": 9015, "clauses": 134671, "sb2": true, "status": "UNSAT", "secs": 5.17}
+{"law": "E23337", "mode": "row", "c": 5, "n": 15, "case": "B", "vars": 9015, "clauses": 134671, "sb2": true, "status": "UNSAT", "secs": 3.12}
+{"law": "E23337", "mode": "row", "c": 5, "n": 16, "case": "A", "vars": 10464, "clauses": 161698, "sb2": true, "status": "UNSAT", "secs": 5.74}
+{"law": "E23337", "mode": "row", "c": 5, "n": 16, "case": "B", "vars": 10464, "clauses": 161698, "sb2": true, "status": "UNSAT", "secs": 1.75}
+{"law": "E23337", "mode": "row", "c": 5, "n": 17, "case": "A", "vars": 12053, "clauses": 192120, "sb2": true, "status": "UNSAT", "secs": 6.18}
+{"law": "E23337", "mode": "row", "c": 5, "n": 17, "case": "B", "vars": 12053, "clauses": 192120, "sb2": true, "status": "UNSAT", "secs": 2.9}
+{"law": "E23337", "mode": "row", "c": 5, "n": 18, "case": "A", "vars": 13788, "clauses": 226138, "sb2": true, "status": "UNSAT", "secs": 6.56}
+{"law": "E23337", "mode": "row", "c": 5, "n": 18, "case": "B", "vars": 13788, "clauses": 226138, "sb2": true, "status": "UNSAT", "secs": 3.91}
+{"law": "E23357", "mode": "row", "c": 5, "n": 19, "case": "-", "vars": 22116, "clauses": 408667, "status": "UNSAT", "secs": 180.67}
+{"law": "E23337", "mode": "row", "c": 5, "n": 19, "case": "A", "vars": 15675, "clauses": 263953, "sb2": true, "status": "UNSAT", "secs": 9.6}
+{"law": "E23337", "mode": "row", "c": 5, "n": 19, "case": "B", "vars": 15675, "clauses": 263953, "sb2": true, "status": "UNSAT", "secs": 4.8}
+{"law": "E23337", "mode": "row", "c": 5, "n": 20, "case": "A", "vars": 17720, "clauses": 305766, "sb2": true, "status": "UNSAT", "secs": 12.43}
+{"law": "E23337", "mode": "row", "c": 5, "n": 20, "case": "B", "vars": 17720, "clauses": 305766, "sb2": true, "status": "UNSAT", "secs": 2.81}
+{"law": "E23337", "mode": "row", "c": 5, "n": 21, "case": "A", "vars": 19929, "clauses": 351778, "sb2": true, "status": "UNSAT", "secs": 12.93}
+{"law": "E23337", "mode": "row", "c": 5, "n": 21, "case": "B", "vars": 19929, "clauses": 351778, "sb2": true, "status": "UNSAT", "secs": 5.74}
+{"law": "E23337", "mode": "row", "c": 5, "n": 22, "case": "A", "vars": 22308, "clauses": 402190, "sb2": true, "status": "UNSAT", "secs": 14.67}
+{"law": "E23337", "mode": "row", "c": 5, "n": 22, "case": "B", "vars": 22308, "clauses": 402190, "sb2": true, "status": "UNSAT", "secs": 6.34}
+{"law": "E23337", "mode": "row", "c": 5, "n": 23, "case": "A", "vars": 24863, "clauses": 457203, "sb2": true, "status": "UNSAT", "secs": 17.28}
+{"law": "E23337", "mode": "row", "c": 5, "n": 23, "case": "B", "vars": 24863, "clauses": 457203, "sb2": true, "status": "UNSAT", "secs": 6.3}
+{"law": "E23337", "mode": "row", "c": 5, "n": 24, "case": "A", "vars": 27600, "clauses": 517018, "sb2": true, "status": "UNSAT", "secs": 16.71}
+{"law": "E23337", "mode": "row", "c": 5, "n": 24, "case": "B", "vars": 27600, "clauses": 517018, "sb2": true, "status": "UNSAT", "secs": 11.41}
+{"law": "E23337", "mode": "row", "c": 5, "n": 25, "case": "A", "vars": 30525, "clauses": 581836, "sb2": true, "status": "UNSAT", "secs": 23.06}
+{"law": "E23337", "mode": "row", "c": 5, "n": 25, "case": "B", "vars": 30525, "clauses": 581836, "sb2": true, "status": "UNSAT", "secs": 7.73}
+{"law": "E17260", "mode": "col", "c": 5, "n": 12, "case": "-", "vars": 7956, "clauses": 78286, "sb2": true, "status": "UNSAT", "secs": 6.6}
+{"law": "E17260", "mode": "col", "c": 5, "n": 13, "case": "-", "vars": 9620, "clauses": 97421, "sb2": true, "status": "UNSAT", "secs": 12.2}
+{"law": "E17260", "mode": "col", "c": 5, "n": 14, "case": "-", "vars": 11494, "clauses": 119434, "sb2": true, "status": "UNSAT", "secs": 9.94}
+{"law": "E17260", "mode": "col", "c": 5, "n": 15, "case": "-", "vars": 13590, "clauses": 144526, "sb2": true, "status": "UNSAT", "secs": 10.53}
+{"law": "E23357", "mode": "row", "c": 5, "n": 20, "case": "-", "vars": 25300, "clauses": 476196, "status": "UNSAT", "secs": 196.35}
+{"law": "E17260", "mode": "col", "c": 5, "n": 16, "case": "-", "vars": 15920, "clauses": 172898, "sb2": true, "status": "UNSAT", "secs": 15.76}
+{"law": "E17260", "mode": "col", "c": 5, "n": 17, "case": "-", "vars": 18496, "clauses": 204751, "sb2": true, "status": "UNSAT", "secs": 11.17}
+{"law": "E17260", "mode": "col", "c": 5, "n": 18, "case": "-", "vars": 21330, "clauses": 240286, "sb2": true, "status": "UNSAT", "secs": 13.06}
+{"law": "E17260", "mode": "col", "c": 5, "n": 19, "case": "-", "vars": 24434, "clauses": 279704, "sb2": true, "status": "UNSAT", "secs": 8.67}
+{"law": "E17260", "mode": "col", "c": 5, "n": 20, "case": "-", "vars": 27820, "clauses": 323206, "sb2": true, "status": "UNSAT", "secs": 17.04}
+{"law": "E17260", "mode": "col", "c": 5, "n": 21, "case": "-", "vars": 31500, "clauses": 370993, "sb2": true, "status": "UNSAT", "secs": 11.17}
+{"law": "E17260", "mode": "col", "c": 5, "n": 22, "case": "-", "vars": 35486, "clauses": 423266, "sb2": true, "status": "UNSAT", "secs": 15.48}
+{"law": "E17260", "mode": "col", "c": 5, "n": 23, "case": "-", "vars": 39790, "clauses": 480226, "sb2": true, "status": "UNSAT", "secs": 19.51}
+{"law": "E17260", "mode": "col", "c": 5, "n": 24, "case": "-", "vars": 44424, "clauses": 542074, "sb2": true, "status": "UNSAT", "secs": 11.15}
+{"law": "E17260", "mode": "col", "c": 5, "n": 25, "case": "-", "vars": 49400, "clauses": 609011, "sb2": true, "status": "UNSAT", "secs": 11.31}
+{"law": "E17260", "mode": "row", "c": 5, "n": 12, "case": "-", "vars": 4728, "clauses": 58294, "sb2": true, "status": "UNSAT", "secs": 14.63}
+{"law": "E17260", "mode": "row", "c": 5, "n": 13, "case": "-", "vars": 5668, "clauses": 73293, "sb2": true, "status": "UNSAT", "secs": 22.3}
+{"law": "E17260", "mode": "row", "c": 5, "n": 14, "case": "-", "vars": 6720, "clauses": 90678, "sb2": true, "status": "UNSAT", "secs": 20.93}
+{"law": "E23357", "mode": "row", "c": 5, "n": 21, "case": "-", "vars": 28770, "clauses": 550784, "status": "UNSAT", "secs": 204.49}
+{"law": "E17260", "mode": "row", "c": 5, "n": 15, "case": "-", "vars": 7890, "clauses": 110626, "sb2": true, "status": "UNSAT", "secs": 16.68}
+{"law": "E17260", "mode": "row", "c": 5, "n": 16, "case": "-", "vars": 9184, "clauses": 133314, "sb2": true, "status": "UNSAT", "secs": 25.11}
+{"law": "E17260", "mode": "row", "c": 5, "n": 17, "case": "-", "vars": 10608, "clauses": 158919, "sb2": true, "status": "UNSAT", "secs": 24.5}
+{"law": "E17260", "mode": "row", "c": 5, "n": 18, "case": "-", "vars": 12168, "clauses": 187618, "sb2": true, "status": "UNSAT", "secs": 17.52}
+{"law": "E17260", "mode": "row", "c": 5, "n": 19, "case": "-", "vars": 13870, "clauses": 219588, "sb2": true, "status": "UNSAT", "secs": 20.42}
+{"law": "E17260", "mode": "row", "c": 5, "n": 20, "case": "-", "vars": 15720, "clauses": 255006, "sb2": true, "status": "UNSAT", "secs": 15.73}
+{"law": "E17260", "mode": "row", "c": 5, "n": 21, "case": "-", "vars": 17724, "clauses": 294049, "sb2": true, "status": "UNSAT", "secs": 13.86}
+{"law": "E17260", "mode": "row", "c": 5, "n": 22, "case": "-", "vars": 19888, "clauses": 336894, "sb2": true, "status": "UNSAT", "secs": 8.94}
+{"law": "E17260", "mode": "row", "c": 5, "n": 23, "case": "-", "vars": 22218, "clauses": 383718, "sb2": true, "status": "UNSAT", "secs": 5.57}
+{"law": "E17260", "mode": "row", "c": 5, "n": 24, "case": "-", "vars": 24720, "clauses": 434698, "sb2": true, "status": "UNSAT", "secs": 2.92}
+{"law": "E17260", "mode": "row", "c": 5, "n": 25, "case": "-", "vars": 27400, "clauses": 490011, "sb2": true, "status": "UNSAT", "secs": 1.24}
+{"law": "E23337", "mode": "col", "c": 6, "n": 12, "case": "A", "vars": 6204, "clauses": 89359, "sb2": true, "status": "UNSAT", "secs": 49.87}
+{"law": "E23337", "mode": "col", "c": 6, "n": 12, "case": "B", "vars": 6204, "clauses": 89359, "sb2": true, "status": "UNSAT", "secs": 2.73}
+{"law": "E23337", "mode": "col", "c": 6, "n": 13, "case": "A", "vars": 7384, "clauses": 111471, "sb2": true, "status": "UNSAT", "secs": 73.32}
+{"law": "E23337", "mode": "col", "c": 6, "n": 13, "case": "B", "vars": 7384, "clauses": 111471, "sb2": true, "status": "UNSAT", "secs": 2.24}
+{"law": "E23337", "mode": "col", "c": 6, "n": 14, "case": "A", "vars": 8694, "clauses": 136959, "sb2": true, "status": "UNSAT", "secs": 82.64}
+{"law": "E23337", "mode": "col", "c": 6, "n": 14, "case": "B", "vars": 8694, "clauses": 136959, "sb2": true, "status": "UNSAT", "secs": 6.48}
+{"law": "E23357", "mode": "row", "c": 5, "n": 22, "case": "-", "vars": 32538, "clauses": 632782, "status": "UNSAT", "secs": 297.18}
+{"law": "E23337", "mode": "col", "c": 6, "n": 15, "case": "A", "vars": 10140, "clauses": 166063, "sb2": true, "status": "UNSAT", "secs": 93.7}
+{"law": "E23337", "mode": "col", "c": 6, "n": 15, "case": "B", "vars": 10140, "clauses": 166063, "sb2": true, "status": "UNSAT", "secs": 7.14}
+{"law": "E23337", "mode": "col", "c": 6, "n": 16, "case": "A", "vars": 11728, "clauses": 199023, "sb2": true, "status": "UNSAT", "secs": 131.62}
+{"law": "E23337", "mode": "col", "c": 6, "n": 16, "case": "B", "vars": 11728, "clauses": 199023, "sb2": true, "status": "UNSAT", "secs": 7.58}
+{"law": "E23357", "mode": "row", "c": 5, "n": 23, "case": "-", "vars": 36616, "clauses": 722541, "status": "UNSAT", "secs": 355.07}
+{"law": "E23337", "mode": "col", "c": 6, "n": 17, "case": "A", "vars": 13464, "clauses": 236079, "sb2": true, "status": "UNSAT", "secs": 174.23}
+{"law": "E23337", "mode": "col", "c": 6, "n": 17, "case": "B", "vars": 13464, "clauses": 236079, "sb2": true, "status": "UNSAT", "secs": 11.84}
+{"law": "E23337", "mode": "col", "c": 6, "n": 18, "case": "A", "vars": 15354, "clauses": 277471, "sb2": true, "status": "UNSAT", "secs": 159.33}
+{"law": "E23337", "mode": "col", "c": 6, "n": 18, "case": "B", "vars": 15354, "clauses": 277471, "sb2": true, "status": "UNSAT", "secs": 14.15}
+{"law": "E23357", "mode": "row", "c": 5, "n": 24, "case": "-", "vars": 41016, "clauses": 820412, "status": "UNSAT", "secs": 423.33}
+{"law": "E23337", "mode": "col", "c": 6, "n": 19, "case": "A", "vars": 17404, "clauses": 323439, "sb2": true, "status": "UNSAT", "secs": 174.23}
+{"law": "E23337", "mode": "col", "c": 6, "n": 19, "case": "B", "vars": 17404, "clauses": 323439, "sb2": true, "status": "UNSAT", "secs": 17.03}
+{"law": "E23337", "mode": "col", "c": 6, "n": 20, "case": "A", "vars": 19620, "clauses": 374223, "sb2": true, "status": "UNSAT", "secs": 119.88}
+{"law": "E23337", "mode": "col", "c": 6, "n": 20, "case": "B", "vars": 19620, "clauses": 374223, "sb2": true, "status": "UNSAT", "secs": 26.08}
+{"law": "E23337", "mode": "col", "c": 6, "n": 21, "case": "A", "vars": 22008, "clauses": 430063, "sb2": true, "status": "UNSAT", "secs": 121.49}
+{"law": "E23337", "mode": "col", "c": 6, "n": 21, "case": "B", "vars": 22008, "clauses": 430063, "sb2": true, "status": "UNSAT", "secs": 24.57}
+{"law": "E23357", "mode": "row", "c": 5, "n": 25, "case": "-", "vars": 45750, "clauses": 926746, "status": "UNSAT", "secs": 374.97}
+{"law": "E23337", "mode": "col", "c": 6, "n": 22, "case": "A", "vars": 24574, "clauses": 491199, "sb2": true, "status": "UNSAT", "secs": 81.84}
+{"law": "E23337", "mode": "col", "c": 6, "n": 22, "case": "B", "vars": 24574, "clauses": 491199, "sb2": true, "status": "UNSAT", "secs": 20.96}
+{"law": "E23337", "mode": "col", "c": 6, "n": 23, "case": "A", "vars": 27324, "clauses": 557871, "sb2": true, "status": "UNSAT", "secs": 84.29}
+{"law": "E23337", "mode": "col", "c": 6, "n": 23, "case": "B", "vars": 27324, "clauses": 557871, "sb2": true, "status": "UNSAT", "secs": 23.54}
+{"law": "E23357", "mode": "col", "c": 6, "n": 11, "case": "-", "vars": 4279, "clauses": 93726, "status": "UNSAT", "secs": 65.01}
+{"law": "E23337", "mode": "col", "c": 6, "n": 24, "case": "A", "vars": 30264, "clauses": 630319, "sb2": true, "status": "UNSAT", "secs": 67.0}
+{"law": "E23337", "mode": "col", "c": 6, "n": 24, "case": "B", "vars": 30264, "clauses": 630319, "sb2": true, "status": "UNSAT", "secs": 27.3}
+{"law": "E23357", "mode": "col", "c": 6, "n": 12, "case": "-", "vars": 5184, "clauses": 120487, "status": "UNSAT", "secs": 77.4}
+{"law": "E23357", "mode": "col", "c": 6, "n": 13, "case": "-", "vars": 6201, "clauses": 151926, "status": "UNSAT", "secs": 107.89}
+{"law": "E23337", "mode": "col", "c": 6, "n": 25, "case": "A", "vars": 33400, "clauses": 708783, "sb2": true, "status": "UNSAT", "secs": 78.29}
+{"law": "E23337", "mode": "col", "c": 6, "n": 25, "case": "B", "vars": 33400, "clauses": 708783, "sb2": true, "status": "UNSAT", "secs": 21.02}
+{"law": "E23337", "mode": "col", "c": 6, "n": 26, "case": "A", "vars": 36738, "clauses": 793503, "sb2": true, "status": "UNSAT", "secs": 72.89}
+{"law": "E23337", "mode": "col", "c": 6, "n": 26, "case": "B", "vars": 36738, "clauses": 793503, "sb2": true, "status": "UNSAT", "secs": 26.42}
+{"law": "E23337", "mode": "col", "c": 6, "n": 27, "case": "A", "vars": 40284, "clauses": 884719, "sb2": true, "status": "UNSAT", "secs": 50.11}
+{"law": "E23337", "mode": "col", "c": 6, "n": 27, "case": "B", "vars": 40284, "clauses": 884719, "sb2": true, "status": "UNSAT", "secs": 26.78}
+{"law": "E23357", "mode": "col", "c": 6, "n": 14, "case": "-", "vars": 7336, "clauses": 188421, "status": "UNSAT", "secs": 121.09}
+{"law": "E23357", "mode": "col", "c": 6, "n": 15, "case": "-", "vars": 8595, "clauses": 230350, "status": "UNSAT", "secs": 119.63}
+{"law": "E23337", "mode": "col", "c": 6, "n": 28, "case": "A", "vars": 44044, "clauses": 982671, "sb2": true, "status": "UNSAT", "secs": 75.0}
+{"law": "E23337", "mode": "col", "c": 6, "n": 28, "case": "B", "vars": 44044, "clauses": 982671, "sb2": true, "status": "UNSAT", "secs": 29.8}
+{"law": "E23337", "mode": "col", "c": 6, "n": 29, "case": "A", "vars": 48024, "clauses": 1087599, "sb2": true, "status": "UNSAT", "secs": 51.07}
+{"law": "E23337", "mode": "col", "c": 6, "n": 29, "case": "B", "vars": 48024, "clauses": 1087599, "sb2": true, "status": "UNSAT", "secs": 29.45}
+{"law": "E23357", "mode": "col", "c": 6, "n": 16, "case": "-", "vars": 9984, "clauses": 278091, "status": "UNSAT", "secs": 120.85}
+{"law": "E23337", "mode": "col", "c": 6, "n": 30, "case": "A", "vars": 52230, "clauses": 1199743, "sb2": true, "status": "UNSAT", "secs": 36.95}
+{"law": "E23337", "mode": "col", "c": 6, "n": 30, "case": "B", "vars": 52230, "clauses": 1199743, "sb2": true, "status": "UNSAT", "secs": 28.08}
+{"law": "E23337", "mode": "col", "c": 6, "n": 31, "case": "A", "vars": 56668, "clauses": 1319343, "sb2": true, "status": "UNSAT", "secs": 71.66}
+{"law": "E23337", "mode": "col", "c": 6, "n": 31, "case": "B", "vars": 56668, "clauses": 1319343, "sb2": true, "status": "UNSAT", "secs": 39.45}
+{"law": "E23337", "mode": "col", "c": 6, "n": 32, "case": "A", "vars": 61344, "clauses": 1446639, "sb2": true, "status": "UNSAT", "secs": 50.44}
+{"law": "E23357", "mode": "col", "c": 6, "n": 17, "case": "-", "vars": 11509, "clauses": 332022, "status": "UNSAT", "secs": 128.66}
+{"law": "E23337", "mode": "col", "c": 6, "n": 32, "case": "B", "vars": 61344, "clauses": 1446639, "sb2": true, "status": "UNSAT", "secs": 53.83}
+{"law": "E23337", "mode": "col", "c": 6, "n": 33, "case": "A", "vars": 66264, "clauses": 1581871, "sb2": true, "status": "UNSAT", "secs": 57.04}
+{"law": "E23337", "mode": "col", "c": 6, "n": 33, "case": "B", "vars": 66264, "clauses": 1581871, "sb2": true, "status": "UNSAT", "secs": 39.51}
+{"law": "E23337", "mode": "col", "c": 6, "n": 34, "case": "A", "vars": 71434, "clauses": 1725279, "sb2": true, "status": "UNSAT", "secs": 29.51}
+{"law": "E23357", "mode": "col", "c": 6, "n": 18, "case": "-", "vars": 13176, "clauses": 392521, "status": "UNSAT", "secs": 178.44}
+{"law": "E23337", "mode": "col", "c": 6, "n": 34, "case": "B", "vars": 71434, "clauses": 1725279, "sb2": true, "status": "UNSAT", "secs": 57.48}
+{"law": "E23357", "mode": "col", "c": 6, "n": 19, "case": "-", "vars": 14991, "clauses": 459966, "status": "UNSAT", "secs": 154.14}
+{"law": "E23337", "mode": "col", "c": 6, "n": 35, "case": "A", "vars": 76860, "clauses": 1877103, "sb2": true, "status": "UNSAT", "secs": 55.32}
+{"law": "E23337", "mode": "col", "c": 6, "n": 35, "case": "B", "vars": 76860, "clauses": 1877103, "sb2": true, "status": "UNSAT", "secs": 58.61}
+{"law": "E23357", "mode": "col", "c": 6, "n": 20, "case": "-", "vars": 16960, "clauses": 534735, "status": "UNSAT", "secs": 146.69}
+{"law": "E23337", "mode": "col", "c": 6, "n": 36, "case": "A", "vars": 82548, "clauses": 2037583, "sb2": true, "status": "UNSAT", "secs": 86.82}
+{"law": "E23337", "mode": "col", "c": 6, "n": 36, "case": "B", "vars": 82548, "clauses": 2037583, "sb2": true, "status": "UNSAT", "secs": 99.92}
+{"law": "E23337", "mode": "row", "c": 6, "n": 12, "case": "A", "vars": 6204, "clauses": 89359, "sb2": true, "status": "UNSAT", "secs": 49.71}
+{"law": "E23337", "mode": "row", "c": 6, "n": 12, "case": "B", "vars": 6204, "clauses": 89359, "sb2": true, "status": "UNSAT", "secs": 9.16}
+{"law": "E23357", "mode": "col", "c": 6, "n": 21, "case": "-", "vars": 19089, "clauses": 617206, "status": "UNSAT", "secs": 192.0}
+{"law": "E23357", "mode": "col", "c": 6, "n": 22, "case": "-", "vars": 21384, "clauses": 707757, "status": "UNSAT", "secs": 170.55}
+{"law": "E23337", "mode": "row", "c": 6, "n": 13, "case": "A", "vars": 7384, "clauses": 111471, "sb2": true, "status": "UNSAT", "secs": 74.9}
+{"law": "E23337", "mode": "row", "c": 6, "n": 13, "case": "B", "vars": 7384, "clauses": 111471, "sb2": true, "status": "UNSAT", "secs": 22.0}
+{"law": "E23337", "mode": "row", "c": 6, "n": 14, "case": "A", "vars": 8694, "clauses": 136959, "sb2": true, "status": "UNSAT", "secs": 89.0}
+{"law": "E23337", "mode": "row", "c": 6, "n": 14, "case": "B", "vars": 8694, "clauses": 136959, "sb2": true, "status": "UNSAT", "secs": 21.95}
+{"law": "E23357", "mode": "col", "c": 6, "n": 23, "case": "-", "vars": 23851, "clauses": 806766, "status": "UNSAT", "secs": 177.31}
+{"law": "E23337", "mode": "row", "c": 6, "n": 15, "case": "A", "vars": 10140, "clauses": 166063, "sb2": true, "status": "UNSAT", "secs": 112.77}
+{"law": "E23337", "mode": "row", "c": 6, "n": 15, "case": "B", "vars": 10140, "clauses": 166063, "sb2": true, "status": "UNSAT", "secs": 25.02}
+{"law": "E23337", "mode": "row", "c": 6, "n": 16, "case": "A", "vars": 11728, "clauses": 199023, "sb2": true, "status": "UNSAT", "secs": 119.21}
+{"law": "E23337", "mode": "row", "c": 6, "n": 16, "case": "B", "vars": 11728, "clauses": 199023, "sb2": true, "status": "UNSAT", "secs": 24.15}
+{"law": "E23337", "mode": "row", "c": 6, "n": 17, "case": "A", "vars": 13464, "clauses": 236079, "sb2": true, "status": "UNSAT", "secs": 91.13}
+{"law": "E23337", "mode": "row", "c": 6, "n": 17, "case": "B", "vars": 13464, "clauses": 236079, "sb2": true, "status": "UNSAT", "secs": 26.61}
+{"law": "E23357", "mode": "col", "c": 6, "n": 24, "case": "-", "vars": 26496, "clauses": 914611, "status": "UNSAT", "secs": 223.94}
+{"law": "E23357", "mode": "col", "c": 6, "n": 25, "case": "-", "vars": 29325, "clauses": 1031670, "status": "UNSAT", "secs": 219.71}
+{"law": "E23337", "mode": "row", "c": 6, "n": 18, "case": "A", "vars": 15354, "clauses": 277471, "sb2": true, "status": "UNSAT", "secs": 98.26}
+{"law": "E23337", "mode": "row", "c": 6, "n": 18, "case": "B", "vars": 15354, "clauses": 277471, "sb2": true, "status": "UNSAT", "secs": 32.43}
+{"law": "E23337", "mode": "row", "c": 6, "n": 19, "case": "A", "vars": 17404, "clauses": 323439, "sb2": true, "status": "UNSAT", "secs": 90.75}
+{"law": "E23337", "mode": "row", "c": 6, "n": 19, "case": "B", "vars": 17404, "clauses": 323439, "sb2": true, "status": "UNSAT", "secs": 25.58}
+{"law": "E23337", "mode": "row", "c": 6, "n": 20, "case": "A", "vars": 19620, "clauses": 374223, "sb2": true, "status": "UNSAT", "secs": 88.6}
+{"law": "E23337", "mode": "row", "c": 6, "n": 20, "case": "B", "vars": 19620, "clauses": 374223, "sb2": true, "status": "UNSAT", "secs": 30.19}
+{"law": "E23357", "mode": "col", "c": 6, "n": 26, "case": "-", "vars": 32344, "clauses": 1158321, "status": "UNSAT", "secs": 228.86}
+{"law": "E23337", "mode": "row", "c": 6, "n": 21, "case": "A", "vars": 22008, "clauses": 430063, "sb2": true, "status": "UNSAT", "secs": 95.01}
+{"law": "E23337", "mode": "row", "c": 6, "n": 21, "case": "B", "vars": 22008, "clauses": 430063, "sb2": true, "status": "UNSAT", "secs": 28.19}
+{"law": "E23337", "mode": "row", "c": 6, "n": 22, "case": "A", "vars": 24574, "clauses": 491199, "sb2": true, "status": "UNSAT", "secs": 74.82}
+{"law": "E23337", "mode": "row", "c": 6, "n": 22, "case": "B", "vars": 24574, "clauses": 491199, "sb2": true, "status": "UNSAT", "secs": 27.19}
+{"law": "E23337", "mode": "row", "c": 6, "n": 23, "case": "A", "vars": 27324, "clauses": 557871, "sb2": true, "status": "UNSAT", "secs": 82.52}
+{"law": "E23337", "mode": "row", "c": 6, "n": 23, "case": "B", "vars": 27324, "clauses": 557871, "sb2": true, "status": "UNSAT", "secs": 26.44}
+{"law": "E23337", "mode": "row", "c": 6, "n": 24, "case": "A", "vars": 30264, "clauses": 630319, "sb2": true, "status": "UNSAT", "secs": 78.86}
+{"law": "E23337", "mode": "row", "c": 6, "n": 24, "case": "B", "vars": 30264, "clauses": 630319, "sb2": true, "status": "UNSAT", "secs": 31.16}
+{"law": "E23337", "mode": "row", "c": 6, "n": 25, "case": "A", "vars": 33400, "clauses": 708783, "sb2": true, "status": "UNSAT", "secs": 84.88}
+{"law": "E23337", "mode": "row", "c": 6, "n": 25, "case": "B", "vars": 33400, "clauses": 708783, "sb2": true, "status": "UNSAT", "secs": 30.63}
+{"law": "E23337", "mode": "row", "c": 6, "n": 26, "case": "A", "vars": 36738, "clauses": 793503, "sb2": true, "status": "UNSAT", "secs": 82.02}
+{"law": "E23337", "mode": "row", "c": 6, "n": 26, "case": "B", "vars": 36738, "clauses": 793503, "sb2": true, "status": "UNSAT", "secs": 33.96}
+{"law": "E23357", "mode": "col", "c": 6, "n": 27, "case": "-", "vars": 35559, "clauses": 1294942, "status": "UNSAT", "secs": 325.6}
+{"law": "E23337", "mode": "row", "c": 6, "n": 27, "case": "A", "vars": 40284, "clauses": 884719, "sb2": true, "status": "UNSAT", "secs": 90.31}
+{"law": "E23337", "mode": "row", "c": 6, "n": 27, "case": "B", "vars": 40284, "clauses": 884719, "sb2": true, "status": "UNSAT", "secs": 61.59}
+{"law": "E23357", "mode": "col", "c": 6, "n": 28, "case": "-", "vars": 38976, "clauses": 1441911, "status": "UNSAT", "secs": 362.27}
+{"law": "E23337", "mode": "row", "c": 6, "n": 28, "case": "A", "vars": 44044, "clauses": 982671, "sb2": true, "status": "UNSAT", "secs": 89.57}
+{"law": "E23337", "mode": "row", "c": 6, "n": 28, "case": "B", "vars": 44044, "clauses": 982671, "sb2": true, "status": "UNSAT", "secs": 48.74}
+{"law": "E23337", "mode": "row", "c": 6, "n": 29, "case": "A", "vars": 48024, "clauses": 1087599, "sb2": true, "status": "UNSAT", "secs": 119.84}
+{"law": "E23337", "mode": "row", "c": 6, "n": 29, "case": "B", "vars": 48024, "clauses": 1087599, "sb2": true, "status": "UNSAT", "secs": 43.84}
+{"law": "E23357", "mode": "col", "c": 6, "n": 29, "case": "-", "vars": 42601, "clauses": 1599606, "status": "UNSAT", "secs": 444.1}
+{"law": "E23337", "mode": "row", "c": 6, "n": 30, "case": "A", "vars": 52230, "clauses": 1199743, "sb2": true, "status": "UNSAT", "secs": 142.36}
+{"law": "E23337", "mode": "row", "c": 6, "n": 30, "case": "B", "vars": 52230, "clauses": 1199743, "sb2": true, "status": "UNSAT", "secs": 58.06}
+{"law": "E23337", "mode": "row", "c": 6, "n": 31, "case": "A", "vars": 56668, "clauses": 1319343, "sb2": true, "status": "UNSAT", "secs": 151.26}
+{"law": "E23337", "mode": "row", "c": 6, "n": 31, "case": "B", "vars": 56668, "clauses": 1319343, "sb2": true, "status": "UNSAT", "secs": 78.96}
+{"law": "E23337", "mode": "row", "c": 6, "n": 32, "case": "A", "vars": 61344, "clauses": 1446639, "sb2": true, "status": "UNSAT", "secs": 157.38}
+{"law": "E23337", "mode": "row", "c": 6, "n": 32, "case": "B", "vars": 61344, "clauses": 1446639, "sb2": true, "status": "UNSAT", "secs": 90.27}
+{"law": "E23357", "mode": "col", "c": 6, "n": 30, "case": "-", "vars": 46440, "clauses": 1768405, "status": "UNSAT", "secs": 460.08}
+{"law": "E23337", "mode": "row", "c": 6, "n": 33, "case": "A", "vars": 66264, "clauses": 1581871, "sb2": true, "status": "UNSAT", "secs": 171.3}
+{"law": "E23337", "mode": "row", "c": 6, "n": 33, "case": "B", "vars": 66264, "clauses": 1581871, "sb2": true, "status": "UNSAT", "secs": 108.9}
+{"law": "E23337", "mode": "row", "c": 6, "n": 34, "case": "A", "vars": 71434, "clauses": 1725279, "sb2": true, "status": "UNSAT", "secs": 232.04}
+{"law": "E23337", "mode": "row", "c": 6, "n": 34, "case": "B", "vars": 71434, "clauses": 1725279, "sb2": true, "status": "UNSAT", "secs": 151.34}
+{"law": "E23357", "mode": "col", "c": 6, "n": 31, "case": "-", "vars": 50499, "clauses": 1948686, "status": "OPEN", "secs": 606.2}
+{"law": "E23337", "mode": "row", "c": 6, "n": 35, "case": "A", "vars": 76860, "clauses": 1877103, "sb2": true, "status": "UNSAT", "secs": 283.26}
+{"law": "E23337", "mode": "row", "c": 6, "n": 35, "case": "B", "vars": 76860, "clauses": 1877103, "sb2": true, "status": "UNSAT", "secs": 159.46}
+{"law": "E23357", "mode": "col", "c": 6, "n": 32, "case": "-", "vars": 54784, "clauses": 2140827, "status": "OPEN", "secs": 604.95}
+{"law": "E23337", "mode": "row", "c": 6, "n": 36, "case": "A", "vars": 82548, "clauses": 2037583, "sb2": true, "status": "UNSAT", "secs": 257.94}
+{"law": "E23337", "mode": "row", "c": 6, "n": 36, "case": "B", "vars": 82548, "clauses": 2037583, "sb2": true, "status": "UNSAT", "secs": 146.9}
+{"law": "E17260", "mode": "col", "c": 6, "n": 12, "case": "-", "vars": 8868, "clauses": 98347, "sb2": true, "status": "UNSAT", "secs": 299.7}
+{"law": "E17260", "mode": "col", "c": 6, "n": 13, "case": "-", "vars": 10673, "clauses": 122001, "sb2": true, "status": "UNSAT", "secs": 328.14}
+{"law": "E17260", "mode": "col", "c": 6, "n": 14, "case": "-", "vars": 12698, "clauses": 149153, "sb2": true, "status": "UNSAT", "secs": 381.43}
+{"law": "E23357", "mode": "col", "c": 6, "n": 31, "case": "-", "vars": 50499, "clauses": 1948686, "status": "UNSAT", "secs": 604.88}
+{"law": "E23357", "mode": "col", "c": 6, "n": 32, "case": "-", "vars": 54784, "clauses": 2140827, "status": "UNSAT", "secs": 660.54}
+{"law": "E23357", "mode": "col", "c": 6, "n": 33, "case": "-", "vars": 59301, "clauses": 2345206, "status": "UNSAT", "secs": 762.1}
+{"law": "E17260", "mode": "col", "c": 6, "n": 15, "case": "-", "vars": 14955, "clauses": 180043, "sb2": true, "status": "UNSAT", "secs": 542.34}
+{"law": "E17260", "mode": "col", "c": 6, "n": 16, "case": "-", "vars": 17456, "clauses": 214911, "sb2": true, "status": "UNSAT", "secs": 513.78}
+{"law": "E17260", "mode": "col", "c": 6, "n": 17, "case": "-", "vars": 20213, "clauses": 253997, "sb2": true, "status": "UNSAT", "secs": 574.31}
+{"law": "E23357", "mode": "col", "c": 6, "n": 34, "case": "-", "vars": 64056, "clauses": 2562201, "status": "UNSAT", "secs": 700.47}
+{"law": "E17260", "mode": "col", "c": 6, "n": 18, "case": "-", "vars": 23238, "clauses": 297541, "sb2": true, "status": "UNSAT", "secs": 450.32}
+{"law": "E17260", "mode": "col", "c": 6, "n": 19, "case": "-", "vars": 26543, "clauses": 345783, "sb2": true, "status": "UNSAT", "secs": 474.94}
+{"law": "E17260", "mode": "col", "c": 6, "n": 20, "case": "-", "vars": 30140, "clauses": 398963, "sb2": true, "status": "UNSAT", "secs": 366.61}
+{"law": "E23357", "mode": "col", "c": 6, "n": 35, "case": "-", "vars": 69055, "clauses": 2792190, "status": "UNSAT", "secs": 831.74}
+{"law": "E17260", "mode": "col", "c": 6, "n": 21, "case": "-", "vars": 34041, "clauses": 457321, "sb2": true, "status": "UNSAT", "secs": 321.08}
+{"law": "E17260", "mode": "col", "c": 6, "n": 22, "case": "-", "vars": 38258, "clauses": 521097, "sb2": true, "status": "UNSAT", "secs": 308.71}
+{"law": "E17260", "mode": "col", "c": 6, "n": 23, "case": "-", "vars": 42803, "clauses": 590531, "sb2": true, "status": "UNSAT", "secs": 240.86}
+{"law": "E23357", "mode": "col", "c": 6, "n": 36, "case": "-", "vars": 74304, "clauses": 3035551, "status": "UNSAT", "secs": 943.66}
+{"law": "E23653", "mode": "col", "c": 6, "n": 13, "case": "-", "vars": 7683, "clauses": 156996, "status": "UNSAT", "secs": 123.16}
+{"law": "E23653", "mode": "col", "c": 6, "n": 14, "case": "-", "vars": 9016, "clauses": 193125, "status": "UNSAT", "secs": 119.47}
+{"law": "E17260", "mode": "col", "c": 6, "n": 24, "case": "-", "vars": 47688, "clauses": 665863, "sb2": true, "status": "UNSAT", "secs": 218.5}
+{"law": "E17260", "mode": "col", "c": 6, "n": 25, "case": "-", "vars": 52925, "clauses": 747333, "sb2": true, "status": "UNSAT", "secs": 183.65}
+{"law": "E23653", "mode": "col", "c": 6, "n": 15, "case": "-", "vars": 10485, "clauses": 234400, "status": "UNSAT", "secs": 172.08}
+{"law": "E17260", "mode": "col", "c": 6, "n": 26, "case": "-", "vars": 58526, "clauses": 835181, "sb2": true, "status": "UNSAT", "secs": 201.62}
+{"law": "E17260", "mode": "col", "c": 6, "n": 27, "case": "-", "vars": 64503, "clauses": 929647, "sb2": true, "status": "UNSAT", "secs": 163.46}
+{"law": "E17260", "mode": "col", "c": 6, "n": 28, "case": "-", "vars": 70868, "clauses": 1030971, "sb2": true, "status": "UNSAT", "secs": 119.88}
+{"law": "E23653", "mode": "col", "c": 6, "n": 16, "case": "-", "vars": 12096, "clauses": 281163, "status": "UNSAT", "secs": 198.16}
+{"law": "E17260", "mode": "col", "c": 6, "n": 29, "case": "-", "vars": 77633, "clauses": 1139393, "sb2": true, "status": "UNSAT", "secs": 154.31}
+{"law": "E23653", "mode": "col", "c": 6, "n": 17, "case": "-", "vars": 13855, "clauses": 333756, "status": "UNSAT", "secs": 215.03}
+{"law": "E17260", "mode": "col", "c": 6, "n": 30, "case": "-", "vars": 84810, "clauses": 1255153, "sb2": true, "status": "UNSAT", "secs": 104.32}
+{"law": "E23653", "mode": "col", "c": 6, "n": 18, "case": "-", "vars": 15768, "clauses": 392521, "status": "UNSAT", "secs": 244.89}
+{"law": "E17260", "mode": "col", "c": 6, "n": 31, "case": "-", "vars": 92411, "clauses": 1378491, "sb2": true, "status": "UNSAT", "secs": 99.7}
+{"law": "E23653", "mode": "col", "c": 6, "n": 19, "case": "-", "vars": 17841, "clauses": 457800, "status": "UNSAT", "secs": 235.64}
+{"law": "E17260", "mode": "col", "c": 6, "n": 32, "case": "-", "vars": 100448, "clauses": 1509647, "sb2": true, "status": "UNSAT", "secs": 138.57}
+{"law": "E17260", "mode": "col", "c": 6, "n": 33, "case": "-", "vars": 108933, "clauses": 1648861, "sb2": true, "status": "UNSAT", "secs": 134.2}
+{"law": "E23653", "mode": "col", "c": 6, "n": 20, "case": "-", "vars": 20080, "clauses": 529935, "status": "UNSAT", "secs": 289.79}
+{"law": "E17260", "mode": "col", "c": 6, "n": 34, "case": "-", "vars": 117878, "clauses": 1796373, "sb2": true, "status": "UNSAT", "secs": 131.59}
+{"law": "E23653", "mode": "col", "c": 6, "n": 21, "case": "-", "vars": 22491, "clauses": 609268, "status": "UNSAT", "secs": 236.88}
+{"law": "E17260", "mode": "col", "c": 6, "n": 35, "case": "-", "vars": 127295, "clauses": 1952423, "sb2": true, "status": "UNSAT", "secs": 140.78}
+{"law": "E17260", "mode": "col", "c": 6, "n": 36, "case": "-", "vars": 137196, "clauses": 2117251, "sb2": true, "status": "UNSAT", "secs": 148.08}
+{"law": "E23653", "mode": "col", "c": 6, "n": 22, "case": "-", "vars": 25080, "clauses": 696141, "status": "UNSAT", "secs": 395.22}
+{"law": "E23653", "mode": "col", "c": 6, "n": 23, "case": "-", "vars": 27853, "clauses": 790896, "status": "UNSAT", "secs": 434.51}
+{"law": "E23653", "mode": "col", "c": 6, "n": 24, "case": "-", "vars": 30816, "clauses": 893875, "status": "UNSAT", "secs": 529.92}
+{"law": "E23653", "mode": "col", "c": 6, "n": 25, "case": "-", "vars": 33975, "clauses": 1005420, "status": "UNSAT", "secs": 678.85}
+{"law": "E23653", "mode": "col", "c": 6, "n": 26, "case": "-", "vars": 37336, "clauses": 1125873, "status": "UNSAT", "secs": 594.11}
+{"law": "E17260", "mode": "row", "c": 6, "n": 12, "case": "-", "vars": 5340, "clauses": 70951, "sb2": true, "status": "UNSAT", "secs": 1042.99}
+{"law": "E23653", "mode": "col", "c": 6, "n": 27, "case": "-", "vars": 40905, "clauses": 1255576, "status": "UNSAT", "secs": 640.35}
+{"law": "E23653", "mode": "col", "c": 6, "n": 28, "case": "-", "vars": 44688, "clauses": 1394871, "status": "UNSAT", "secs": 860.75}
+{"law": "E23653", "mode": "col", "c": 6, "n": 29, "case": "-", "vars": 48691, "clauses": 1544100, "status": "UNSAT", "secs": 768.05}
+{"law": "E17260", "mode": "row", "c": 6, "n": 13, "case": "-", "vars": 6370, "clauses": 89020, "sb2": true, "status": "OPEN", "secs": 1804.0}
+{"law": "E17260", "mode": "row", "c": 6, "n": 14, "case": "-", "vars": 7518, "clauses": 109939, "sb2": true, "status": "OPEN", "secs": 1801.29}
+{"law": "E23653", "mode": "col", "c": 6, "n": 30, "case": "-", "vars": 52920, "clauses": 1703605, "status": "UNSAT", "secs": 1016.06}
+{"law": "E23653", "mode": "col", "c": 6, "n": 31, "case": "-", "vars": 57381, "clauses": 1873728, "status": "UNSAT", "secs": 750.62}
+{"law": "E23653", "mode": "col", "c": 6, "n": 32, "case": "-", "vars": 62080, "clauses": 2054811, "status": "UNSAT", "secs": 1356.78}
+{"law": "E23653", "mode": "col", "c": 6, "n": 33, "case": "-", "vars": 67023, "clauses": 2247196, "status": "UNSAT", "secs": 1394.66}
+{"law": "E23653", "mode": "col", "c": 6, "n": 34, "case": "-", "vars": 72216, "clauses": 2451225, "status": "UNSAT", "secs": 1426.11}
+{"law": "E23653", "mode": "col", "c": 6, "n": 35, "case": "-", "vars": 77665, "clauses": 2667240, "status": "UNSAT", "secs": 1430.99}
+{"law": "E23653", "mode": "col", "c": 6, "n": 36, "case": "-", "vars": 83376, "clauses": 2895583, "status": "UNSAT", "secs": 1399.52}

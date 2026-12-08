@@ -1,0 +1,3 @@
+w75: exit (max_seconds) Given=1428. Generated=14129942. Kept=462014 Deleted_by_rule=8304111 User_CPU=900.56
+w60: exit (max_seconds) Given=2335. Generated=49013371. Kept=30448 Deleted_by_rule=43443598 User_CPU=900.00
+w50: exit (max_seconds) Given=2532. Generated=62617251. Kept=4569 Deleted_by_rule=58858222 User_CPU=900.00

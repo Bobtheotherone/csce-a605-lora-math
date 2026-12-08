@@ -1,0 +1,13 @@
+seeds 7100000..7100140 step 1 (140), fresh steps 486567, adverse pairs 15, rt-adverse 0, conflicts 0, skipped []
+VIOL       15  lx_up_CONTROL  ex (1000, 6, 3944)  seeds [7100006, 7100010, 7100014, 7100042, 7100046]
+VIOL     7195  cnt_regular_COUNT  ex (436, 3, 439)  seeds [7100001, 7100002, 7100003, 7100005, 7100006]
+VIOL       15  cnt_virtual_COUNT  ex (1000, 6, 3944)  seeds [7100006, 7100010, 7100014, 7100042, 7100046]
+members with 0 violations: 44 of 47
+seeds 7200000..7200095 step 1 (95), fresh steps 329995, adverse pairs 7, rt-adverse 1, conflicts 0, skipped []
+VIOL        1  lm_xdiff_COUNT  ex (5, 1, 3338)  seeds [7200086]
+VIOL        8  lx_up_CONTROL  ex (1018, 3, 1179)  seeds [7200020, 7200023, 7200028, 7200066, 7200083]
+VIOL        1  lx_rt_CONTROL  ex (5, 1, 3338)  seeds [7200086]
+VIOL     6273  cnt_regular_COUNT  ex (2, 4, 5)  seeds [7200000, 7200002, 7200003, 7200004, 7200005]
+VIOL        8  cnt_virtual_COUNT  ex (1018, 3, 1179)  seeds [7200020, 7200023, 7200028, 7200066, 7200083]
+VIOL        1  cnt_cross_COUNT  ex (5, 1, 3338)  seeds [7200086]
+members with 0 violations: 41 of 47

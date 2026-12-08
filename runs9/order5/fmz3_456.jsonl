@@ -1,0 +1,13 @@
+{"header": true, "time": "2026-12-01 10:28:59", "laws": "runs9/order5/laws_finite_open.json", "sizes": "4,5,6", "ms": 30000, "n": 12}
+{"id": "E13102", "law": "x = y*((z*(x*(x*z)))*y)", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 2.44}
+{"id": "E33273", "law": "x = (y*(((z*x)*x)*z))*y", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 2.21}
+{"id": "E25087", "law": "x = (y*(x*(x*y)))*(z*z)", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 0.34}
+{"id": "E20911", "law": "x = (y*y)*(((z*x)*x)*z)", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 0.44}
+{"id": "E23354", "law": "x = ((y*x)*y)*(x*(x*z))", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 10.02}
+{"id": "E23337", "law": "x = ((y*x)*x)*(z*(x*z))", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 12.37}
+{"id": "E23653", "law": "x = ((y*z)*x)*(z*(x*z))", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 25.09}
+{"id": "E17260", "law": "x = (y*x)*(z*(x*(z*z)))", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 1.75}
+{"id": "E28740", "law": "x = (((y*y)*x)*y)*(x*z)", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 1.71}
+{"id": "E23357", "law": "x = ((y*x)*y)*(x*(y*z))", "set": "order-5, finite side open in every record", "sizes": {"4": "unsat", "5": "unsat", "6": "unknown"}, "model": null, "cpu": 31.2}
+{"id": "E36487", "law": "x = (((y*x)*x)*(y*z))*y", "set": "order-5, finite side proved trivial publicly (alarm)", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 2.36}
+{"id": "E9663", "law": "x = y*((z*y)*(x*(x*y)))", "set": "order-5, finite side proved trivial publicly (alarm)", "sizes": {"4": "unsat", "5": "unsat", "6": "unsat"}, "model": null, "cpu": 6.81}

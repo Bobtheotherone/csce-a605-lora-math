@@ -1,0 +1,360 @@
+{"header": {"n": 11, "theory": "runs9/night/E23337/reduced_AB.p", "law": "x = ((y*x)*x)*(z*(x*z))", "consts": {"e": 0}, "extra": ["m(X,Y) != X", "m(X,Y) != Y"], "vars": 4356, "clauses": 259877, "build_secs": 2.7}}
+{"cube": [1, 2, 1, 4], "status": "SPLIT", "secs": 13.42}
+{"cube": [1, 2, 3, 1], "status": "SPLIT", "secs": 13.55}
+{"cube": [1, 2, 1, 1], "status": "SPLIT", "secs": 14.25}
+{"cube": [1, 2, 3, 4], "status": "SPLIT", "secs": 13.95}
+{"cube": [1, 2, 1, 2], "status": "SPLIT", "secs": 14.36}
+{"cube": [1, 2, 3, 2], "status": "SPLIT", "secs": 14.74}
+{"cube": [1, 2, 1, 4, 1], "status": "SPLIT", "secs": 15.37}
+{"cube": [1, 2, 1, 4, 5], "status": "SPLIT", "secs": 19.3}
+{"cube": [1, 2, 1, 4, 3], "status": "SPLIT", "secs": 19.37}
+{"cube": [1, 2, 3, 1, 3], "status": "SPLIT", "secs": 20.0}
+{"cube": [1, 2, 3, 1, 2], "status": "SPLIT", "secs": 20.15}
+{"cube": [1, 2, 3, 1, 1], "status": "SPLIT", "secs": 20.64}
+{"cube": [1, 2, 1, 4, 2], "status": "SPLIT", "secs": 22.32}
+{"cube": [1, 2, 3, 1, 5], "status": "SPLIT", "secs": 18.8}
+{"cube": [1, 2, 1, 1, 1], "status": "SPLIT", "secs": 25.82}
+{"cube": [1, 2, 1, 1, 5], "status": "SPLIT", "secs": 26.52}
+{"cube": [1, 2, 1, 1, 2], "status": "SPLIT", "secs": 27.82}
+{"cube": [1, 2, 1, 1, 3], "status": "SPLIT", "secs": 28.07}
+{"cube": [1, 2, 3, 4, 2], "status": "SPLIT", "secs": 26.0}
+{"cube": [1, 2, 3, 4, 1], "status": "SPLIT", "secs": 28.98}
+{"cube": [1, 2, 1, 2, 2], "status": "UNSAT", "secs": 12.35}
+{"cube": [1, 2, 3, 4, 3], "status": "SPLIT", "secs": 28.93}
+{"cube": [1, 2, 1, 2, 1], "status": "UNSAT", "secs": 17.51}
+{"cube": [1, 2, 3, 2, 2], "status": "UNSAT", "secs": 8.61}
+{"cube": [1, 2, 1, 2, 5], "status": "UNSAT", "secs": 22.88}
+{"cube": [1, 2, 3, 4, 5], "status": "SPLIT", "secs": 27.08}
+{"cube": [1, 2, 1, 2, 3], "status": "UNSAT", "secs": 27.57}
+{"cube": [1, 2, 3, 2, 5], "status": "UNSAT", "secs": 17.88}
+{"cube": [1, 2, 3, 2, 1], "status": "SPLIT", "secs": 35.23}
+{"cube": [1, 2, 3, 2, 3], "status": "UNSAT", "secs": 22.25}
+{"cube": [1, 2, 1, 4, 1, 2], "status": "UNSAT", "secs": 26.3}
+{"cube": [1, 2, 1, 4, 1, 1], "status": "UNSAT", "secs": 33.63}
+{"cube": [1, 2, 1, 4, 5, 2], "status": "UNSAT", "secs": 44.25}
+{"cube": [1, 2, 1, 4, 1, 3], "status": "UNSAT", "secs": 47.09}
+{"cube": [1, 2, 1, 4, 5, 1], "status": "SPLIT", "secs": 51.08}
+{"cube": [1, 2, 1, 4, 1, 6], "status": "UNSAT", "secs": 59.48}
+{"cube": [1, 2, 1, 4, 1, 4], "status": "UNSAT", "secs": 60.37}
+{"cube": [1, 2, 1, 4, 5, 4], "status": "UNSAT", "secs": 29.26}
+{"cube": [1, 2, 1, 4, 3, 2], "status": "UNSAT", "secs": 19.97}
+{"cube": [1, 2, 1, 4, 5, 3], "status": "UNSAT", "secs": 49.72}
+{"cube": [1, 2, 1, 4, 3, 1], "status": "UNSAT", "secs": 33.52}
+{"cube": [1, 2, 1, 4, 3, 6], "status": "UNSAT", "secs": 20.2}
+{"cube": [1, 2, 1, 4, 3, 4], "status": "UNSAT", "secs": 42.32}
+{"cube": [1, 2, 1, 4, 3, 3], "status": "UNSAT", "secs": 50.92}
+{"cube": [1, 2, 1, 4, 5, 6], "status": "UNSAT", "secs": 71.58}
+{"cube": [1, 2, 3, 1, 3, 2], "status": "SPLIT", "secs": 55.32}
+{"cube": [1, 2, 3, 1, 3, 3], "status": "SPLIT", "secs": 70.64}
+{"cube": [1, 2, 3, 1, 3, 1], "status": "SPLIT", "secs": 81.1}
+{"cube": [1, 2, 3, 1, 3, 4], "status": "SPLIT", "secs": 87.36}
+{"cube": [1, 2, 3, 1, 2, 2], "status": "UNSAT", "secs": 60.67}
+{"cube": [1, 2, 3, 1, 3, 6], "status": "SPLIT", "secs": 74.53}
+{"cube": [1, 2, 3, 1, 2, 3], "status": "SPLIT", "secs": 59.23}
+{"cube": [1, 2, 3, 1, 2, 1], "status": "SPLIT", "secs": 80.19}
+{"cube": [1, 2, 3, 1, 1, 1], "status": "SPLIT", "secs": 72.3}
+{"cube": [1, 2, 3, 1, 2, 4], "status": "SPLIT", "secs": 94.68}
+{"cube": [1, 2, 3, 1, 2, 6], "status": "SPLIT", "secs": 95.61}
+{"cube": [1, 2, 1, 4, 2, 2], "status": "UNSAT", "secs": 12.94}
+{"cube": [1, 2, 3, 1, 1, 2], "status": "SPLIT", "secs": 86.45}
+{"cube": [1, 2, 1, 4, 2, 1], "status": "UNSAT", "secs": 23.23}
+{"cube": [1, 2, 3, 1, 1, 3], "status": "SPLIT", "secs": 95.26}
+{"cube": [1, 2, 3, 1, 1, 4], "status": "SPLIT", "secs": 85.02}
+{"cube": [1, 2, 3, 1, 1, 6], "status": "SPLIT", "secs": 91.82}
+{"cube": [1, 2, 1, 4, 2, 4], "status": "UNSAT", "secs": 26.17}
+{"cube": [1, 2, 1, 4, 2, 6], "status": "UNSAT", "secs": 24.67}
+{"cube": [1, 2, 1, 4, 2, 3], "status": "UNSAT", "secs": 50.33}
+{"cube": [1, 2, 1, 1, 1, 1], "status": "UNSAT", "secs": 21.28}
+{"cube": [1, 2, 3, 1, 5, 1], "status": "SPLIT", "secs": 57.18}
+{"cube": [1, 2, 1, 1, 1, 2], "status": "UNSAT", "secs": 38.79}
+{"cube": [1, 2, 3, 1, 5, 6], "status": "SPLIT", "secs": 63.8}
+{"cube": [1, 2, 1, 1, 1, 3], "status": "UNSAT", "secs": 47.41}
+{"cube": [1, 2, 3, 1, 5, 2], "status": "SPLIT", "secs": 87.82}
+{"cube": [1, 2, 3, 1, 5, 4], "status": "SPLIT", "secs": 93.41}
+{"cube": [1, 2, 3, 1, 5, 3], "status": "SPLIT", "secs": 101.51}
+{"cube": [1, 2, 1, 1, 1, 4], "status": "UNSAT", "secs": 71.67}
+{"cube": [1, 2, 1, 1, 5, 2], "status": "UNSAT", "secs": 39.67}
+{"cube": [1, 2, 1, 1, 5, 1], "status": "UNSAT", "secs": 59.58}
+{"cube": [1, 2, 1, 1, 1, 6], "status": "UNSAT", "secs": 73.78}
+{"cube": [1, 2, 1, 1, 5, 4], "status": "UNSAT", "secs": 36.04}
+{"cube": [1, 2, 1, 1, 2, 2], "status": "UNSAT", "secs": 18.36}
+{"cube": [1, 2, 1, 1, 2, 1], "status": "UNSAT", "secs": 25.99}
+{"cube": [1, 2, 1, 1, 5, 3], "status": "UNSAT", "secs": 64.14}
+{"cube": [1, 2, 1, 1, 2, 6], "status": "UNSAT", "secs": 17.81}
+{"cube": [1, 2, 1, 1, 2, 3], "status": "UNSAT", "secs": 26.32}
+{"cube": [1, 2, 1, 1, 3, 2], "status": "UNSAT", "secs": 20.48}
+{"cube": [1, 2, 1, 1, 5, 6], "status": "UNSAT", "secs": 73.81}
+{"cube": [1, 2, 1, 1, 2, 4], "status": "UNSAT", "secs": 53.32}
+{"cube": [1, 2, 1, 1, 3, 1], "status": "UNSAT", "secs": 63.16}
+{"cube": [1, 2, 1, 1, 3, 3], "status": "UNSAT", "secs": 59.97}
+{"cube": [1, 2, 1, 1, 3, 4], "status": "UNSAT", "secs": 55.8}
+{"cube": [1, 2, 3, 4, 2, 2], "status": "UNSAT", "secs": 44.26}
+{"cube": [1, 2, 1, 1, 3, 6], "status": "UNSAT", "secs": 64.27}
+{"cube": [1, 2, 3, 4, 2, 3], "status": "UNSAT", "secs": 67.56}
+{"cube": [1, 2, 3, 4, 2, 6], "status": "UNSAT", "secs": 68.88}
+{"cube": [1, 2, 3, 4, 2, 1], "status": "SPLIT", "secs": 113.57}
+{"cube": [1, 2, 3, 4, 2, 4], "status": "SPLIT", "secs": 100.77}
+{"cube": [1, 2, 3, 4, 1, 3], "status": "SPLIT", "secs": 100.74}
+{"cube": [1, 2, 3, 4, 1, 1], "status": "SPLIT", "secs": 119.5}
+{"cube": [1, 2, 3, 4, 1, 2], "status": "UNSAT", "secs": 114.82}
+{"cube": [1, 2, 3, 4, 3, 2], "status": "UNSAT", "secs": 38.24}
+{"cube": [1, 2, 3, 4, 1, 4], "status": "SPLIT", "secs": 121.99}
+{"cube": [1, 2, 3, 4, 1, 6], "status": "SPLIT", "secs": 101.19}
+{"cube": [1, 2, 3, 4, 3, 3], "status": "UNSAT", "secs": 62.45}
+{"cube": [1, 2, 3, 4, 3, 1], "status": "UNSAT", "secs": 138.09}
+{"cube": [1, 2, 3, 4, 3, 6], "status": "UNSAT", "secs": 90.02}
+{"cube": [1, 2, 3, 4, 3, 4], "status": "UNSAT", "secs": 102.6}
+{"cube": [1, 2, 3, 2, 1, 2], "status": "UNSAT", "secs": 12.6}
+{"cube": [1, 2, 3, 4, 5, 1], "status": "SPLIT", "secs": 121.03}
+{"cube": [1, 2, 3, 2, 1, 3], "status": "UNSAT", "secs": 24.09}
+{"cube": [1, 2, 3, 2, 1, 1], "status": "UNSAT", "secs": 53.89}
+{"cube": [1, 2, 3, 4, 5, 2], "status": "UNSAT", "secs": 100.91}
+{"cube": [1, 2, 3, 2, 1, 4], "status": "UNSAT", "secs": 22.48}
+{"cube": [1, 2, 3, 2, 1, 6], "status": "UNSAT", "secs": 19.66}
+{"cube": [1, 2, 3, 4, 5, 4], "status": "SPLIT", "secs": 106.47}
+{"cube": [1, 2, 3, 4, 5, 3], "status": "SPLIT", "secs": 114.76}
+{"cube": [1, 2, 3, 4, 5, 6], "status": "SPLIT", "secs": 105.39}
+{"cube": [1, 2, 1, 4, 5, 1, 5], "status": "UNSAT", "secs": 25.31}
+{"cube": [1, 2, 1, 4, 5, 1, 2], "status": "UNSAT", "secs": 27.66}
+{"cube": [1, 2, 1, 4, 5, 1, 1], "status": "UNSAT", "secs": 33.08}
+{"cube": [1, 2, 1, 4, 5, 1, 7], "status": "UNSAT", "secs": 34.59}
+{"cube": [1, 2, 1, 4, 5, 1, 3], "status": "UNSAT", "secs": 37.62}
+{"cube": [1, 2, 1, 4, 5, 1, 4], "status": "UNSAT", "secs": 38.66}
+{"cube": [1, 2, 3, 1, 3, 2, 2], "status": "UNSAT", "secs": 24.0}
+{"cube": [1, 2, 3, 1, 3, 2, 3], "status": "UNSAT", "secs": 35.99}
+{"cube": [1, 2, 3, 1, 3, 2, 1], "status": "UNSAT", "secs": 68.87}
+{"cube": [1, 2, 3, 1, 3, 3, 2], "status": "UNSAT", "secs": 19.84}
+{"cube": [1, 2, 3, 1, 3, 2, 4], "status": "UNSAT", "secs": 55.07}
+{"cube": [1, 2, 3, 1, 3, 3, 3], "status": "UNSAT", "secs": 24.69}
+{"cube": [1, 2, 3, 1, 3, 2, 7], "status": "UNSAT", "secs": 58.3}
+{"cube": [1, 2, 3, 1, 3, 2, 5], "status": "UNSAT", "secs": 73.61}
+{"cube": [1, 2, 3, 1, 3, 3, 1], "status": "UNSAT", "secs": 88.22}
+{"cube": [1, 2, 3, 1, 3, 3, 5], "status": "UNSAT", "secs": 72.41}
+{"cube": [1, 2, 3, 1, 3, 3, 7], "status": "UNSAT", "secs": 55.17}
+{"cube": [1, 2, 3, 1, 3, 3, 4], "status": "UNSAT", "secs": 79.53}
+{"cube": [1, 2, 3, 1, 3, 1, 2], "status": "UNSAT", "secs": 68.04}
+{"cube": [1, 2, 3, 1, 3, 1, 3], "status": "UNSAT", "secs": 59.58}
+{"cube": [1, 2, 3, 1, 3, 1, 1], "status": "UNSAT", "secs": 89.02}
+{"cube": [1, 2, 3, 1, 3, 4, 2], "status": "UNSAT", "secs": 29.25}
+{"cube": [1, 2, 3, 1, 3, 1, 7], "status": "UNSAT", "secs": 84.67}
+{"cube": [1, 2, 3, 1, 3, 4, 3], "status": "UNSAT", "secs": 66.44}
+{"cube": [1, 2, 3, 1, 3, 4, 1], "status": "UNSAT", "secs": 97.86}
+{"cube": [1, 2, 3, 1, 3, 1, 4], "status": "UNSAT", "secs": 132.73}
+{"cube": [1, 2, 3, 1, 3, 1, 5], "status": "SPLIT", "secs": 148.99}
+{"cube": [1, 2, 3, 1, 3, 4, 4], "status": "UNSAT", "secs": 115.74}
+{"cube": [1, 2, 3, 1, 3, 4, 5], "status": "UNSAT", "secs": 106.48}
+{"cube": [1, 2, 3, 1, 3, 4, 7], "status": "UNSAT", "secs": 86.17}
+{"cube": [1, 2, 3, 1, 3, 6, 2], "status": "UNSAT", "secs": 72.78}
+{"cube": [1, 2, 3, 1, 3, 6, 3], "status": "UNSAT", "secs": 76.11}
+{"cube": [1, 2, 3, 1, 2, 3, 2], "status": "UNSAT", "secs": 21.73}
+{"cube": [1, 2, 3, 1, 3, 6, 1], "status": "UNSAT", "secs": 127.62}
+{"cube": [1, 2, 3, 1, 2, 3, 3], "status": "UNSAT", "secs": 36.39}
+{"cube": [1, 2, 3, 1, 2, 3, 1], "status": "UNSAT", "secs": 62.59}
+{"cube": [1, 2, 3, 1, 3, 6, 4], "status": "UNSAT", "secs": 88.42}
+{"cube": [1, 2, 3, 1, 3, 6, 5], "status": "UNSAT", "secs": 97.81}
+{"cube": [1, 2, 3, 1, 2, 3, 4], "status": "UNSAT", "secs": 64.81}
+{"cube": [1, 2, 3, 1, 2, 3, 7], "status": "UNSAT", "secs": 36.62}
+{"cube": [1, 2, 3, 1, 3, 6, 7], "status": "UNSAT", "secs": 109.91}
+{"cube": [1, 2, 3, 1, 2, 1, 2], "status": "UNSAT", "secs": 44.91}
+{"cube": [1, 2, 3, 1, 2, 3, 5], "status": "UNSAT", "secs": 62.66}
+{"cube": [1, 2, 3, 1, 2, 1, 1], "status": "UNSAT", "secs": 77.79}
+{"cube": [1, 2, 3, 1, 1, 1, 1], "status": "UNSAT", "secs": 48.34}
+{"cube": [1, 2, 3, 1, 2, 1, 3], "status": "UNSAT", "secs": 88.53}
+{"cube": [1, 2, 3, 1, 2, 1, 7], "status": "UNSAT", "secs": 76.68}
+{"cube": [1, 2, 3, 1, 1, 1, 2], "status": "UNSAT", "secs": 80.61}
+{"cube": [1, 2, 3, 1, 2, 1, 5], "status": "UNSAT", "secs": 106.74}
+{"cube": [1, 2, 3, 1, 2, 4, 2], "status": "UNSAT", "secs": 40.09}
+{"cube": [1, 2, 3, 1, 2, 1, 4], "status": "UNSAT", "secs": 152.48}
+{"cube": [1, 2, 3, 1, 1, 1, 3], "status": "UNSAT", "secs": 103.55}
+{"cube": [1, 2, 3, 1, 1, 1, 7], "status": "UNSAT", "secs": 97.28}
+{"cube": [1, 2, 3, 1, 2, 4, 1], "status": "UNSAT", "secs": 117.4}
+{"cube": [1, 2, 3, 1, 2, 4, 3], "status": "UNSAT", "secs": 75.98}
+{"cube": [1, 2, 3, 1, 1, 1, 4], "status": "UNSAT", "secs": 166.8}
+{"cube": [1, 2, 3, 1, 2, 4, 5], "status": "UNSAT", "secs": 84.14}
+{"cube": [1, 2, 3, 1, 2, 4, 4], "status": "UNSAT", "secs": 84.24}
+{"cube": [1, 2, 3, 1, 1, 1, 5], "status": "UNSAT", "secs": 164.95}
+{"cube": [1, 2, 3, 1, 2, 4, 7], "status": "UNSAT", "secs": 74.03}
+{"cube": [1, 2, 3, 1, 2, 6, 2], "status": "UNSAT", "secs": 32.08}
+{"cube": [1, 2, 3, 1, 2, 6, 3], "status": "UNSAT", "secs": 45.75}
+{"cube": [1, 2, 3, 1, 2, 6, 5], "status": "UNSAT", "secs": 44.54}
+{"cube": [1, 2, 3, 1, 2, 6, 1], "status": "UNSAT", "secs": 65.91}
+{"cube": [1, 2, 3, 1, 1, 2, 2], "status": "UNSAT", "secs": 35.7}
+{"cube": [1, 2, 3, 1, 2, 6, 7], "status": "UNSAT", "secs": 55.48}
+{"cube": [1, 2, 3, 1, 2, 6, 4], "status": "UNSAT", "secs": 74.13}
+{"cube": [1, 2, 3, 1, 1, 2, 3], "status": "UNSAT", "secs": 46.47}
+{"cube": [1, 2, 3, 1, 1, 2, 1], "status": "UNSAT", "secs": 80.57}
+{"cube": [1, 2, 3, 1, 1, 2, 7], "status": "UNSAT", "secs": 45.21}
+{"cube": [1, 2, 3, 1, 1, 2, 5], "status": "UNSAT", "secs": 72.49}
+{"cube": [1, 2, 3, 1, 1, 2, 4], "status": "UNSAT", "secs": 82.18}
+{"cube": [1, 2, 3, 1, 1, 3, 3], "status": "UNSAT", "secs": 76.16}
+{"cube": [1, 2, 3, 1, 1, 3, 2], "status": "UNSAT", "secs": 96.68}
+{"cube": [1, 2, 3, 1, 1, 3, 1], "status": "UNSAT", "secs": 150.63}
+{"cube": [1, 2, 3, 1, 1, 3, 7], "status": "UNSAT", "secs": 113.69}
+{"cube": [1, 2, 3, 1, 1, 3, 5], "status": "UNSAT", "secs": 153.49}
+{"cube": [1, 2, 3, 1, 1, 4, 2], "status": "UNSAT", "secs": 94.61}
+{"cube": [1, 2, 3, 1, 1, 4, 1], "status": "UNSAT", "secs": 144.82}
+{"cube": [1, 2, 3, 1, 1, 3, 4], "status": "SPLIT", "secs": 177.91}
+{"cube": [1, 2, 3, 1, 1, 4, 3], "status": "SPLIT", "secs": 172.19}
+{"cube": [1, 2, 3, 1, 1, 4, 7], "status": "UNSAT", "secs": 133.92}
+{"cube": [1, 2, 3, 1, 1, 4, 5], "status": "UNSAT", "secs": 167.56}
+{"cube": [1, 2, 3, 1, 1, 4, 4], "status": "SPLIT", "secs": 200.33}
+{"cube": [1, 2, 3, 1, 1, 6, 2], "status": "UNSAT", "secs": 144.85}
+{"cube": [1, 2, 3, 1, 1, 6, 1], "status": "UNSAT", "secs": 166.23}
+{"cube": [1, 2, 3, 1, 1, 6, 3], "status": "UNSAT", "secs": 164.34}
+{"cube": [1, 2, 3, 1, 5, 1, 2], "status": "UNSAT", "secs": 86.01}
+{"cube": [1, 2, 3, 1, 1, 6, 5], "status": "UNSAT", "secs": 137.96}
+{"cube": [1, 2, 3, 1, 1, 6, 4], "status": "SPLIT", "secs": 186.3}
+{"cube": [1, 2, 3, 1, 1, 6, 7], "status": "UNSAT", "secs": 152.36}
+{"cube": [1, 2, 3, 1, 5, 1, 1], "status": "UNSAT", "secs": 168.34}
+{"cube": [1, 2, 3, 1, 5, 1, 3], "status": "UNSAT", "secs": 164.69}
+{"cube": [1, 2, 3, 1, 5, 6, 2], "status": "UNSAT", "secs": 94.58}
+{"cube": [1, 2, 3, 1, 5, 1, 4], "status": "SPLIT", "secs": 225.14}
+{"cube": [1, 2, 3, 1, 5, 1, 7], "status": "UNSAT", "secs": 156.53}
+{"cube": [1, 2, 3, 1, 5, 1, 5], "status": "SPLIT", "secs": 195.9}
+{"cube": [1, 2, 3, 1, 5, 6, 3], "status": "UNSAT", "secs": 131.26}
+{"cube": [1, 2, 3, 1, 5, 6, 4], "status": "UNSAT", "secs": 139.35}
+{"cube": [1, 2, 3, 1, 5, 2, 2], "status": "UNSAT", "secs": 46.56}
+{"cube": [1, 2, 3, 1, 5, 6, 1], "status": "UNSAT", "secs": 219.15}
+{"cube": [1, 2, 3, 1, 5, 6, 7], "status": "UNSAT", "secs": 109.41}
+{"cube": [1, 2, 3, 1, 5, 2, 3], "status": "UNSAT", "secs": 77.04}
+{"cube": [1, 2, 3, 1, 5, 2, 1], "status": "UNSAT", "secs": 122.17}
+{"cube": [1, 2, 3, 1, 5, 6, 5], "status": "UNSAT", "secs": 167.92}
+{"cube": [1, 2, 3, 1, 5, 2, 4], "status": "UNSAT", "secs": 94.23}
+{"cube": [1, 2, 3, 1, 5, 2, 7], "status": "UNSAT", "secs": 103.23}
+{"cube": [1, 2, 3, 1, 5, 4, 2], "status": "UNSAT", "secs": 67.4}
+{"cube": [1, 2, 3, 1, 5, 2, 5], "status": "UNSAT", "secs": 134.23}
+{"cube": [1, 2, 3, 1, 5, 4, 3], "status": "UNSAT", "secs": 93.52}
+{"cube": [1, 2, 3, 1, 5, 4, 1], "status": "UNSAT", "secs": 133.34}
+{"cube": [1, 2, 3, 1, 5, 4, 7], "status": "UNSAT", "secs": 81.39}
+{"cube": [1, 2, 3, 1, 5, 3, 2], "status": "UNSAT", "secs": 54.4}
+{"cube": [1, 2, 3, 1, 5, 4, 5], "status": "UNSAT", "secs": 111.59}
+{"cube": [1, 2, 3, 1, 5, 4, 4], "status": "UNSAT", "secs": 156.71}
+{"cube": [1, 2, 3, 1, 5, 3, 3], "status": "UNSAT", "secs": 88.9}
+{"cube": [1, 2, 3, 4, 2, 1, 2], "status": "UNSAT", "secs": 31.95}
+{"cube": [1, 2, 3, 1, 5, 3, 1], "status": "UNSAT", "secs": 166.84}
+{"cube": [1, 2, 3, 1, 5, 3, 4], "status": "UNSAT", "secs": 127.02}
+{"cube": [1, 2, 3, 4, 2, 1, 1], "status": "UNSAT", "secs": 98.88}
+{"cube": [1, 2, 3, 1, 5, 3, 7], "status": "UNSAT", "secs": 115.29}
+{"cube": [1, 2, 3, 4, 2, 1, 3], "status": "UNSAT", "secs": 68.01}
+{"cube": [1, 2, 3, 4, 2, 4, 2], "status": "UNSAT", "secs": 36.09}
+{"cube": [1, 2, 3, 4, 2, 1, 7], "status": "UNSAT", "secs": 56.85}
+{"cube": [1, 2, 3, 1, 5, 3, 5], "status": "UNSAT", "secs": 159.14}
+{"cube": [1, 2, 3, 4, 2, 4, 3], "status": "UNSAT", "secs": 39.05}
+{"cube": [1, 2, 3, 4, 2, 1, 5], "status": "UNSAT", "secs": 81.81}
+{"cube": [1, 2, 3, 4, 2, 1, 4], "status": "UNSAT", "secs": 101.79}
+{"cube": [1, 2, 3, 4, 2, 4, 5], "status": "UNSAT", "secs": 45.16}
+{"cube": [1, 2, 3, 4, 2, 4, 1], "status": "UNSAT", "secs": 100.75}
+{"cube": [1, 2, 3, 4, 2, 4, 7], "status": "UNSAT", "secs": 50.58}
+{"cube": [1, 2, 3, 4, 2, 4, 4], "status": "UNSAT", "secs": 58.42}
+{"cube": [1, 2, 3, 4, 1, 3, 2], "status": "UNSAT", "secs": 49.05}
+{"cube": [1, 2, 3, 4, 1, 3, 3], "status": "UNSAT", "secs": 72.53}
+{"cube": [1, 2, 3, 4, 1, 3, 1], "status": "UNSAT", "secs": 131.16}
+{"cube": [1, 2, 3, 4, 1, 3, 5], "status": "UNSAT", "secs": 98.12}
+{"cube": [1, 2, 3, 4, 1, 3, 7], "status": "UNSAT", "secs": 93.28}
+{"cube": [1, 2, 3, 4, 1, 1, 2], "status": "UNSAT", "secs": 93.16}
+{"cube": [1, 2, 3, 4, 1, 3, 4], "status": "UNSAT", "secs": 144.17}
+{"cube": [1, 2, 3, 4, 1, 1, 1], "status": "UNSAT", "secs": 172.76}
+{"cube": [1, 2, 3, 4, 1, 1, 3], "status": "UNSAT", "secs": 168.93}
+{"cube": [1, 2, 3, 4, 1, 4, 2], "status": "UNSAT", "secs": 82.79}
+{"cube": [1, 2, 3, 4, 1, 1, 7], "status": "UNSAT", "secs": 148.33}
+{"cube": [1, 2, 3, 4, 1, 1, 5], "status": "UNSAT", "secs": 205.26}
+{"cube": [1, 2, 3, 4, 1, 1, 4], "status": "SPLIT", "secs": 217.07}
+{"cube": [1, 2, 3, 4, 1, 4, 1], "status": "SPLIT", "secs": 223.53}
+{"cube": [1, 2, 3, 4, 1, 4, 3], "status": "UNSAT", "secs": 152.31}
+{"cube": [1, 2, 3, 4, 1, 6, 2], "status": "UNSAT", "secs": 58.66}
+{"cube": [1, 2, 3, 4, 1, 4, 5], "status": "UNSAT", "secs": 145.58}
+{"cube": [1, 2, 3, 4, 1, 4, 4], "status": "UNSAT", "secs": 166.29}
+{"cube": [1, 2, 3, 4, 1, 4, 7], "status": "UNSAT", "secs": 139.59}
+{"cube": [1, 2, 3, 4, 1, 6, 3], "status": "UNSAT", "secs": 78.57}
+{"cube": [1, 2, 3, 4, 1, 6, 5], "status": "UNSAT", "secs": 52.02}
+{"cube": [1, 2, 3, 4, 1, 6, 1], "status": "UNSAT", "secs": 138.73}
+{"cube": [1, 2, 3, 4, 5, 1, 2], "status": "UNSAT", "secs": 67.61}
+{"cube": [1, 2, 3, 4, 1, 6, 7], "status": "UNSAT", "secs": 98.89}
+{"cube": [1, 2, 3, 4, 5, 1, 3], "status": "UNSAT", "secs": 73.36}
+{"cube": [1, 2, 3, 4, 1, 6, 4], "status": "UNSAT", "secs": 164.81}
+{"cube": [1, 2, 3, 4, 5, 4, 2], "status": "UNSAT", "secs": 34.81}
+{"cube": [1, 2, 3, 4, 5, 1, 4], "status": "UNSAT", "secs": 118.44}
+{"cube": [1, 2, 3, 4, 5, 1, 1], "status": "UNSAT", "secs": 164.92}
+{"cube": [1, 2, 3, 4, 5, 1, 7], "status": "UNSAT", "secs": 127.54}
+{"cube": [1, 2, 3, 4, 5, 4, 7], "status": "UNSAT", "secs": 57.41}
+{"cube": [1, 2, 3, 4, 5, 4, 3], "status": "UNSAT", "secs": 103.41}
+{"cube": [1, 2, 3, 4, 5, 4, 5], "status": "UNSAT", "secs": 78.82}
+{"cube": [1, 2, 3, 4, 5, 4, 4], "status": "UNSAT", "secs": 99.96}
+{"cube": [1, 2, 3, 4, 5, 1, 5], "status": "UNSAT", "secs": 179.47}
+{"cube": [1, 2, 3, 4, 5, 3, 2], "status": "UNSAT", "secs": 36.18}
+{"cube": [1, 2, 3, 4, 5, 4, 1], "status": "UNSAT", "secs": 167.18}
+{"cube": [1, 2, 3, 4, 5, 3, 3], "status": "UNSAT", "secs": 40.04}
+{"cube": [1, 2, 3, 4, 5, 6, 2], "status": "UNSAT", "secs": 44.91}
+{"cube": [1, 2, 3, 4, 5, 3, 1], "status": "UNSAT", "secs": 111.67}
+{"cube": [1, 2, 3, 4, 5, 3, 7], "status": "UNSAT", "secs": 78.92}
+{"cube": [1, 2, 3, 4, 5, 3, 5], "status": "UNSAT", "secs": 95.54}
+{"cube": [1, 2, 3, 4, 5, 3, 4], "status": "UNSAT", "secs": 99.17}
+{"cube": [1, 2, 3, 4, 5, 6, 3], "status": "UNSAT", "secs": 95.71}
+{"cube": [1, 2, 3, 4, 5, 6, 1], "status": "UNSAT", "secs": 122.61}
+{"cube": [1, 2, 3, 4, 5, 6, 5], "status": "UNSAT", "secs": 66.24}
+{"cube": [1, 2, 3, 4, 5, 6, 7], "status": "UNSAT", "secs": 62.29}
+{"cube": [1, 2, 3, 4, 5, 6, 4], "status": "UNSAT", "secs": 91.0}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 2], "status": "UNSAT", "secs": 32.17}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 3], "status": "UNSAT", "secs": 42.68}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 8], "status": "UNSAT", "secs": 56.29}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 4], "status": "UNSAT", "secs": 56.87}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 1], "status": "UNSAT", "secs": 58.34}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 6], "status": "UNSAT", "secs": 61.69}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 2], "status": "UNSAT", "secs": 26.19}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 1], "status": "UNSAT", "secs": 57.61}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 3], "status": "UNSAT", "secs": 58.2}
+{"cube": [1, 2, 3, 1, 3, 1, 5, 5], "status": "UNSAT", "secs": 115.46}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 5], "status": "UNSAT", "secs": 61.98}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 6], "status": "UNSAT", "secs": 64.28}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 8], "status": "UNSAT", "secs": 57.96}
+{"cube": [1, 2, 3, 1, 1, 3, 4, 4], "status": "UNSAT", "secs": 76.64}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 1], "status": "UNSAT", "secs": 53.37}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 3], "status": "UNSAT", "secs": 35.41}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 2], "status": "UNSAT", "secs": 43.06}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 8], "status": "UNSAT", "secs": 37.45}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 6], "status": "UNSAT", "secs": 44.57}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 1], "status": "UNSAT", "secs": 40.93}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 2], "status": "UNSAT", "secs": 33.47}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 4], "status": "UNSAT", "secs": 71.02}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 4], "status": "UNSAT", "secs": 29.26}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 3], "status": "UNSAT", "secs": 52.42}
+{"cube": [1, 2, 3, 1, 1, 4, 3, 5], "status": "UNSAT", "secs": 85.05}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 2], "status": "UNSAT", "secs": 19.49}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 1], "status": "UNSAT", "secs": 29.47}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 8], "status": "UNSAT", "secs": 37.83}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 5], "status": "UNSAT", "secs": 64.02}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 8], "status": "UNSAT", "secs": 28.45}
+{"cube": [1, 2, 3, 1, 1, 4, 4, 6], "status": "UNSAT", "secs": 68.54}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 3], "status": "UNSAT", "secs": 53.88}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 5], "status": "UNSAT", "secs": 56.36}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 1], "status": "UNSAT", "secs": 41.69}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 2], "status": "UNSAT", "secs": 37.29}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 6], "status": "UNSAT", "secs": 76.18}
+{"cube": [1, 2, 3, 1, 1, 6, 4, 4], "status": "UNSAT", "secs": 86.04}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 8], "status": "UNSAT", "secs": 36.55}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 6], "status": "UNSAT", "secs": 56.87}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 5], "status": "UNSAT", "secs": 62.64}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 2], "status": "UNSAT", "secs": 44.95}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 4], "status": "UNSAT", "secs": 88.92}
+{"cube": [1, 2, 3, 1, 5, 1, 4, 3], "status": "UNSAT", "secs": 100.88}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 1], "status": "UNSAT", "secs": 81.18}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 5], "status": "UNSAT", "secs": 61.29}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 8], "status": "UNSAT", "secs": 58.19}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 4], "status": "UNSAT", "secs": 81.68}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 2], "status": "UNSAT", "secs": 40.22}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 3], "status": "UNSAT", "secs": 96.83}
+{"cube": [1, 2, 3, 1, 5, 1, 5, 6], "status": "UNSAT", "secs": 93.62}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 1], "status": "UNSAT", "secs": 115.39}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 8], "status": "UNSAT", "secs": 76.38}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 3], "status": "UNSAT", "secs": 98.51}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 2], "status": "UNSAT", "secs": 48.01}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 1], "status": "UNSAT", "secs": 96.61}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 6], "status": "UNSAT", "secs": 117.84}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 4], "status": "UNSAT", "secs": 128.09}
+{"cube": [1, 2, 3, 4, 1, 1, 4, 5], "status": "UNSAT", "secs": 124.09}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 3], "status": "UNSAT", "secs": 77.82}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 4], "status": "UNSAT", "secs": 99.55}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 8], "status": "UNSAT", "secs": 62.62}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 5], "status": "UNSAT", "secs": 92.44}
+{"cube": [1, 2, 3, 4, 1, 4, 1, 6], "status": "UNSAT", "secs": 92.95}
+{"done": {"UNSAT": 296, "SAT": 0, "SPLIT": 62}, "secs": 4081.9}

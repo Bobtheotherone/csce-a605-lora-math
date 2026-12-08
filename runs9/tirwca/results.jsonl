@@ -1,0 +1,18 @@
+{"law": "E9663", "K": 2, "R": 60, "C": 60, "space": 214358881, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1.2, "complete": true}
+{"law": "E36487", "K": 2, "R": 60, "C": 60, "space": 214358881, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1.4, "complete": true}
+{"law": "E23357", "K": 2, "R": 60, "C": 60, "space": 214358881, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1.1, "complete": true}
+{"law": "E23653", "K": 2, "R": 60, "C": 60, "space": 214358881, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1.2, "complete": true}
+{"law": "E9663", "K": 3, "R": 24, "C": 24, "space": 13841287201, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 57.4, "complete": true}
+{"law": "E36487", "K": 3, "R": 24, "C": 24, "space": 13841287201, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 69.2, "complete": true}
+{"law": "E23653", "K": 3, "R": 24, "C": 24, "gcd_rule": true, "space": 578009537, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 5.6, "complete": true}
+{"law": "E23357", "K": 3, "R": 24, "C": 24, "space": 13841287201, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 72.6, "complete": true}
+{"law": "E9663", "K": 4, "R": 16, "C": 16, "gcd_rule": true, "space": 99049307841, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 725.7, "complete": true}
+{"law": "E23357", "K": 4, "R": 16, "C": 16, "gcd_rule": true, "space": 99049307841, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1077.3, "complete": true}
+{"law": "E36487", "K": 4, "R": 16, "C": 16, "gcd_rule": true, "space": 99049307841, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1127.3, "complete": true}
+{"law": "E23653", "K": 4, "R": 16, "C": 16, "gcd_rule": true, "space": 99049307841, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 937.9, "complete": true}
+{"law": "E9663", "K": 6, "R": 6, "C": 3, "gcd_rule": true, "space": 62523502209, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 628.1, "complete": true}
+{"law": "E23357", "K": 6, "R": 6, "C": 3, "gcd_rule": true, "space": 62523502209, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 644.6, "complete": true}
+{"law": "E9663", "K": 8, "R": 8, "C": 1, "gcd_rule": true, "space": 282429536481, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 3274.7, "complete": true}
+{"law": "E23357", "K": 8, "R": 8, "C": 1, "gcd_rule": true, "space": 282429536481, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 2526.6, "complete": true}
+{"law": "E9663", "K": 6, "R": 12, "C": 2, "gcd_rule": true, "space": 377149515625, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1782.1, "complete": true}
+{"law": "E23357", "K": 6, "R": 12, "C": 2, "gcd_rule": true, "space": 377149515625, "survivors_64pts": 0, "proved": [], "n_proved": 0, "secs": 1847.4, "complete": true}

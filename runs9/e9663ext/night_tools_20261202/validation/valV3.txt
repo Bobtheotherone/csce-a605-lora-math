@@ -1,0 +1,38 @@
+seeds 5100000..5100185 step 1 (185), fresh steps 628971, adverse pairs 14, rt-adverse 0, conflicts 0, skipped []
+VIOL        1  lm_samexb_CONTROL  ex (5, 2, 1320)  seeds [5100003]
+VIOL        2  lm_xdiff_COUNT  ex (5, 2, 1320)  seeds [5100003, 5100112]
+VIOL       14  lx_up_CONTROL  ex (3879, 2, 3893)  seeds [5100001, 5100004, 5100033, 5100083, 5100108]
+members with 0 violations: 29 of 32
+seeds 5200000..5200166 step 1 (166), fresh steps 619923, adverse pairs 12, rt-adverse 0, conflicts 0, skipped []
+VIOL        1  lm_samexb_CONTROL  ex (10, 4, 871)  seeds [5200059]
+VIOL        1  lm_xdiff_COUNT  ex (10, 4, 871)  seeds [5200059]
+VIOL       12  lx_up_CONTROL  ex (1136, 2, 4921)  seeds [5200003, 5200055, 5200070, 5200081, 5200089]
+members with 0 violations: 29 of 32
+seeds 5300000..5300150 step 1 (150), fresh steps 546111, adverse pairs 5, rt-adverse 0, conflicts 0, skipped []
+VIOL        5  lx_up_CONTROL  ex (1394, 2, 5793)  seeds [5300021, 5300038, 5300050, 5300064, 5300108]
+members with 0 violations: 31 of 32
+seeds 5400000..5400181 step 1 (181), fresh steps 628653, adverse pairs 13, rt-adverse 0, conflicts 0, skipped []
+VIOL        1  lm_samexb_CONTROL  ex (26, 21, 693)  seeds [5400119]
+VIOL        1  lm_xdiff_COUNT  ex (26, 21, 693)  seeds [5400119]
+VIOL       13  lx_up_CONTROL  ex (394, 2, 2603)  seeds [5400013, 5400016, 5400019, 5400036, 5400040]
+members with 0 violations: 29 of 32
+seeds 5500000..5500180 step 1 (180), fresh steps 582444, adverse pairs 12, rt-adverse 0, conflicts 0, skipped []
+VIOL       12  lx_up_CONTROL  ex (112, 2, 974)  seeds [5500004, 5500028, 5500050, 5500070, 5500084]
+members with 0 violations: 31 of 32
+seeds 5600000..5600117 step 1 (117), fresh steps 461908, adverse pairs 5, rt-adverse 0, conflicts 0, skipped []
+VIOL        1  lm_xdiff_COUNT  ex (5, 1, 569)  seeds [5600005]
+VIOL        5  lx_up_CONTROL  ex (8381, 4, 8391)  seeds [5600011, 5600019, 5600028, 5600047, 5600107]
+members with 0 violations: 30 of 32
+seeds 5700000..5700167 step 1 (167), fresh steps 611552, adverse pairs 10, rt-adverse 1, conflicts 0, skipped []
+VIOL        1  lm_xUp_u  ex (12, 2, 1715)  seeds [5700060]
+VIOL        1  lm_samexb_CONTROL  ex (12, 2, 1715)  seeds [5700060]
+VIOL        2  lm_xdiff_COUNT  ex (5, 0, 11776)  seeds [5700043, 5700060]
+VIOL       11  lx_up_CONTROL  ex (5, 0, 11776)  seeds [5700043, 5700060, 5700077, 5700098, 5700107]
+VIOL        1  lx_rt_CONTROL  ex (5, 0, 11776)  seeds [5700043]
+members with 0 violations: 27 of 32
+seeds 5800000..5800153 step 1 (153), fresh steps 522610, adverse pairs 9, rt-adverse 1, conflicts 0, skipped []
+VIOL        1  lm_samexb_CONTROL  ex (8, 4, 1883)  seeds [5800039]
+VIOL        2  lm_xdiff_COUNT  ex (8, 4, 1883)  seeds [5800039, 5800067]
+VIOL       10  lx_up_CONTROL  ex (2258, 4, 4079)  seeds [5800021, 5800035, 5800037, 5800039, 5800050]
+VIOL        1  lx_rt_CONTROL  ex (8, 4, 1883)  seeds [5800039]
+members with 0 violations: 28 of 32

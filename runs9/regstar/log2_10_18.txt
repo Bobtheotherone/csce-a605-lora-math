@@ -1,0 +1,6 @@
+start 04:08:40 regstar2 psweep 10 18
+psweep m=10..18: 1016 cases to do (0 done earlier), 4 workers
+{"group": "Z16", "m": 16, "n": 33, "s": "id", "l0": 11, "l1": 11, "mode": "star", "clauses": 314032, "status": "OPEN", "secs": 151.11}
+start 04:41:28 regstar2 psweep 16 18 600
+psweep m=16..18: 407 cases to do (609 done earlier), 4 workers
+{"group": "Z17", "m": 17, "n": 35, "s": "id", "l0": 1, "l1": 1, "mode": "star", "clauses": 375274, "status": "OPEN", "secs": 601.01}

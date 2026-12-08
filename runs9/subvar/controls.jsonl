@@ -1,0 +1,2 @@
+{"target": "CTRL-trivial", "eprime": "", "status": "PROVED", "secs": 0.0, "Given": 3, "Generated": 6, "Kept": 4, "Sos_limit_deleted": 0, "Forward_subsumed": 2, "Back_subsumed": 1, "dir": "/tmp/claude-1001/-home-<user>-Documents/35cffed7-2294-4883-996c-bef7da20816e/scratchpad/tmp7f8kdaf6"}
+{"target": "CTRL+E17260", "eprime": "", "status": "SOS_EMPTY", "secs": 0.0, "Given": 3, "Generated": 7, "Kept": 3, "Sos_limit_deleted": 0, "Forward_subsumed": 4, "Back_subsumed": 0, "dir": "/tmp/claude-1001/-home-<user>-Documents/35cffed7-2294-4883-996c-bef7da20816e/scratchpad/tmp81snps3b"}

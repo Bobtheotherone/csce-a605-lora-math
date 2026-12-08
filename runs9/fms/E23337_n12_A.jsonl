@@ -1,0 +1,1 @@
+{"header": {"n": 12, "theory": "runs9/night/E23337/reduced_AB.p", "law": "x = ((y*x)*x)*(z*(x*z))", "consts": {"e": 0}, "extra": ["m(X,Y) != X", "m(X,Y) != Y"], "vars": 5616, "clauses": 388196, "build_secs": 5.4}}

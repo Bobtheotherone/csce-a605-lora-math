@@ -1,0 +1,76 @@
+{
+ "laws": [
+  {
+   "id": "E13102",
+   "law": "x = y*((z*(x*(x*z)))*y)",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E33273",
+   "law": "x = (y*(((z*x)*x)*z))*y",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E20911",
+   "law": "x = (y*y)*(((z*x)*x)*z)",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E25087",
+   "law": "x = (y*(x*(x*y)))*(z*z)",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E23337",
+   "law": "x = ((y*x)*x)*(z*(x*z))",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E23354",
+   "law": "x = ((y*x)*y)*(x*(x*z))",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E23357",
+   "law": "x = ((y*x)*y)*(x*(y*z))",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E23653",
+   "law": "x = ((y*z)*x)*(z*(x*z))",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E17260",
+   "law": "x = (y*x)*(z*(x*(z*z)))",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E28740",
+   "law": "x = (((y*y)*x)*y)*(x*z)",
+   "set": "order-5, finite side open in every record",
+   "expect": null
+  },
+  {
+   "id": "E9663",
+   "law": "x = y*((z*y)*(x*(x*y)))",
+   "set": "order-5, finite side proved trivial publicly (alarm)",
+   "expect": "none"
+  },
+  {
+   "id": "E36487",
+   "law": "x = (((y*x)*x)*(y*z))*y",
+   "set": "order-5, finite side proved trivial publicly (alarm)",
+   "expect": "none"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+start 05:25:49
+m=44: 4 groups, 2 nonabelian, 4 Aut-orbit cases (20 conjugacy cases)
+m=46: 2 groups, 1 nonabelian, 1 Aut-orbit cases (11 conjugacy cases)
+m=50: 5 groups, 3 nonabelian, 7 Aut-orbit cases (42 conjugacy cases)
+m=52: 5 groups, 3 nonabelian, 5 Aut-orbit cases (27 conjugacy cases)
+m=54: 15 groups, 12 nonabelian, 26 Aut-orbit cases (97 conjugacy cases)
+m=55: 2 groups, 1 nonabelian, 5 Aut-orbit cases (6 conjugacy cases)
+m=56: 13 groups, 10 nonabelian, 30 Aut-orbit cases (154 conjugacy cases)
+m=57: 2 groups, 1 nonabelian, 1 Aut-orbit cases (6 conjugacy cases)
+m=58: 2 groups, 1 nonabelian, 1 Aut-orbit cases (14 conjugacy cases)
+m=60: 13 groups, 11 nonabelian, 50 Aut-orbit cases (150 conjugacy cases)
+m=62: 2 groups, 1 nonabelian, 1 Aut-orbit cases (15 conjugacy cases)
+m=63: 4 groups, 2 nonabelian, 7 Aut-orbit cases (18 conjugacy cases)
+m=48: 52 groups, 47 nonabelian, 155 Aut-orbit cases (408 conjugacy cases)
+onebig: 293 cases, 3 workers, 600.0 s each
+{"group": "m44_g0:M(11,4,10,0)", "m": 44, "n": 45, "l": 4, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 34.79}
+{"group": "m44_g0:M(11,4,10,0)", "m": 44, "n": 45, "l": 6, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 92.27}
+{"group": "m44_g1:M(22,2,21,0)", "m": 44, "n": 45, "l": 4, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 82.04}
+{"group": "m44_g1:M(22,2,21,0)", "m": 44, "n": 45, "l": 2, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 234.48}
+{"group": "m46_g0:M(23,2,22,0)", "m": 46, "n": 47, "l": 2, "mode": "star", "clauses": 253097, "status": "OPEN", "secs": 600.63}
+{"group": "m50_g0:M(5,10,4,0)", "m": 50, "n": 51, "l": 1, "mode": "star", "clauses": 324005, "status": "OPEN", "secs": 600.93}
+{"group": "m50_g0:M(5,10,4,0)", "m": 50, "n": 51, "l": 2, "mode": "star", "clauses": 324005, "status": "OPEN", "secs": 600.31}
+{"group": "m50_g0:M(5,10,4,0)", "m": 50, "n": 51, "l": 10, "mode": "star", "clauses": 324005, "status": "OPEN", "secs": 600.13}

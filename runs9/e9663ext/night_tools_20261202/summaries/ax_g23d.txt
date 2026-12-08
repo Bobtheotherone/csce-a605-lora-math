@@ -1,0 +1,4 @@
+s_sr_p2g Theorem d_fv,d_fvw,d_l2,d_p1,d_p2,d_rtw,d_yy,i_dom,i_inj,l1_lm_Fb,l1_lm_M5,l1_lx_rtwa,s_new,s_sr_p2g,
+s_sr_p2u NoStatus 
+s_sr_rtg Theorem d_fv,d_fvw,d_l2,d_p1,d_p2,d_rt,d_rt2,d_rtp,d_rtw,d_yy,i_dom,i_inj,i_nolfp,l1_lm_M5,s_new,s_sr_rtg,
+s_sr_wcodeg Theorem d_bth2,d_code2,d_fv,d_fv2,d_fvw,d_l2,d_p1,d_p2,d_rt,d_rt2,d_rtp,d_rtp2,d_up,d_up2,d_yy,i_bthp,i_dom,i_inj,i_nolfp,i_wf,l1_lm_Fb,l1_lm_M5,lt_dom,s_new,s_sr_wcodeg,

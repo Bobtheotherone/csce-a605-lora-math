@@ -1,0 +1,47 @@
+{
+ "written": "2026-12-01 17:19:26",
+ "sources": "runs9/qprover/hard_v4.jsonl,runs9/qprover/dev_v4.jsonl",
+ "rows_all": 3703,
+ "train": 2308,
+ "train_with_maps": 1549,
+ "held_out_laws": 557,
+ "held_out_with_maps": 261,
+ "most_common_targets": [
+  [
+   "-",
+   759
+  ],
+  [
+   "x*y",
+   109
+  ],
+  [
+   "x*x",
+   83
+  ],
+  [
+   "y*x",
+   66
+  ],
+  [
+   "x*(y*x)",
+   45
+  ],
+  [
+   "y*x ; (x*y)*z",
+   29
+  ],
+  [
+   "x*y ; y*x",
+   26
+  ],
+  [
+   "(x*y)*x",
+   26
+  ]
+ ],
+ "sha256": {
+  "rows_train.json": "34dd4423d93506683b8751d07eea3747e20f5207fea9f3dc586a8979e51529f1",
+  "rows_heldout.json": "a9bf60da73c5ced1d38d7570254048332cad82c0e7884135c8e85cb271a17e3e"
+ }
+}

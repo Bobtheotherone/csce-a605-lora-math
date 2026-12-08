@@ -1,0 +1,8 @@
+{"law": "E23357", "t1": "a", "t2": "(b*(a*b))", "s1": 0, "s2": 2, "status": "PROVED", "secs": 4.93}
+{"law": "E23357", "t1": "a", "t2": "((b*a)*b)", "s1": 0, "s2": 2, "status": "PROVED", "secs": 0.62}
+{"law": "E23357", "t1": "(a*a)", "t2": "(a*(a*b))", "s1": 1, "s2": 2, "status": "PROVED", "secs": 0.53}
+{"law": "E23357", "t1": "(a*b)", "t2": "((a*a)*a)", "s1": 1, "s2": 2, "status": "PROVED", "secs": 1.38}
+{"law": "E23357", "t1": "a", "t2": "((a*b)*((a*a)*a))", "s1": 0, "s2": 4, "status": "PROVED", "secs": 2.24}
+{"law": "E23357", "t1": "a", "t2": "((b*((a*a)*a))*b)", "s1": 0, "s2": 4, "status": "PROVED", "secs": 1.94}
+{"law": "E23357", "t1": "a", "t2": "((b*((a*b)*a))*b)", "s1": 0, "s2": 4, "status": "PROVED", "secs": 0.33}
+{"law": "E23357", "t1": "(a*a)", "t2": "(((a*a)*a)*a)", "s1": 1, "s2": 3, "status": "PROVED", "secs": 0.17}

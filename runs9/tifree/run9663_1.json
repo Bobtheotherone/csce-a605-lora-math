@@ -1,0 +1,1 @@
+{"hist": [{"level": 1, "elems": 2, "points": 1, "gens": 1, "forced": 0, "Col": 1, "M": 0, "conflicts": 0, "secs": 0.0}, {"level": 2, "elems": 5, "points": 3, "gens": 3, "forced": 0, "Col": 3, "M": 1, "conflicts": 0, "secs": 0.0}, {"level": 3, "elems": 26, "points": 23, "gens": 19, "forced": 4, "Col": 22, "M": 5, "conflicts": 0, "secs": 0.0}], "conflicts": [], "forced_points": 4}

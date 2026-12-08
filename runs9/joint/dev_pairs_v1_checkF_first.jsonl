@@ -1,0 +1,1497 @@
+{"header": true, "time": "2026-11-30 14:41:23", "lib": "runs9/joint/dev_lib.json", "lib_sha256": "0522880e4904259dad1a252bf72b20c7f7cd21d67e6992b315ec0d8122cf0e24", "library": 299, "olaws": 8570, "pairs_total": 44551, "seed": 0, "wcheck_settings": {"sld_depth": 6, "sld_steps_root": 200000, "inner_depth": 3, "sld_steps_inner": 5000}, "host": "eib-301j-Dell-Pro-Max-Tower-T2-FCT2250", "python": "3.14.4", "sha256": {"p9/joint.py": "6252890c7703acec6d7ea36db13bc19ffb153b2665a5d53e0f019531056fb017", "p9/wcheck.py": "0d514803bdd23a08c06f0346ef6abb5ac3f2537a61bb12d02da51cb009cae083", "p8/serendip10.py": "f62775298a5a8780b070def0917dcff348c685d0e83650939c8d583578034ad4"}}
+{"i": 36, "j": 126, "functional": false, "joint": false}
+{"i": 27, "j": 228, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 168, "j": 235, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 160, "j": 249, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 21, "j": 205, "functional": false, "joint": false}
+{"i": 99, "j": 181, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 56, "j": 203, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 21, "j": 270, "functional": false, "joint": false}
+{"i": 175, "j": 232, "functional": false, "joint": false}
+{"i": 99, "j": 170, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 4, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.041}
+{"i": 11, "j": 229, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 186, "j": 207, "functional": false, "joint": false}
+{"i": 44, "j": 280, "functional": false, "joint": false}
+{"i": 32, "j": 88, "functional": false, "joint": false}
+{"i": 146, "j": 257, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 146, "j": 216, "functional": false, "joint": false}
+{"i": 161, "j": 266, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 14, "j": 246, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 67, "j": 132, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 75, "j": 206, "functional": false, "joint": false}
+{"i": 52, "j": 95, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 222, "j": 261, "functional": false, "joint": false}
+{"i": 237, "j": 250, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 29, "j": 84, "functional": false, "joint": false}
+{"i": 84, "j": 256, "functional": false, "joint": false}
+{"i": 41, "j": 81, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 132, "j": 205, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 86, "j": 226, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 54, "j": 125, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 219, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 161, "j": 279, "functional": false, "joint": false}
+{"i": 138, "j": 200, "functional": false, "joint": false}
+{"i": 91, "j": 103, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 136, "j": 216, "functional": false, "joint": false}
+{"i": 61, "j": 109, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 8, "j": 151, "functional": false, "joint": false}
+{"i": 232, "j": 245, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 91, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 48, "j": 209, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.379}
+{"i": 155, "j": 297, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 221, "j": 246, "functional": false, "joint": false}
+{"i": 170, "j": 236, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 74, "j": 102, "functional": false, "joint": false}
+{"i": 41, "j": 165, "functional": false, "joint": false}
+{"i": 132, "j": 296, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 90, "j": 119, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.033}
+{"i": 36, "j": 163, "functional": false, "joint": false}
+{"i": 22, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 9, "j": 249, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 79, "j": 265, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 3, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.041}
+{"i": 66, "j": 171, "functional": false, "joint": false}
+{"i": 117, "j": 232, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 89, "j": 251, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 11, "j": 199, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 0, "j": 168, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 35, "j": 199, "functional": false, "joint": false}
+{"i": 125, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 133, "j": 257, "functional": false, "joint": false}
+{"i": 168, "j": 270, "functional": false, "joint": false}
+{"i": 144, "j": 216, "functional": false, "joint": false}
+{"i": 196, "j": 267, "functional": false, "joint": false}
+{"i": 212, "j": 221, "functional": false, "joint": false}
+{"i": 57, "j": 159, "functional": false, "joint": false}
+{"i": 198, "j": 281, "functional": false, "joint": false}
+{"i": 146, "j": 220, "functional": false, "joint": false}
+{"i": 84, "j": 203, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 156, "j": 242, "functional": false, "joint": false}
+{"i": 73, "j": 114, "functional": false, "joint": false}
+{"i": 8, "j": 259, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 69, "j": 283, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 96, "j": 168, "functional": false, "joint": false}
+{"i": 217, "j": 256, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 11, "j": 258, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.669}
+{"i": 120, "j": 175, "functional": false, "joint": false}
+{"i": 54, "j": 204, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 140, "j": 176, "functional": false, "joint": false}
+{"i": 94, "j": 254, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 38, "j": 290, "functional": false, "joint": false}
+{"i": 241, "j": 278, "functional": false, "joint": false}
+{"i": 93, "j": 204, "functional": false, "joint": false}
+{"i": 10, "j": 227, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 107, "j": 167, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 84, "j": 168, "functional": false, "joint": false}
+{"i": 139, "j": 195, "functional": false, "joint": false}
+{"i": 76, "j": 277, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 97, "j": 272, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 44, "j": 257, "functional": false, "joint": false}
+{"i": 123, "j": 222, "functional": false, "joint": false}
+{"i": 153, "j": 226, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 47, "j": 120, "functional": false, "joint": false}
+{"i": 26, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 50, "j": 226, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 153, "j": 208, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 158, "j": 268, "functional": false, "joint": false}
+{"i": 46, "j": 157, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 183, "j": 248, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 8, "j": 76, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 159, "j": 281, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 22, "j": 189, "functional": false, "joint": false}
+{"i": 19, "j": 102, "functional": false, "joint": false}
+{"i": 287, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 2, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 124, "j": 271, "functional": false, "joint": false}
+{"i": 43, "j": 90, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 15, "j": 208, "functional": false, "joint": false}
+{"i": 44, "j": 73, "functional": false, "joint": false}
+{"i": 85, "j": 157, "functional": false, "joint": false}
+{"i": 39, "j": 118, "functional": false, "joint": false}
+{"i": 80, "j": 181, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 113, "j": 140, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 108, "j": 199, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 6, "j": 95, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 7, "j": 92, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 79, "j": 166, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.017}
+{"i": 25, "j": 223, "functional": false, "joint": false}
+{"i": 51, "j": 260, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 143, "j": 187, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 100, "j": 128, "functional": false, "joint": false}
+{"i": 59, "j": 65, "functional": false, "joint": false}
+{"i": 4, "j": 258, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 105, "j": 146, "functional": false, "joint": false}
+{"i": 150, "j": 219, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 230, "j": 260, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 119, "j": 262, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 102, "j": 270, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 14, "j": 70, "functional": false, "joint": false}
+{"i": 1, "j": 248, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 30, "j": 286, "functional": false, "joint": false}
+{"i": 205, "j": 266, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 243, "j": 280, "functional": false, "joint": false}
+{"i": 89, "j": 217, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 54, "j": 123, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 95, "j": 183, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 57, "j": 106, "functional": false, "joint": false}
+{"i": 28, "j": 291, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 282, "functional": false, "joint": false}
+{"i": 72, "j": 280, "functional": false, "joint": false}
+{"i": 96, "j": 214, "functional": false, "joint": false}
+{"i": 221, "j": 261, "functional": false, "joint": false}
+{"i": 5, "j": 113, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 244, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 131, "functional": false, "joint": false}
+{"i": 20, "j": 184, "functional": false, "joint": false}
+{"i": 90, "j": 238, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 36, "j": 200, "functional": false, "joint": false}
+{"i": 19, "j": 246, "functional": false, "joint": false}
+{"i": 8, "j": 251, "functional": false, "joint": false}
+{"i": 52, "j": 125, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 62, "j": 285, "functional": false, "joint": false}
+{"i": 0, "j": 38, "functional": false, "joint": false}
+{"i": 151, "j": 252, "functional": false, "joint": false}
+{"i": 213, "j": 240, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 59, "j": 146, "functional": false, "joint": false}
+{"i": 111, "j": 292, "functional": false, "joint": false}
+{"i": 192, "j": 265, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 72, "j": 91, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 202, "j": 219, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 34, "j": 246, "functional": false, "joint": false}
+{"i": 173, "j": 264, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 95, "j": 263, "functional": false, "joint": false}
+{"i": 16, "j": 25, "functional": false, "joint": false}
+{"i": 100, "j": 242, "functional": false, "joint": false}
+{"i": 19, "j": 33, "functional": false, "joint": false}
+{"i": 112, "j": 154, "functional": false, "joint": false}
+{"i": 241, "j": 256, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 1.88}
+{"i": 118, "j": 175, "functional": false, "joint": false}
+{"i": 172, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 49, "j": 162, "functional": false, "joint": false}
+{"i": 123, "j": 251, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 225, "j": 230, "functional": false, "joint": false}
+{"i": 163, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 22, "j": 68, "functional": false, "joint": false}
+{"i": 137, "j": 284, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 43, "j": 260, "functional": false, "joint": false}
+{"i": 20, "j": 186, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 204, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 67, "j": 222, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 105, "j": 279, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 77, "j": 169, "functional": false, "joint": false}
+{"i": 103, "j": 130, "functional": false, "joint": false}
+{"i": 28, "j": 73, "functional": false, "joint": false}
+{"i": 6, "j": 229, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 39, "j": 256, "functional": false, "joint": false}
+{"i": 262, "j": 271, "functional": false, "joint": false}
+{"i": 76, "j": 221, "functional": false, "joint": false}
+{"i": 112, "j": 179, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 114, "j": 239, "functional": false, "joint": false}
+{"i": 106, "j": 293, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 114, "j": 159, "functional": false, "joint": false}
+{"i": 172, "j": 273, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 117, "j": 167, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 161, "j": 204, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 150, "j": 262, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 114, "j": 166, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 101, "j": 280, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 170, "j": 253, "functional": false, "joint": false}
+{"i": 113, "j": 142, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 105, "j": 190, "functional": false, "joint": false}
+{"i": 13, "j": 288, "functional": false, "joint": false}
+{"i": 196, "j": 215, "functional": null, "joint": false, "killed": true}
+{"i": 182, "j": 271, "functional": false, "joint": false}
+{"i": 159, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 218, "j": 263, "functional": false, "joint": false}
+{"i": 103, "j": 202, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 31, "j": 71, "functional": null, "joint": false, "killed": true}
+{"i": 95, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 191, "j": 296, "functional": false, "joint": false}
+{"i": 53, "j": 169, "functional": false, "joint": false}
+{"i": 37, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 11, "j": 71, "functional": false, "joint": false}
+{"i": 154, "j": 206, "functional": false, "joint": false}
+{"i": 36, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 116, "j": 228, "functional": false, "joint": false}
+{"i": 143, "j": 173, "functional": false, "joint": false}
+{"i": 116, "j": 261, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 21, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.023}
+{"i": 182, "j": 236, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 51, "j": 187, "functional": false, "joint": false}
+{"i": 88, "j": 257, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 94, "j": 247, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 1.345}
+{"i": 28, "j": 287, "functional": null, "joint": false, "killed": true}
+{"i": 11, "j": 254, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 103, "j": 108, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 24, "j": 140, "functional": false, "joint": false}
+{"i": 33, "j": 192, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 129, "j": 189, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 7, "j": 81, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 124, "j": 187, "functional": false, "joint": false}
+{"i": 248, "j": 256, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 66, "j": 183, "functional": false, "joint": false}
+{"i": 87, "j": 193, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 151, "j": 261, "functional": false, "joint": false}
+{"i": 17, "j": 196, "functional": false, "joint": false}
+{"i": 137, "j": 273, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 47, "j": 64, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 174, "j": 265, "functional": false, "joint": false}
+{"i": 25, "j": 166, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.025}
+{"i": 52, "j": 178, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 70, "j": 177, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 20, "j": 196, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 114, "j": 256, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 2, "j": 51, "functional": false, "joint": false}
+{"i": 106, "j": 280, "functional": false, "joint": false}
+{"i": 96, "j": 132, "functional": false, "joint": false}
+{"i": 5, "j": 41, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 130, "j": 252, "functional": false, "joint": false}
+{"i": 8, "j": 61, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 191, "j": 272, "functional": false, "joint": false}
+{"i": 9, "j": 182, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 152, "j": 158, "functional": false, "joint": false}
+{"i": 44, "j": 277, "functional": null, "joint": false, "killed": true}
+{"i": 110, "j": 118, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 286, "j": 296, "functional": false, "joint": false}
+{"i": 114, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 9, "j": 36, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 217, "j": 280, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 121, "j": 248, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 88, "j": 229, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 222, "j": 275, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 83, "j": 232, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 73, "j": 106, "functional": false, "joint": false}
+{"i": 174, "j": 269, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 2, "j": 89, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 214, "j": 217, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 76, "j": 190, "functional": false, "joint": false}
+{"i": 141, "j": 213, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 108, "j": 296, "functional": false, "joint": false}
+{"i": 88, "j": 136, "functional": false, "joint": false}
+{"i": 81, "j": 120, "functional": false, "joint": false}
+{"i": 205, "j": 263, "functional": false, "joint": false}
+{"i": 82, "j": 98, "functional": false, "joint": false}
+{"i": 210, "j": 225, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 170, "j": 221, "functional": false, "joint": false}
+{"i": 46, "j": 57, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 117, "j": 118, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 47, "j": 99, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 27, "j": 128, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 6, "j": 256, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 104, "j": 245, "functional": false, "joint": false}
+{"i": 125, "j": 149, "functional": false, "joint": false}
+{"i": 30, "j": 283, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 76, "j": 124, "functional": false, "joint": false}
+{"i": 38, "j": 108, "functional": false, "joint": false}
+{"i": 56, "j": 86, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 81, "j": 166, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 198, "j": 266, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 38, "j": 288, "functional": false, "joint": false}
+{"i": 128, "j": 165, "functional": false, "joint": false}
+{"i": 255, "j": 262, "functional": false, "joint": false}
+{"i": 120, "j": 268, "functional": false, "joint": false}
+{"i": 34, "j": 46, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 200, "j": 212, "functional": false, "joint": false}
+{"i": 108, "j": 229, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 58, "j": 179, "functional": false, "joint": false}
+{"i": 73, "j": 281, "functional": false, "joint": false}
+{"i": 254, "j": 298, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 21, "j": 238, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 149, "j": 265, "functional": false, "joint": false}
+{"i": 27, "j": 51, "functional": false, "joint": false}
+{"i": 109, "j": 180, "functional": false, "joint": false}
+{"i": 87, "j": 295, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 25, "j": 207, "functional": false, "joint": false}
+{"i": 26, "j": 217, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.023}
+{"i": 211, "j": 221, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 81, "j": 136, "functional": false, "joint": false}
+{"i": 194, "j": 257, "functional": false, "joint": false}
+{"i": 46, "j": 202, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 4, "j": 85, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 122, "j": 129, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 256, "j": 284, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 106, "j": 289, "functional": false, "joint": false}
+{"i": 193, "j": 268, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 39, "j": 123, "functional": false, "joint": false}
+{"i": 114, "j": 184, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 82, "functional": false, "joint": false}
+{"i": 84, "j": 205, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 175, "j": 282, "functional": false, "joint": false}
+{"i": 109, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 49, "j": 69, "functional": false, "joint": false}
+{"i": 217, "j": 235, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 24, "j": 198, "functional": false, "joint": false}
+{"i": 75, "j": 271, "functional": false, "joint": false}
+{"i": 64, "j": 99, "functional": false, "joint": false}
+{"i": 8, "j": 195, "functional": false, "joint": false}
+{"i": 293, "j": 298, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 202, "j": 272, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.008}
+{"i": 36, "j": 130, "functional": false, "joint": false}
+{"i": 14, "j": 20, "functional": false, "joint": false}
+{"i": 236, "j": 264, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 61, "j": 163, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 39, "j": 70, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 1, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.188}
+{"i": 33, "j": 166, "functional": false, "joint": false}
+{"i": 107, "j": 285, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 37, "j": 189, "functional": false, "joint": false}
+{"i": 79, "j": 93, "functional": false, "joint": false}
+{"i": 125, "j": 126, "functional": false, "joint": false}
+{"i": 78, "j": 182, "functional": false, "joint": false}
+{"i": 22, "j": 131, "functional": false, "joint": false}
+{"i": 238, "j": 292, "functional": false, "joint": false}
+{"i": 39, "j": 146, "functional": false, "joint": false}
+{"i": 189, "j": 194, "functional": false, "joint": false}
+{"i": 249, "j": 292, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 260, "j": 278, "functional": false, "joint": false}
+{"i": 181, "j": 211, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 46, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 115, "j": 120, "functional": false, "joint": false}
+{"i": 52, "j": 92, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 66, "j": 166, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 65, "j": 240, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 36, "j": 195, "functional": false, "joint": false}
+{"i": 56, "j": 109, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 60, "j": 152, "functional": false, "joint": false}
+{"i": 228, "j": 258, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 179, "j": 259, "functional": false, "joint": false}
+{"i": 93, "j": 162, "functional": false, "joint": false}
+{"i": 207, "j": 241, "functional": false, "joint": false}
+{"i": 92, "j": 285, "functional": false, "joint": false}
+{"i": 2, "j": 109, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 143, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 188, "j": 194, "functional": false, "joint": false}
+{"i": 212, "j": 267, "functional": false, "joint": false}
+{"i": 110, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 147, "j": 192, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 114, "j": 149, "functional": false, "joint": false}
+{"i": 111, "j": 251, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 5, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.028}
+{"i": 237, "j": 243, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 127, "j": 163, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 63, "j": 111, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 205, "j": 233, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 154, "j": 295, "functional": false, "joint": false}
+{"i": 34, "j": 185, "functional": false, "joint": false}
+{"i": 157, "j": 226, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 111, "j": 164, "functional": false, "joint": false}
+{"i": 17, "j": 144, "functional": false, "joint": false}
+{"i": 235, "j": 241, "functional": false, "joint": false}
+{"i": 150, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 66, "j": 285, "functional": false, "joint": false}
+{"i": 110, "j": 275, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 198, "functional": false, "joint": false}
+{"i": 163, "j": 210, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 38, "j": 119, "functional": false, "joint": false}
+{"i": 1, "j": 281, "functional": false, "joint": false}
+{"i": 6, "j": 168, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 219, "j": 285, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 68, "j": 202, "functional": false, "joint": false}
+{"i": 117, "j": 207, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 58, "j": 212, "functional": false, "joint": false}
+{"i": 118, "j": 188, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 117, "j": 243, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 102, "j": 238, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.318}
+{"i": 12, "j": 66, "functional": false, "joint": false}
+{"i": 70, "j": 295, "functional": false, "joint": false}
+{"i": 81, "j": 280, "functional": null, "joint": false, "killed": true}
+{"i": 132, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 115, "j": 172, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 162, "j": 232, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 239, "j": 248, "functional": false, "joint": false}
+{"i": 90, "j": 92, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 25, "j": 110, "functional": false, "joint": false}
+{"i": 216, "j": 223, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 41, "j": 101, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 240, "j": 297, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 15, "j": 235, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 8, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 8, "j": 282, "functional": false, "joint": false}
+{"i": 211, "j": 292, "functional": false, "joint": false}
+{"i": 74, "j": 158, "functional": false, "joint": false}
+{"i": 67, "j": 151, "functional": false, "joint": false}
+{"i": 31, "j": 171, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 166, "j": 232, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 118, "j": 244, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 44, "j": 254, "functional": false, "joint": false}
+{"i": 109, "j": 116, "functional": false, "joint": false}
+{"i": 27, "j": 34, "functional": false, "joint": false}
+{"i": 155, "j": 159, "functional": false, "joint": false}
+{"i": 24, "j": 79, "functional": false, "joint": false}
+{"i": 54, "j": 268, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 95, "j": 233, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 174, "j": 248, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 288, "j": 295, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 132, "j": 216, "functional": null, "joint": false, "killed": true}
+{"i": 138, "j": 277, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 75, "j": 294, "functional": false, "joint": false}
+{"i": 56, "j": 196, "functional": false, "joint": false}
+{"i": 122, "j": 185, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 20, "j": 204, "functional": false, "joint": false}
+{"i": 87, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 157, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 181, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 76, "j": 174, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 42, "j": 80, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 62, "j": 139, "functional": false, "joint": false}
+{"i": 15, "j": 136, "functional": false, "joint": false}
+{"i": 173, "j": 180, "functional": false, "joint": false}
+{"i": 63, "j": 157, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 121, "j": 233, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.021}
+{"i": 40, "j": 173, "functional": false, "joint": false}
+{"i": 174, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 72, "j": 211, "functional": false, "joint": false}
+{"i": 10, "j": 18, "functional": false, "joint": false}
+{"i": 114, "j": 265, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 57, "j": 126, "functional": false, "joint": false}
+{"i": 92, "j": 295, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 107, "j": 181, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 70, "j": 90, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 131, "j": 288, "functional": false, "joint": false}
+{"i": 46, "j": 203, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 23, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 19, "j": 219, "functional": false, "joint": false}
+{"i": 77, "j": 142, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 125, "j": 160, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 26, "j": 114, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 96, "j": 110, "functional": false, "joint": false}
+{"i": 18, "j": 269, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 223, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 133, "j": 248, "functional": false, "joint": false}
+{"i": 158, "j": 255, "functional": false, "joint": false}
+{"i": 74, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 26, "j": 271, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 189, "j": 286, "functional": false, "joint": false}
+{"i": 123, "j": 219, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 50, "j": 276, "functional": false, "joint": false}
+{"i": 116, "j": 290, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 28, "j": 133, "functional": false, "joint": false}
+{"i": 76, "j": 260, "functional": false, "joint": false}
+{"i": 132, "j": 156, "functional": false, "joint": false}
+{"i": 149, "j": 250, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 88, "j": 160, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 233, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 191, "j": 216, "functional": false, "joint": false}
+{"i": 63, "j": 136, "functional": false, "joint": false}
+{"i": 36, "j": 223, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 140, "j": 242, "functional": false, "joint": false}
+{"i": 34, "j": 41, "functional": false, "joint": false}
+{"i": 24, "j": 57, "functional": false, "joint": false}
+{"i": 132, "j": 261, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 147, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 230, "j": 282, "functional": false, "joint": false}
+{"i": 17, "j": 287, "functional": false, "joint": false}
+{"i": 147, "j": 186, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 192, "j": 296, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 18, "j": 264, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 146, "j": 148, "functional": false, "joint": false}
+{"i": 17, "j": 217, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 164, "j": 188, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 57, "j": 94, "functional": false, "joint": false}
+{"i": 36, "j": 228, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 46, "j": 73, "functional": false, "joint": false}
+{"i": 78, "j": 266, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 107, "j": 202, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 169, "j": 242, "functional": false, "joint": false}
+{"i": 13, "j": 196, "functional": null, "joint": false, "killed": true}
+{"i": 64, "j": 87, "functional": false, "joint": false}
+{"i": 87, "j": 276, "functional": false, "joint": false}
+{"i": 11, "j": 156, "functional": false, "joint": false}
+{"i": 54, "j": 296, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 36, "j": 256, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 213, "j": 222, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 210, "j": 280, "functional": null, "joint": false, "killed": true}
+{"i": 140, "j": 217, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 36, "j": 115, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 292, "j": 296, "functional": false, "joint": false}
+{"i": 105, "j": 150, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 132, "j": 250, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 266, "j": 274, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 123, "j": 241, "functional": false, "joint": false}
+{"i": 198, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 228, "j": 297, "functional": null, "joint": false, "killed": true}
+{"i": 265, "j": 291, "functional": null, "joint": false, "killed": true}
+{"i": 183, "j": 297, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 173, "j": 207, "functional": false, "joint": false}
+{"i": 22, "j": 128, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 27, "j": 172, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 215, "j": 278, "functional": false, "joint": false}
+{"i": 6, "j": 144, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 101, "j": 266, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 58, "j": 208, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 166, "j": 264, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 246, "j": 275, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 57, "j": 291, "functional": false, "joint": false}
+{"i": 201, "j": 231, "functional": false, "joint": false}
+{"i": 203, "j": 287, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 123, "j": 161, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 100, "j": 168, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 110, "j": 234, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.025}
+{"i": 82, "j": 125, "functional": false, "joint": false}
+{"i": 82, "j": 93, "functional": false, "joint": false}
+{"i": 139, "j": 245, "functional": false, "joint": false}
+{"i": 152, "j": 254, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 126, "j": 195, "functional": false, "joint": false}
+{"i": 23, "j": 151, "functional": false, "joint": false}
+{"i": 168, "j": 285, "functional": false, "joint": false}
+{"i": 144, "j": 258, "functional": null, "joint": false, "killed": true}
+{"i": 170, "j": 203, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 140, "functional": false, "joint": false}
+{"i": 64, "j": 265, "functional": false, "joint": false}
+{"i": 69, "j": 223, "functional": false, "joint": false}
+{"i": 20, "j": 69, "functional": false, "joint": false}
+{"i": 159, "j": 211, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 29, "j": 35, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 120, "j": 131, "functional": false, "joint": false}
+{"i": 76, "j": 187, "functional": false, "joint": false}
+{"i": 287, "j": 289, "functional": false, "joint": false}
+{"i": 173, "j": 271, "functional": false, "joint": false}
+{"i": 52, "j": 79, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 42, "j": 82, "functional": false, "joint": false}
+{"i": 27, "j": 158, "functional": false, "joint": false}
+{"i": 12, "j": 267, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 12, "j": 215, "functional": false, "joint": false}
+{"i": 76, "j": 86, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 1.335}
+{"i": 156, "j": 280, "functional": null, "joint": false, "killed": true}
+{"i": 167, "j": 177, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 115, "j": 167, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 125, "j": 180, "functional": false, "joint": false}
+{"i": 133, "j": 239, "functional": false, "joint": false}
+{"i": 172, "j": 286, "functional": false, "joint": false}
+{"i": 215, "j": 269, "functional": false, "joint": false}
+{"i": 25, "j": 297, "functional": false, "joint": false}
+{"i": 120, "j": 241, "functional": false, "joint": false}
+{"i": 99, "j": 186, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 26, "j": 232, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.124}
+{"i": 211, "j": 264, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.477}
+{"i": 73, "j": 171, "functional": null, "joint": false, "killed": true}
+{"i": 68, "j": 84, "functional": false, "joint": false}
+{"i": 148, "j": 297, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 151, "j": 195, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 16, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 5.388}
+{"i": 57, "j": 135, "functional": false, "joint": false}
+{"i": 193, "j": 218, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 192, "j": 236, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 139, "j": 210, "functional": false, "joint": false}
+{"i": 105, "j": 188, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 254, "j": 285, "functional": false, "joint": false}
+{"i": 215, "j": 285, "functional": false, "joint": false}
+{"i": 146, "j": 189, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 83, "j": 169, "functional": false, "joint": false}
+{"i": 178, "j": 182, "functional": false, "joint": false}
+{"i": 269, "j": 289, "functional": false, "joint": false}
+{"i": 76, "j": 94, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.747}
+{"i": 35, "j": 279, "functional": false, "joint": false}
+{"i": 220, "j": 229, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 1, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.063}
+{"i": 21, "j": 259, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 20, "j": 89, "functional": false, "joint": false}
+{"i": 46, "j": 132, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 23, "j": 127, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 82, "j": 270, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 53, "j": 121, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 39, "j": 223, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 63, "j": 201, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 54, "j": 100, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 13, "j": 223, "functional": false, "joint": false}
+{"i": 231, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 40, "j": 298, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 46, "j": 140, "functional": false, "joint": false}
+{"i": 20, "j": 166, "functional": false, "joint": false}
+{"i": 191, "j": 229, "functional": false, "joint": false}
+{"i": 212, "j": 287, "functional": false, "joint": false}
+{"i": 4, "j": 21, "functional": false, "joint": false}
+{"i": 115, "j": 256, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 219, "j": 279, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 90, "j": 155, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 121, "j": 165, "functional": false, "joint": false}
+{"i": 216, "j": 291, "functional": false, "joint": false}
+{"i": 209, "j": 262, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 53, "j": 102, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 29, "j": 92, "functional": false, "joint": false}
+{"i": 17, "j": 269, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 282, "j": 283, "functional": false, "joint": false}
+{"i": 33, "j": 90, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 2, "j": 111, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 253, "functional": null, "joint": false, "killed": true}
+{"i": 21, "j": 257, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 54, "j": 194, "functional": false, "joint": false}
+{"i": 238, "j": 260, "functional": false, "joint": false}
+{"i": 160, "j": 216, "functional": false, "joint": false}
+{"i": 3, "j": 224, "functional": false, "joint": false}
+{"i": 162, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 46, "j": 289, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 211, "j": 256, "functional": false, "joint": false}
+{"i": 117, "j": 121, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 15, "j": 203, "functional": false, "joint": false}
+{"i": 17, "j": 36, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 53, "j": 230, "functional": null, "joint": false, "killed": true}
+{"i": 227, "j": 247, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 77, "j": 251, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 33, "j": 34, "functional": false, "joint": false}
+{"i": 50, "j": 223, "functional": false, "joint": false}
+{"i": 137, "j": 212, "functional": false, "joint": false}
+{"i": 93, "j": 237, "functional": false, "joint": false}
+{"i": 196, "j": 263, "functional": null, "joint": false, "killed": true}
+{"i": 97, "j": 281, "functional": false, "joint": false}
+{"i": 152, "j": 153, "functional": false, "joint": false}
+{"i": 81, "j": 235, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 52, "j": 194, "functional": false, "joint": false}
+{"i": 92, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 135, "j": 152, "functional": null, "joint": false, "killed": true}
+{"i": 104, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 147, "j": 191, "functional": false, "joint": false}
+{"i": 40, "j": 211, "functional": false, "joint": false}
+{"i": 123, "j": 200, "functional": false, "joint": false}
+{"i": 98, "j": 218, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 91, "j": 261, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 116, "j": 175, "functional": false, "joint": false}
+{"i": 180, "j": 185, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 128, "j": 137, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 51, "j": 186, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 9, "j": 161, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 182, "j": 292, "functional": false, "joint": false}
+{"i": 86, "j": 293, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 58, "j": 89, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 199, "j": 274, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 20, "j": 39, "functional": false, "joint": false}
+{"i": 46, "j": 164, "functional": false, "joint": false}
+{"i": 51, "j": 275, "functional": false, "joint": false}
+{"i": 219, "j": 220, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 30, "j": 295, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 17, "j": 206, "functional": false, "joint": false}
+{"i": 144, "j": 255, "functional": false, "joint": false}
+{"i": 110, "j": 191, "functional": false, "joint": false}
+{"i": 155, "j": 189, "functional": false, "joint": false}
+{"i": 15, "j": 142, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 127, "j": 139, "functional": false, "joint": false}
+{"i": 172, "j": 268, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 216, "j": 257, "functional": false, "joint": false}
+{"i": 139, "j": 275, "functional": false, "joint": false}
+{"i": 79, "j": 137, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 169, "j": 272, "functional": false, "joint": false}
+{"i": 97, "j": 276, "functional": false, "joint": false}
+{"i": 157, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 45, "j": 151, "functional": false, "joint": false}
+{"i": 191, "j": 194, "functional": false, "joint": false}
+{"i": 48, "j": 175, "functional": false, "joint": false}
+{"i": 87, "j": 88, "functional": false, "joint": false}
+{"i": 40, "j": 78, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 133, "functional": false, "joint": false}
+{"i": 249, "j": 298, "functional": null, "joint": false, "killed": true}
+{"i": 135, "j": 230, "functional": false, "joint": false}
+{"i": 209, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 34, "j": 218, "functional": false, "joint": false}
+{"i": 210, "j": 285, "functional": false, "joint": false}
+{"i": 7, "j": 63, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 206, "j": 228, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 156, "j": 279, "functional": false, "joint": false}
+{"i": 14, "j": 165, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 99, "j": 260, "functional": false, "joint": false}
+{"i": 36, "j": 199, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 112, "j": 180, "functional": false, "joint": false}
+{"i": 3, "j": 9, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 94, "j": 173, "functional": false, "joint": false}
+{"i": 58, "j": 124, "functional": false, "joint": false}
+{"i": 12, "j": 248, "functional": false, "joint": false}
+{"i": 199, "j": 253, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 264, "j": 288, "functional": false, "joint": false}
+{"i": 236, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 259, "j": 291, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 52, "j": 71, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 53, "j": 82, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 27, "j": 85, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 44, "j": 183, "functional": false, "joint": false}
+{"i": 3, "j": 166, "functional": false, "joint": false}
+{"i": 219, "j": 276, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 4, "j": 121, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 178, "j": 198, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 23, "j": 226, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 51, "j": 223, "functional": false, "joint": false}
+{"i": 101, "j": 232, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.027}
+{"i": 79, "j": 174, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 195, "j": 207, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 16, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 8.556}
+{"i": 66, "j": 157, "functional": false, "joint": false}
+{"i": 49, "j": 62, "functional": false, "joint": false}
+{"i": 13, "j": 111, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 59, "j": 77, "functional": false, "joint": false}
+{"i": 11, "j": 32, "functional": false, "joint": false}
+{"i": 18, "j": 90, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 35, "j": 161, "functional": false, "joint": false}
+{"i": 81, "j": 255, "functional": false, "joint": false}
+{"i": 172, "j": 208, "functional": false, "joint": false}
+{"i": 100, "j": 122, "functional": null, "joint": false, "killed": true}
+{"i": 95, "j": 189, "functional": false, "joint": false}
+{"i": 52, "j": 104, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 216, "j": 249, "functional": false, "joint": false}
+{"i": 143, "j": 259, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 69, "j": 215, "functional": false, "joint": false}
+{"i": 205, "j": 262, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 202, "j": 263, "functional": false, "joint": false}
+{"i": 53, "j": 89, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 22, "j": 114, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 15, "j": 239, "functional": false, "joint": false}
+{"i": 26, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 4, "j": 52, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 203, "functional": false, "joint": false}
+{"i": 241, "j": 253, "functional": false, "joint": false}
+{"i": 27, "j": 297, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 2, "j": 86, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 114, "j": 120, "functional": false, "joint": false}
+{"i": 147, "j": 152, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 127, "j": 218, "functional": null, "joint": false, "killed": true}
+{"i": 180, "j": 245, "functional": false, "joint": false}
+{"i": 115, "j": 243, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 2.112}
+{"i": 65, "j": 117, "functional": false, "joint": false}
+{"i": 73, "j": 136, "functional": false, "joint": false}
+{"i": 8, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 82, "j": 108, "functional": false, "joint": false}
+{"i": 10, "j": 92, "functional": null, "joint": false, "killed": true}
+{"i": 119, "j": 209, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.16}
+{"i": 81, "j": 92, "functional": false, "joint": false}
+{"i": 88, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 139, "j": 253, "functional": false, "joint": false}
+{"i": 132, "j": 199, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 57, "j": 249, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.625}
+{"i": 78, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 24, "j": 36, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 68, "j": 72, "functional": false, "joint": false}
+{"i": 105, "j": 182, "functional": false, "joint": false}
+{"i": 195, "j": 242, "functional": false, "joint": false}
+{"i": 61, "j": 73, "functional": false, "joint": false}
+{"i": 111, "j": 262, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 58, "j": 219, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 11, "j": 105, "functional": false, "joint": false}
+{"i": 119, "j": 244, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 110, "j": 180, "functional": false, "joint": false}
+{"i": 185, "j": 270, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 8, "j": 194, "functional": false, "joint": false}
+{"i": 12, "j": 151, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 90, "j": 194, "functional": false, "joint": false}
+{"i": 57, "j": 215, "functional": false, "joint": false}
+{"i": 122, "j": 171, "functional": false, "joint": false}
+{"i": 220, "j": 279, "functional": false, "joint": false}
+{"i": 153, "j": 247, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 121, "j": 163, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 6, "j": 247, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 82, "j": 251, "functional": false, "joint": false}
+{"i": 282, "j": 295, "functional": false, "joint": false}
+{"i": 183, "j": 260, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 100, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 136, "j": 144, "functional": false, "joint": false}
+{"i": 64, "j": 244, "functional": false, "joint": false}
+{"i": 41, "j": 83, "functional": false, "joint": false}
+{"i": 14, "j": 199, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 73, "j": 145, "functional": null, "joint": false, "killed": true}
+{"i": 169, "j": 182, "functional": false, "joint": false}
+{"i": 102, "j": 244, "functional": false, "joint": false}
+{"i": 127, "j": 189, "functional": false, "joint": false}
+{"i": 24, "j": 285, "functional": false, "joint": false}
+{"i": 10, "j": 98, "functional": false, "joint": false}
+{"i": 88, "j": 188, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 195, "j": 204, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 31, "j": 59, "functional": false, "joint": false}
+{"i": 95, "j": 290, "functional": false, "joint": false}
+{"i": 133, "j": 156, "functional": false, "joint": false}
+{"i": 97, "j": 115, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 0, "j": 185, "functional": false, "joint": false}
+{"i": 168, "j": 247, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 2, "j": 122, "functional": null, "joint": false, "killed": true}
+{"i": 62, "j": 255, "functional": false, "joint": false}
+{"i": 206, "j": 275, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 181, "j": 291, "functional": null, "joint": false, "killed": true}
+{"i": 74, "j": 129, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 57, "j": 298, "functional": false, "joint": false}
+{"i": 30, "j": 211, "functional": false, "joint": false}
+{"i": 222, "j": 268, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 31, "j": 218, "functional": false, "joint": false}
+{"i": 24, "j": 136, "functional": null, "joint": false, "killed": true}
+{"i": 46, "j": 82, "functional": false, "joint": false}
+{"i": 49, "j": 57, "functional": false, "joint": false}
+{"i": 252, "j": 253, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 83, "j": 89, "functional": false, "joint": false}
+{"i": 122, "j": 131, "functional": false, "joint": false}
+{"i": 172, "j": 199, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 134, "j": 231, "functional": false, "joint": false}
+{"i": 46, "j": 144, "functional": null, "joint": false, "killed": true}
+{"i": 151, "j": 243, "functional": false, "joint": false}
+{"i": 8, "j": 56, "functional": false, "joint": false}
+{"i": 17, "j": 108, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 115, "j": 292, "functional": false, "joint": false}
+{"i": 182, "j": 250, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 39, "j": 107, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 152, "j": 191, "functional": false, "joint": false}
+{"i": 7, "j": 61, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 54, "j": 97, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 4, "j": 180, "functional": false, "joint": false}
+{"i": 47, "j": 51, "functional": false, "joint": false}
+{"i": 99, "j": 207, "functional": false, "joint": false}
+{"i": 196, "j": 257, "functional": null, "joint": false, "killed": true}
+{"i": 46, "j": 277, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 90, "j": 189, "functional": false, "joint": false}
+{"i": 25, "j": 277, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 162, "j": 238, "functional": false, "joint": false}
+{"i": 42, "j": 151, "functional": false, "joint": false}
+{"i": 21, "j": 178, "functional": false, "joint": false}
+{"i": 133, "j": 216, "functional": false, "joint": false}
+{"i": 112, "j": 129, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 67, "j": 187, "functional": false, "joint": false}
+{"i": 91, "j": 157, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 102, "j": 223, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 80, "j": 199, "functional": false, "joint": false}
+{"i": 97, "j": 204, "functional": null, "joint": false, "killed": true}
+{"i": 141, "j": 221, "functional": false, "joint": false}
+{"i": 143, "j": 174, "functional": false, "joint": false}
+{"i": 74, "j": 174, "functional": false, "joint": false}
+{"i": 188, "j": 267, "functional": null, "joint": false, "killed": true}
+{"i": 208, "j": 273, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 34, "j": 298, "functional": false, "joint": false}
+{"i": 25, "j": 295, "functional": null, "joint": false, "killed": true}
+{"i": 174, "j": 263, "functional": false, "joint": false}
+{"i": 11, "j": 124, "functional": false, "joint": false}
+{"i": 90, "j": 280, "functional": false, "joint": false}
+{"i": 252, "j": 255, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 50, "j": 239, "functional": false, "joint": false}
+{"i": 161, "j": 183, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 134, "j": 256, "functional": false, "joint": false}
+{"i": 264, "j": 280, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 146, "j": 212, "functional": false, "joint": false}
+{"i": 44, "j": 79, "functional": false, "joint": false}
+{"i": 164, "j": 292, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 62, "j": 204, "functional": false, "joint": false}
+{"i": 57, "j": 268, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 64, "j": 122, "functional": false, "joint": false}
+{"i": 41, "j": 121, "functional": false, "joint": false}
+{"i": 35, "j": 82, "functional": false, "joint": false}
+{"i": 110, "j": 260, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 112, "j": 142, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 103, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 199, "j": 296, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 102, "j": 111, "functional": false, "joint": false}
+{"i": 147, "j": 201, "functional": false, "joint": false}
+{"i": 129, "j": 276, "functional": false, "joint": false}
+{"i": 33, "j": 233, "functional": false, "joint": false}
+{"i": 139, "j": 155, "functional": false, "joint": false}
+{"i": 40, "j": 65, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 209, "j": 229, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 214, "j": 287, "functional": false, "joint": false}
+{"i": 43, "j": 188, "functional": false, "joint": false}
+{"i": 59, "j": 243, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 5, "j": 190, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 51, "j": 224, "functional": false, "joint": false}
+{"i": 227, "j": 262, "functional": false, "joint": false}
+{"i": 92, "j": 298, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 47, "j": 222, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 12, "j": 155, "functional": false, "joint": false}
+{"i": 84, "j": 217, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.017}
+{"i": 204, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 112, "j": 162, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 123, "j": 166, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 197, "j": 215, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 24, "j": 78, "functional": false, "joint": false}
+{"i": 108, "j": 126, "functional": false, "joint": false}
+{"i": 78, "j": 124, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 3, "j": 137, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 47, "j": 69, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 238, "j": 274, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 50, "j": 256, "functional": false, "joint": false}
+{"i": 63, "j": 105, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 116, "j": 265, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 4, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.022}
+{"i": 160, "j": 275, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 75, "functional": false, "joint": false}
+{"i": 60, "j": 175, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 2, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 6.775}
+{"i": 96, "j": 105, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 28, "j": 246, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 12, "j": 173, "functional": false, "joint": false}
+{"i": 102, "j": 246, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 149, "j": 212, "functional": false, "joint": false}
+{"i": 85, "j": 295, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 0, "j": 177, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 21, "j": 167, "functional": false, "joint": false}
+{"i": 176, "j": 296, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 101, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 98, "j": 245, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 12, "j": 154, "functional": false, "joint": false}
+{"i": 60, "j": 91, "functional": false, "joint": false}
+{"i": 17, "j": 40, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 112, "j": 195, "functional": false, "joint": false}
+{"i": 191, "j": 243, "functional": false, "joint": false}
+{"i": 47, "j": 255, "functional": false, "joint": false}
+{"i": 66, "j": 270, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 18, "j": 286, "functional": false, "joint": false}
+{"i": 43, "j": 295, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 145, "j": 148, "functional": false, "joint": false}
+{"i": 109, "j": 291, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 17, "j": 65, "functional": false, "joint": false}
+{"i": 33, "j": 44, "functional": false, "joint": false}
+{"i": 144, "j": 179, "functional": false, "joint": false}
+{"i": 55, "j": 56, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 100, "j": 133, "functional": false, "joint": false}
+{"i": 37, "j": 245, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.192}
+{"i": 59, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 171, "j": 269, "functional": false, "joint": false}
+{"i": 2, "j": 185, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 1, "j": 192, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 85, "j": 90, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 38, "j": 282, "functional": false, "joint": false}
+{"i": 142, "j": 217, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 148, "j": 235, "functional": null, "joint": false, "killed": true}
+{"i": 6, "j": 292, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 15, "j": 265, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 3, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.256}
+{"i": 212, "j": 246, "functional": false, "joint": false}
+{"i": 8, "j": 48, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 114, "j": 219, "functional": null, "joint": false, "killed": true}
+{"i": 91, "j": 208, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 102, "j": 139, "functional": false, "joint": false}
+{"i": 67, "j": 293, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 1, "j": 135, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 268, "functional": false, "joint": false}
+{"i": 76, "j": 212, "functional": false, "joint": false}
+{"i": 189, "j": 203, "functional": false, "joint": false}
+{"i": 25, "j": 261, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 21, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.042}
+{"i": 149, "j": 165, "functional": false, "joint": false}
+{"i": 24, "j": 51, "functional": null, "joint": false, "killed": true}
+{"i": 23, "j": 298, "functional": false, "joint": false}
+{"i": 38, "j": 291, "functional": false, "joint": false}
+{"i": 162, "j": 166, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 116, "j": 157, "functional": false, "joint": false}
+{"i": 269, "j": 279, "functional": false, "joint": false}
+{"i": 247, "j": 255, "functional": false, "joint": false}
+{"i": 44, "j": 150, "functional": false, "joint": false}
+{"i": 31, "j": 189, "functional": null, "joint": false, "killed": true}
+{"i": 215, "j": 279, "functional": false, "joint": false}
+{"i": 38, "j": 40, "functional": false, "joint": false}
+{"i": 52, "j": 116, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 53, "j": 270, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 89, "j": 114, "functional": false, "joint": false}
+{"i": 32, "j": 239, "functional": false, "joint": false}
+{"i": 189, "j": 296, "functional": false, "joint": false}
+{"i": 25, "j": 188, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.23}
+{"i": 8, "j": 161, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 169, "j": 288, "functional": false, "joint": false}
+{"i": 16, "j": 43, "functional": false, "joint": false}
+{"i": 2, "j": 83, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 131, "j": 213, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 118, "j": 158, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 7.821}
+{"i": 33, "j": 173, "functional": false, "joint": false}
+{"i": 122, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 76, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 117, "j": 155, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 45, "j": 254, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 27, "j": 286, "functional": false, "joint": false}
+{"i": 0, "j": 144, "functional": null, "joint": false, "killed": true}
+{"i": 43, "j": 160, "functional": false, "joint": false}
+{"i": 185, "j": 239, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 99, "j": 182, "functional": false, "joint": false}
+{"i": 78, "j": 226, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 120, "j": 169, "functional": false, "joint": false}
+{"i": 32, "j": 232, "functional": false, "joint": false}
+{"i": 241, "j": 251, "functional": false, "joint": false}
+{"i": 93, "j": 214, "functional": false, "joint": false}
+{"i": 43, "j": 48, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 68, "j": 194, "functional": false, "joint": false}
+{"i": 76, "j": 259, "functional": false, "joint": false}
+{"i": 46, "j": 282, "functional": null, "joint": false, "killed": true}
+{"i": 155, "j": 224, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 120, "j": 123, "functional": false, "joint": false}
+{"i": 171, "j": 240, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.474}
+{"i": 5, "j": 259, "functional": false, "joint": false}
+{"i": 86, "j": 106, "functional": false, "joint": false}
+{"i": 19, "j": 72, "functional": false, "joint": false}
+{"i": 61, "j": 201, "functional": false, "joint": false}
+{"i": 209, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 23, "j": 141, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 5, "j": 13, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 43, "j": 133, "functional": false, "joint": false}
+{"i": 47, "j": 92, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 66, "j": 227, "functional": false, "joint": false}
+{"i": 57, "j": 98, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 67, "j": 288, "functional": false, "joint": false}
+{"i": 84, "j": 111, "functional": false, "joint": false}
+{"i": 140, "j": 253, "functional": false, "joint": false}
+{"i": 85, "j": 100, "functional": false, "joint": false}
+{"i": 37, "j": 127, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 229, "j": 270, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 100, "j": 263, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 112, "j": 244, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 161, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 85, "j": 245, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 44, "j": 121, "functional": false, "joint": false}
+{"i": 4, "j": 202, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 100, "j": 215, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 136, "j": 200, "functional": false, "joint": false}
+{"i": 50, "j": 81, "functional": false, "joint": false}
+{"i": 8, "j": 115, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 138, "j": 228, "functional": null, "joint": false, "killed": true}
+{"i": 60, "j": 165, "functional": false, "joint": false}
+{"i": 113, "j": 136, "functional": false, "joint": false}
+{"i": 146, "j": 262, "functional": false, "joint": false}
+{"i": 182, "j": 238, "functional": false, "joint": false}
+{"i": 215, "j": 281, "functional": null, "joint": false, "killed": true}
+{"i": 113, "j": 235, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 64, "j": 248, "functional": false, "joint": false}
+{"i": 161, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 7, "j": 35, "functional": false, "joint": false}
+{"i": 11, "j": 288, "functional": false, "joint": false}
+{"i": 25, "j": 189, "functional": false, "joint": false}
+{"i": 77, "j": 179, "functional": false, "joint": false}
+{"i": 3, "j": 270, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 59, "j": 105, "functional": false, "joint": false}
+{"i": 253, "j": 276, "functional": false, "joint": false}
+{"i": 119, "j": 270, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 12, "j": 233, "functional": false, "joint": false}
+{"i": 18, "j": 73, "functional": false, "joint": false}
+{"i": 211, "j": 276, "functional": false, "joint": false}
+{"i": 92, "j": 169, "functional": false, "joint": false}
+{"i": 45, "j": 51, "functional": false, "joint": false}
+{"i": 9, "j": 273, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 116, "j": 146, "functional": false, "joint": false}
+{"i": 34, "j": 280, "functional": null, "joint": false, "killed": true}
+{"i": 155, "j": 254, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 29, "j": 133, "functional": false, "joint": false}
+{"i": 29, "j": 52, "functional": false, "joint": false}
+{"i": 146, "j": 166, "functional": false, "joint": false}
+{"i": 197, "j": 214, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 63, "j": 161, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 202, "j": 218, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 218, "j": 226, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 132, "j": 226, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.07}
+{"i": 73, "j": 201, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 105, "j": 116, "functional": false, "joint": false}
+{"i": 88, "j": 282, "functional": false, "joint": false}
+{"i": 117, "j": 143, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 124, "j": 173, "functional": false, "joint": false}
+{"i": 189, "j": 244, "functional": false, "joint": false}
+{"i": 110, "j": 132, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.05}
+{"i": 214, "j": 279, "functional": false, "joint": false}
+{"i": 58, "j": 125, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 88, "j": 156, "functional": false, "joint": false}
+{"i": 169, "j": 228, "functional": false, "joint": false}
+{"i": 17, "j": 37, "functional": false, "joint": false}
+{"i": 142, "j": 201, "functional": false, "joint": false}
+{"i": 1, "j": 290, "functional": null, "joint": false, "killed": true}
+{"i": 14, "j": 49, "functional": false, "joint": false}
+{"i": 9, "j": 186, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 23, "j": 148, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 17, "j": 258, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 98, "j": 180, "functional": false, "joint": false}
+{"i": 15, "j": 119, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 75, "j": 217, "functional": false, "joint": false}
+{"i": 125, "j": 183, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 18, "j": 105, "functional": false, "joint": false}
+{"i": 15, "j": 294, "functional": false, "joint": false}
+{"i": 64, "j": 292, "functional": false, "joint": false}
+{"i": 71, "j": 225, "functional": false, "joint": false}
+{"i": 141, "j": 254, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 184, "j": 193, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 173, "j": 265, "functional": false, "joint": false}
+{"i": 104, "j": 229, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 219, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 111, "j": 143, "functional": false, "joint": false}
+{"i": 70, "j": 182, "functional": false, "joint": false}
+{"i": 202, "j": 291, "functional": false, "joint": false}
+{"i": 162, "j": 169, "functional": false, "joint": false}
+{"i": 20, "j": 175, "functional": false, "joint": false}
+{"i": 81, "j": 148, "functional": false, "joint": false}
+{"i": 147, "j": 184, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 5, "j": 180, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 120, "j": 209, "functional": false, "joint": false}
+{"i": 56, "j": 144, "functional": false, "joint": false}
+{"i": 12, "j": 161, "functional": false, "joint": false}
+{"i": 75, "j": 175, "functional": false, "joint": false}
+{"i": 178, "j": 273, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 39, "j": 73, "functional": false, "joint": false}
+{"i": 194, "j": 264, "functional": false, "joint": false}
+{"i": 14, "j": 210, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 189, "j": 253, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 133, "j": 176, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 203, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 44, "j": 152, "functional": false, "joint": false}
+{"i": 107, "j": 219, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.023}
+{"i": 35, "j": 223, "functional": false, "joint": false}
+{"i": 82, "j": 145, "functional": false, "joint": false}
+{"i": 24, "j": 254, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 53, "j": 208, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 247, "j": 279, "functional": false, "joint": false}
+{"i": 122, "j": 226, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 11, "j": 179, "functional": false, "joint": false}
+{"i": 118, "j": 120, "functional": false, "joint": false}
+{"i": 21, "j": 203, "functional": false, "joint": false}
+{"i": 21, "j": 219, "functional": false, "joint": false}
+{"i": 115, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 162, "j": 295, "functional": false, "joint": false}
+{"i": 93, "j": 211, "functional": false, "joint": false}
+{"i": 150, "j": 156, "functional": false, "joint": false}
+{"i": 58, "j": 69, "functional": false, "joint": false}
+{"i": 154, "j": 167, "functional": false, "joint": false}
+{"i": 36, "j": 194, "functional": false, "joint": false}
+{"i": 64, "j": 253, "functional": false, "joint": false}
+{"i": 72, "j": 178, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 217, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 135, "j": 282, "functional": false, "joint": false}
+{"i": 152, "j": 178, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 23, "j": 140, "functional": false, "joint": false}
+{"i": 126, "j": 149, "functional": false, "joint": false}
+{"i": 270, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 37, "j": 106, "functional": false, "joint": false}
+{"i": 10, "j": 197, "functional": null, "joint": false, "killed": true}
+{"i": 76, "j": 155, "functional": false, "joint": false}
+{"i": 189, "j": 246, "functional": false, "joint": false}
+{"i": 152, "j": 177, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 71, "j": 162, "functional": false, "joint": false}
+{"i": 39, "j": 85, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 110, "j": 286, "functional": false, "joint": false}
+{"i": 105, "j": 252, "functional": false, "joint": false}
+{"i": 145, "j": 269, "functional": false, "joint": false}
+{"i": 223, "j": 276, "functional": false, "joint": false}
+{"i": 91, "j": 128, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 149, "j": 262, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 228, "j": 266, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 129, "j": 218, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 191, "j": 254, "functional": false, "joint": false}
+{"i": 156, "j": 224, "functional": false, "joint": false}
+{"i": 20, "j": 216, "functional": false, "joint": false}
+{"i": 230, "j": 259, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 135, "j": 160, "functional": false, "joint": false}
+{"i": 102, "j": 145, "functional": null, "joint": false, "killed": true}
+{"i": 66, "j": 129, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 165, "functional": false, "joint": false}
+{"i": 30, "j": 184, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 22, "j": 186, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 277, "functional": false, "joint": false}
+{"i": 148, "j": 290, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 207, "functional": false, "joint": false}
+{"i": 127, "j": 251, "functional": null, "joint": false, "killed": true}
+{"i": 48, "j": 55, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.035}
+{"i": 80, "j": 226, "functional": false, "joint": false}
+{"i": 41, "j": 68, "functional": false, "joint": false}
+{"i": 197, "j": 265, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 63, "j": 249, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 27, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 160, "j": 293, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 86, "j": 280, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 15, "j": 71, "functional": false, "joint": false}
+{"i": 84, "j": 184, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 1, "j": 195, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 3, "j": 4, "functional": false, "joint": false}
+{"i": 86, "j": 170, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 150, "j": 216, "functional": false, "joint": false}
+{"i": 144, "j": 266, "functional": null, "joint": false, "killed": true}
+{"i": 73, "j": 255, "functional": null, "joint": false, "killed": true}
+{"i": 78, "j": 185, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 30, "j": 169, "functional": false, "joint": false}
+{"i": 128, "j": 149, "functional": false, "joint": false}
+{"i": 274, "j": 290, "functional": null, "joint": false, "killed": true}
+{"i": 10, "j": 54, "functional": false, "joint": false}
+{"i": 14, "j": 171, "functional": false, "joint": false}
+{"i": 27, "j": 203, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 64, "j": 240, "functional": false, "joint": false}
+{"i": 11, "j": 161, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 125, "j": 176, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 182, "j": 239, "functional": false, "joint": false}
+{"i": 126, "j": 294, "functional": false, "joint": false}
+{"i": 95, "j": 249, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 55, "j": 149, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 93, "j": 246, "functional": false, "joint": false}
+{"i": 27, "j": 292, "functional": false, "joint": false}
+{"i": 237, "j": 238, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 60, "j": 255, "functional": false, "joint": false}
+{"i": 70, "j": 88, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 56, "j": 201, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 12, "j": 242, "functional": false, "joint": false}
+{"i": 100, "j": 211, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 197, "j": 224, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 58, "j": 209, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 32, "j": 178, "functional": false, "joint": false}
+{"i": 113, "j": 173, "functional": false, "joint": false}
+{"i": 85, "j": 163, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 94, "j": 102, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.19}
+{"i": 103, "j": 229, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 165, "j": 255, "functional": false, "joint": false}
+{"i": 6, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 73, "j": 172, "functional": false, "joint": false}
+{"i": 116, "j": 224, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 3, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.072}
+{"i": 54, "j": 232, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 73, "j": 80, "functional": false, "joint": false}
+{"i": 59, "j": 135, "functional": false, "joint": false}
+{"i": 131, "j": 193, "functional": false, "joint": false}
+{"i": 170, "j": 297, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.175}
+{"i": 56, "j": 212, "functional": false, "joint": false}
+{"i": 258, "j": 285, "functional": false, "joint": false}
+{"i": 170, "j": 182, "functional": false, "joint": false}
+{"i": 119, "j": 278, "functional": false, "joint": false}
+{"i": 32, "j": 102, "functional": false, "joint": false}
+{"i": 103, "j": 129, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 139, "j": 262, "functional": false, "joint": false}
+{"i": 12, "j": 20, "functional": false, "joint": false}
+{"i": 28, "j": 127, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 112, "j": 261, "functional": false, "joint": false}
+{"i": 45, "j": 153, "functional": false, "joint": false}
+{"i": 102, "j": 207, "functional": false, "joint": false}
+{"i": 137, "j": 262, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 44, "j": 172, "functional": false, "joint": false}
+{"i": 218, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 10, "j": 291, "functional": false, "joint": false}
+{"i": 169, "j": 270, "functional": false, "joint": false}
+{"i": 85, "j": 164, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 52, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 256, "j": 271, "functional": false, "joint": false}
+{"i": 38, "j": 255, "functional": false, "joint": false}
+{"i": 99, "j": 189, "functional": false, "joint": false}
+{"i": 34, "j": 191, "functional": false, "joint": false}
+{"i": 95, "j": 130, "functional": false, "joint": false}
+{"i": 101, "j": 250, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 115, "j": 255, "functional": false, "joint": false}
+{"i": 75, "j": 236, "functional": false, "joint": false}
+{"i": 85, "j": 97, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 60, "j": 286, "functional": false, "joint": false}
+{"i": 5, "j": 210, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 141, "j": 233, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 103, "j": 210, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 1, "j": 127, "functional": null, "joint": false, "killed": true}
+{"i": 179, "j": 201, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 23, "j": 164, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 55, "j": 128, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 35, "j": 89, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 36, "j": 114, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 145, "j": 158, "functional": false, "joint": false}
+{"i": 105, "j": 108, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 87, "j": 230, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 8, "j": 297, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 162, "j": 271, "functional": false, "joint": false}
+{"i": 82, "j": 255, "functional": false, "joint": false}
+{"i": 84, "j": 179, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 3, "j": 283, "functional": false, "joint": false}
+{"i": 6, "j": 198, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 76, "j": 148, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 127, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 277, "j": 286, "functional": false, "joint": false}
+{"i": 152, "j": 237, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 130, "j": 190, "functional": false, "joint": false}
+{"i": 103, "j": 278, "functional": false, "joint": false}
+{"i": 197, "j": 242, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 128, "j": 219, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 206, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 151, "j": 168, "functional": false, "joint": false}
+{"i": 152, "j": 154, "functional": false, "joint": false}
+{"i": 182, "j": 256, "functional": false, "joint": false}
+{"i": 11, "j": 168, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 20, "j": 277, "functional": false, "joint": false}
+{"i": 187, "j": 283, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 220, "j": 256, "functional": false, "joint": false}
+{"i": 178, "j": 245, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 145, "j": 249, "functional": false, "joint": false}
+{"i": 101, "j": 252, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.049}
+{"i": 54, "j": 57, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 73, "j": 211, "functional": false, "joint": false}
+{"i": 1, "j": 136, "functional": false, "joint": false}
+{"i": 23, "j": 165, "functional": false, "joint": false}
+{"i": 134, "j": 145, "functional": false, "joint": false}
+{"i": 144, "j": 221, "functional": false, "joint": false}
+{"i": 119, "j": 128, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 40, "j": 194, "functional": false, "joint": false}
+{"i": 88, "j": 138, "functional": false, "joint": false}
+{"i": 91, "j": 180, "functional": false, "joint": false}
+{"i": 24, "j": 298, "functional": false, "joint": false}
+{"i": 26, "j": 28, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.081}
+{"i": 232, "j": 246, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 22, "j": 235, "functional": null, "joint": false, "killed": true}
+{"i": 193, "j": 264, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.026}
+{"i": 25, "j": 82, "functional": false, "joint": false}
+{"i": 169, "j": 254, "functional": false, "joint": false}
+{"i": 206, "j": 261, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 181, "j": 210, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 43, "j": 268, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 24, "j": 84, "functional": false, "joint": false}
+{"i": 138, "j": 211, "functional": false, "joint": false}
+{"i": 117, "j": 128, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 74, "j": 293, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 188, "functional": false, "joint": false}
+{"i": 5, "j": 110, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 273, "j": 294, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 5, "j": 173, "functional": false, "joint": false}
+{"i": 115, "j": 160, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 2.759}
+{"i": 7, "j": 108, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 99, "j": 108, "functional": false, "joint": false}
+{"i": 169, "j": 220, "functional": false, "joint": false}
+{"i": 25, "j": 42, "functional": false, "joint": false}
+{"i": 89, "j": 165, "functional": false, "joint": false}
+{"i": 152, "j": 181, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 87, "j": 105, "functional": false, "joint": false}
+{"i": 20, "j": 295, "functional": false, "joint": false}
+{"i": 10, "j": 210, "functional": false, "joint": false}
+{"i": 4, "j": 115, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 66, "j": 149, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 191, "j": 292, "functional": false, "joint": false}
+{"i": 31, "j": 257, "functional": null, "joint": false, "killed": true}
+{"i": 156, "j": 165, "functional": false, "joint": false}
+{"i": 36, "j": 91, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 135, "j": 137, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 78, "j": 285, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 41, "j": 77, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 37, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 33, "j": 65, "functional": false, "joint": false}
+{"i": 108, "j": 181, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 192, "j": 210, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 168, "j": 239, "functional": false, "joint": false}
+{"i": 0, "j": 80, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 25, "j": 230, "functional": false, "joint": false}
+{"i": 54, "j": 93, "functional": false, "joint": false}
+{"i": 19, "j": 271, "functional": null, "joint": false, "killed": true}
+{"i": 157, "j": 199, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 19, "j": 29, "functional": false, "joint": false}
+{"i": 180, "j": 184, "functional": false, "joint": false}
+{"i": 34, "j": 110, "functional": false, "joint": false}
+{"i": 11, "j": 215, "functional": false, "joint": false}
+{"i": 115, "j": 161, "functional": false, "joint": false}
+{"i": 165, "j": 263, "functional": false, "joint": false}
+{"i": 17, "j": 26, "functional": false, "joint": false}
+{"i": 58, "j": 233, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 61, "j": 64, "functional": false, "joint": false}
+{"i": 53, "j": 246, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 175, "j": 187, "functional": false, "joint": false}
+{"i": 135, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 8, "j": 209, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 15, "j": 30, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 180, "j": 251, "functional": false, "joint": false}
+{"i": 21, "j": 262, "functional": false, "joint": false}
+{"i": 42, "j": 208, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 266, "j": 286, "functional": false, "joint": false}
+{"i": 109, "j": 132, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 21, "j": 33, "functional": false, "joint": false}
+{"i": 244, "j": 245, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 34, "j": 229, "functional": false, "joint": false}
+{"i": 182, "j": 201, "functional": false, "joint": false}
+{"i": 16, "j": 35, "functional": false, "joint": false}
+{"i": 69, "j": 260, "functional": false, "joint": false}
+{"i": 2, "j": 247, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 25, "j": 108, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.105}
+{"i": 85, "j": 125, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 103, "j": 140, "functional": false, "joint": false}
+{"i": 191, "j": 223, "functional": false, "joint": false}
+{"i": 88, "j": 272, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 93, "j": 203, "functional": false, "joint": false}
+{"i": 89, "j": 183, "functional": false, "joint": false}
+{"i": 76, "j": 219, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 17, "j": 281, "functional": false, "joint": false}
+{"i": 15, "j": 179, "functional": false, "joint": false}
+{"i": 127, "j": 264, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 36, "j": 117, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 266, "j": 285, "functional": false, "joint": false}
+{"i": 131, "j": 296, "functional": false, "joint": false}
+{"i": 9, "j": 100, "functional": false, "joint": false}
+{"i": 190, "j": 236, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 1, "j": 19, "functional": false, "joint": false}
+{"i": 211, "j": 287, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 159, "j": 206, "functional": null, "joint": false, "killed": true}
+{"i": 58, "j": 93, "functional": false, "joint": false}
+{"i": 29, "j": 115, "functional": false, "joint": false}
+{"i": 139, "j": 206, "functional": false, "joint": false}
+{"i": 260, "j": 297, "functional": false, "joint": false}
+{"i": 8, "j": 18, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 1, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.08}
+{"i": 30, "j": 292, "functional": false, "joint": false}
+{"i": 2, "j": 28, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 54, "j": 213, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 241, "j": 289, "functional": false, "joint": false}
+{"i": 111, "j": 286, "functional": null, "joint": false, "killed": true}
+{"i": 84, "j": 115, "functional": false, "joint": false}
+{"i": 144, "j": 147, "functional": null, "joint": false, "killed": true}
+{"i": 213, "j": 230, "functional": false, "joint": false}
+{"i": 13, "j": 194, "functional": false, "joint": false}
+{"i": 44, "j": 92, "functional": false, "joint": false}
+{"i": 122, "j": 235, "functional": null, "joint": false, "killed": true}
+{"i": 104, "j": 249, "functional": false, "joint": false}
+{"i": 58, "j": 207, "functional": false, "joint": false}
+{"i": 39, "j": 67, "functional": false, "joint": false}
+{"i": 111, "j": 181, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 112, "j": 182, "functional": null, "joint": false, "killed": true}
+{"i": 136, "j": 230, "functional": false, "joint": false}
+{"i": 36, "j": 42, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 123, "j": 262, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 50, "j": 294, "functional": false, "joint": false}
+{"i": 22, "j": 104, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 119, "j": 171, "functional": false, "joint": false}
+{"i": 117, "j": 281, "functional": false, "joint": false}
+{"i": 242, "j": 272, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 1, "j": 9, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 9, "j": 197, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 213, "j": 296, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 150, "j": 248, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 8, "j": 263, "functional": false, "joint": false}
+{"i": 27, "j": 173, "functional": false, "joint": false}
+{"i": 150, "j": 176, "functional": false, "joint": false}
+{"i": 54, "j": 149, "functional": false, "joint": false}
+{"i": 104, "j": 215, "functional": false, "joint": false}
+{"i": 59, "j": 145, "functional": false, "joint": false}
+{"i": 194, "j": 205, "functional": false, "joint": false}
+{"i": 198, "j": 260, "functional": false, "joint": false}
+{"i": 88, "j": 231, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 69, "j": 145, "functional": false, "joint": false}
+{"i": 24, "j": 257, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 205, "j": 217, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 132, "j": 225, "functional": true, "joint": false, "home_i": true, "home_j": false}
+{"i": 147, "j": 150, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 62, "j": 284, "functional": false, "joint": false}
+{"i": 59, "j": 155, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.035}
+{"i": 56, "j": 200, "functional": false, "joint": false}
+{"i": 12, "j": 224, "functional": false, "joint": false}
+{"i": 18, "j": 29, "functional": false, "joint": false}
+{"i": 135, "j": 159, "functional": false, "joint": false}
+{"i": 63, "j": 196, "functional": false, "joint": false}
+{"i": 28, "j": 151, "functional": false, "joint": false}
+{"i": 11, "j": 252, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 13, "j": 130, "functional": false, "joint": false}
+{"i": 51, "j": 284, "functional": false, "joint": false}
+{"i": 114, "j": 191, "functional": false, "joint": false}
+{"i": 45, "j": 125, "functional": false, "joint": false}
+{"i": 193, "j": 277, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 235, "j": 285, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 248, "j": 252, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.016}
+{"i": 66, "j": 255, "functional": false, "joint": false}
+{"i": 100, "j": 234, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 14, "j": 48, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 62, "j": 63, "functional": false, "joint": false}
+{"i": 16, "j": 233, "functional": false, "joint": false}
+{"i": 67, "j": 134, "functional": false, "joint": false}
+{"i": 17, "j": 276, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 129, "j": 234, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.214}
+{"i": 83, "j": 290, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 126, "j": 141, "functional": false, "joint": false}
+{"i": 86, "j": 209, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 29, "j": 270, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 6, "j": 45, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 95, "j": 167, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 46, "j": 116, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 122, "j": 142, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 63, "j": 193, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 176, "j": 239, "functional": false, "joint": false}
+{"i": 76, "j": 88, "functional": false, "joint": false}
+{"i": 51, "j": 101, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 149, "j": 236, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 188, "j": 235, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 2.261}
+{"i": 156, "j": 276, "functional": false, "joint": false}
+{"i": 167, "j": 258, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 128, "j": 200, "functional": false, "joint": false}
+{"i": 95, "j": 242, "functional": false, "joint": false}
+{"i": 86, "j": 258, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 89, "j": 103, "functional": false, "joint": false}
+{"i": 70, "j": 73, "functional": false, "joint": false}
+{"i": 38, "j": 100, "functional": false, "joint": false}
+{"i": 76, "j": 171, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 43, "j": 106, "functional": false, "joint": false}
+{"i": 234, "j": 255, "functional": false, "joint": false}
+{"i": 130, "j": 260, "functional": false, "joint": false}
+{"i": 192, "j": 285, "functional": true, "joint": false, "home_i": false, "home_j": true}
+{"i": 18, "j": 130, "functional": false, "joint": false}
+{"i": 95, "j": 276, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 18, "j": 119, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 61, "j": 67, "functional": false, "joint": false}
+{"i": 3, "j": 228, "functional": false, "joint": false}
+{"i": 82, "j": 161, "functional": false, "joint": false}
+{"i": 51, "j": 191, "functional": false, "joint": false}
+{"i": 110, "j": 143, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 115, "j": 220, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 60, "j": 80, "functional": false, "joint": false}
+{"i": 112, "j": 248, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 206, "j": 238, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 41, "j": 258, "functional": true, "joint": true, "home_i": true, "home_j": true, "pass": 2, "unk": 0, "lost": [], "joint_only_stageA": 0, "hits": [], "secs": 0.041}
+{"i": 54, "j": 136, "functional": false, "joint": false}
+{"i": 67, "j": 71, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 104, "j": 289, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 140, "j": 168, "functional": true, "joint": false, "home_i": false, "home_j": false}
+{"i": 69, "j": 157, "functional": false, "joint": false}
+{"i": 147, "j": 156, "functional": false, "joint": false}

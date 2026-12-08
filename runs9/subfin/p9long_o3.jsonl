@@ -1,0 +1,7 @@
+{"law": "E23337", "eprime": "x = (x*x)*(x*x)", "status": "SOS_EMPTY", "secs": 150, "proof_len": null}
+{"law": "E17260", "eprime": "x = x*((x*x)*x)", "status": "SOS_EMPTY", "secs": 150, "proof_len": null}
+{"law": "E20911", "eprime": "x = x*(x*x)", "status": "SOS_EMPTY", "secs": 150, "proof_len": null}
+{"law": "E20911", "eprime": "x = x*(y*y)", "status": "SOS_EMPTY", "secs": 150, "proof_len": null}
+{"law": "E23337", "eprime": "x*x = y*y", "status": "PROVED", "secs": 150, "proof_len": 186}
+{"law": "E23357", "eprime": "x = (x*x)*(x*x)", "status": "OPEN", "secs": 150, "proof_len": null}
+{"law": "E20911", "eprime": "x*x = y*y", "status": "OPEN", "secs": 150, "proof_len": null}

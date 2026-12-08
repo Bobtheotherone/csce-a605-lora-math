@@ -1,0 +1,17 @@
+{"law": "E23357", "m": 8, "n": 16, "gi": 0, "group": "Z2x2x2", "clauses": 37395, "status": "UNSAT", "secs": 0.6}
+{"law": "E23357", "m": 8, "n": 16, "gi": 1, "group": "Z2x4", "clauses": 37473, "status": "UNSAT", "secs": 5.1}
+{"law": "E23357", "m": 8, "n": 16, "gi": 3, "group": "M(4,2,3,0)", "clauses": 37473, "status": "UNSAT", "secs": 5.2}
+{"law": "E23357", "m": 8, "n": 16, "gi": 4, "group": "M(4,2,3,2)", "clauses": 37437, "status": "UNSAT", "secs": 2.3}
+{"law": "E23357", "m": 8, "n": 16, "gi": 2, "group": "Z8", "clauses": 37410, "status": "UNSAT", "secs": 7.6}
+{"law": "E23357", "m": 9, "n": 18, "gi": 0, "group": "Z3x3", "clauses": 53142, "status": "UNSAT", "secs": 2.6}
+{"law": "E23357", "m": 9, "n": 18, "gi": 1, "group": "Z9", "clauses": 53133, "status": "UNSAT", "secs": 25.4}
+{"law": "E23357", "m": 10, "n": 20, "gi": 1, "group": "M(5,2,4,0)", "clauses": 72971, "status": "UNSAT", "secs": 45.7}
+{"law": "E23357", "m": 11, "n": 22, "gi": 0, "group": "Z11", "clauses": 96750, "status": "UNSAT", "secs": 118.2}
+{"law": "E23357", "m": 10, "n": 20, "gi": 0, "group": "Z10", "clauses": 72776, "status": "UNSAT", "secs": 161.7}
+{"law": "E23357", "m": 12, "n": 24, "gi": 0, "group": "Z2x6", "clauses": 127014, "status": "UNKNOWN", "secs": 901.5}
+{"law": "E23357", "m": 12, "n": 24, "gi": 1, "group": "Z12", "clauses": 127050, "status": "UNKNOWN", "secs": 902.6}
+{"law": "E23357", "m": 12, "n": 24, "gi": 2, "group": "M(3,4,2,0)", "clauses": 128028, "status": "UNKNOWN", "secs": 900.8}
+{"law": "E23357", "m": 12, "n": 24, "gi": 4, "group": "A4", "clauses": 125595, "status": "UNSAT", "secs": 416.3}
+{"law": "E23357", "m": 12, "n": 24, "gi": 3, "group": "M(6,2,5,0)", "clauses": 128028, "status": "UNKNOWN", "secs": 906.2}
+{"law": "E23357", "m": 13, "n": 26, "gi": 0, "group": "Z13", "clauses": 159452, "status": "UNKNOWN", "secs": 905.0}
+{"law": "E23357", "m": 14, "n": 28, "gi": 0, "group": "Z14", "clauses": 199056, "status": "UNKNOWN", "secs": 907.9}

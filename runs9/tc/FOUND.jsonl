@@ -1,0 +1,4 @@
+{"law": "CTRL", "lawtext": "x = y*(x*y)", "rel": "s^1(g) = s^2(g)", "n": 2, "table": [[1, 0], [0, 1]], "check": "law_ok=True generated=2/2", "time": "2026-12-03 10:11:20"}
+{"law": "CTRL", "lawtext": "x = y*(x*y)", "rel": "s^0(g) = s^3(g)", "n": 3, "table": [[1, 0, 2], [0, 2, 1], [2, 1, 0]], "check": "law_ok=True generated=3/3", "time": "2026-12-03 10:11:20"}
+{"law": "CTRL", "lawtext": "x = y*(x*y)", "rel": "s^1(g) = s^3(g)", "n": 2, "table": [[1, 0], [0, 1]], "check": "law_ok=True generated=2/2", "time": "2026-12-03 10:11:20"}
+{"note": "the 3 lines above (law CTRL) are CONTROL runs of tcpow.py on x = y*(x*y), written here by mistake at 10:2x; not targets"}

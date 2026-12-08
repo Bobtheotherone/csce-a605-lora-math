@@ -1,0 +1,1072 @@
+{
+ "rows": [
+  {
+   "id": "O0029",
+   "law": "x = (((((y*z)*y)*x)*z)*(z*x))*z",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(y,z,h1) & S(z,x,h2) => C(<<<<h1,y>,x>,z>,h2>,z,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 40,
+    "rules": {
+     "law": 1,
+     "chain": 33,
+     "fir": 3,
+     "def": 3
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 0.35
+   }
+  },
+  {
+   "id": "O0059",
+   "law": "x = ((((y*z)*y)*((x*x)*w))*(y*x))*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(y,z,h1) & S(y,x,h2) => C(<<<h1,y>,<<x,x>,w>>,h2>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 18,
+    "rules": {
+     "law": 1,
+     "chain": 15,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 0.03
+   }
+  },
+  {
+   "id": "O0093",
+   "law": "x = ((((y*y)*(x*(z*w)))*(x*y))*x)*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(x,y,h1) => C(<<<<y,y>,h2>,h1>,x>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 30,
+    "rules": {
+     "law": 1,
+     "chain": 27,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 1.36
+   }
+  },
+  {
+   "id": "O0099",
+   "law": "x = ((((y*y)*(x*z))*x)*(x*y))*y",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(x,y,h1) => C(<<<<y,y>,h2>,x>,h1>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 40,
+    "rules": {
+     "law": 1,
+     "chain": 37,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 1.08
+   }
+  },
+  {
+   "id": "O0106",
+   "law": "x = ((((y*y)*(y*z))*(x*y))*(x*x))*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(x,y,h1) => C(<<<<y,y>,h2>,h1>,<x,x>>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 172,
+    "rules": {
+     "law": 1,
+     "chain": 152,
+     "fir": 9,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 4.97
+   }
+  },
+  {
+   "id": "O0107",
+   "law": "x = ((((y*y)*(y*z))*(x*y))*x)*y",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(x,y,h1) => C(<<<<y,y>,h2>,h1>,x>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 44,
+    "rules": {
+     "law": 1,
+     "chain": 41,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 4.04
+   }
+  },
+  {
+   "id": "O0197",
+   "law": "x = (((y*((((x*y)*y)*y)*z))*x)*y)*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(x,y,h1) & S(h1,y,h2) & S(h2,y,h3) & S(h3,z,h4) & S(y,h4,h5) => C(<<h5,x>,y>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "unknown",
+     227,
+     227
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 30,
+    "rules": {
+     "law": 1,
+     "chain": 24,
+     "fir": 3,
+     "def": 2
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 0.05
+   }
+  },
+  {
+   "id": "O0234",
+   "law": "x = (((y*((y*(x*y))*z))*y)*x)*y",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,h1,h2) => C(<<h2,y>,x>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 54,
+    "rules": {
+     "law": 1,
+     "chain": 50,
+     "fir": 2,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 0.83
+   }
+  },
+  {
+   "id": "O0447",
+   "law": "x = (((y*y)*x)*y)*((y*x)*z)",
+   "order": 6,
+   "kernel_model": true,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(y,x,h1) & S(h1,z,h2) => C(<<<y,y>,x>,y>,h2,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 25,
+    "rules": {
+     "law": 1,
+     "chain": 19,
+     "fir": 3,
+     "def": 2
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 0.03
+   }
+  },
+  {
+   "id": "O0528",
+   "law": "x = ((y*(((x*x)*(x*z))*z))*y)*y",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,<<<x,x>,h1>,z>,h2) => C(<h2,y>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 168,
+    "rules": {
+     "law": 1,
+     "chain": 144,
+     "fir": 13,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 2.56
+   }
+  },
+  {
+   "id": "O0554",
+   "law": "x = ((y*((x*(x*z))*((x*x)*z)))*y)*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,<h1,<<x,x>,z>>,h2) => C(<h2,y>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 128,
+    "rules": {
+     "law": 1,
+     "chain": 104,
+     "fir": 13,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 11.22
+   }
+  },
+  {
+   "id": "O0617",
+   "law": "x = ((y*((y*y)*((x*y)*(z*w))))*x)*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(x,y,h1) & S(h1,h2,h3) & S(<y,y>,h3,h4) => C(<<y,h4>,x>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 30,
+    "rules": {
+     "law": 1,
+     "chain": 27,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 4.76
+   }
+  },
+  {
+   "id": "O0840",
+   "law": "x = ((y*y)*((((x*y)*x)*(y*z))*x))*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "=> C(<<y,y>,<h1,x>>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 35,
+    "rules": {
+     "law": 1,
+     "chain": 28,
+     "fir": 3,
+     "def": 3
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 0.04
+   }
+  },
+  {
+   "id": "O0892",
+   "law": "x = (y*(((y*(z*x))*(y*z))*x))*y",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(z,x,h1) & S(y,h1,h2) & S(y,z,h3) => C(<y,<<h2,h3>,x>>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 146,
+    "rules": {
+     "law": 1,
+     "chain": 120,
+     "fir": 15,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 1.77
+   }
+  },
+  {
+   "id": "O0921",
+   "law": "x = (y*((y*((y*(y*z))*z))*(x*x)))*y",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,h1,h2) => C(<y,<<y,<h2,z>>,<x,x>>>,y,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 54,
+    "rules": {
+     "law": 1,
+     "chain": 43,
+     "fir": 7,
+     "def": 3
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 0.2
+   }
+  },
+  {
+   "id": "O1152",
+   "law": "x = (y*z)*(x*(z*((y*z)*(x*z))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(y,z,h1) & S(w,z,h2) & S(x,z,h3) => C(h1,<x,<z,<h2,h3>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 156,
+    "rules": {
+     "law": 1,
+     "chain": 135,
+     "fir": 10,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 5.98
+   }
+  },
+  {
+   "id": "O1538",
+   "law": "x = y*(x*((y*x)*((z*x)*(y*y))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,x,h1) => C(y,<x,<h1,<h2,<y,y>>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 33,
+    "rules": {
+     "law": 1,
+     "chain": 30,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 2.19
+   }
+  },
+  {
+   "id": "O1539",
+   "law": "x = y*(x*((y*x)*(y*((x*(z*x))*y))))",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,x,h1) => C(y,<x,<h1,<y,h2>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 83,
+    "rules": {
+     "law": 1,
+     "chain": 67,
+     "fir": 5,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 4.49
+   }
+  },
+  {
+   "id": "O1541",
+   "law": "x = y*(x*((y*z)*(y*((x*(y*z))*y))))",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "shared mask",
+    "program": "S(y,z,h1) & S(x,h1,h2) & S(h2,y,h3) => C(y,<x,<h1,<y,h3>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": false,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 43,
+    "rules": {
+     "law": 1,
+     "chain": 38,
+     "fir": 2,
+     "def": 2
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 0.17
+   }
+  },
+  {
+   "id": "O1549",
+   "law": "x = y*(x*((z*y)*((z*x)*(y*y))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(z,y,h1) & S(w,x,h2) => C(y,<x,<h1,<h2,<y,y>>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 188,
+    "rules": {
+     "law": 1,
+     "chain": 170,
+     "fir": 7,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 8.09
+   }
+  },
+  {
+   "id": "O1553",
+   "law": "x = y*(x*(y*((((x*z)*(w*z))*x)*y)))",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(y,z,h1) & S(h1,x,h2) & S(h2,y,h3) => C(y,<x,<y,h3>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": false,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 4,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 89,
+    "rules": {
+     "law": 1,
+     "chain": 72,
+     "fir": 6,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 0.24
+   }
+  },
+  {
+   "id": "O1554",
+   "law": "x = y*(x*(y*((((y*z)*(w*z))*x)*y)))",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(y,z,h1) & S(h1,x,h2) & S(h2,y,h3) => C(y,<x,<y,h3>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": false,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 4,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 89,
+    "rules": {
+     "law": 1,
+     "chain": 72,
+     "fir": 6,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 0.43
+   }
+  },
+  {
+   "id": "O1555",
+   "law": "x = y*(x*(y*((((z*x)*(w*z))*x)*y)))",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(y,z,h1) & S(h1,x,h2) & S(h2,y,h3) => C(y,<x,<y,h3>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": false,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 5,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 37,
+    "rules": {
+     "law": 1,
+     "chain": 32,
+     "fir": 3,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 2.64
+   }
+  },
+  {
+   "id": "O1589",
+   "law": "x = y*(x*(y*((y*z)*(x*(z*y)))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(y,z,h1) & S(z,y,h2) & S(x,h2,h3) => C(y,<x,<y,<h1,h3>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 280,
+    "rules": {
+     "law": 1,
+     "chain": 259,
+     "fir": 10,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 10.38
+   }
+  },
+  {
+   "id": "O1614",
+   "law": "x = y*(x*(y*(y*((x*(z*x))*y))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(x,z,h1) & S(h1,y,h2) => C(y,<x,<y,<y,h2>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 5,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 188,
+    "rules": {
+     "law": 1,
+     "chain": 167,
+     "fir": 10,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 3.77
+   }
+  },
+  {
+   "id": "O1615",
+   "law": "x = y*(x*(y*(y*((x*(z*y))*(w*y)))))",
+   "order": 8,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(z,y,h1) & S(x,h1,h2) & S(w,y,h3) & S(h2,h3,h4) => C(y,<x,<y,<y,h4>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 20,
+    "rules": {
+     "law": 1,
+     "chain": 17,
+     "fir": 1,
+     "def": 1
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 0.14
+   }
+  },
+  {
+   "id": "O1619",
+   "law": "x = y*(x*(y*(y*((z*(z*x))*y))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "ledger v2",
+    "program": "S(x,z,h1) & S(h1,y,h2) => C(y,<x,<y,<y,h2>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": false,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 7,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 183,
+    "rules": {
+     "law": 1,
+     "chain": 164,
+     "fir": 8,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 9.66
+   }
+  },
+  {
+   "id": "O1621",
+   "law": "x = y*(x*(y*(z*(x*((y*z)*y)))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "plain mask",
+    "program": "S(y,z,h1) & S(h1,y,h2) & S(x,h2,h3) => C(y,<x,<y,<z,h3>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 177,
+    "rules": {
+     "law": 1,
+     "chain": 157,
+     "fir": 9,
+     "def": 10
+    },
+    "checks": {
+     "replay": true,
+     "closure": true
+    },
+    "secs": 6.58
+   }
+  },
+  {
+   "id": "O1700",
+   "law": "x = y*(y*(x*((z*y)*((y*x)*y))))",
+   "order": 7,
+   "kernel_model": false,
+   "clause_model": {
+    "source": "dropped premise",
+    "program": "S(y,x,h1) & S(h1,y,h2) => C(y,<y,<x,<h3,h2>>>,x)",
+    "orientation": "law",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "programs_on_record": 1,
+   "finite_half": {
+    "prover": "p9.qprover (version 1)",
+    "orientation": "law",
+    "lines": 62,
+    "rules": {
+     "law": 1,
+     "chain": 57,
+     "fir": 2,
+     "def": 2
+    },
+    "checks": {
+     "replay": true,
+     "closure": true,
+     "a4": true,
+     "fincheck": true
+    },
+    "secs": 3.91
+   }
+  }
+ ]
+}

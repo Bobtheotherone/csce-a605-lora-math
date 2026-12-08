@@ -1,0 +1,4276 @@
+{
+ "written": "2026-11-30 17:34:19",
+ "rows": [
+  {
+   "id": "O0006",
+   "home": "x = (((((y*x)*y)*(x*z))*x)*y)*y",
+   "program": "S(x,z,h1) => C(<<<<h2,y>,h1>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*(x*(z*w)))*x)*y)*y",
+   "NFM_ids": [
+    "H2688"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "(z*w)",
+     "u2": "y",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0008",
+   "home": "x = (((((y*x)*y)*x)*(y*y))*(x*z))*y",
+   "program": "S(x,z,h1) => C(<<<<h2,y>,x>,<y,y>>,h1>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*x)*(y*y))*(x*(z*z)))*y",
+   "NFM_ids": [
+    "H0536"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "(z*z)",
+     "u2": "y",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0028",
+   "home": "x = (((((y*z)*y)*((z*x)*z))*z)*x)*z",
+   "program": "S(z,x,h1) => C(<<<<h2,y>,<h1,z>>,z>,x>,z,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((((y*z)*w)*((y*x)*y))*y)*x)*y",
+   "NFM_ids": [
+    "H3588"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(y*z)",
+     "u3": "w"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0046",
+   "home": "x = ((((y*(y*(x*z)))*x)*y)*y)*y",
+   "program": "S(y,h1,h2) => C(<<<h2,x>,y>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*z)*x)*y)*y)*y",
+   "NFM_ids": [
+    "E5093",
+    "E41179",
+    "H2656"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0049",
+   "home": "x = ((((y*(y*z))*(x*z))*y)*x)*y",
+   "program": "S(y,z,h1) & S(y,h1,h2) & S(h2,h3,h4) => C(<<h4,y>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*(y*z))*(y*y))*y)*x)*y",
+   "NFM_ids": [
+    "H2467"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "(y*y)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0056",
+   "home": "x = ((((y*(z*y))*z)*x)*x)*(z*z)",
+   "program": "=> C(<<<<y,h1>,z>,x>,x>,<z,z>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((((y*y)*y)*z)*x)*x)*(z*z)",
+   "NFM_ids": [
+    "H0356",
+    "H1039"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(y*y)",
+     "u1": "y",
+     "u2": "z",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0057",
+   "home": "x = ((((y*(z*y))*z)*x)*x)*z",
+   "program": "=> C(<<<h1,z>,x>,x>,z,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((((y*z)*y)*(z*z))*x)*x)*(z*z)",
+   "NFM_ids": [
+    "H3061"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "((y*z)*y)",
+     "u1": "(z*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0064",
+   "home": "x = ((((y*x)*(x*(y*z)))*x)*y)*y",
+   "program": "S(y,x,h1) & S(h1,h2,h3) => C(<<h3,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*x)*((x*x)*z))*x)*y)*y",
+   "NFM_ids": [
+    "H0006",
+    "H3750"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((x*x)*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0070",
+   "home": "x = ((((y*x)*(x*z))*y)*((y*y)*x))*y",
+   "program": "S(<y,y>,x,h1) => C(<<h2,y>,h1>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*x)*z)*y)*((y*y)*x))*y",
+   "NFM_ids": [
+    "H3511",
+    "H3918"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((y*x)*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0072",
+   "home": "x = ((((y*x)*(y*(x*z)))*(y*x))*y)*y",
+   "program": "S(y,x,h1) => C(<<h2,h1>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*z)*(y*x))*y)*y",
+   "NFM_ids": [
+    "E6820",
+    "E39485",
+    "H0142"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(y*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0080",
+   "home": "x = ((((y*x)*(y*z))*y)*(x*x))*y",
+   "program": "S(y,z,h1) => C(<<<h2,h1>,y>,<x,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*(y*z))*y)*(x*x))*y",
+   "NFM_ids": [
+    "H3118"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "(y*y)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0084",
+   "home": "x = ((((y*x)*y)*((x*z)*y))*(y*x))*y",
+   "program": "S(y,x,h1) & S(y,x,h2) => C(<<<h1,y>,h3>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*x)*y)*((z*y)*y))*(y*x))*y",
+   "NFM_ids": [
+    "H2013"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((z*y)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0086",
+   "home": "x = ((((y*x)*y)*(x*z))*(y*x))*y",
+   "program": "S(y,x,h1) & S(y,x,h2) => C(<<<h1,y>,h3>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*x)*y)*((z*y)*y))*(y*x))*y",
+   "NFM_ids": [
+    "H2013"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((z*y)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0091",
+   "home": "x = ((((y*y)*((z*y)*(z*z)))*x)*y)*y",
+   "program": "=> C(<<<<y,y>,<h1,<z,z>>>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*((y*z)*(w*w)))*x)*y)*y",
+   "NFM_ids": [
+    "H0102"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(y*z)",
+     "u2": "w",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0096",
+   "home": "x = ((((y*y)*(x*y))*y)*x)*(y*(y*z))",
+   "program": "S(y,z,h1) & S(y,h1,h2) => C(<<<<y,y>,h3>,y>,x>,h2,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*(y*y))*y)*x)*(y*(y*z))",
+   "NFM_ids": [
+    "H1510"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "(y*y)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0099",
+   "home": "x = ((((y*y)*(x*z))*x)*(x*y))*y",
+   "program": "S(x,y,h1) => C(<<<<y,y>,h2>,x>,h1>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*(y*(z*y)))*x)*(x*y))*y",
+   "NFM_ids": [
+    "H3104"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(y*(z*y))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0100",
+   "home": "x = ((((y*y)*(y*((x*y)*z)))*x)*y)*y",
+   "program": "=> C(<<<<y,y>,h1>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*((y*z)*(w*w)))*x)*y)*y",
+   "NFM_ids": [
+    "H0102"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((y*z)*(w*w))",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0101",
+   "home": "x = ((((y*y)*(y*((y*x)*z)))*x)*y)*y",
+   "program": "=> C(<<<<y,y>,h1>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*((y*z)*(w*w)))*x)*y)*y",
+   "NFM_ids": [
+    "H0102"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((y*z)*(w*w))",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0105",
+   "home": "x = ((((y*y)*(y*x))*y)*x)*(y*(y*z))",
+   "program": "S(y,z,h1) & S(y,h1,h2) => C(<<<<y,y>,h3>,y>,x>,h2,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*(y*y))*y)*x)*(y*(y*z))",
+   "NFM_ids": [
+    "H1510"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "(y*y)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0122",
+   "home": "x = ((((y*y)*y)*y)*x)*(y*(x*z))",
+   "program": "S(y,h1,h2) => C(<<<<y,y>,y>,y>,x>,h2,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*y)*y)*x)*(y*((y*z)*w))",
+   "NFM_ids": [
+    "H0203"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((y*z)*w)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0126",
+   "home": "x = ((((y*y)*z)*(z*x))*x)*z",
+   "program": "S(z,x,h1) => C(<<<h2,z>,h1>,x>,z,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((((y*x)*z)*y)*(y*x))*x)*y",
+   "NFM_ids": [
+    "H0049"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((y*x)*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0133",
+   "home": "x = ((((y*z)*((y*x)*(y*w)))*y)*x)*y",
+   "program": "S(y,z,h1) & S(y,x,h2) & S(h2,h3,h4) & S(h1,h4,h5) => C(<<h5,y>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*(z*x))*((y*x)*y))*y)*x)*y",
+   "NFM_ids": [
+    "H2044"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(z*x)",
+     "u2": "x",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0134",
+   "home": "x = ((((y*z)*((y*x)*(z*y)))*y)*x)*y",
+   "program": "S(y,z,h1) & S(y,x,h2) & S(h2,h3,h4) => C(<<<h1,h4>,y>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*(z*x))*((y*x)*y))*y)*x)*y",
+   "NFM_ids": [
+    "H2044"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(z*x)",
+     "u2": "x",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0136",
+   "home": "x = ((((y*z)*((y*x)*y))*(z*y))*x)*y",
+   "program": "S(y,x,h1) & S(z,y,h2) => C(<<<h3,<h1,y>>,h2>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((((y*z)*w)*((y*x)*y))*y)*x)*y",
+   "NFM_ids": [
+    "H3588"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(((k0*((y*y)*y))*(k0*y))*y)",
+     "u3": "((y*z)*w)"
+    },
+    {
+     "u0": "y",
+     "u1": "y",
+     "u2": "k0",
+     "u3": "k0"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0166",
+   "home": "x = ((((y*z)*y)*((y*(y*z))*x))*x)*y",
+   "program": "S(y,z,h1) & S(y,h1,h2) & S(h2,x,h3) => C(<<<h4,y>,h3>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*z)*y)*((y*(y*w))*x))*x)*y",
+   "NFM_ids": [
+    "H0641"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "w",
+     "u2": "x",
+     "u3": "(y*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0176",
+   "home": "x = ((((y*z)*y)*y)*((z*(x*z))*x))*y",
+   "program": "S(y,z,h1) => C(<<<h1,y>,y>,<h2,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*(z*x))*y)*y)*((x*y)*x))*y",
+   "NFM_ids": [
+    "H1129"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(z*x)",
+     "u2": "(x*y)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0177",
+   "home": "x = ((((y*z)*y)*y)*((z*x)*(x*z)))*y",
+   "program": "S(y,z,h1) & S(z,x,h2) => C(<<<h1,y>,y>,<h2,h3>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*z)*y)*y)*((z*x)*x))*y",
+   "NFM_ids": [
+    "H3385"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "x",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0195",
+   "home": "x = ((((y*y)*z)*y)*((x*(y*z))*x))*z",
+   "program": "S(x,h1,h2) => C(<<<<y,y>,z>,y>,<h2,x>>,z,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*y)*y)*y)*((x*z)*x))*y",
+   "NFM_ids": [
+    "H1723"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "z",
+     "u2": "y",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0198",
+   "home": "x = (((y*((((y*x)*y)*y)*z))*x)*y)*y",
+   "program": "=> C(<<<y,h1>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0201",
+   "home": "x = (((y*(((x*y)*x)*z))*x)*y)*(y*y)",
+   "program": "=> C(<<<y,<<h1,x>,z>>,x>,y>,<y,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*x)*z))*x)*y)*(y*y)",
+   "NFM_ids": [
+    "H3634"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL",
+    "OPEN"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "x",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0205",
+   "home": "x = (((y*(((x*z)*x)*y))*(y*x))*y)*y",
+   "program": "S(y,x,h1) => C(<<<y,<<h2,x>,y>>,h1>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(((z*x)*x)*y))*(y*x))*y)*y",
+   "NFM_ids": [
+    "H0581"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0206",
+   "home": "x = (((y*(((x*z)*y)*z))*x)*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0208",
+   "home": "x = (((y*(((y*x)*y)*z))*x)*y)*y",
+   "program": "=> C(<<<y,<<h1,y>,z>>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((((x*z)*y)*y)*w))*x)*y)*y",
+   "NFM_ids": [
+    "H2503"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*z)*y)",
+     "u2": "w",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0209",
+   "home": "x = (((y*(((y*y)*z)*w))*(x*y))*x)*y",
+   "program": "S(x,y,h1) => C(<<<y,h2>,h1>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(((y*z)*w)*z))*(x*y))*x)*y",
+   "NFM_ids": [
+    "H1185"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(((y*z)*w)*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0210",
+   "home": "x = (((y*((x*((x*y)*z))*w))*x)*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0214",
+   "home": "x = (((y*((x*(y*x))*z))*x)*y)*y",
+   "program": "=> C(<<<y,h1>,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0218",
+   "home": "x = (((y*((x*x)*(y*z)))*x)*y)*(y*y)",
+   "program": "S(y,<<x,x>,h1>,h2) => C(<<h2,x>,y>,<y,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*x)*z))*x)*y)*(y*y)",
+   "NFM_ids": [
+    "H3634"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL",
+    "OPEN"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0234",
+   "home": "x = (((y*((y*(x*y))*z))*y)*x)*y",
+   "program": "S(y,h1,h2) => C(<<h2,y>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*y)*x)*y",
+   "NFM_ids": [
+    "E5833",
+    "E40070",
+    "H3110",
+    "H3597"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0242",
+   "home": "x = (((y*((y*y)*z))*x)*(x*y))*y",
+   "program": "S(x,y,h1) => C(<<<y,<h2,z>>,x>,h1>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(((x*y)*y)*z))*x)*(x*y))*y",
+   "NFM_ids": [
+    "H2480"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((x*y)*y)",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0244",
+   "home": "x = y*((x*y)*(y*((x*(z*y))*y)))",
+   "program": "S(x,y,h1) => C(y,<h1,<y,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*y)*(y*(z*y)))",
+   "NFM_ids": [
+    "E9337",
+    "E36867",
+    "H0385",
+    "H3473"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0245",
+   "home": "x = (((y*((z*x)*(y*z)))*(y*x))*y)*y",
+   "program": "S(y,x,h1) => C(<<<y,h2>,h1>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*z)*(y*x))*y)*y",
+   "NFM_ids": [
+    "E6820",
+    "E39485",
+    "H0142"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0250",
+   "home": "x = (((y*(x*(x*z)))*(x*y))*x)*y",
+   "program": "S(x,h1,h2) & S(y,h2,h3) & S(x,y,h4) => C(<<h3,h4>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*(z*(w*x))))*(x*y))*x)*y",
+   "NFM_ids": [
+    "H2088"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "(z*(w*x))",
+     "u2": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0263",
+   "home": "x = (((y*(x*y))*((x*x)*z))*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,<<x,x>,z>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*y)*z))*((x*x)*x))*y)*y",
+   "NFM_ids": [
+    "H2809"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*y)*z)",
+     "u2": "x",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0289",
+   "home": "x = (((y*(y*((x*z)*(x*x))))*x)*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0290",
+   "home": "x = (((y*(y*((x*z)*x)))*x)*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0291",
+   "home": "x = (((y*(y*(x*z)))*(x*y))*x)*y",
+   "program": "S(y,h1,h2) & S(x,y,h3) => C(<<h2,h3>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(((y*z)*w)*z))*(x*y))*x)*y",
+   "NFM_ids": [
+    "H1185"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(((y*z)*w)*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0293",
+   "home": "x = (((y*(y*(z*(y*(x*z)))))*x)*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,x>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*z))*x)*y)*y",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0299",
+   "home": "x = (((y*(y*(z*y)))*(y*x))*x)*y",
+   "program": "S(y,h1,h2) & S(y,x,h3) => C(<<h2,h3>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*x)*z))*(y*x))*x)*y",
+   "NFM_ids": [
+    "H0080"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*x)*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0301",
+   "home": "x = (((y*(y*x))*((x*x)*z))*y)*y",
+   "program": "S(y,h1,h2) => C(<<h2,<<x,x>,z>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*y)*z))*((x*x)*x))*y)*y",
+   "NFM_ids": [
+    "H2809"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*y)*z)",
+     "u2": "x",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0306",
+   "home": "x = (((y*(y*z))*((x*x)*y))*x)*y",
+   "program": "=> C(<<h1,<<x,x>,y>>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((y*z)*w))*((x*x)*y))*x)*y",
+   "NFM_ids": [
+    "H0852"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(y*((y*z)*w))",
+     "u1": "x",
+     "u2": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0308",
+   "home": "x = (((y*(y*z))*((x*y)*x))*(y*x))*y",
+   "program": "S(y,h1,h2) & S(x,y,h3) & S(y,x,h4) => C(<<h2,<h3,x>>,h4>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(z*y))*((x*y)*x))*(y*x))*y",
+   "NFM_ids": [
+    "H1364"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(z*y)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0313",
+   "home": "x = (((y*(y*z))*((y*x)*y))*x)*y",
+   "program": "S(y,x,h1) => C(<<h2,<h1,y>>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*(z*y)))*((y*x)*y))*x)*y",
+   "NFM_ids": [
+    "H1261"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(y*(x*(z*y)))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0326",
+   "home": "x = (((y*(y*z))*(y*x))*x)*y",
+   "program": "S(y,h1,h2) & S(y,x,h3) => C(<<h2,h3>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*x)*z))*(y*x))*x)*y",
+   "NFM_ids": [
+    "H0080"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*x)*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0343",
+   "home": "x = (((y*(z*y))*y)*((x*z)*x))*y",
+   "program": "S(y,h1,h2) & S(x,z,h3) => C(<<h2,y>,<h3,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*(x*y))*y)*((x*z)*x))*y",
+   "NFM_ids": [
+    "H0418"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*y)",
+     "u2": "x",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0345",
+   "home": "x = (((y*(z*z))*y)*(y*(y*x)))*y",
+   "program": "S(y,x,h1) & S(y,h1,h2) => C(<<h3,y>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((((y*x)*(z*w))*y)*(y*(y*x)))*y",
+   "NFM_ids": [
+    "H3301"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((y*x)*(z*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0346",
+   "home": "x = (((y*x)*(((x*(x*y))*z)*x))*y)*y",
+   "program": "S(y,x,h1) => C(<<h1,<h2,x>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*(((x*z)*(x*w))*x))*y)*y",
+   "NFM_ids": [
+    "H0408"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((x*z)*(x*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0348",
+   "home": "x = (((y*x)*(((x*y)*(x*z))*x))*y)*y",
+   "program": "S(y,x,h1) => C(<<h1,<h2,x>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*(((x*z)*(x*w))*x))*y)*y",
+   "NFM_ids": [
+    "H0408"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((x*z)*(x*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0349",
+   "home": "x = (((y*x)*(((x*y)*x)*z))*y)*y",
+   "program": "S(y,x,h1) => C(<<h1,<<h2,x>,z>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*(((x*x)*x)*z))*y)*y",
+   "NFM_ids": [
+    "H0226",
+    "H2327"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*x)",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0356",
+   "home": "x = (((y*x)*((x*x)*(y*z)))*y)*y",
+   "program": "S(y,x,h1) => C(<<h1,<<x,x>,h2>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*((x*x)*(z*y)))*y)*y",
+   "NFM_ids": [
+    "H2363"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0413",
+   "home": "x = (((y*x)*y)*((x*(x*x))*z))*y",
+   "program": "S(y,x,h1) & S(<x,h2>,z,h3) => C(<<h1,y>,h3>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*y)*((x*x)*(z*w)))*y",
+   "NFM_ids": [
+    "H2288",
+    "H3623"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "x",
+     "u3": "(z*w)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0419",
+   "home": "x = (((y*x)*y)*(x*((x*z)*y)))*y",
+   "program": "S(y,x,h1) => C(<<h1,y>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*y)*(x*z))*y",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0420",
+   "home": "x = (((y*x)*y)*(x*((y*z)*y)))*y",
+   "program": "S(y,x,h1) => C(<<h1,y>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*y)*(x*z))*y",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0421",
+   "home": "x = (((y*x)*y)*(x*(x*z)))*y",
+   "program": "S(y,x,h1) & S(x,h2,h3) => C(<<h1,y>,h3>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*y)*(x*z))*y",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0422",
+   "home": "x = (((y*x)*y)*(x*(y*z)))*y",
+   "program": "S(y,x,h1) & S(x,h2,h3) => C(<<h1,y>,h3>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*y)*(x*z))*y",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0423",
+   "home": "x = (((y*x)*y)*(x*(z*z)))*y",
+   "program": "S(y,x,h1) & S(x,h2,h3) => C(<<h1,y>,h3>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*x)*y)*(x*z))*y",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0466",
+   "home": "x = (((y*z)*((y*y)*x))*((x*z)*y))*y",
+   "program": "S(x,z,h1) & S(h1,y,h2) => C(<<h3,<<y,y>,x>>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*z)*((y*y)*x))*((x*x)*y))*y",
+   "NFM_ids": [
+    "H3243"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "x",
+     "u2": "y",
+     "u3": "(y*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0520",
+   "home": "x = ((y*((((x*z)*(x*z))*z)*x))*y)*y",
+   "program": "S(y,<<h1,z>,x>,h2) => C(<h2,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*z)*x))*y)*y",
+   "NFM_ids": [
+    "H0268",
+    "H2804"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0521",
+   "home": "x = ((y*((((x*z)*x)*(x*x))*z))*y)*y",
+   "program": "S(y,<<<h1,x>,<x,x>>,z>,h2) => C(<h2,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((((x*y)*x)*(x*x))*z))*y)*y",
+   "NFM_ids": [
+    "H1144"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*y)",
+     "u2": "x",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0522",
+   "home": "x = ((y*((((z*x)*(x*z))*z)*x))*y)*y",
+   "program": "S(y,<h1,x>,h2) => C(<h2,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*z)*x))*y)*y",
+   "NFM_ids": [
+    "H0268",
+    "H2804"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0524",
+   "home": "x = ((y*(((x*((z*x)*z))*z)*x))*y)*y",
+   "program": "S(y,<<<x,<h1,z>>,z>,x>,h2) => C(<h2,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*(x*z))*z)*x))*y)*y",
+   "NFM_ids": [
+    "H1069"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "x",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0528",
+   "home": "x = ((y*(((x*x)*(x*z))*z))*y)*y",
+   "program": "S(y,<<<x,x>,h1>,z>,h2) => C(<h2,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*x)*(x*x))*(x*z)))*y)*y",
+   "NFM_ids": [
+    "H2861"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*x)",
+     "u3": "(x*z)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0531",
+   "home": "x = ((y*(((x*x)*z)*(x*y)))*(x*y))*y",
+   "program": "S(x,y,h1) => C(<<y,<<<x,x>,z>,h2>>,h1>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*x)*(x*x))*z))*(x*y))*y",
+   "NFM_ids": [
+    "H1597"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(x*x)",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0538",
+   "home": "x = ((y*(((x*y)*z)*(y*x)))*x)*y",
+   "program": "S(y,x,h1) => C(<<y,<h2,h1>>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*(z*w))*(y*x)))*x)*y",
+   "NFM_ids": [
+    "H1006"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*(z*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0543",
+   "home": "x = ((y*(((y*x)*z)*(y*x)))*x)*y",
+   "program": "S(y,x,h1) & S(y,<h2,h1>,h3) => C(<h3,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*(z*w))*(y*x)))*x)*y",
+   "NFM_ids": [
+    "H1006"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*(z*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0547",
+   "home": "x = ((y*(((z*x)*(z*y))*x))*y)*y",
+   "program": "=> C(<<y,<h1,x>>,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*z)*x))*y)*y",
+   "NFM_ids": [
+    "H0268",
+    "H2804"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0553",
+   "home": "x = ((y*((x*(x*y))*x))*(x*(y*z)))*y",
+   "program": "S(y,z,h1) & S(x,h1,h2) => C(<<y,<h3,x>>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*z)*x)*x))*(x*(y*w)))*y",
+   "NFM_ids": [],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "w",
+     "u2": "x",
+     "u3": "((x*z)*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0554",
+   "home": "x = ((y*((x*(x*z))*((x*x)*z)))*y)*y",
+   "program": "S(y,<h1,<<x,x>,z>>,h2) => C(<h2,y>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*z)*((x*x)*x)))*y)*y",
+   "NFM_ids": [
+    "H0571"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0561",
+   "home": "x = ((y*((x*(y*x))*x))*(x*(y*z)))*y",
+   "program": "S(y,z,h1) & S(x,h1,h2) => C(<<y,<h3,x>>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*z)*x)*x))*(x*(y*w)))*y",
+   "NFM_ids": [],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "w",
+     "u2": "x",
+     "u3": "((x*z)*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0594",
+   "home": "x = ((y*((x*y)*x))*(x*(y*z)))*y",
+   "program": "S(y,z,h1) & S(x,h1,h2) => C(<<y,<h3,x>>,h2>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*z)*x)*x))*(x*(y*w)))*y",
+   "NFM_ids": [],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "w",
+     "u2": "x",
+     "u3": "((x*z)*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0616",
+   "home": "x = ((y*((y*x)*z))*((y*y)*x))*(y*z)",
+   "program": "S(y,h1,h2) & S(y,z,h3) => C(<h2,<<y,y>,x>>,h3,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((y*z)*z))*((y*y)*x))*(y*z)",
+   "NFM_ids": [
+    "H2008"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((y*z)*z)",
+     "u2": "z",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0631",
+   "home": "x = ((y*((z*y)*z))*((y*y)*(x*x)))*y",
+   "program": "=> C(<<y,<h1,z>>,<<y,y>,<x,x>>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(y*(y*z)))*((y*y)*(x*x)))*y",
+   "NFM_ids": [
+    "H3572"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "y",
+     "u2": "(y*z)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0632",
+   "home": "x = ((y*((z*y)*z))*((y*y)*x))*y",
+   "program": "=> C(<<y,<h1,z>>,<<y,y>,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*((x*z)*y))*((y*y)*x))*y",
+   "NFM_ids": [
+    "H1446",
+    "H2326"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "y",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0633",
+   "home": "x = ((y*((z*z)*y))*((y*x)*y))*y",
+   "program": "S(y,x,h1) => C(<<y,<h2,y>>,<h1,y>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(((x*z)*w)*y))*((y*x)*y))*y",
+   "NFM_ids": [
+    "H2371"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((x*z)*w)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0635",
+   "home": "x = ((y*(x*(((x*z)*x)*y)))*(y*x))*y",
+   "program": "S(y,x,h1) => C(<<y,<x,<<h2,x>,y>>>,h1>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(x*(((z*x)*x)*y)))*(y*x))*y",
+   "NFM_ids": [
+    "H0371"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0651",
+   "home": "x = ((y*(x*(x*z)))*(y*((x*y)*x)))*y",
+   "program": "S(y,h1,h2) & S(x,y,h3) => C(<h2,<y,<h3,x>>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(y*(z*x)))*(y*((x*y)*x)))*y",
+   "NFM_ids": [
+    "H1683"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(y*(z*x))",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0704",
+   "home": "x = ((y*(y*((y*(x*z))*(z*w))))*x)*y",
+   "program": "S(x,z,h1) & S(y,h1,h2) & S(h2,h3,h4) & S(y,h4,h5) => C(<<y,h5>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(y*((y*(x*z))*(x*w))))*x)*y",
+   "NFM_ids": [
+    "H1784"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "z",
+     "u2": "y",
+     "u3": "(x*w)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0729",
+   "home": "x = ((y*(y*(z*x)))*((x*y)*x))*(y*y)",
+   "program": "S(y,h1,h2) & S(y,h2,h3) & S(x,y,h4) => C(<h3,<h4,x>>,<y,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(y*z))*((x*y)*x))*(y*y)",
+   "NFM_ids": [
+    "H0482"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0757",
+   "home": "x = ((y*(y*z))*((x*((y*z)*y))*x))*y",
+   "program": "S(y,h1,h2) & S(y,z,h3) & S(x,<h3,y>,h4) => C(<h2,<h4,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*y)*((x*((y*(x*z))*y))*x))*y",
+   "NFM_ids": [
+    "H0879"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "y",
+     "u2": "(x*z)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0781",
+   "home": "x = ((y*x)*(((y*(y*z))*y)*(x*w)))*y",
+   "program": "S(y,x,h1) & S(x,w,h2) => C(<h1,<<h3,y>,h2>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*x)*(((y*(z*w))*y)*(x*w)))*y",
+   "NFM_ids": [
+    "H1590"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "w",
+     "u3": "(y*(z*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0787",
+   "home": "x = ((y*x)*(((y*x)*y)*(x*z)))*y",
+   "program": "S(y,x,h1) & S(x,z,h2) => C(<h1,<<h3,y>,h2>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*x)*(((y*(z*w))*y)*(x*w)))*y",
+   "NFM_ids": [
+    "H1590"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "w",
+     "u3": "(y*(z*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0788",
+   "home": "x = ((y*x)*(((y*y)*y)*(x*z)))*y",
+   "program": "S(y,x,h1) & S(x,z,h2) => C(<h1,<<h3,y>,h2>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*x)*(((y*(z*w))*y)*(x*w)))*y",
+   "NFM_ids": [
+    "H1590"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "w",
+     "u3": "(y*(z*w))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0799",
+   "home": "x = ((y*x)*((y*y)*((x*y)*(z*x))))*y",
+   "program": "S(y,x,h1) => C(<h1,<<y,y>,h2>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*x)*((y*y)*((y*x)*(z*x))))*y",
+   "NFM_ids": [
+    "H0530"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((y*x)*(z*x))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0840",
+   "home": "x = ((y*y)*((((x*y)*x)*(y*z))*x))*y",
+   "program": "=> C(<<y,y>,<h1,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*y)*((x*z)*x))*y",
+   "NFM_ids": [
+    "H1246",
+    "H3568"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(x*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0879",
+   "home": "x = (y*((((z*(z*x))*z)*y)*x))*y",
+   "program": "=> C(<y,<<<h1,z>,y>,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((((z*x)*z)*y)*x))*y",
+   "NFM_ids": [
+    "H2799",
+    "H3075"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(z*x)",
+     "u2": "z",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0881",
+   "home": "x = (y*((((z*x)*(z*y))*y)*x))*y",
+   "program": "=> C(<y,<<h1,y>,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((((z*x)*z)*y)*x))*y",
+   "NFM_ids": [
+    "H2799",
+    "H3075"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((z*x)*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0893",
+   "home": "x = (y*(((y*(z*y))*(y*z))*(x*x)))*y",
+   "program": "S(y,z,h1) => C(<y,<<h2,h1>,<x,x>>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((((x*y)*y)*(y*z))*(x*x)))*y",
+   "NFM_ids": [
+    "H0109"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "((x*y)*y)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0915",
+   "home": "x = (y*((x*y)*x))*((y*(z*x))*(y*y))",
+   "program": "S(z,x,h1) & S(y,h1,h2) => C(<y,<h3,x>>,<h2,<y,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((y*x)*x))*((y*(z*x))*(y*y))",
+   "NFM_ids": [
+    "H3413"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "z",
+     "u1": "x",
+     "u2": "y",
+     "u3": "(y*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0921",
+   "home": "x = (y*((y*((y*(y*z))*z))*(x*x)))*y",
+   "program": "S(y,h1,h2) => C(<y,<<y,<h2,z>>,<x,x>>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((y*((y*x)*z))*(x*x)))*y",
+   "NFM_ids": [
+    "H2093",
+    "H2298"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O0925",
+   "home": "x = (y*((y*(y*((z*y)*(z*x))))*x))*y",
+   "program": "S(y,h1,h2) => C(<y,<h2,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((y*(y*z))*x))*y",
+   "NFM_ids": [
+    "E13764",
+    "E32294",
+    "H0414",
+    "H3873"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "(y*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0926",
+   "home": "x = (y*((y*(y*((z*y)*z)))*x))*y",
+   "program": "=> C(<y,<<y,<y,h1>>,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*((y*(y*z))*x))*y",
+   "NFM_ids": [
+    "E13764",
+    "E32294",
+    "H0414",
+    "H3873"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0934",
+   "home": "x = (y*((y*(y*(z*z)))*(y*x)))*y",
+   "program": "S(y,x,h1) => C(<y,<h2,h1>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*(((x*y)*(y*z))*(y*x)))*y",
+   "NFM_ids": [
+    "H2195"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((x*y)*(y*z))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O0949",
+   "home": "x = (y*((z*z)*y))*(((x*y)*x)*y)",
+   "program": "S(x,y,h1) => C(<y,<h2,y>>,<<h1,x>,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*(((x*z)*w)*y))*(((x*y)*x)*y)",
+   "NFM_ids": [
+    "H0841"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((x*z)*w)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1096",
+   "home": "x = (y*y)*(x*((((y*z)*x)*y)*y))",
+   "program": "S(h1,x,h2) & S(h2,y,h3) & S(h3,y,h4) => C(<y,y>,<x,h4>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (y*y)*(x*(((z*x)*y)*y))",
+   "NFM_ids": [
+    "H0975"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL",
+    "OPEN"
+   ],
+   "instances": [
+    {
+     "u0": "z",
+     "u1": "x",
+     "u2": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1153",
+   "home": "x = (y*z)*(x*(z*(z*(((y*x)*z)*z))))",
+   "program": "S(y,z,h1) & S(h2,z,h3) => C(h1,<x,<z,<z,h3>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*z)*z)*(x*(z*(z*((z*w)*z))))",
+   "NFM_ids": [
+    "H0947"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(y*z)",
+     "u1": "z",
+     "u2": "(z*w)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1175",
+   "home": "x = y*((((z*(x*w))*w)*x)*(y*(x*y)))",
+   "program": "S(x,y,h1) => C(y,<<h2,x>,<y,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((z*x)*(y*(x*y)))",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1227",
+   "home": "x = y*(((y*x)*((y*z)*x))*(y*(x*y)))",
+   "program": "S(x,y,h1) => C(y,<h2,<y,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((z*x)*(y*(x*y)))",
+   "NFM_ids": [
+    "E9603",
+    "E36514",
+    "H0927",
+    "H2589"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1287",
+   "home": "x = y*((x*((((z*y)*z)*y)*y))*y)",
+   "program": "=> C(y,<<x,<<h1,y>,y>>,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*((z*y)*y))*y)",
+   "NFM_ids": [
+    "E13764",
+    "E32294",
+    "H0414",
+    "H3873"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1290",
+   "home": "x = y*((x*(((z*y)*(x*y))*y))*(x*y))",
+   "program": "S(h1,y,h2) & S(x,y,h3) => C(y,<<x,h2>,h3>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(((x*z)*y)*y))*(x*y))",
+   "NFM_ids": [
+    "H1790"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "((x*z)*y)",
+     "u1": "y",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1293",
+   "home": "x = y*((x*(((z*z)*(y*x))*y))*y)",
+   "program": "S(y,x,h1) & S(h2,h1,h3) & S(h3,y,h4) => C(y,<<x,h4>,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*((((y*z)*y)*(y*x))*y))*y)",
+   "NFM_ids": [
+    "H2563"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((y*z)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1299",
+   "home": "x = (((y*z)*(y*z))*((y*(x*y))*x))*y",
+   "program": "S(y,z,h1) & S(x,y,h2) & S(y,h2,h3) => C(<<h4,h1>,<h3,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(y*z))*((y*(x*y))*x))*y",
+   "NFM_ids": [
+    "H1084",
+    "H2458"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "x",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1306",
+   "home": "x = y*((x*((y*z)*x))*(y*((y*x)*y)))",
+   "program": "S(y,z,h1) & S(h1,x,h2) & S(y,x,h3) & S(h3,y,h4) => C(y,<<x,h2>,<y,h4>>,x)",
+   "source": "D3 own program",
+   "implied_NFM_law": "x = y*((x*(z*x))*(y*((y*x)*y)))",
+   "NFM_ids": [
+    "H0418"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((z*((y*k0)*z))*(y*((y*z)*y)))",
+     "u2": "x"
+    },
+    {
+     "u0": "y",
+     "u1": "k0",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1308",
+   "home": "x = y*((x*((z*((x*y)*y))*(y*z)))*y)",
+   "program": "S(x,y,h1) & S(h1,y,h2) & S(z,h2,h3) => C(y,<<x,<h3,h4>>,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(((x*z)*((x*y)*y))*y))*y)",
+   "NFM_ids": [
+    "H2977"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(x*z)",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1309",
+   "home": "x = y*((x*((z*((x*y)*y))*(z*y)))*y)",
+   "program": "S(h1,y,h2) & S(z,h2,h3) & S(z,y,h4) => C(y,<<x,<h3,h4>>,y>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(((z*y)*y)*(y*y)))*y)",
+   "NFM_ids": [
+    "H2252",
+    "H3395"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(((z*y)*y)*((k0*(k0*y))*(k0*y)))",
+     "u1": "y",
+     "u2": "y",
+     "u3": "x"
+    },
+    {
+     "u0": "k0",
+     "u1": "y",
+     "u2": "k0",
+     "u3": "((z*y)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1326",
+   "home": "x = y*((x*(x*x))*(((z*(x*y))*y)*y))",
+   "program": "S(h1,y,h2) => C(y,<<x,<x,x>>,<h2,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(x*x))*((((y*z)*x)*y)*y))",
+   "NFM_ids": [
+    "H0659"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "((y*z)*x)",
+     "u1": "y",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1338",
+   "home": "x = ((y*(x*(z*z)))*((x*y)*x))*y",
+   "program": "S(x,h1,h2) & S(y,h2,h3) & S(x,y,h4) => C(<h3,<h4,x>>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = ((y*(x*z))*((x*y)*x))*y",
+   "NFM_ids": [
+    "H0400",
+    "H2749"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "z",
+     "u2": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1340",
+   "home": "x = y*((x*(y*x))*((z*(x*(y*x)))*y))",
+   "program": "S(y,x,h1) => C(y,<<x,h1>,<<z,<x,h2>>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(y*x))*((z*(x*w))*y))",
+   "NFM_ids": [
+    "H3570"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z",
+     "u3": "w"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1341",
+   "home": "x = y*((x*(y*x))*((z*(y*y))*y))",
+   "program": "S(y,x,h1) => C(y,<<x,h1>,<<z,h2>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(y*x))*((z*(y*w))*y))",
+   "NFM_ids": [
+    "H0198",
+    "H2531"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z",
+     "u3": "(y*w)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1345",
+   "home": "x = y*((x*(y*y))*((x*y)*((z*y)*y)))",
+   "program": "S(z,y,h1) & S(h1,y,h2) => C(y,<<x,<y,y>>,<h3,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*(y*y))*(y*((z*y)*y)))",
+   "NFM_ids": [
+    "H0597",
+    "H1892"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "z",
+     "u1": "y",
+     "u2": "x",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1347",
+   "home": "x = y*((x*(z*((x*y)*y)))*(y*(x*y)))",
+   "program": "S(x,y,h1) => C(y,<<x,h2>,<y,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*((x*z)*x))*(y*(x*y)))",
+   "NFM_ids": [
+    "H0220"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((x*z)*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1362",
+   "home": "x = y*((x*x)*((((z*w)*(x*y))*y)*y))",
+   "program": "S(h1,y,h2) => C(y,<<x,x>,<h2,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*x)*((((z*w)*(y*x))*y)*y))",
+   "NFM_ids": [
+    "H1130",
+    "H2421"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "((z*w)*(y*x))",
+     "u1": "y",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1366",
+   "home": "x = y*((x*x)*(((z*(x*y))*y)*y))",
+   "program": "S(h1,y,h2) => C(y,<<x,x>,<h2,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*x)*((((z*w)*(y*x))*y)*y))",
+   "NFM_ids": [
+    "H1130",
+    "H2421"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "((z*w)*(y*x))",
+     "u1": "y",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1389",
+   "home": "x = y*((x*y)*(y*(((z*x)*x)*y)))",
+   "program": "S(x,y,h1) => C(y,<h1,<y,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*y)*(y*(z*y)))",
+   "NFM_ids": [
+    "E9337",
+    "E36867",
+    "H0385",
+    "H3473"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1392",
+   "home": "x = y*((x*y)*(y*(y*((x*(z*y))*y))))",
+   "program": "S(x,y,h1) => C(y,<h1,<y,<y,h2>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*y)*(y*(y*((x*z)*y))))",
+   "NFM_ids": [
+    "H3543"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((x*z)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1394",
+   "home": "x = y*((x*z)*((y*(x*y))*(z*z)))",
+   "program": "S(x,z,h1) => C(y,<h1,<<y,h2>,<z,z>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((x*y)*((y*(z*(w*x)))*(y*y)))",
+   "NFM_ids": [
+    "H1219"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "y",
+     "u3": "(z*(w*x))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1403",
+   "home": "x = y*((y*((z*x)*y))*(x*y))",
+   "program": "S(x,y,h1) => C(y,<<y,h2>,h1>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*(z*y))*(x*y))",
+   "NFM_ids": [
+    "E11280",
+    "E34778",
+    "H1824",
+    "H3250"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1406",
+   "home": "x = y*((y*(x*y))*(((z*x)*(y*x))*y))",
+   "program": "S(x,y,h1) & S(h2,y,h3) => C(y,<<y,h1>,h3>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*(x*y))*(z*y))",
+   "NFM_ids": [
+    "E11205",
+    "E35100",
+    "H1568",
+    "H1650"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1407",
+   "home": "x = y*((y*(x*y))*(((z*y)*(y*x))*y))",
+   "program": "S(x,y,h1) & S(h2,y,h3) => C(y,<<y,h1>,h3>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*(x*y))*(z*y))",
+   "NFM_ids": [
+    "E11205",
+    "E35100",
+    "H1568",
+    "H1650"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1408",
+   "home": "x = y*((y*(x*y))*(((z*z)*(y*x))*y))",
+   "program": "S(x,y,h1) & S(h2,y,h3) => C(y,<<y,h1>,h3>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*(x*y))*(z*y))",
+   "NFM_ids": [
+    "E11205",
+    "E35100",
+    "H1568",
+    "H1650"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1410",
+   "home": "x = y*((y*(x*y))*((z*y)*(y*z)))",
+   "program": "S(x,y,h1) & S(z,y,h2) => C(y,<<y,h1>,<h2,h3>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*(x*y))*(((z*w)*y)*y))",
+   "NFM_ids": [
+    "H1676"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*w)",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1422",
+   "home": "x = y*((y*x)*((x*(z*x))*(y*(z*z))))",
+   "program": "S(y,x,h1) => C(y,<h1,<<x,h2>,<y,<z,z>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*x)*((x*(x*x))*(y*(z*z))))",
+   "NFM_ids": [
+    "H0668"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*x)",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1437",
+   "home": "x = y*((y*x)*((z*x)*((x*(y*x))*y)))",
+   "program": "S(y,x,h1) & S(z,x,h2) => C(y,<h1,<h2,<<x,h3>,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*x)*(((x*z)*x)*((x*x)*y)))",
+   "NFM_ids": [
+    "H3189"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(x*z)",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1439",
+   "home": "x = y*((y*x)*(x*(((z*x)*y)*y)))",
+   "program": "S(y,x,h1) & S(h2,y,h3) & S(h3,y,h4) => C(y,<h1,<x,h4>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*x)*(x*((z*y)*y)))",
+   "NFM_ids": [
+    "H0127",
+    "H0768"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1441",
+   "home": "x = y*((y*x)*(x*((x*y)*((z*y)*y))))",
+   "program": "S(y,x,h1) & S(x,y,h2) => C(y,<h1,<x,<h2,h3>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*x)*(x*((x*y)*((x*z)*y))))",
+   "NFM_ids": [
+    "H0732"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((x*z)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1443",
+   "home": "x = y*((y*x)*(x*((z*(x*(y*x)))*y)))",
+   "program": "S(y,x,h1) => C(y,<h1,<x,<<z,<x,h2>>,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*x)*(x*((z*(x*x))*y)))",
+   "NFM_ids": [
+    "H0804",
+    "H1098"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z",
+     "u3": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1449",
+   "home": "x = y*((y*y)*((x*(z*(x*z)))*y))",
+   "program": "S(<x,<z,h1>>,y,h2) => C(y,<<y,y>,h2>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*y)*((x*((z*(x*w))*x))*y))",
+   "NFM_ids": [
+    "H2129"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "(z*(x*w))",
+     "u2": "x",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1451",
+   "home": "x = y*((y*y)*((x*y)*(((z*x)*z)*y)))",
+   "program": "S(x,y,h1) => C(y,<<y,y>,<h1,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*y)*((x*y)*(y*(z*y))))",
+   "NFM_ids": [
+    "H0959"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(y*(z*y))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1452",
+   "home": "x = y*((y*y)*((x*y)*((x*(z*x))*y)))",
+   "program": "S(x,y,h1) => C(y,<<y,y>,<h1,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*y)*((x*y)*(y*(z*y))))",
+   "NFM_ids": [
+    "H0959"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(y*(z*y))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1455",
+   "home": "x = y*((y*z)*((x*(z*(x*z)))*(y*y)))",
+   "program": "S(y,z,h1) => C(y,<h1,<<x,<z,h2>>,<y,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*z)*((x*(z*(w*x)))*(y*y)))",
+   "NFM_ids": [
+    "H0130"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "z",
+     "u2": "x",
+     "u3": "(w*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1458",
+   "home": "x = y*((y*z)*((x*(z*x))*((y*y)*y)))",
+   "program": "S(y,z,h1) & S(z,x,h2) => C(y,<h1,<<x,h2>,<h3,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*((y*x)*((x*(x*x))*((z*x)*y)))",
+   "NFM_ids": [
+    "H2222"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "x",
+     "u3": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1494",
+   "home": "x = y*(x*(((x*y)*((y*z)*(y*x)))*y))",
+   "program": "S(x,y,h1) => C(y,<x,<<h1,h2>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(((x*y)*((z*w)*x))*y))",
+   "NFM_ids": [
+    "H1006"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((z*w)*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1497",
+   "home": "x = y*(x*(((y*(x*y))*(z*x))*y))",
+   "program": "S(z,x,h1) => C(y,<x,<<<y,h2>,h1>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(((y*y)*(z*x))*y))",
+   "NFM_ids": [
+    "H0781",
+    "H3508"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "z",
+     "u1": "x",
+     "u2": "y",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1501",
+   "home": "x = y*(x*(((z*(x*y))*(y*y))*y))",
+   "program": "S(x,y,h1) & S(z,h1,h2) => C(y,<x,<<h2,h3>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(((x*(x*y))*(z*x))*y))",
+   "NFM_ids": [
+    "H0336"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "x",
+     "u3": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1511",
+   "home": "x = (((y*(y*(z*x)))*(y*x))*x)*y",
+   "program": "S(y,h1,h2) & S(y,x,h3) => C(<<h2,h3>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*x)*z))*(y*x))*x)*y",
+   "NFM_ids": [
+    "H0080"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*x)*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1512",
+   "home": "x = (((y*(y*(z*w)))*(y*x))*x)*y",
+   "program": "S(y,h1,h2) & S(y,x,h3) => C(<<h2,h3>,x>,y,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = (((y*((x*x)*z))*(y*x))*x)*y",
+   "NFM_ids": [
+    "H0080"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "((x*x)*z)",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1515",
+   "home": "x = y*(x*((y*(((x*x)*(z*y))*x))*y))",
+   "program": "S(h1,x,h2) => C(y,<x,<<y,h2>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((y*(z*x))*y))",
+   "NFM_ids": [
+    "E7587",
+    "E38316",
+    "H1644",
+    "H3381"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "z",
+     "u1": "x",
+     "u2": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1519",
+   "home": "x = y*(x*((y*((y*(z*y))*(x*y)))*y))",
+   "program": "S(x,y,h1) & S(y,<<y,h2>,h1>,h3) => C(y,<x,<h3,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((y*((y*z)*(x*y)))*y))",
+   "NFM_ids": [
+    "H2404",
+    "H3612"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1520",
+   "home": "x = y*(x*((y*((y*(z*z))*(x*y)))*y))",
+   "program": "S(x,y,h1) & S(y,<<y,h2>,h1>,h3) => C(y,<x,<h3,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((y*((y*z)*(x*y)))*y))",
+   "NFM_ids": [
+    "H2404",
+    "H3612"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1524",
+   "home": "x = y*(x*((y*((y*z)*(x*y)))*(z*y)))",
+   "program": "S(x,y,h1) & S(h2,h1,h3) & S(z,y,h4) => C(y,<x,<<y,h3>,h4>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((y*((y*z)*(x*y)))*(y*y)))",
+   "NFM_ids": [
+    "H0701"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(y*z)",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1531",
+   "home": "x = y*(x*((y*(x*y))*(((z*w)*y)*y)))",
+   "program": "S(x,y,h1) => C(y,<x,<<y,h1>,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((y*(x*y))*(((y*z)*x)*y)))",
+   "NFM_ids": [
+    "H1261"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(((y*z)*x)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1539",
+   "home": "x = y*(x*((y*x)*(y*((x*(z*x))*y))))",
+   "program": "S(y,x,h1) => C(y,<x,<h1,<y,h2>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((y*x)*(y*(((z*x)*w)*y))))",
+   "NFM_ids": [
+    "H3138"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(((z*x)*w)*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1551",
+   "home": "x = y*(x*((z*y)*(y*((x*(z*y))*y))))",
+   "program": "S(z,y,h1) & S(x,h1,h2) & S(h2,y,h3) => C(y,<x,<h4,<y,h3>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*((z*y)*(y*((x*(w*y))*y))))",
+   "NFM_ids": [
+    "H1065"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "w",
+     "u1": "y",
+     "u2": "x",
+     "u3": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1566",
+   "home": "x = y*(x*(y*(((y*z)*(x*(y*x)))*y)))",
+   "program": "=> C(y,<x,<y,<h1,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(y*((z*x)*y)))",
+   "NFM_ids": [
+    "E5833",
+    "E40070",
+    "H3110",
+    "H3597"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1592",
+   "home": "x = y*(x*(y*((z*(y*y))*(x*y))))",
+   "program": "S(x,y,h1) => C(y,<x,<y,<<z,h2>,h1>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(y*((z*(w*x))*(x*y))))",
+   "NFM_ids": [
+    "H0494",
+    "H1361"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z",
+     "u3": "(w*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1595",
+   "home": "x = y*(x*(y*((z*x)*((x*y)*(x*y)))))",
+   "program": "=> C(y,<x,<y,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(y*(z*(x*z))))",
+   "NFM_ids": [
+    "H1885"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*(x*z))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1601",
+   "home": "x = y*(x*(y*((z*y)*((x*(z*y))*y))))",
+   "program": "S(z,y,h1) & S(x,h1,h2) & S(h2,y,h3) & S(h4,h3,h5) => C(y,<x,<y,h5>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(y*((y*y)*((x*(z*y))*y))))",
+   "NFM_ids": [
+    "H2345"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "z",
+     "u1": "y",
+     "u2": "x",
+     "u3": "(y*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1610",
+   "home": "x = y*(x*(y*(y*(((z*x)*y)*(z*y)))))",
+   "program": "S(z,y,h1) => C(y,<x,<y,<y,<h2,h1>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(y*(y*((z*x)*(w*y)))))",
+   "NFM_ids": [
+    "H1064",
+    "H1793"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "w",
+     "u1": "y",
+     "u2": "x",
+     "u3": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1616",
+   "home": "x = y*(x*(y*(y*((x*(z*y))*(y*y)))))",
+   "program": "S(z,y,h1) & S(x,h1,h2) => C(y,<x,<y,<y,<h2,h3>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(x*(y*(y*((x*((z*w)*y))*y))))",
+   "NFM_ids": [
+    "H0549"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(z*w)",
+     "u1": "y",
+     "u2": "x",
+     "u3": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1632",
+   "home": "x = y*(y*(((z*(y*y))*((x*z)*x))*y))",
+   "program": "S(x,z,h1) & S(h1,x,h2) => C(y,<y,<<<z,h3>,h2>,y>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(((x*z)*((x*x)*x))*y))",
+   "NFM_ids": [
+    "H3514"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "x",
+     "u2": "y",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1636",
+   "home": "x = y*(y*((x*(((x*z)*y)*x))*(x*y)))",
+   "program": "S(x,y,h1) => C(y,<y,<<x,h2>,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*((z*x)*(w*x)))*(x*y)))",
+   "NFM_ids": [
+    "H0408"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((z*x)*(w*x))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1638",
+   "home": "x = y*(y*((x*(((z*z)*x)*x))*y))",
+   "program": "S(<x,h1>,y,h2) => C(y,<y,h2>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*(z*x))*y))",
+   "NFM_ids": [
+    "H0268",
+    "H2804"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "(z*x)",
+     "u2": "y"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1643",
+   "home": "x = y*(y*((x*((z*y)*x))*(x*y)))",
+   "program": "S(x,y,h1) => C(y,<y,<<x,h2>,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*((z*x)*(w*x)))*(x*y)))",
+   "NFM_ids": [
+    "H0408"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "((z*x)*(w*x))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1653",
+   "home": "x = y*(y*((x*y)*(((y*x)*(z*y))*y)))",
+   "program": "S(x,y,h1) => C(y,<y,<h1,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*y)*(z*y)))",
+   "NFM_ids": [
+    "E6820",
+    "E39485",
+    "H0142"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1655",
+   "home": "x = y*(y*((x*y)*((x*((z*x)*y))*y)))",
+   "program": "S(x,y,h1) => C(y,<y,<h1,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*y)*(z*y)))",
+   "NFM_ids": [
+    "E6820",
+    "E39485",
+    "H0142"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1656",
+   "home": "x = y*(y*((x*y)*((x*((z*y)*y))*y)))",
+   "program": "S(x,y,h1) => C(y,<y,<h1,<h2,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*y)*(z*y)))",
+   "NFM_ids": [
+    "E6820",
+    "E39485",
+    "H0142"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1658",
+   "home": "x = y*(y*((x*y)*((x*(z*x))*y)))",
+   "program": "S(x,y,h1) & S(<x,h2>,y,h3) => C(y,<y,<h1,h3>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*y)*((x*z)*y)))",
+   "NFM_ids": [
+    "H0642",
+    "H3362"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1662",
+   "home": "x = y*(y*((x*y)*(x*(z*((z*y)*y)))))",
+   "program": "S(x,y,h1) & S(h2,y,h3) => C(y,<y,<h1,<x,<z,h3>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((x*y)*(x*(z*(y*y)))))",
+   "NFM_ids": [
+    "H2476"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "y",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": true,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1670",
+   "home": "x = y*(y*((z*((y*x)*x))*(x*y)))",
+   "program": "S(x,y,h1) => C(y,<y,<h2,h1>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*((z*x)*(x*y)))",
+   "NFM_ids": [
+    "E6878",
+    "E39126",
+    "H2171"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1678",
+   "home": "x = y*(y*(x*(((y*z)*(x*z))*y)))",
+   "program": "S(h1,y,h2) => C(y,<y,<x,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*((z*x)*y)))",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(z*x)",
+     "u1": "y",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1679",
+   "home": "x = y*(y*(x*(((y*z)*(z*x))*y)))",
+   "program": "S(h1,y,h2) => C(y,<y,<x,h2>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*((z*x)*y)))",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "(z*x)",
+     "u1": "y",
+     "u2": "x"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1687",
+   "home": "x = y*(y*(x*((z*((w*(x*y))*x))*y)))",
+   "program": "=> C(y,<y,<x,<h1,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*((z*x)*y)))",
+   "NFM_ids": [
+    "E5947",
+    "E40057",
+    "H0234",
+    "H1835"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1690",
+   "home": "x = y*(y*(x*((z*(x*(y*x)))*y)))",
+   "program": "=> C(y,<y,<x,<<z,<x,h1>>,y>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*((z*(x*(x*x)))*y)))",
+   "NFM_ids": [
+    "H2784",
+    "H3108"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "z",
+     "u3": "(x*x)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1692",
+   "home": "x = y*(y*(x*((z*(x*x))*((x*y)*y))))",
+   "program": "S(h1,y,h2) => C(y,<y,<x,<<z,<x,x>>,h2>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*((z*(x*x))*(x*y))))",
+   "NFM_ids": [
+    "H0006",
+    "H3750"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "x",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1693",
+   "home": "x = y*(y*(x*((z*(x*x))*((y*x)*y))))",
+   "program": "S(h1,y,h2) => C(y,<y,<x,<<z,<x,x>>,h2>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*((z*(x*x))*(x*y))))",
+   "NFM_ids": [
+    "H0006",
+    "H3750"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "x",
+     "u3": "z"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1697",
+   "home": "x = y*(y*(x*((z*(y*x))*(y*y))))",
+   "program": "=> C(y,<y,<x,<h1,<y,y>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*(((z*z)*(w*y))*(y*y))))",
+   "NFM_ids": [
+    "H0102"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "((z*z)*(w*y))"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": false
+  },
+  {
+   "id": "O1698",
+   "home": "x = y*(y*(x*((z*(y*z))*(y*y))))",
+   "program": "=> C(y,<y,<x,<<z,h1>,<y,y>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(x*(((z*z)*(w*y))*(y*y))))",
+   "NFM_ids": [
+    "H0102"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "y",
+     "u1": "x",
+     "u2": "(z*z)",
+     "u3": "(w*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  },
+  {
+   "id": "O1701",
+   "home": "x = y*(y*(y*(((x*x)*y)*(z*(y*z)))))",
+   "program": "S(<x,x>,y,h1) => C(y,<y,<y,<h1,<z,h2>>>>,x)",
+   "source": "dropped premise",
+   "implied_NFM_law": "x = y*(y*(y*(((x*x)*y)*(z*(w*y)))))",
+   "NFM_ids": [
+    "H2773"
+   ],
+   "alps_status_of_implied": [
+    "NO_FINITE_MODEL"
+   ],
+   "instances": [
+    {
+     "u0": "x",
+     "u1": "y",
+     "u2": "z",
+     "u3": "(w*y)"
+    }
+   ],
+   "z3": "unsat",
+   "wcheck_of_implied_law_in_program": false,
+   "finite_model_on_record_for_home": true
+  }
+ ]
+}

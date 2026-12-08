@@ -1,0 +1,4001 @@
+{
+"new": {
+"O0138": {
+"law": "x = ((((y*z)*((z*x)*z))*y)*x)*y",
+"size": 71,
+"family": "linear over the field F_71",
+"A": [
+[
+58
+]
+],
+"B": [
+[
+57
+]
+],
+"modulus": 71,
+"commuting": true,
+"assignments_checked": 357911,
+"exhaustive": true
+},
+"O0169": {
+"law": "x = ((((y*z)*y)*(y*(z*x)))*x)*y",
+"size": 53,
+"family": "linear over the field F_53",
+"A": [
+[
+11
+]
+],
+"B": [
+[
+42
+]
+],
+"modulus": 53,
+"commuting": true,
+"assignments_checked": 148877,
+"exhaustive": true
+},
+"O0188": {
+"law": "x = ((((y*z)*x)*((x*x)*y))*z)*z",
+"size": 47,
+"family": "linear over the field F_47",
+"A": [
+[
+10
+]
+],
+"B": [
+[
+38
+]
+],
+"modulus": 47,
+"commuting": true,
+"assignments_checked": 103823,
+"exhaustive": true
+},
+"O0922": {
+"law": "x = (y*((y*((y*(z*y))*z))*(x*x)))*y",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+6
+]
+],
+"B": [
+[
+9
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1154": {
+"law": "x = (y*z)*(x*(z*(z*((x*(z*y))*z))))",
+"size": 53,
+"family": "linear over the field F_53",
+"A": [
+[
+13
+]
+],
+"B": [
+[
+3
+]
+],
+"modulus": 53,
+"commuting": true,
+"assignments_checked": 148877,
+"exhaustive": true
+},
+"O1313": {
+"law": "x = y*((x*((z*(y*x))*(z*y)))*y)",
+"size": 59,
+"family": "linear over the field F_59",
+"A": [
+[
+43
+]
+],
+"B": [
+[
+16
+]
+],
+"modulus": 59,
+"commuting": true,
+"assignments_checked": 205379,
+"exhaustive": true
+},
+"O1550": {
+"law": "x = y*(x*((z*y)*(y*((x*(y*z))*y))))",
+"size": 27,
+"family": "linear, 3x3 matrices modulo 3",
+"A": [
+[
+1,
+1,
+1
+],
+[
+1,
+1,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"B": [
+[
+0,
+2,
+2
+],
+[
+2,
+0,
+0
+],
+[
+2,
+0,
+1
+]
+],
+"modulus": 3,
+"commuting": true,
+"assignments_checked": 19683,
+"exhaustive": true
+},
+"O1559": {
+"law": "x = y*(x*(y*(((x*z)*(z*x))*y)))",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O1644": {
+"law": "x = y*(y*((x*((z*y)*x))*(y*z)))",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+2,
+2
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+4,
+3
+],
+[
+4,
+1
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0012": {
+"law": "x = (((((y*x)*z)*y)*((y*z)*x))*y)*y",
+"size": 59,
+"family": "linear over the field F_59",
+"A": [
+[
+56
+]
+],
+"B": [
+[
+3
+]
+],
+"modulus": 59,
+"commuting": true,
+"assignments_checked": 205379,
+"exhaustive": true
+},
+"O0020": {
+"law": "x = (((((y*y)*z)*(z*x))*y)*y)*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+1,
+0,
+1
+],
+[
+0,
+0,
+0,
+1
+],
+[
+1,
+1,
+0,
+1
+],
+[
+1,
+1,
+1,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0043": {
+"law": "x = ((((y*(x*z))*x)*y)*(y*w))*(x*y)",
+"size": 9,
+"family": "linear, 2x2 matrices modulo 3",
+"A": [
+[
+0,
+2
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+0,
+2
+],
+[
+0,
+0
+]
+],
+"modulus": 3,
+"commuting": false,
+"assignments_checked": 6561,
+"exhaustive": true
+},
+"O0013": {
+"law": "x = (((((y*x)*z)*y)*(y*x))*y)*(y*z)",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+9
+]
+],
+"B": [
+[
+11
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0028": {
+"law": "x = (((((y*z)*y)*((z*x)*z))*z)*x)*z",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+21
+]
+],
+"B": [
+[
+10
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0116": {
+"law": "x = ((((y*y)*y)*((z*y)*x))*x)*(y*z)",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0108": {
+"law": "x = ((((y*y)*(z*(x*y)))*x)*x)*(z*z)",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+0,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+1,
+2
+],
+[
+4,
+1
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0126": {
+"law": "x = ((((y*y)*z)*(z*x))*x)*z",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+22
+]
+],
+"B": [
+[
+9
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0111": {
+"law": "x = ((((y*y)*x)*((z*y)*y))*(x*z))*y",
+"size": 53,
+"family": "linear over the field F_53",
+"A": [
+[
+42
+]
+],
+"B": [
+[
+6
+]
+],
+"modulus": 53,
+"commuting": true,
+"assignments_checked": 148877,
+"exhaustive": true
+},
+"O0144": {
+"law": "x = ((((y*z)*(x*z))*(y*(y*x)))*y)*y",
+"size": 103,
+"family": "linear over the field F_103",
+"A": [
+[
+6
+]
+],
+"B": [
+[
+97
+]
+],
+"modulus": 103,
+"commuting": true,
+"assignments_checked": 1092727,
+"exhaustive": true
+},
+"O0145": {
+"law": "x = ((((y*z)*(x*z))*y)*((y*z)*x))*y",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+9
+]
+],
+"B": [
+[
+26
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0153": {
+"law": "x = ((((y*z)*x)*((z*y)*y))*y)*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0154": {
+"law": "x = ((((y*z)*x)*(x*(z*x)))*(x*y))*y",
+"size": 101,
+"family": "linear over the field F_101",
+"A": [
+[
+52
+]
+],
+"B": [
+[
+49
+]
+],
+"modulus": 101,
+"commuting": true,
+"assignments_checked": 1030301,
+"exhaustive": true
+},
+"O0167": {
+"law": "x = ((((y*z)*y)*((y*y)*x))*x)*(y*z)",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0157": {
+"law": "x = ((((y*z)*x)*(y*(y*x)))*y)*(y*z)",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+15
+]
+],
+"B": [
+[
+29
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O0191": {
+"law": "x = ((((y*z)*z)*(x*y))*(z*x))*z",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+24
+]
+],
+"B": [
+[
+8
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0194": {
+"law": "x = ((((y*z)*z)*y)*((z*x)*x))*z",
+"size": 47,
+"family": "linear over the field F_47",
+"A": [
+[
+30
+]
+],
+"B": [
+[
+25
+]
+],
+"modulus": 47,
+"commuting": true,
+"assignments_checked": 103823,
+"exhaustive": true
+},
+"O0177": {
+"law": "x = ((((y*z)*y)*y)*((z*x)*(x*z)))*y",
+"size": 103,
+"family": "linear over the field F_103",
+"A": [
+[
+77
+]
+],
+"B": [
+[
+27
+]
+],
+"modulus": 103,
+"commuting": true,
+"assignments_checked": 1092727,
+"exhaustive": true
+},
+"O0189": {
+"law": "x = ((((y*z)*x)*(x*y))*(z*z))*z",
+"size": 47,
+"family": "linear over the field F_47",
+"A": [
+[
+10
+]
+],
+"B": [
+[
+38
+]
+],
+"modulus": 47,
+"commuting": true,
+"assignments_checked": 103823,
+"exhaustive": true
+},
+"O0192": {
+"law": "x = ((((y*z)*z)*z)*((x*y)*x))*z",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+24
+]
+],
+"B": [
+[
+8
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0180": {
+"law": "x = ((((y*x)*z)*y)*((x*(y*z))*x))*z",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+7
+]
+],
+"B": [
+[
+25
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0195": {
+"law": "x = ((((y*y)*z)*y)*((x*(y*z))*x))*z",
+"size": 27,
+"family": "linear, 3x3 matrices modulo 3",
+"A": [
+[
+1,
+1,
+2
+],
+[
+1,
+1,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"B": [
+[
+2,
+0,
+1
+],
+[
+0,
+0,
+2
+],
+[
+2,
+1,
+2
+]
+],
+"modulus": 3,
+"commuting": true,
+"assignments_checked": 19683,
+"exhaustive": true
+},
+"O0199": {
+"law": "x = (((y*((((z*x)*y)*y)*z))*x)*y)*y",
+"size": 27,
+"family": "linear, 3x3 matrices modulo 3",
+"A": [
+[
+0,
+1,
+1
+],
+[
+1,
+1,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"B": [
+[
+1,
+2,
+2
+],
+[
+2,
+0,
+0
+],
+[
+2,
+0,
+1
+]
+],
+"modulus": 3,
+"commuting": true,
+"assignments_checked": 19683,
+"exhaustive": true
+},
+"O0243": {
+"law": "x = (((y*((y*z)*(z*x)))*x)*y)*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+0,
+1
+],
+[
+0,
+1,
+1,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0261": {
+"law": "x = (((y*(x*(z*z)))*(x*y))*x)*y",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+3,
+1
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+2,
+4
+],
+[
+4,
+0
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0275": {
+"law": "x = (((y*(x*z))*(x*(z*x)))*(x*y))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0296": {
+"law": "x = (((y*(y*(z*(y*x))))*x)*y)*(z*y)",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+15
+]
+],
+"B": [
+[
+23
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O0293": {
+"law": "x = (((y*(y*(z*(y*(x*z)))))*x)*y)*y",
+"size": 61,
+"family": "linear over the field F_61",
+"A": [
+[
+9
+]
+],
+"B": [
+[
+45
+]
+],
+"modulus": 61,
+"commuting": true,
+"assignments_checked": 226981,
+"exhaustive": true
+},
+"O0345": {
+"law": "x = (((y*(z*z))*y)*(y*(y*x)))*y",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+51
+]
+],
+"B": [
+[
+22
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 389017,
+"exhaustive": true
+},
+"O0375": {
+"law": "x = (((y*x)*(x*z))*((x*z)*y))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0379": {
+"law": "x = (((y*x)*(x*z))*(y*(z*x)))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+1,
+0,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+1,
+0,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0395": {
+"law": "x = (((y*x)*x)*(((z*y)*y)*z))*y",
+"size": 97,
+"family": "linear over the field F_97",
+"A": [
+[
+2
+]
+],
+"B": [
+[
+89
+]
+],
+"modulus": 97,
+"commuting": true,
+"assignments_checked": 912673,
+"exhaustive": true
+},
+"O0402": {
+"law": "x = (((y*x)*x)*((x*y)*(z*z)))*y",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+14
+]
+],
+"B": [
+[
+17
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0434": {
+"law": "x = (((y*y)*(x*z))*((y*z)*x))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0472": {
+"law": "x = (((y*z)*(y*((x*y)*z)))*x)*y",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+16
+]
+],
+"B": [
+[
+36
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0499": {
+"law": "x = (((y*z)*(z*y))*(x*(x*y)))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0497": {
+"law": "x = (((y*z)*(z*((x*z)*y)))*x)*z",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+0,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+1,
+4
+],
+[
+3,
+1
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0503": {
+"law": "x = (((y*z)*x)*(z*(x*y)))*z",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+17
+]
+],
+"B": [
+[
+27
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O0489": {
+"law": "x = (((y*(z*x))*y)*((x*(y*z))*x))*z",
+"size": 61,
+"family": "linear over the field F_61",
+"A": [
+[
+6
+]
+],
+"B": [
+[
+48
+]
+],
+"modulus": 61,
+"commuting": true,
+"assignments_checked": 226981,
+"exhaustive": true
+},
+"O0502": {
+"law": "x = (((y*z)*x)*(z*(x*y)))*(z*y)",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+25
+]
+],
+"B": [
+[
+7
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0501": {
+"law": "x = (((y*z)*x)*((z*z)*(x*y)))*z",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+17
+]
+],
+"B": [
+[
+27
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O0511": {
+"law": "x = (((y*z)*y)*((x*(z*x))*(x*x)))*z",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+61
+]
+],
+"B": [
+[
+2
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 389017,
+"exhaustive": true
+},
+"O0513": {
+"law": "x = (((y*z)*y)*((x*(z*x))*(y*x)))*z",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+13
+]
+],
+"B": [
+[
+31
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O0521": {
+"law": "x = ((y*((((x*z)*x)*(x*x))*z))*y)*y",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+27
+]
+],
+"B": [
+[
+4
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O0520": {
+"law": "x = ((y*((((x*z)*(x*z))*z)*x))*y)*y",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+3
+]
+],
+"B": [
+[
+24
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0532": {
+"law": "x = ((y*(((x*x)*z)*(x*z)))*(x*y))*y",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+27
+]
+],
+"B": [
+[
+4
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0547": {
+"law": "x = ((y*(((z*x)*(z*y))*x))*y)*y",
+"size": 53,
+"family": "linear over the field F_53",
+"A": [
+[
+34
+]
+],
+"B": [
+[
+19
+]
+],
+"modulus": 53,
+"commuting": true,
+"assignments_checked": 148877,
+"exhaustive": true
+},
+"O0546": {
+"law": "x = ((y*(((z*x)*(y*z))*y))*(y*x))*y",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+16
+]
+],
+"B": [
+[
+22
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O0550": {
+"law": "x = ((y*((x*(x*(z*z)))*(x*z)))*y)*y",
+"size": 71,
+"family": "linear over the field F_71",
+"A": [
+[
+58
+]
+],
+"B": [
+[
+24
+]
+],
+"modulus": 71,
+"commuting": true,
+"assignments_checked": 357911,
+"exhaustive": true
+},
+"O0573": {
+"law": "x = ((y*((x*(z*z))*(y*x)))*x)*y",
+"size": 101,
+"family": "linear over the field F_101",
+"A": [
+[
+27
+]
+],
+"B": [
+[
+74
+]
+],
+"modulus": 101,
+"commuting": true,
+"assignments_checked": 1030301,
+"exhaustive": true
+},
+"O0575": {
+"law": "x = ((y*((x*(z*z))*y))*x)*y",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+1,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+4,
+2
+],
+[
+4,
+0
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0584": {
+"law": "x = ((y*((x*x)*z))*((y*z)*x))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0607": {
+"law": "x = ((y*((x*z)*(z*y)))*x)*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+1,
+0,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+1,
+0,
+0
+],
+[
+0,
+0,
+1,
+1
+],
+[
+0,
+0,
+1,
+0
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0624": {
+"law": "x = ((y*((y*z)*x))*(x*z))*((z*y)*z)",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0620": {
+"law": "x = ((y*((y*z)*(y*x)))*x)*((z*y)*z)",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+33
+]
+],
+"B": [
+[
+12
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0625": {
+"law": "x = ((y*((y*z)*x))*(z*x))*((z*y)*z)",
+"size": 107,
+"family": "linear over the field F_107",
+"A": [
+[
+12
+]
+],
+"B": [
+[
+46
+]
+],
+"modulus": 107,
+"commuting": true,
+"assignments_checked": 1225043,
+"exhaustive": true
+},
+"O0627": {
+"law": "x = ((y*((z*x)*z))*(((x*x)*y)*x))*y",
+"size": 79,
+"family": "linear over the field F_79",
+"A": [
+[
+15
+]
+],
+"B": [
+[
+12
+]
+],
+"modulus": 79,
+"commuting": true,
+"assignments_checked": 493039,
+"exhaustive": true
+},
+"O0629": {
+"law": "x = ((y*((z*y)*(y*x)))*x)*(z*z)",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+27
+]
+],
+"B": [
+[
+15
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0631": {
+"law": "x = ((y*((z*y)*z))*((y*y)*(x*x)))*y",
+"size": 127,
+"family": "linear over the field F_127",
+"A": [
+[
+11
+]
+],
+"B": [
+[
+6
+]
+],
+"modulus": 127,
+"commuting": true,
+"assignments_checked": 2048383,
+"exhaustive": true
+},
+"O0662": {
+"law": "x = ((y*(x*(z*x)))*(x*(y*z)))*y",
+"size": 89,
+"family": "linear over the field F_89",
+"A": [
+[
+46
+]
+],
+"B": [
+[
+20
+]
+],
+"modulus": 89,
+"commuting": true,
+"assignments_checked": 704969,
+"exhaustive": true
+},
+"O0681": {
+"law": "x = ((y*(x*z))*(((x*x)*y)*(z*x)))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+1,
+0,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+1,
+0,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0688": {
+"law": "x = ((y*(x*z))*((y*z)*x))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0717": {
+"law": "x = ((y*(y*(x*(z*z))))*x)*y",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+4,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+1,
+2
+],
+[
+4,
+0
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0716": {
+"law": "x = ((y*(y*(x*(z*z))))*x)*(y*z)",
+"size": 27,
+"family": "linear, 3x3 matrices modulo 3",
+"A": [
+[
+1,
+2,
+2
+],
+[
+1,
+1,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"B": [
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+],
+[
+0,
+2,
+1
+]
+],
+"modulus": 3,
+"commuting": true,
+"assignments_checked": 19683,
+"exhaustive": true
+},
+"O0737": {
+"law": "x = ((y*(y*(z*z)))*((y*x)*x))*y",
+"size": 79,
+"family": "linear over the field F_79",
+"A": [
+[
+14
+]
+],
+"B": [
+[
+65
+]
+],
+"modulus": 79,
+"commuting": true,
+"assignments_checked": 493039,
+"exhaustive": true
+},
+"O0735": {
+"law": "x = ((y*(y*(z*z)))*((x*y)*(x*z)))*z",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+26
+]
+],
+"B": [
+[
+9
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0745": {
+"law": "x = ((y*(y*x))*x)*(((z*y)*y)*z)",
+"size": 101,
+"family": "linear over the field F_101",
+"A": [
+[
+29
+]
+],
+"B": [
+[
+53
+]
+],
+"modulus": 101,
+"commuting": true,
+"assignments_checked": 1030301,
+"exhaustive": true
+},
+"O0758": {
+"law": "x = ((y*(y*z))*((x*z)*x))*y",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0746": {
+"law": "x = ((y*(y*x))*x)*(((z*z)*y)*z)",
+"size": 49,
+"family": "linear, 2x2 matrices modulo 7",
+"A": [
+[
+1,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+4,
+1
+],
+[
+5,
+6
+]
+],
+"modulus": 7,
+"commuting": true,
+"assignments_checked": 117649,
+"exhaustive": true
+},
+"O0762": {
+"law": "x = ((y*(y*z))*(x*((x*y)*z)))*z",
+"size": 47,
+"family": "linear over the field F_47",
+"A": [
+[
+43
+]
+],
+"B": [
+[
+6
+]
+],
+"modulus": 47,
+"commuting": true,
+"assignments_checked": 103823,
+"exhaustive": true
+},
+"O0772": {
+"law": "x = ((y*(z*y))*((y*(x*z))*y))*y",
+"size": 49,
+"family": "linear, 2x2 matrices modulo 7",
+"A": [
+[
+3,
+6
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+6,
+2
+],
+[
+5,
+5
+]
+],
+"modulus": 7,
+"commuting": true,
+"assignments_checked": 117649,
+"exhaustive": true
+},
+"O0776": {
+"law": "x = ((y*(z*z))*(((x*y)*x)*y))*y",
+"size": 71,
+"family": "linear over the field F_71",
+"A": [
+[
+22
+]
+],
+"B": [
+[
+49
+]
+],
+"modulus": 71,
+"commuting": true,
+"assignments_checked": 357911,
+"exhaustive": true
+},
+"O0775": {
+"law": "x = ((y*(z*z))*(((x*(y*z))*x)*y))*y",
+"size": 89,
+"family": "linear over the field F_89",
+"A": [
+[
+65
+]
+],
+"B": [
+[
+61
+]
+],
+"modulus": 89,
+"commuting": true,
+"assignments_checked": 704969,
+"exhaustive": true
+},
+"O0779": {
+"law": "x = ((y*x)*((((z*z)*z)*y)*x))*y",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+17
+]
+],
+"B": [
+[
+9
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0791": {
+"law": "x = ((y*x)*(((z*(x*z))*y)*(x*z)))*y",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+21
+]
+],
+"B": [
+[
+1
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0810": {
+"law": "x = ((y*x)*(y*((x*z)*(z*(w*w)))))*z",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+40
+]
+],
+"B": [
+[
+33
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 28398241,
+"exhaustive": true
+},
+"O0863": {
+"law": "x = ((y*z)*((z*((z*z)*y))*(x*x)))*z",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+1,
+0,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+0,
+1
+],
+[
+0,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O0865": {
+"law": "x = ((y*z)*((y*x)*(x*z)))*(y*y)",
+"size": 127,
+"family": "linear over the field F_127",
+"A": [
+[
+51
+]
+],
+"B": [
+[
+40
+]
+],
+"modulus": 127,
+"commuting": true,
+"assignments_checked": 2048383,
+"exhaustive": true
+},
+"O0868": {
+"law": "x = ((y*z)*(x*(x*z)))*((y*x)*y)",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+30
+]
+],
+"B": [
+[
+28
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O0887": {
+"law": "x = (y*(((x*y)*(z*x))*x))*(z*y)",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+34
+]
+],
+"B": [
+[
+4
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O0918": {
+"law": "x = (y*((y*((x*y)*(z*x)))*z))*z",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+6
+]
+],
+"B": [
+[
+36
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O0920": {
+"law": "x = (y*((y*((x*y)*x))*(z*z)))*z",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+28
+]
+],
+"B": [
+[
+31
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O0933": {
+"law": "x = (y*((y*(y*(z*y)))*x))*(y*z)",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+2
+]
+],
+"B": [
+[
+27
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O0945": {
+"law": "x = (y*((z*x)*x))*(((y*y)*z)*y)",
+"size": 47,
+"family": "linear over the field F_47",
+"A": [
+[
+27
+]
+],
+"B": [
+[
+23
+]
+],
+"modulus": 47,
+"commuting": true,
+"assignments_checked": 103823,
+"exhaustive": true
+},
+"O0951": {
+"law": "x = (y*((z*z)*y))*(((z*x)*x)*y)",
+"size": 61,
+"family": "linear over the field F_61",
+"A": [
+[
+14
+]
+],
+"B": [
+[
+33
+]
+],
+"modulus": 61,
+"commuting": true,
+"assignments_checked": 226981,
+"exhaustive": true
+},
+"O0959": {
+"law": "x = (y*(x*x))*((((z*y)*y)*(z*z))*y)",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+0,
+2
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+4,
+1
+],
+[
+3,
+4
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O0996": {
+"law": "x = (y*(z*x))*((y*x)*(x*y))",
+"size": 8,
+"family": "linear, 3x3 matrices modulo 2",
+"A": [
+[
+0,
+1,
+0
+],
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+1
+],
+[
+1,
+0,
+0
+]
+],
+"modulus": 2,
+"commuting": false,
+"assignments_checked": 512,
+"exhaustive": true
+},
+"O0995": {
+"law": "x = (y*(z*(y*z)))*(((x*y)*x)*y)",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+33
+]
+],
+"B": [
+[
+35
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1006": {
+"law": "x = (y*(z*y))*(x*(((x*y)*z)*z))",
+"size": 67,
+"family": "linear over the field F_67",
+"A": [
+[
+2
+]
+],
+"B": [
+[
+17
+]
+],
+"modulus": 67,
+"commuting": true,
+"assignments_checked": 300763,
+"exhaustive": true
+},
+"O1029": {
+"law": "x = (y*x)*((x*y)*((x*(z*x))*y))",
+"size": 9,
+"family": "linear, 2x2 matrices modulo 3",
+"A": [
+[
+2,
+0
+],
+[
+0,
+0
+]
+],
+"B": [
+[
+0,
+2
+],
+[
+1,
+1
+]
+],
+"modulus": 3,
+"commuting": false,
+"assignments_checked": 729,
+"exhaustive": true
+},
+"O1069": {
+"law": "x = (y*y)*(((z*(y*x))*(x*z))*z)",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+3
+]
+],
+"B": [
+[
+35
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1072": {
+"law": "x = (y*y)*(((z*x)*(x*(z*y)))*z)",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+4
+]
+],
+"B": [
+[
+38
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O1107": {
+"law": "x = (y*z)*((x*(((z*(y*x))*y)*y))*y)",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+15
+]
+],
+"B": [
+[
+23
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1123": {
+"law": "x = (y*z)*(x*(y*(y*((x*(y*z))*y))))",
+"size": 71,
+"family": "linear over the field F_71",
+"A": [
+[
+22
+]
+],
+"B": [
+[
+66
+]
+],
+"modulus": 71,
+"commuting": true,
+"assignments_checked": 357911,
+"exhaustive": true
+},
+"O1149": {
+"law": "x = (y*z)*(x*(z*(((y*y)*x)*z)))",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+18
+]
+],
+"B": [
+[
+34
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O1202": {
+"law": "x = y*(((x*z)*(y*x))*((z*(x*x))*y))",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O1204": {
+"law": "x = y*(((x*z)*(y*z))*(x*(x*y)))",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+17
+]
+],
+"B": [
+[
+14
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O1212": {
+"law": "x = y*(((y*(y*(z*x)))*x)*(z*z))",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O1210": {
+"law": "x = y*(((y*(y*(x*y)))*(x*z))*(z*z))",
+"size": 67,
+"family": "linear over the field F_67",
+"A": [
+[
+3
+]
+],
+"B": [
+[
+16
+]
+],
+"modulus": 67,
+"commuting": true,
+"assignments_checked": 300763,
+"exhaustive": true
+},
+"O1213": {
+"law": "x = y*(((y*(y*x))*((z*x)*z))*(z*z))",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+32
+]
+],
+"B": [
+[
+12
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O1215": {
+"law": "x = y*(((y*(y*x))*(x*(z*x)))*(z*z))",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+38
+]
+],
+"B": [
+[
+29
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O1263": {
+"law": "x = y*(((z*x)*y)*(((x*z)*y)*y))",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+48
+]
+],
+"B": [
+[
+5
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 389017,
+"exhaustive": true
+},
+"O1284": {
+"law": "x = y*(((z*z)*x)*(y*((z*x)*(x*y))))",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+31
+]
+],
+"B": [
+[
+66
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 389017,
+"exhaustive": true
+},
+"O1287": {
+"law": "x = y*((x*((((z*y)*z)*y)*y))*y)",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+38
+]
+],
+"B": [
+[
+32
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O1286": {
+"law": "x = y*((x*((((z*x)*y)*x)*x))*(z*y))",
+"size": 49,
+"family": "linear, 2x2 matrices modulo 7",
+"A": [
+[
+3,
+6
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+5,
+1
+],
+[
+6,
+1
+]
+],
+"modulus": 7,
+"commuting": true,
+"assignments_checked": 117649,
+"exhaustive": true
+},
+"O1289": {
+"law": "x = y*((x*(((z*(y*x))*(z*y))*y))*y)",
+"size": 71,
+"family": "linear over the field F_71",
+"A": [
+[
+61
+]
+],
+"B": [
+[
+10
+]
+],
+"modulus": 71,
+"commuting": true,
+"assignments_checked": 357911,
+"exhaustive": true
+},
+"O1308": {
+"law": "x = y*((x*((z*((x*y)*y))*(y*z)))*y)",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+60
+]
+],
+"B": [
+[
+14
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 389017,
+"exhaustive": true
+},
+"O1309": {
+"law": "x = y*((x*((z*((x*y)*y))*(z*y)))*y)",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+7
+]
+],
+"B": [
+[
+24
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O1320": {
+"law": "x = y*((x*((z*y)*x))*(y*(y*z)))",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+24
+]
+],
+"B": [
+[
+8
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O1344": {
+"law": "x = y*((x*(y*x))*(z*(y*(y*(y*z)))))",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O1333": {
+"law": "x = y*((x*(y*(x*z)))*((z*(x*x))*y))",
+"size": 79,
+"family": "linear over the field F_79",
+"A": [
+[
+12
+]
+],
+"B": [
+[
+15
+]
+],
+"modulus": 79,
+"commuting": true,
+"assignments_checked": 493039,
+"exhaustive": true
+},
+"O1358": {
+"law": "x = y*((x*(z*y))*(((z*z)*x)*y))",
+"size": 16,
+"family": "linear, 4x4 matrices modulo 2",
+"A": [
+[
+0,
+0,
+1,
+1
+],
+[
+1,
+0,
+1,
+0
+],
+[
+0,
+1,
+0,
+0
+],
+[
+1,
+0,
+0,
+0
+]
+],
+"B": [
+[
+1,
+0,
+1,
+1
+],
+[
+1,
+1,
+1,
+0
+],
+[
+0,
+1,
+1,
+0
+],
+[
+1,
+0,
+0,
+1
+]
+],
+"modulus": 2,
+"commuting": true,
+"assignments_checked": 4096,
+"exhaustive": true
+},
+"O1390": {
+"law": "x = y*((x*y)*(y*(((z*z)*x)*y)))",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+27
+]
+],
+"B": [
+[
+4
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O1391": {
+"law": "x = y*((x*y)*(y*((z*x)*(z*y))))",
+"size": 31,
+"family": "linear over the field F_31",
+"A": [
+[
+28
+]
+],
+"B": [
+[
+3
+]
+],
+"modulus": 31,
+"commuting": true,
+"assignments_checked": 29791,
+"exhaustive": true
+},
+"O1394": {
+"law": "x = y*((x*z)*((y*(x*y))*(z*z)))",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+0,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+2,
+4
+],
+[
+3,
+2
+]
+],
+"modulus": 5,
+"commuting": true,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O1399": {
+"law": "x = y*((y*((x*z)*y))*((x*z)*(z*y)))",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+35
+]
+],
+"B": [
+[
+3
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1402": {
+"law": "x = y*((y*((z*x)*y))*((x*z)*y))",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+18
+]
+],
+"B": [
+[
+20
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O1408": {
+"law": "x = y*((y*(x*y))*(((z*z)*(y*x))*y))",
+"size": 61,
+"family": "linear over the field F_61",
+"A": [
+[
+56
+]
+],
+"B": [
+[
+5
+]
+],
+"modulus": 61,
+"commuting": true,
+"assignments_checked": 226981,
+"exhaustive": true
+},
+"O1405": {
+"law": "x = y*((y*(x*y))*(((x*z)*z)*(z*y)))",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+35
+]
+],
+"B": [
+[
+3
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1442": {
+"law": "x = y*((y*x)*(x*((z*(x*(x*z)))*y)))",
+"size": 53,
+"family": "linear over the field F_53",
+"A": [
+[
+32
+]
+],
+"B": [
+[
+41
+]
+],
+"modulus": 53,
+"commuting": true,
+"assignments_checked": 148877,
+"exhaustive": true
+},
+"O1465": {
+"law": "x = y*((z*(x*(x*(x*z))))*(z*y))",
+"size": 59,
+"family": "linear over the field F_59",
+"A": [
+[
+11
+]
+],
+"B": [
+[
+7
+]
+],
+"modulus": 59,
+"commuting": true,
+"assignments_checked": 205379,
+"exhaustive": true
+},
+"O1468": {
+"law": "x = y*((z*(x*(x*z)))*(z*(y*z)))",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+39
+]
+],
+"B": [
+[
+37
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O1474": {
+"law": "x = y*((z*x)*((y*y)*((x*z)*y)))",
+"size": 61,
+"family": "linear over the field F_61",
+"A": [
+[
+23
+]
+],
+"B": [
+[
+7
+]
+],
+"modulus": 61,
+"commuting": true,
+"assignments_checked": 226981,
+"exhaustive": true
+},
+"O1476": {
+"law": "x = y*((z*x)*(y*((z*x)*(x*(y*z)))))",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+36
+]
+],
+"B": [
+[
+2
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1506": {
+"law": "x = y*(x*(((z*x)*(y*y))*(y*z)))",
+"size": 47,
+"family": "linear over the field F_47",
+"A": [
+[
+10
+]
+],
+"B": [
+[
+38
+]
+],
+"modulus": 47,
+"commuting": true,
+"assignments_checked": 103823,
+"exhaustive": true
+},
+"O1520": {
+"law": "x = y*(x*((y*((y*(z*z))*(x*y)))*y))",
+"size": 59,
+"family": "linear over the field F_59",
+"A": [
+[
+2
+]
+],
+"B": [
+[
+57
+]
+],
+"modulus": 59,
+"commuting": true,
+"assignments_checked": 205379,
+"exhaustive": true
+},
+"O1508": {
+"law": "x = y*(x*(((z*y)*((y*z)*(y*x)))*y))",
+"size": 73,
+"family": "linear over the field F_73",
+"A": [
+[
+3
+]
+],
+"B": [
+[
+56
+]
+],
+"modulus": 73,
+"commuting": true,
+"assignments_checked": 389017,
+"exhaustive": true
+},
+"O1542": {
+"law": "x = y*(x*((y*z)*(z*(x*(z*y)))))",
+"size": 43,
+"family": "linear over the field F_43",
+"A": [
+[
+28
+]
+],
+"B": [
+[
+16
+]
+],
+"modulus": 43,
+"commuting": true,
+"assignments_checked": 79507,
+"exhaustive": true
+},
+"O1610": {
+"law": "x = y*(x*(y*(y*(((z*x)*y)*(z*y)))))",
+"size": 71,
+"family": "linear over the field F_71",
+"A": [
+[
+18
+]
+],
+"B": [
+[
+31
+]
+],
+"modulus": 71,
+"commuting": true,
+"assignments_checked": 357911,
+"exhaustive": true
+},
+"O1608": {
+"law": "x = y*(x*(y*(y*((((z*z)*x)*y)*y))))",
+"size": 41,
+"family": "linear over the field F_41",
+"A": [
+[
+29
+]
+],
+"B": [
+[
+12
+]
+],
+"modulus": 41,
+"commuting": true,
+"assignments_checked": 68921,
+"exhaustive": true
+},
+"O1641": {
+"law": "x = y*(y*((x*((z*y)*(x*z)))*y))",
+"size": 37,
+"family": "linear over the field F_37",
+"A": [
+[
+16
+]
+],
+"B": [
+[
+22
+]
+],
+"modulus": 37,
+"commuting": true,
+"assignments_checked": 50653,
+"exhaustive": true
+},
+"O1647": {
+"law": "x = y*(y*((x*(z*(x*y)))*(y*(y*z))))",
+"size": 25,
+"family": "linear, 2x2 matrices modulo 5",
+"A": [
+[
+0,
+3
+],
+[
+1,
+0
+]
+],
+"B": [
+[
+0,
+4
+],
+[
+2,
+0
+]
+],
+"modulus": 5,
+"commuting": false,
+"assignments_checked": 15625,
+"exhaustive": true
+},
+"O1696": {
+"law": "x = y*(y*(x*((z*(x*y))*(z*y))))",
+"size": 59,
+"family": "linear over the field F_59",
+"A": [
+[
+11
+]
+],
+"B": [
+[
+48
+]
+],
+"modulus": 59,
+"commuting": true,
+"assignments_checked": 205379,
+"exhaustive": true
+},
+"O0475": {
+"law": "x = (((y*z)*(y*(x*z)))*y)*(y*y)",
+"size": 193,
+"family": "linear over the field F_193",
+"A": [
+[
+43
+]
+],
+"B": [
+[
+166
+]
+],
+"modulus": 193,
+"commuting": true,
+"assignments_checked": 7189057,
+"exhaustive": true
+},
+"O0490": {
+"law": "x = (((y*(z*z))*y)*((x*(y*z))*x))*z",
+"size": 163,
+"family": "linear over the field F_163",
+"A": [
+[
+99
+]
+],
+"B": [
+[
+75
+]
+],
+"modulus": 163,
+"commuting": true,
+"assignments_checked": 4330747,
+"exhaustive": true
+},
+"O0518": {
+"law": "x = (((y*z)*y)*((x*(y*(z*y)))*x))*z",
+"size": 167,
+"family": "linear over the field F_167",
+"A": [
+[
+51
+]
+],
+"B": [
+[
+79
+]
+],
+"modulus": 167,
+"commuting": true,
+"assignments_checked": 4657463,
+"exhaustive": true
+},
+"O0702": {
+"law": "x = ((y*(y*((x*y)*(z*z))))*x)*y",
+"size": 137,
+"family": "linear over the field F_137",
+"A": [
+[
+115
+]
+],
+"B": [
+[
+22
+]
+],
+"modulus": 137,
+"commuting": true,
+"assignments_checked": 2571353,
+"exhaustive": true
+},
+"O1129": {
+"law": "x = (y*z)*(y*(x*((z*x)*(z*y))))",
+"size": 227,
+"family": "linear over the field F_227",
+"A": [
+[
+172
+]
+],
+"B": [
+[
+87
+]
+],
+"modulus": 227,
+"commuting": true,
+"assignments_checked": 11697083,
+"exhaustive": true
+},
+"O1302": {
+"law": "x = y*((x*((y*y)*x))*(z*((z*y)*z)))",
+"size": 163,
+"family": "linear over the field F_163",
+"A": [
+[
+75
+]
+],
+"B": [
+[
+99
+]
+],
+"modulus": 163,
+"commuting": true,
+"assignments_checked": 4330747,
+"exhaustive": true
+}
+},
+"by_family": "linear, matrices: 41, linear, prime field: 107"
+}

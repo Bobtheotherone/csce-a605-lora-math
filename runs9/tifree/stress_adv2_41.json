@@ -1,0 +1,32 @@
+{
+ "mode": "adv2",
+ "seed": 41,
+ "points": 35003,
+ "letters": 26806,
+ "forced": 8197,
+ "conflicts": 0,
+ "cascade_sizes": {
+  "0": 18734,
+  "1": 7962,
+  "2": 107,
+  "6": 1,
+  "7": 1,
+  "8": 1
+ },
+ "roles": {
+  "q": 8089,
+  "t+x": 108
+ },
+ "contains": {
+  "new/undef": 8197
+ },
+ "law_check": {
+  "True": 8370
+ },
+ "secs": 916.7,
+ "examples": {
+  "q|new/undef": "W=g1.g3 -> e [l=g3 d=g1 q=G1.g2 f(q)=g3]",
+  "t+x|new/undef": "W=G3.G1.g2 -> G3.G1 [l=g3 d=G3.G1 q=g1 f(q)=g2]"
+ },
+ "conflict_list": []
+}

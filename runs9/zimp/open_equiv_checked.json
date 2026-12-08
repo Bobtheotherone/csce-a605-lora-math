@@ -1,0 +1,243 @@
+{
+ "written_by": "inline check after P81",
+ "rows": [
+  {
+   "id": "O0074",
+   "H": "x = y*(x*(y*(((z*w)*y)*(x*y))))",
+   "F": "x = y*(x*(y*((z*y)*(x*y))))",
+   "F_ids": [
+    "H0079"
+   ],
+   "certificate": {
+    "U": "u3 = (u2*(u3*(u2*(((u0*u1)*u2)*(u3*u2)))))",
+    "L": "x = y*(x*(y*((z*y)*(x*y))))",
+    "instances": [
+     {
+      "u0": "k0",
+      "u1": "(z*(k0*(((k0*k0)*k0)*(z*k0))))",
+      "u2": "y",
+      "u3": "x"
+     },
+     {
+      "u0": "k0",
+      "u1": "k0",
+      "u2": "k0",
+      "u3": "z"
+     }
+    ]
+   },
+   "model": {
+    "source": "program of F",
+    "home": "x = y*(x*(y*((z*y)*(x*y))))",
+    "program": "S(z,y,h1) & S(x,y,h2) => C(y,<x,<y,<h1,h2>>>,x)",
+    "orientation_of_H": "as given",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     281,
+     0
+    ]
+   },
+   "lab_fin_proof_of_F": {
+    "H0079": [
+     "TIMEOUT",
+     null
+    ]
+   }
+  },
+  {
+   "id": "O0579",
+   "H": "x = ((y*((x*x)*x))*(x*(y*(z*x))))*y",
+   "F": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+   "F_ids": [
+    "H3970"
+   ],
+   "certificate": {
+    "U": "u1 = (((u2*((u1*u1)*u1))*(u1*(u2*(u0*u1))))*u2)",
+    "L": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+    "instances": [
+     {
+      "u0": "((x*(((z*w)*(z*w))*(z*w)))*((z*w)*(x*(k0*(z*w)))))",
+      "u1": "x",
+      "u2": "y"
+     },
+     {
+      "u0": "k0",
+      "u1": "(z*w)",
+      "u2": "x"
+     }
+    ]
+   },
+   "model": null,
+   "lab_fin_proof_of_F": {
+    "H3970": null
+   }
+  },
+  {
+   "id": "O0580",
+   "H": "x = ((y*((x*x)*x))*(x*(y*(z*y))))*y",
+   "F": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+   "F_ids": [
+    "H3970"
+   ],
+   "certificate": {
+    "U": "u2 = (((u1*((u2*u2)*u2))*(u2*(u1*(u0*u1))))*u1)",
+    "L": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+    "instances": [
+     {
+      "u0": "((y*(((z*w)*(z*w))*(z*w)))*((z*w)*(y*(k0*y))))",
+      "u1": "y",
+      "u2": "x"
+     },
+     {
+      "u0": "k0",
+      "u1": "y",
+      "u2": "(z*w)"
+     }
+    ]
+   },
+   "model": null,
+   "lab_fin_proof_of_F": {
+    "H3970": null
+   }
+  },
+  {
+   "id": "O0674",
+   "H": "x = ((y*(x*x))*(x*(y*(z*w))))*y",
+   "F": "x = ((y*(x*x))*(x*(y*z)))*y",
+   "F_ids": [
+    "H1451",
+    "H2329"
+   ],
+   "certificate": {
+    "U": "u3 = (((u2*(u3*u3))*(u3*(u2*(u0*u1))))*u2)",
+    "L": "x = ((y*(x*x))*(x*(y*z)))*y",
+    "instances": [
+     {
+      "u0": "((k0*(z*z))*(z*(k0*(k0*k0))))",
+      "u1": "k0",
+      "u2": "y",
+      "u3": "x"
+     },
+     {
+      "u0": "k0",
+      "u1": "k0",
+      "u2": "k0",
+      "u3": "z"
+     }
+    ]
+   },
+   "model": null,
+   "lab_fin_proof_of_F": {
+    "H1451": null,
+    "H2329": null
+   }
+  },
+  {
+   "id": "O1161",
+   "H": "x = ((y*(x*x))*(x*(y*(z*x))))*y",
+   "F": "x = ((y*(x*x))*(x*(y*z)))*y",
+   "F_ids": [
+    "H1451",
+    "H2329"
+   ],
+   "certificate": {
+    "U": "u1 = (((u2*(u1*u1))*(u1*(u2*(u0*u1))))*u2)",
+    "L": "x = ((y*(x*x))*(x*(y*z)))*y",
+    "instances": [
+     {
+      "u0": "((x*(z*z))*(z*(x*(k0*z))))",
+      "u1": "x",
+      "u2": "y"
+     },
+     {
+      "u0": "k0",
+      "u1": "z",
+      "u2": "x"
+     }
+    ]
+   },
+   "model": null,
+   "lab_fin_proof_of_F": {
+    "H1451": null,
+    "H2329": null
+   }
+  },
+  {
+   "id": "O1170",
+   "H": "x = ((y*(x*x))*(x*(y*(z*y))))*y",
+   "F": "x = ((y*(x*x))*(x*(y*z)))*y",
+   "F_ids": [
+    "H1451",
+    "H2329"
+   ],
+   "certificate": {
+    "U": "u2 = (((u1*(u2*u2))*(u2*(u1*(u0*u1))))*u1)",
+    "L": "x = ((y*(x*x))*(x*(y*z)))*y",
+    "instances": [
+     {
+      "u0": "((y*(z*z))*(z*(y*(k0*y))))",
+      "u1": "y",
+      "u2": "x"
+     },
+     {
+      "u0": "k0",
+      "u1": "y",
+      "u2": "z"
+     }
+    ]
+   },
+   "model": null,
+   "lab_fin_proof_of_F": {
+    "H1451": null,
+    "H2329": null
+   }
+  },
+  {
+   "id": "O1306",
+   "H": "x = (((y*(x*y))*y)*((x*(z*y))*x))*y",
+   "F": "x = (((y*(x*y))*y)*((x*z)*x))*y",
+   "F_ids": [
+    "H0418"
+   ],
+   "certificate": {
+    "U": "u2 = ((((u1*(u2*u1))*u1)*((u2*(u0*u1))*u2))*u1)",
+    "L": "x = (((y*(x*y))*y)*((x*z)*x))*y",
+    "instances": [
+     {
+      "u0": "(((y*(z*y))*y)*((z*(k0*y))*z))",
+      "u1": "y",
+      "u2": "x"
+     },
+     {
+      "u0": "k0",
+      "u1": "y",
+      "u2": "z"
+     }
+    ]
+   },
+   "model": {
+    "source": "program of F",
+    "home": "x = (((y*(x*y))*y)*((x*z)*x))*y",
+    "program": "S(x,y,h1) & S(y,h1,h2) & S(x,z,h3) => C(<<h2,y>,<h3,x>>,y,x)",
+    "orientation_of_H": "as given",
+    "wcheck": true,
+    "clause6": true,
+    "functional": true,
+    "evaluator": [
+     "pass",
+     227,
+     0
+    ]
+   },
+   "lab_fin_proof_of_F": {
+    "H0418": [
+     "EXHAUSTED",
+     null
+    ]
+   }
+  }
+ ]
+}

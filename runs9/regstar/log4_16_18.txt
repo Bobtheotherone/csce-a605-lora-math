@@ -1,0 +1,16 @@
+start 05:07:22
+m=16: 221 cases in 56 orbits, 52 orbits decided earlier
+m=17: 152 cases in 10 orbits, 4 orbits decided earlier
+m=18: 197 cases in 40 orbits, 0 orbits decided earlier
+psweep2 m=16..18: 50 orbit representatives to do, 6 workers
+{"group": "SG16_3", "m": 16, "s": "swap", "l0": 0, "l1": 2, "status": "UNSAT", "secs": 3.56}
+{"group": "SG16_13", "m": 16, "s": "swap", "l0": 0, "l1": 3, "status": "UNSAT", "secs": 4.63}
+{"group": "SG16_13", "m": 16, "s": "swap", "l0": 0, "l1": 2, "status": "UNSAT", "secs": 8.52}
+{"group": "Q8xC2", "m": 16, "s": "swap", "l0": 0, "l1": 2, "status": "UNSAT", "secs": 38.11}
+{"group": "Z17", "m": 17, "s": "id", "l0": 1, "l1": 16, "status": "UNSAT", "secs": 91.28}
+{"group": "Z17", "m": 17, "s": "id", "l0": 1, "l1": 11, "status": "UNSAT", "secs": 268.37}
+{"group": "Z17", "m": 17, "s": "id", "l0": 1, "l1": 10, "status": "UNSAT", "secs": 422.57}
+{"group": "Z17", "m": 17, "s": "id", "l0": 1, "l1": 8, "status": "UNSAT", "secs": 500.48}
+{"group": "Z17", "m": 17, "s": "swap", "l0": 0, "l1": 1, "status": "UNSAT", "secs": 692.21}
+{"group": "Z17", "m": 17, "s": "id", "l0": 1, "l1": 1, "status": "UNSAT", "secs": 1683.27}
+{"group": "Z3x6", "m": 18, "s": "id", "l0": 1, "l1": 1, "status": "OPEN", "secs": 3603.11}

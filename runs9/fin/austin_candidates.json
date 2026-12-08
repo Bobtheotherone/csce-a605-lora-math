@@ -1,0 +1,909 @@
+{
+ "written": "2026-11-30 18:40:28",
+ "candidates": [
+  {
+   "id": "O0068",
+   "law": "x = ((((y*x)*(x*z))*x)*y)*(y*w)",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = ((((y*x)*(x*z))*x)*y)*(y*y)",
+      "implied_ids": [
+       "H2653"
+      ],
+      "law_as_used": "x = ((((y*x)*(x*z))*x)*y)*(y*w)",
+      "instances": [
+       {
+        "u0": "y",
+        "u1": "x",
+        "u2": "z",
+        "u3": "y"
+       }
+      ],
+      "U": "u1 = (((((u0*u1)*(u1*u2))*u1)*u0)*(u0*u3))",
+      "L": "x = ((((y*x)*(x*z))*x)*y)*(y*y)",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0074",
+   "law": "x = ((((y*x)*(y*(z*w)))*y)*x)*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = ((((y*x)*(y*z))*y)*x)*y",
+      "implied_ids": [
+       "H0079"
+      ],
+      "law_as_used": "x = ((((y*x)*(y*(z*w)))*y)*x)*y",
+      "instances": [
+       {
+        "u0": "((((k0*z)*(k0*(k0*k0)))*k0)*z)",
+        "u1": "k0",
+        "u2": "y",
+        "u3": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "k0",
+        "u2": "k0",
+        "u3": "z"
+       }
+      ],
+      "U": "u3 = (((((u2*u3)*(u2*(u0*u1)))*u2)*u3)*u2)",
+      "L": "x = ((((y*x)*(y*z))*y)*x)*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": [
+     {
+      "source": "ledger v2 (instance)",
+      "program": "S(z,y,h1) & S(x,y,h2) => C(y,<x,<y,<h1,h2>>>,x)",
+      "made_for": [
+       "H0079"
+      ]
+     },
+     {
+      "source": "program of the equivalent hard-tier law (wcheck, clause6, functional, exact evaluator ['pass', 281, 0])",
+      "program": "S(z,y,h1) & S(x,y,h2) => C(y,<x,<y,<h1,h2>>>,x)",
+      "made_for": "x = y*(x*(y*((z*y)*(x*y))))"
+     }
+    ]
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0133",
+   "law": "x = ((((y*z)*((y*x)*(y*w)))*y)*x)*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/clause_rhints0.jsonl",
+      "arm": "rhints:0",
+      "secs": 6.899
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 129; 14 chains / 32 steps, 3 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O0133.lean",
+    "lean_core_sha256": "5c977e4968a2830abdd2bf0c4eb1d53fa98a3ded67429d4a5015a63968eba35d",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": [
+     {
+      "source": "dropped-premise mask (wcheck, exact evaluator pass)",
+      "program": "S(y,z,h1) & S(y,x,h2) & S(h2,h3,h4) & S(h1,h4,h5) => C(<<h5,y>,x>,y,x)",
+      "orientation": "law"
+     }
+    ]
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0255",
+   "law": "x = (((y*(x*(z*w)))*((x*w)*y))*x)*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = (((y*(x*(z*y)))*((x*x)*y))*x)*y",
+      "implied_ids": [
+       "H3233"
+      ],
+      "law_as_used": "x = (((y*(x*(z*w)))*((x*w)*y))*x)*y",
+      "instances": [
+       {
+        "u0": "(((x*((z*y)*(k0*k0)))*(((z*y)*k0)*x))*(z*y))",
+        "u1": "x",
+        "u2": "y",
+        "u3": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "k0",
+        "u2": "x",
+        "u3": "(z*y)"
+       }
+      ],
+      "U": "u3 = ((((u2*(u3*(u0*u1)))*((u3*u1)*u2))*u3)*u2)",
+      "L": "x = (((y*(x*(z*y)))*((x*x)*y))*x)*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     },
+     {
+      "implies": "x = (((y*(x*z))*((x*x)*y))*x)*y",
+      "implied_ids": [
+       "H1577"
+      ],
+      "law_as_used": "x = (((y*(x*(z*w)))*((x*w)*y))*x)*y",
+      "instances": [
+       {
+        "u0": "(((x*(z*(k0*k0)))*((z*k0)*x))*z)",
+        "u1": "x",
+        "u2": "y",
+        "u3": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "k0",
+        "u2": "x",
+        "u3": "z"
+       }
+      ],
+      "U": "u3 = ((((u2*(u3*(u0*u1)))*((u3*u1)*u2))*u3)*u2)",
+      "L": "x = (((y*(x*z))*((x*x)*y))*x)*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0256",
+   "law": "x = (((y*(x*(z*w)))*(x*(y*w)))*x)*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = (((y*(x*(z*w)))*(x*(y*x)))*x)*y",
+      "implied_ids": [
+       "H3428"
+      ],
+      "law_as_used": "x = (((y*(x*(z*w)))*(x*(y*w)))*x)*y",
+      "instances": [
+       {
+        "u0": "(((x*((z*w)*(k0*k0)))*((z*w)*(x*k0)))*(z*w))",
+        "u1": "x",
+        "u2": "y",
+        "u3": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "k0",
+        "u2": "x",
+        "u3": "(z*w)"
+       }
+      ],
+      "U": "u3 = ((((u2*(u3*(u0*u1)))*(u3*(u2*u1)))*u3)*u2)",
+      "L": "x = (((y*(x*(z*w)))*(x*(y*x)))*x)*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     },
+     {
+      "implies": "x = (((y*(x*(z*w)))*(x*(y*y)))*x)*y",
+      "implied_ids": [
+       "H3501"
+      ],
+      "law_as_used": "x = (((y*(x*(z*w)))*(x*(y*w)))*x)*y",
+      "instances": [
+       {
+        "u0": "(((y*((z*w)*(k0*k0)))*((z*w)*(y*k0)))*(z*w))",
+        "u1": "y",
+        "u2": "y",
+        "u3": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "k0",
+        "u2": "y",
+        "u3": "(z*w)"
+       }
+      ],
+      "U": "u3 = ((((u2*(u3*(u0*u1)))*(u3*(u2*u1)))*u3)*u2)",
+      "L": "x = (((y*(x*(z*w)))*(x*(y*y)))*x)*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0456",
+   "law": "x = (((y*y)*y)*x)*((y*x)*z)",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/hint_open_rest.jsonl",
+      "arm": "uhints",
+      "secs": 0.35
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 45; 29 chains / 83 steps, 2 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O0456.lean",
+    "lean_core_sha256": "45a838ed3f99dd761d8795f1596d35ed50a29b5a688151f03677012a68fca97c",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": [
+     [
+      "open_lean.json:TM_629ae8a480.lean",
+      "x = (((y*y)*y)*x)*((y*x)*z)"
+     ],
+     [
+      "open_lean_l3.json:TM_f6371e5ef0.lean",
+      ""
+     ]
+    ],
+    "clause_models": []
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0579",
+   "law": "x = ((y*((x*x)*x))*(x*(y*(z*x))))*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+      "implied_ids": [
+       "H3970"
+      ],
+      "law_as_used": "x = ((y*((x*x)*x))*(x*(y*(z*x))))*y",
+      "instances": [
+       {
+        "u0": "((x*(((z*w)*(z*w))*(z*w)))*((z*w)*(x*(k0*(z*w)))))",
+        "u1": "x",
+        "u2": "y"
+       },
+       {
+        "u0": "k0",
+        "u1": "(z*w)",
+        "u2": "x"
+       }
+      ],
+      "U": "u1 = (((u2*((u1*u1)*u1))*(u1*(u2*(u0*u1))))*u2)",
+      "L": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     },
+     {
+      "implies": "x = ((y*((x*x)*x))*(x*(y*z)))*y",
+      "implied_ids": [
+       "H3735"
+      ],
+      "law_as_used": "x = ((y*((x*x)*x))*(x*(y*(z*x))))*y",
+      "instances": [
+       {
+        "u0": "((x*((z*z)*z))*(z*(x*(k0*z))))",
+        "u1": "x",
+        "u2": "y"
+       },
+       {
+        "u0": "k0",
+        "u1": "z",
+        "u2": "x"
+       }
+      ],
+      "U": "u1 = (((u2*((u1*u1)*u1))*(u1*(u2*(u0*u1))))*u2)",
+      "L": "x = ((y*((x*x)*x))*(x*(y*z)))*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0580",
+   "law": "x = ((y*((x*x)*x))*(x*(y*(z*y))))*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+      "implied_ids": [
+       "H3970"
+      ],
+      "law_as_used": "x = ((y*((x*x)*x))*(x*(y*(z*y))))*y",
+      "instances": [
+       {
+        "u0": "((y*(((z*w)*(z*w))*(z*w)))*((z*w)*(y*(k0*y))))",
+        "u1": "y",
+        "u2": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "y",
+        "u2": "(z*w)"
+       }
+      ],
+      "U": "u2 = (((u1*((u2*u2)*u2))*(u2*(u1*(u0*u1))))*u1)",
+      "L": "x = ((y*((x*x)*x))*(x*(y*(z*w))))*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     },
+     {
+      "implies": "x = ((y*((x*x)*x))*(x*(y*z)))*y",
+      "implied_ids": [
+       "H3735"
+      ],
+      "law_as_used": "x = ((y*((x*x)*x))*(x*(y*(z*y))))*y",
+      "instances": [
+       {
+        "u0": "((y*((z*z)*z))*(z*(y*(k0*y))))",
+        "u1": "y",
+        "u2": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "y",
+        "u2": "z"
+       }
+      ],
+      "U": "u2 = (((u1*((u2*u2)*u2))*(u2*(u1*(u0*u1))))*u1)",
+      "L": "x = ((y*((x*x)*x))*(x*(y*z)))*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0673",
+   "law": "x = ((y*(x*x))*((y*y)*(x*z)))*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/hint_open_new.jsonl",
+      "arm": "uhints",
+      "secs": 0.094
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 47; 19 chains / 34 steps, 4 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O0673.lean",
+    "lean_core_sha256": "ecaee186f65da6fb3e4f9f92ad8ff5b91ae73ff15bed254d7b4d4c25140e11df",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": [
+     [
+      "LedgerSettled.lean (term model)",
+      "x = ((y*(x*x))*((y*y)*(x*z)))*y"
+     ]
+    ],
+    "clause_models": [
+     {
+      "source": "dropped-premise mask (wcheck, exact evaluator pass)",
+      "program": "S(y,<x,x>,h1) => C(<h1,<<y,y>,h2>>,y,x)",
+      "orientation": "law"
+     }
+    ]
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0674",
+   "law": "x = ((y*(x*x))*(x*(y*(z*w))))*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = ((y*(x*x))*(x*(y*z)))*y",
+      "implied_ids": [
+       "H1451",
+       "H2329"
+      ],
+      "law_as_used": "x = ((y*(x*x))*(x*(y*(z*w))))*y",
+      "instances": [
+       {
+        "u0": "((k0*(z*z))*(z*(k0*(k0*k0))))",
+        "u1": "k0",
+        "u2": "y",
+        "u3": "x"
+       },
+       {
+        "u0": "k0",
+        "u1": "k0",
+        "u2": "k0",
+        "u3": "z"
+       }
+      ],
+      "U": "u3 = (((u2*(u3*u3))*(u3*(u2*(u0*u1))))*u2)",
+      "L": "x = ((y*(x*x))*(x*(y*z)))*y",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0898",
+   "law": "x = (y*(((y*x)*(y*z))*(x*z)))*y",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/hint_open_rest.jsonl",
+      "arm": "uhints",
+      "secs": 1.916
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 67; 23 chains / 59 steps, 2 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O0898.lean",
+    "lean_core_sha256": "a56cc72336dc1b9c3fa59f3f0984684b05923b90bacccdc8b27b70b0a25f3fe5",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0915",
+   "law": "x = (y*((x*y)*x))*((y*(z*x))*(y*y))",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/hint_open_new.jsonl",
+      "arm": "uhints",
+      "secs": 1.116
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 37; 17 chains / 34 steps, 2 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O0915.lean",
+    "lean_core_sha256": "81af028dd44d94ca64572e1be47c74f18f324c07c8f8a73d039fbe5d08a0f164",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": [
+     {
+      "source": "dropped-premise mask (wcheck, exact evaluator pass)",
+      "program": "S(z,x,h1) & S(y,h1,h2) => C(<y,<h3,x>>,<h2,<y,y>>,x)",
+      "orientation": "law"
+     }
+    ]
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O0972",
+   "law": "x = (y*(x*x))*((y*((z*y)*(w*x)))*y)",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/hint_open.jsonl",
+      "arm": "uhints",
+      "secs": 3.269
+     },
+     {
+      "file": "runs9/fin/open_models_s120.jsonl",
+      "arm": "plain (v1)",
+      "secs": 4.767
+     },
+     {
+      "file": "runs9/fin/open_models_s20.jsonl",
+      "arm": "plain (v1)",
+      "secs": 3.454
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 91; 24 chains / 43 steps, 4 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O0972.lean",
+    "lean_core_sha256": "41f64ed2542120d113b5d48d6654d08892ab45471d6eb24a1a7d88a2c238f73f",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": [
+     [
+      "LedgerSettled.lean (term model)",
+      "x = (y*(x*x))*((y*((z*y)*(w*x)))*y)"
+     ]
+    ],
+    "clause_models": [
+     {
+      "source": "ledger v2 (implication)",
+      "program": "S(y,w,h1) & S(z,h1,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+      "made_for": [
+       "arc013"
+      ]
+     },
+     {
+      "source": "ledger v2 (implication)",
+      "program": "S(w,y,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+      "made_for": [
+       "arc021"
+      ]
+     },
+     {
+      "source": "ledger v2 (implication)",
+      "program": "S(z,w,h1) & S(z,h1,h2) & S(h2,y,h3) => C(<y,h3>,<<x,x>,y>,x)",
+      "made_for": [
+       "arc045"
+      ]
+     },
+     {
+      "source": "ledger v2 (implication)",
+      "program": "S(z,w,h1) & S(h1,w,h2) & S(y,h2,h3) => C(<y,<x,x>>,<h3,y>,x)",
+      "made_for": [
+       "arc048"
+      ]
+     }
+    ]
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O1021",
+   "law": "x = (y*x)*((x*(y*x))*((z*(w*z))*y))",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "derivation",
+    "runs": [
+     {
+      "file": "runs9/fin/hint_open_rest.jsonl",
+      "arm": "uhints",
+      "secs": 0.087
+     }
+    ],
+    "independent_checker_on_stored_derivation": [
+     true,
+     "collapse via equation 44; 21 chains / 50 steps, 2 FIR"
+    ],
+    "lean_core": "runs9/fin/lean/O1021.lean",
+    "lean_core_sha256": "438afd5d5452ec9d61ac85f600889f036a26a8ca00e1aed64f282e128dcfaddf",
+    "lean_compiled": false,
+    "by_implication": []
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; Lean replay of the finite half pending; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O1161",
+   "law": "x = y*((((x*z)*y)*x)*((x*x)*y))",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = y*(((z*y)*x)*((x*x)*y))",
+      "implied_ids": [
+       "H1451",
+       "H2329"
+      ],
+      "law_as_used": "x = y*((((x*z)*y)*x)*((x*x)*y))",
+      "instances": [
+       {
+        "u0": "x",
+        "u1": "((((z*k0)*x)*z)*((z*z)*x))",
+        "u2": "y"
+       },
+       {
+        "u0": "z",
+        "u1": "k0",
+        "u2": "x"
+       }
+      ],
+      "U": "u0 = (u2*((((u0*u1)*u2)*u0)*((u0*u0)*u2)))",
+      "L": "x = y*(((z*y)*x)*((x*x)*y))",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O1170",
+   "law": "x = y*((((y*z)*y)*x)*((x*x)*y))",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = y*(((z*y)*x)*((x*x)*y))",
+      "implied_ids": [
+       "H1451",
+       "H2329"
+      ],
+      "law_as_used": "x = y*((((y*z)*y)*x)*((x*x)*y))",
+      "instances": [
+       {
+        "u0": "y",
+        "u1": "((((y*k0)*y)*z)*((z*z)*y))",
+        "u2": "x"
+       },
+       {
+        "u0": "y",
+        "u1": "k0",
+        "u2": "z"
+       }
+      ],
+      "U": "u2 = (u0*((((u0*u1)*u0)*u2)*((u2*u2)*u0)))",
+      "L": "x = y*(((z*y)*x)*((x*x)*y))",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O1306",
+   "law": "x = y*((x*((y*z)*x))*(y*((y*x)*y)))",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = y*((x*(z*x))*(y*((y*x)*y)))",
+      "implied_ids": [
+       "H0418"
+      ],
+      "law_as_used": "x = y*((x*((y*z)*x))*(y*((y*x)*y)))",
+      "instances": [
+       {
+        "u0": "y",
+        "u1": "((z*((y*k0)*z))*(y*((y*z)*y)))",
+        "u2": "x"
+       },
+       {
+        "u0": "y",
+        "u1": "k0",
+        "u2": "z"
+       }
+      ],
+      "U": "u2 = (u0*((u2*((u0*u1)*u2))*(u0*((u0*u2)*u0))))",
+      "L": "x = y*((x*(z*x))*(y*((y*x)*y)))",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": [
+     {
+      "source": "program of the equivalent hard-tier law (wcheck, clause6, functional, exact evaluator ['pass', 227, 0])",
+      "program": "S(x,y,h1) & S(y,h1,h2) & S(x,z,h3) => C(<<h2,y>,<h3,x>>,y,x)",
+      "made_for": "x = (((y*(x*y))*y)*((x*z)*x))*y"
+     }
+    ]
+   },
+   "both_halves": true,
+   "label": "candidate Austin law; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  },
+  {
+   "id": "O1414",
+   "law": "x = y*((y*x)*(((z*x)*y)*(x*(w*y))))",
+   "alps_status": "OPEN",
+   "finite_model_on_record": false,
+   "finite_half": {
+    "kind": "implication",
+    "runs": [],
+    "independent_checker_on_stored_derivation": null,
+    "lean_core": null,
+    "lean_core_sha256": null,
+    "lean_compiled": false,
+    "by_implication": [
+     {
+      "implies": "x = y*((y*x)*(((y*x)*y)*(x*(z*y))))",
+      "implied_ids": [
+       "H3130"
+      ],
+      "law_as_used": "x = y*((y*x)*(((z*x)*y)*(x*(w*y))))",
+      "instances": [
+       {
+        "u0": "y",
+        "u1": "x",
+        "u2": "y",
+        "u3": "z"
+       }
+      ],
+      "U": "u1 = (u0*((u0*u1)*(((u2*u1)*u0)*(u1*(u3*u0)))))",
+      "L": "x = y*((y*x)*(((y*x)*y)*(x*(z*y))))",
+      "z3_check_now": "unsat",
+      "ccheck_now": true
+     }
+    ]
+   },
+   "infinite_half": {
+    "kernel_checked_model": null,
+    "clause_models": []
+   },
+   "both_halves": false,
+   "label": "finitely collapsing, no model in the lab; checker-accepted; finite half rests on ALPS's NO_FINITE_MODEL certificate for the implied law plus a doubly checked implication; ALPS judge not run; public record beyond ALPS not checked"
+  }
+ ],
+ "replay_on_the_laptop": [
+  "core certificate (about 1 s each): lean.exe +leanprover/lean4:v4.35.0 <lab>/runs9/fin/lean/<id>.lean",
+  "Mathlib wrapper: from mdtools/lean/MDProofs, lake env lean <absolute path of <id>_mathlib.lean>",
+  "then record sha256 and axioms as in runs8/swarm/A4/lean_batch.py"
+ ]
+}

@@ -1,0 +1,3 @@
+{"group": "M(3,22,2,0)", "m": 66, "n": 67, "l": 1, "mode": "star", "clauses": 738677, "status": "OPEN", "secs": 300.2}
+{"group": "M(3,22,2,0)", "m": 66, "n": 67, "l": 2, "mode": "star", "clauses": 738677, "status": "OPEN", "secs": 300.11}
+EXIT 143 01:33:39

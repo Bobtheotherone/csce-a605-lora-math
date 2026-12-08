@@ -1,0 +1,12 @@
+{"header": true, "time": "2026-12-01 13:22:29", "laws": "runs9/fmz3/laws_C412_alarm52.json", "sizes": "6,7", "ms": 40000, "n": 464}
+{"id": "O0017", "law": "x = (((((y*y)*(x*z))*x)*y)*y)*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unsat", "7": "unknown"}, "model": null, "cpu": 63.65}
+{"id": "O0006", "law": "x = (((((y*x)*y)*(x*z))*x)*y)*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unsat", "7": "unknown"}, "model": null, "cpu": 69.12}
+{"id": "O0019", "law": "x = (((((y*y)*x)*(x*z))*y)*x)*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unsat", "7": "unknown"}, "model": null, "cpu": 70.65}
+{"id": "O0016", "law": "x = (((((y*y)*(x*z))*x)*y)*(y*y))*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.11}
+{"id": "O0018", "law": "x = (((((y*y)*x)*(x*z))*y)*(y*x))*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.1}
+{"id": "O0021", "law": "x = (((((y*y)*z)*x)*y)*y)*(x*y)", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.09}
+{"id": "O0005", "law": "x = (((((y*x)*x)*(x*z))*y)*x)*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.09}
+{"id": "O0007", "law": "x = (((((y*x)*y)*(y*(y*z)))*x)*y)*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.11}
+{"id": "O0008", "law": "x = (((((y*x)*y)*x)*(y*y))*(x*z))*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.12}
+{"id": "O0055", "law": "x = ((((y*(z*w))*y)*x)*y)*(x*y)", "set": "C model in the lab, finite side open", "sizes": {"6": "unknown", "7": "unknown"}, "model": null, "cpu": 80.39}
+{"id": "O0034", "law": "x = ((((y*(x*y))*(x*z))*y)*x)*y", "set": "C model in the lab, finite side open", "sizes": {"6": "unsat", "7": "unknown"}, "model": null, "cpu": 62.73}

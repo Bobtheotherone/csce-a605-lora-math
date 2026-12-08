@@ -1,0 +1,324 @@
+{
+ "kernel_model_open_all": {
+  "O0016": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((((y*y)*(x*z))*x)*y)*(y*y))*y"
+   ]
+  ],
+  "O0017": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((((y*y)*(x*z))*x)*y)*y)*y"
+   ]
+  ],
+  "O0021": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((((y*y)*z)*x)*y)*y)*(x*y)"
+   ]
+  ],
+  "O0097": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = ((((y*y)*(x*z))*((x*x)*x))*y)*y"
+   ]
+  ],
+  "O0122": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = ((((y*y)*y)*y)*x)*(y*(x*z))"
+   ]
+  ],
+  "O0123": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = ((((y*y)*y)*y)*x)*(y*(y*(x*z)))"
+   ]
+  ],
+  "O0217": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((y*((x*x)*(x*z)))*y)*x)*y"
+   ]
+  ],
+  "O0219": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((y*((x*x)*(y*z)))*y)*x)*y"
+   ]
+  ],
+  "O0431": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((y*y)*((x*x)*z))*y)*(x*y)"
+   ]
+  ],
+  "O0447": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((y*y)*x)*y)*((y*x)*z)"
+   ]
+  ],
+  "O0457": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((y*y)*y)*x)*((y*y)*(z*(x*y)))"
+   ]
+  ],
+  "O0492": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (((y*x)*(z*y))*y)*(x*(y*(y*y)))"
+   ]
+  ],
+  "O0673": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = ((y*(x*x))*((y*y)*(x*z)))*y"
+   ]
+  ],
+  "O0858": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = ((y*((z*x)*y))*y)*(x*(y*(y*y)))"
+   ]
+  ],
+  "O0859": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = ((y*(z*y))*(x*y))*(x*(y*(y*y)))"
+   ]
+  ],
+  "O0952": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*(x*x)))*((y*(z*x))*y)"
+   ]
+  ],
+  "O0958": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((((y*z)*y)*(z*z))*y)"
+   ]
+  ],
+  "O0964": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*(((y*x)*(y*z))*y)"
+   ]
+  ],
+  "O0965": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*w)*(z*x)))*y)"
+   ]
+  ],
+  "O0966": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((x*z)*(z*w)))*y)"
+   ]
+  ],
+  "O0967": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((y*z)*(w*x)))*y)"
+   ]
+  ],
+  "O0968": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((y*z)*(x*w)))*y)"
+   ]
+  ],
+  "O0969": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*w)*(w*x)))*y)"
+   ]
+  ],
+  "O0970": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*x)*(w*x)))*y)"
+   ]
+  ],
+  "O0971": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*x)*(x*w)))*y)"
+   ]
+  ],
+  "O0972": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*y)*(w*x)))*y)"
+   ]
+  ],
+  "O0973": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*y)*(x*w)))*y)"
+   ]
+  ],
+  "O0974": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*((z*y)*x))*y)"
+   ]
+  ],
+  "O0976": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*(z*(w*(w*x))))*y)"
+   ]
+  ],
+  "O0978": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*(z*(x*(w*w))))*y)"
+   ]
+  ],
+  "O0979": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*(z*(x*(z*w))))*y)"
+   ]
+  ],
+  "O0980": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*(x*x))*((y*(z*(z*x)))*y)"
+   ]
+  ],
+  "O1086": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = (y*y)*((x*(x*x))*(((z*x)*y)*y))"
+   ]
+  ],
+  "O1316": [
+   [
+    "LedgerSettled.lean (term model)",
+    "x = y*((x*((z*x)*(x*x)))*((y*y)*y))"
+   ]
+  ],
+  "O1490": [
+   [
+    "open_lean.json:TM_101d90d817.lean",
+    "x = y*(x*((((z*x)*x)*(y*y))*y))"
+   ],
+   [
+    "open_lean_l3.json:TM_09282ebac4.lean",
+    ""
+   ]
+  ],
+  "O1018": [
+   [
+    "open_lean.json:TM_7b708ccec8.lean",
+    "x = (y*x)*((x*((z*(y*y))*y))*y)"
+   ],
+   [
+    "open_lean_l3.json:TM_5914cbde14.lean",
+    ""
+   ]
+  ],
+  "O0444": [
+   [
+    "open_lean.json:TM_3a4011d89e.lean",
+    "x = (((y*y)*x)*(x*y))*(x*z)"
+   ],
+   [
+    "open_lean_l3.json:TM_598008c166.lean",
+    ""
+   ]
+  ],
+  "O0019": [
+   [
+    "open_lean.json:TM_05ea45e0c7.lean",
+    "x = (((((y*y)*x)*(x*z))*y)*x)*y"
+   ],
+   [
+    "open_lean_l3.json:TM_49485c6722.lean",
+    ""
+   ]
+  ],
+  "O0443": [
+   [
+    "open_lean.json:TM_aa0fd6046a.lean",
+    "x = (((y*y)*x)*((y*y)*(x*(z*x))))*y"
+   ],
+   [
+    "open_lean_l3.json:TM_55b8af1646.lean",
+    ""
+   ]
+  ],
+  "O0094": [
+   [
+    "open_lean.json:TM_23ef5eda25.lean",
+    "x = ((((y*y)*(x*(z*z)))*x)*y)*y"
+   ],
+   [
+    "open_lean_l3.json:TM_a0e4a7930b.lean",
+    ""
+   ]
+  ],
+  "O0095": [
+   [
+    "open_lean.json:TM_632cda8ca8.lean",
+    "x = ((((y*y)*(x*x))*(y*y))*(x*z))*y"
+   ],
+   [
+    "open_lean_l3.json:TM_16d92e4343.lean",
+    ""
+   ]
+  ],
+  "O1097": [
+   [
+    "open_lean.json:TM_d9a3dac4d0.lean",
+    "x = (y*y)*(x*(((z*x)*(y*y))*y))"
+   ],
+   [
+    "open_lean_l3.json:TM_521866b620.lean",
+    ""
+   ]
+  ],
+  "O1005": [
+   [
+    "open_lean.json:TM_7bbd6d69e4.lean",
+    "x = (y*(z*y))*(x*(((x*x)*z)*z))"
+   ],
+   [
+    "open_lean_l3.json:TM_9c1403cb38.lean",
+    ""
+   ]
+  ],
+  "O0456": [
+   [
+    "open_lean.json:TM_629ae8a480.lean",
+    "x = (((y*y)*y)*x)*((y*x)*z)"
+   ],
+   [
+    "open_lean_l3.json:TM_f6371e5ef0.lean",
+    ""
+   ]
+  ],
+  "O0242": [
+   [
+    "open_lean.json:TM_520fb4c574.lean",
+    "x = (((y*((y*y)*z))*x)*(x*y))*y"
+   ],
+   [
+    "open_lean_l3.json:TM_f5f5d2421e.lean",
+    ""
+   ]
+  ],
+  "O1536": [
+   [
+    "open_lean_l3.json:TM_487b2859d6.lean",
+    ""
+   ]
+  ]
+ }
+}

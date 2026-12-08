@@ -1,0 +1,32 @@
+{
+ "finished": "2026-12-01 16:20:25",
+ "name": "big1",
+ "model": "Qwen3-8B",
+ "seed": 100,
+ "rank": 32,
+ "steps": 90,
+ "batch": 16,
+ "rows": 2008,
+ "rows_sha256": "5a5cd88f0bf359dc81e9c9b03539bbd1fd5a965e7a2180c70dae7078a8dd6947",
+ "adapter_sha256": "8885672987555f7f082948a8a4be7c048fe71001ce28413d339f4b9b261f576f",
+ "train_seconds": 45.3,
+ "info": {
+  "steps": 90,
+  "r": 32,
+  "n_examples": 2008,
+  "seconds": 42.4,
+  "loss_first10": 1.8037328362464904,
+  "loss_last10": 0.13389572277665138,
+  "peak_vram_gb": 19.81
+ },
+ "log": [
+  "{\"step\": 25, \"loss_last25\": 0.9336, \"seconds\": 12.2}",
+  "{\"step\": 50, \"loss_last25\": 0.1974, \"seconds\": 22.6}",
+  "{\"step\": 75, \"loss_last25\": 0.1516, \"seconds\": 34.9}",
+  "{\"steps\": 90, \"r\": 32, \"n_examples\": 2008, \"seconds\": 42.4, \"loss_first10\": 1.8037328362464904, \"loss_last10\": 0.13389572277665138, \"peak_vram_gb\": 19.81}"
+ ],
+ "code_sha256": {
+  "p9/lora9.py": "bc957307acb0469a6cfedf4e701586a467e1665e77711e902ed3c513104920b6",
+  "src/qwen5.py": "848fd75364cb18ded3394007860df7933a4d282598e64fcccb3ec76e07104c6b"
+ }
+}

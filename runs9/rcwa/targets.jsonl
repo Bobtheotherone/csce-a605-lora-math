@@ -1,0 +1,8 @@
+{"law": "x = y*((z*y)*(x*(x*y)))", "K": 2, "R": 2, "RG": 2, "complete": true, "done": 19963125, "total": 19963125, "survivors": [2100, 20, 0], "hits": 0, "secs": 0.3, "proved_hits": 0, "examples": []}
+{"law": "x = y*((z*y)*(x*(x*y)))", "K": 2, "R": 3, "RG": 3, "complete": true, "done": 769820625, "total": 769820625, "survivors": [14210, 20, 0], "hits": 0, "secs": 2.0, "proved_hits": 0, "examples": []}
+{"law": "x = ((y*x)*y)*(x*(y*z))", "K": 2, "R": 2, "RG": 2, "complete": true, "done": 19963125, "total": 19963125, "survivors": [8586, 153, 0], "hits": 0, "secs": 0.4, "proved_hits": 0, "examples": []}
+{"law": "x = ((y*x)*y)*(x*(y*z))", "K": 2, "R": 3, "RG": 3, "complete": true, "done": 769820625, "total": 769820625, "survivors": [87325, 241, 0], "hits": 0, "secs": 2.3, "proved_hits": 0, "examples": []}
+{"law": "x = y*((z*y)*(x*(x*y)))", "K": 2, "R": 4, "RG": 4, "complete": true, "done": 20127999825, "total": 20127999825, "survivors": [555696, 86, 0], "hits": 0, "secs": 47.6, "proved_hits": 0, "examples": []}
+{"law": "x = ((y*x)*y)*(x*(y*z))", "K": 2, "R": 4, "RG": 4, "complete": true, "done": 20127999825, "total": 20127999825, "survivors": [1951138, 1318, 0], "hits": 0, "secs": 48.3, "proved_hits": 0, "examples": []}
+{"law": "x = y*((z*y)*(x*(x*y)))", "K": 2, "R": 5, "RG": 5, "complete": true, "done": 181143210325, "total": 181143210325, "survivors": [3025649, 86, 0], "hits": 0, "secs": 835.4, "proved_hits": 0, "examples": []}
+{"law": "x = ((y*x)*y)*(x*(y*z))", "K": 2, "R": 5, "RG": 5, "complete": true, "done": 181143210325, "total": 181143210325, "survivors": [7683123, 1742, 0], "hits": 0, "secs": 671.3, "proved_hits": 0, "examples": []}

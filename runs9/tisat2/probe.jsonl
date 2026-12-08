@@ -1,0 +1,2 @@
+{"law": "E23357", "N": 23, "clauses": 717394, "encode_s": 0.7, "cubes": {"1": {"status": "UNSAT", "secs": 13.6}}, "status": "UNSAT", "secs": 14.3}
+{"law": "E23337", "N": 23, "clauses": 321656, "encode_s": 0.2, "cubes": {"1": {"status": "UNSAT", "secs": 12.0}}, "status": "UNSAT", "secs": 12.3}

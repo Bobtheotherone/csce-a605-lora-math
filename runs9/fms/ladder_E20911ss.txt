@@ -1,0 +1,19 @@
+20:20:57 n=2 rc=0 secs=1 sat=0 found=0 last={"done": {"UNSAT": 16, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:20:57 n=3 rc=0 secs=0 sat=0 found=0 last={"done": {"UNSAT": 81, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:20:57 n=4 rc=0 secs=0 sat=0 found=0 last={"done": {"UNSAT": 160, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:20:58 n=5 rc=0 secs=0 sat=0 found=0 last={"done": {"UNSAT": 205, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:20:58 n=6 rc=0 secs=0 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:20:59 n=7 rc=0 secs=1 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:20:59 n=8 rc=0 secs=0 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.1}
+20:21:00 n=9 rc=0 secs=1 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.2}
+20:21:00 n=10 rc=0 secs=0 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.4}
+20:21:01 n=11 rc=0 secs=1 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.5}
+20:21:02 n=12 rc=0 secs=1 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.5}
+20:21:03 n=13 rc=0 secs=1 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 0.8}
+20:21:06 n=14 rc=0 secs=3 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 2.4}
+20:21:12 n=15 rc=0 secs=6 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 5.8}
+20:21:44 n=16 rc=0 secs=32 sat=0 found=0 last={"done": {"UNSAT": 206, "SAT": 0, "SPLIT": 0}, "secs": 31.9}
+20:29:08 n=17 rc=0 secs=444 sat=0 found=0 last={"done": {"UNSAT": 251, "SAT": 0, "SPLIT": 6}, "secs": 443.4}
+22:23:50 ss_ladder stopped at n=18 (superseded: loopsat and loopsat2 both settle order 18; loopsat2 in 0.6 s per cycle type)
+22:28:30 CORRECTION to the 22:23:50 line: its reason is WRONG. The loopsat2 runs it cites used a defective CNF (the ★-loop's (★0) and the ★★-loop's triangle in ONE formula; see p9/loopsat2.py docstring and NOTEBOOK) and are void. Order 18 stays settled by p9.loopsat alone (06:46 entry, bound <=19); this fmsat ladder was only a cross-check (n=17 left 6 cubes SPLIT, i.e. undecided). Stopping it is kept for cores, not because it was superseded.
+22:59:42 CORRECTION to the 22:28:30 line: "n=17 left 6 cubes SPLIT, i.e. undecided" is WRONG. In p9.fmsat a SPLIT cube is expanded into children until nothing is pending, and the {"done": ...} record (quoted as last=) is written only then (p9/fmsat.py lines 432-460). The n=17 cross-check was COMPLETE: no ★★-loop of order 17 by fmsat, agreeing with p9.loopsat. The rest of the 22:28:30 line stands.

@@ -1,0 +1,17 @@
+neutral2 | {} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   81 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+size32 | {"max_size":32} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   82 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+size48 | {"max_size":48} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   77 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+defs20 | {"max_defs":20,"max_f":9} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   81 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+gain1 | {"def_gain":1} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   81 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+age5 | {"age_every":5} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   74 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+bonus | {"var_bonus":4,"indep_bonus":4} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   33 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 KNOWN_AUSTIN_10:6 KNOWN_AUSTIN_10:7 
+noback | {"back":false} |   NO_FINITE_MODEL                        laws  103 | proved, every checker accepts   73 (also expanded and accepted by A
+ids proved: KNOWN_AUSTIN_10:0 KNOWN_AUSTIN_10:1 KNOWN_AUSTIN_10:2 KNOWN_AUSTIN_10:3 KNOWN_AUSTIN_10:4 KNOWN_AUSTIN_10:5 
+done

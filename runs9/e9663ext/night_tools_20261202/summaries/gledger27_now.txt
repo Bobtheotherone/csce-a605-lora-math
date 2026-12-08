@@ -1,0 +1,90 @@
+G-route closure from static_law: 89 obligations, 58 proved, 31 open
+  static_law             proved                       proofs         c_bthinj c_closed c_codebirth c_dec c_dom c_inj c_nolate
+  c_bthinj               proved                       g20            c_bthinj t_sr_bth2w
+  c_closed               proved                       proofs         c_closed c_ct_bth c_ct_dom c_dom s_sr_code s_sr_codew s_sr_fv s_sr_p2g s_sr_wcodeg t_sr_l1new
+  c_codebirth            proved                       proofs         c_dom h_cb_l1 h_cb_l2 h_cb_o_nr h_cb_o_rn h_cb_w_old s_sr_p2g t_sr_bth2w
+  c_dec                  proved                       proofs         c_dom h_dec_l1 h_dec_l2 h_dec_old s_sr_p2g t_sr_bth2w
+  c_dom                  proved                       proofs         c_dom c_nolfp c_nosemi
+  c_inj                  proved                       proofs         M:lm_M5 M:lm_injw c_dom c_inj s_sr_fv s_sr_p2g
+  c_nolate               proved                       proofs         c_closed c_nolate c_wf s_sr_code
+  t_sr_bth2w             proved                       proofs         c_ct_bth c_ct_dom
+  c_ct_bth               proved                       proofs         c_ct_bth c_wf t_sr_bth2w t_sr_ct2o t_sr_ct2w
+  c_ct_dom               proved                       proofs         c_ct_dom
+  s_sr_code              proved                       proofs         M:lm_ZFrtV0 M:lm_ZFrtX0 c_bthp c_dom c_wf s_sr_fv s_sr_rtg s_sr_up
+  s_sr_codew             proved                       proofs         M:lm_M1 M:lm_M5 c_dom c_wf
+  s_sr_fv                proved                       proofs         M:lm_M5 M:lm_M7V0 M:lm_M7X0 c_dom c_inj
+  t_sr_l1new             proved                       proofs         c_ct_bth c_ct_dom c_dom c_nolfp
+  s_sr_p2g               proved                       proofs         M:lm_Fb M:lm_M5 c_dom c_inj c_noswap
+  s_sr_wcodeg            proved                       proofs         M:lm_Fb M:lm_M5 c_bthp c_dom c_inj c_nolfp c_wf
+  h_cb_l1                proved                       proofs         M:lm_M5 M:lm_R2 M:lm_aUbV0 M:lm_aUbX0 c_dom s_sr_p2g s_sr_rtg s_sr_up
+  h_cb_l2                proved                       proofs         M:lm_M1 M:lm_M3V01 M:lm_M3V0X1 M:lm_M3X01 M:lm_M3X0V1 M:lm_ubV0 M:lm_ubX0 c_dom s_sr_fv s_sr_p2g
+  h_cb_o_nr              proved                       proofs         M:lm_ZFrtV0 M:lm_ZFrtX0 c_dom c_inj s_sr_fv s_sr_rtg s_sr_up
+  h_cb_o_rn              proved                       proofs         c_codebirth c_dom s_sr_fv
+  h_cb_w_old             proved                       proofs         M:lm_M1 M:lm_ubirth M:lx_rtwb M:lx_upb c_dom c_inj s_sr_p2g
+  h_dec_l1               proved                       proofs         s_sr_p2g
+  h_dec_l2               proved                       proofs         M:lm_ubirth M:lx_rtwb M:lx_upb c_dom s_sr_p2g
+  h_dec_old              proved                       proofs         c_dec s_sr_p2g
+  c_nolfp                proved                       proofs         c_dom c_nolfp s_sr_fv s_sr_p2g t_sr_yyTw
+  c_nosemi               proved                       proofs         M:lm_M1 M:lm_M5 M:lm_YRt c_ct_dom c_dom c_nosemi s_sr_p2g s_sr_up t_sr_yyTw
+  M:lm_M5                proved (direct)              proofs         c_nolfp c_nosemi
+  M:lm_injw              OPEN 67/152 sub-cases                       c_bthinj c_ct_bth c_ct_irr c_ct_ss c_ct_tr c_dchar1 c_hist_lm_M1 c_hist_lm_M5 c_nolfp c_st_I q_ct_yv
+  c_wf                   proved                       g20            c_wf t_sr_bth2w
+  t_sr_ct2o              proved                       proofs         
+  t_sr_ct2w              proved                       proofs         c_ct_dom
+  c_bthp                 proved                       proofs         c_bthp s_sr_p2g t_sr_bth2w
+  M:lm_ZFrtV0            OPEN 44/49 sub-cases                        c_codesep c_ct_bth c_ct_irr c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M5 c_nolfp c_st_S1 q_ct_yv
+  M:lm_ZFrtX0            OPEN 220/232 sub-cases                      c_bthinj c_codesep c_ct_bth c_ct_irr c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M1 c_hist_lm_M5 c_inj c_nolfp c_st_S1 q_ct_yv
+  s_sr_rtg               proved                       proofs         M:lm_M5 c_dom c_inj c_nolfp
+  s_sr_up                proved                       proofs         M:lm_M1 M:lm_M2V0 M:lm_M2X0 M:lm_M5 c_dom c_inj
+  M:lm_M1                proved (direct)              proofs         c_noswap
+  M:lm_M7V0              OPEN 154/168 sub-cases                      c_codesep c_ct_bth c_ct_irr c_ct_l1 c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M1 c_hist_lm_M5 c_nolfp c_st_S1 q_ct_yv
+  M:lm_M7X0              OPEN 756/816 sub-cases                      c_bthinj c_codesep c_ct_bth c_ct_irr c_ct_l1 c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M1 c_hist_lm_M5 c_inj c_nolfp c_nosemi c_st_S1 c_wf q_ct_yv
+  c_noswap               proved                       proofs         M:lm_M5 c_dom c_nolfp c_noswap s_sr_fv s_sr_p2g
+  M:lm_Fb                OPEN 12/21 sub-cases                        c_bthinj c_codesep c_ct_bth c_ct_irr c_ct_ss c_ct_tr c_dchar1 c_dec c_fun c_hist_lm_M5 c_nolfp c_noswap q_ct_yv
+  M:lm_R2                OPEN 85/104 sub-cases                       c_codesep c_ct_bth c_ct_irr c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M5 c_nolfp c_st_S1 c_wf q_ct_yv
+  M:lm_aUbV0             OPEN 33/33 sub-cases                        
+  M:lm_aUbX0             OPEN 168/168 sub-cases                      
+  M:lm_M3V01             OPEN 280/280 sub-cases                      
+  M:lm_M3V0X1            OPEN (no proof, no sub-cases)                
+  M:lm_M3X01             OPEN (no proof, no sub-cases)                
+  M:lm_M3X0V1            OPEN (no proof, no sub-cases)                
+  M:lm_ubV0              OPEN 41/41 sub-cases                        
+  M:lm_ubX0              OPEN 200/200 sub-cases                      
+  M:lm_ubirth            proved (direct)              proofs         c_codesep c_dec
+  M:lx_rtwb              OPEN 143/168 sub-cases                      c_bthinj c_codesep c_ct_bth c_ct_irr c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M1 c_hist_lm_M5 c_inj c_nolfp c_st_S1 q_ct_yv
+  M:lx_upb               OPEN 33/33 sub-cases                        
+  t_sr_yyTw              proved                       ax_g23b.txt    t_sr_bth2w t_sr_ct2w t_sr_fvTw t_sr_rtpTw
+  M:lm_YRt               OPEN 529/576 sub-cases                      c_bthinj c_codesep c_ct_bth c_ct_irr c_ct_l1 c_ct_ss c_ct_tr c_dchar1 c_dec c_hist_lm_M5 c_nolfp c_nosemi c_st_S1 c_wf q_ct_yv
+  c_ct_irr               proved                       proofs         c_ct_dom c_ct_irr t_sr_ct2o
+  c_ct_ss                proved                       proofs         c_ct_ss c_dom s_sr_p2g t_sr_ct2w t_sr_l1new
+  c_ct_tr                proved                       proofs         c_ct_dom c_ct_tr t_sr_ct2o t_sr_ct2w
+  q_ct_yv                OPEN                                        
+  c_dchar1               proved                       g20            c_bthinj c_bthp c_ct_dom c_dchar1 c_dom t_sr_ct2w t_sr_fvTo t_sr_fvTw t_sr_l1new t_sr_l1old t_sr_yyTo t_sr_yyTw
+  c_hist_lm_M1           proved                       proofs         M:lm_M1 c_ct_dom c_hist_lm_M1 t_sr_bth2w t_sr_yyTo t_sr_yyTw
+  c_hist_lm_M5           proved                       proofs         M:lm_M5 c_ct_dom c_hist_lm_M5 t_sr_bth2w t_sr_yyTo t_sr_yyTw
+  c_st_I                 OPEN                                        
+  c_codesep              proved                       proofs         c_bthp c_dom h_cs_S_w h_cs_T_w h_cs_old_c h_cs_old_n s_sr_p2g
+  c_st_S1                OPEN                                        
+  M:lm_M2V0              OPEN 168/168 sub-cases                      
+  M:lm_M2X0              OPEN 816/816 sub-cases                      
+  c_ct_l1                proved                       proofs         c_ct_dom c_ct_l1 c_dom t_sr_l1new t_sr_l1old
+  c_fun                  proved                       proofs         M:lm_uinjV01 M:lm_uinjV0X1 M:lm_uinjX01 M:lm_uinjX0V1 c_dom c_fun c_inj s_sr_p2g
+  t_sr_fvTw              proved                       proofs         c_ct_dom c_ct_irr c_dom
+  t_sr_rtpTw             proved                       proofs         c_ct_irr c_dom
+  t_sr_fvTo              proved                       proofs         c_ct_dom
+  t_sr_l1old             proved                       proofs         c_ct_dom c_dom
+  t_sr_yyTo              proved                       ax_g23b.txt    t_sr_bthTw t_sr_ct2o t_sr_ct2w t_sr_fvTo t_sr_rtpTo
+  h_cs_S_w               proved                       proofs         M:lm_M1 M:lm_M2V0 M:lm_M2X0 M:lm_cs3V0 M:lm_cs3X0 c_dom s_sr_p2g s_sr_wcodeg
+  h_cs_T_w               proved                       proofs         M:lm_YRt c_codesep c_ct_irr c_dom c_noswap c_wf s_sr_code s_sr_codew s_sr_p2g s_sr_wcodeg t_sr_ct2o
+  h_cs_old_c             proved                       proofs         M:lm_ZcodeV0 M:lm_ZcodeX0 c_codesep s_sr_rtg s_sr_up
+  h_cs_old_n             proved                       proofs         s_sr_code
+  M:lm_uinjV01           OPEN 216/216 sub-cases                      
+  M:lm_uinjV0X1          OPEN (no proof, no sub-cases)                
+  M:lm_uinjX01           OPEN (no proof, no sub-cases)                
+  M:lm_uinjX0V1          OPEN (no proof, no sub-cases)                
+  t_sr_bthTw             proved                       proofs         c_ct_dom c_wf
+  t_sr_rtpTo             proved                       proofs         c_ct_dom
+  M:lm_cs3V0             OPEN 33/33 sub-cases                        
+  M:lm_cs3X0             OPEN 168/168 sub-cases                      
+  M:lm_ZcodeV0           OPEN 168/168 sub-cases                      
+  M:lm_ZcodeX0           OPEN 816/816 sub-cases                      

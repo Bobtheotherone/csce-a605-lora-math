@@ -1,0 +1,33 @@
+{
+ "finished": "2026-11-30 16:06:12",
+ "name": "devA",
+ "model": "Qwen3-8B",
+ "seed": 100,
+ "rank": 32,
+ "steps": 100,
+ "batch": 16,
+ "rows": 352,
+ "rows_sha256": "c260894eb1a62912bd43f248532589e9297363d99aeb06efb287668121a7c380",
+ "adapter_sha256": "b0fc3b92ceafbd6f637753a846e286dbe219900c893823c727dc15e5052fe057",
+ "train_seconds": 77.6,
+ "info": {
+  "steps": 100,
+  "r": 32,
+  "n_examples": 352,
+  "seconds": 71.6,
+  "loss_first10": 1.5446784436702727,
+  "loss_last10": 0.09240649975836276,
+  "peak_vram_gb": 20.29
+ },
+ "log": [
+  "{\"step\": 25, \"loss_last25\": 0.8006, \"seconds\": 18.7}",
+  "{\"step\": 50, \"loss_last25\": 0.1523, \"seconds\": 33.9}",
+  "{\"step\": 75, \"loss_last25\": 0.117, \"seconds\": 50.9}",
+  "{\"step\": 100, \"loss_last25\": 0.0945, \"seconds\": 71.3}",
+  "{\"steps\": 100, \"r\": 32, \"n_examples\": 352, \"seconds\": 71.6, \"loss_first10\": 1.5446784436702727, \"loss_last10\": 0.09240649975836276, \"peak_vram_gb\": 20.29}"
+ ],
+ "code_sha256": {
+  "p9/lora9.py": "bc957307acb0469a6cfedf4e701586a467e1665e77711e902ed3c513104920b6",
+  "src/qwen5.py": "848fd75364cb18ded3394007860df7933a4d282598e64fcccb3ec76e07104c6b"
+ }
+}

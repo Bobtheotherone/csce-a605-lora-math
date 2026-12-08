@@ -1,0 +1,94 @@
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem fincollapse (M : Type) (op : M → M → M)
+    (hfin : ∀ f : M → M, (∀ b, ∃ a, f a = b) → ∀ a1 a2, f a1 = f a2 → a1 = a2)
+    (hinj : ∀ f : M → M, (∀ a1 a2, f a1 = f a2 → a1 = a2) → ∀ b, ∃ a, f a = b)
+    (e0 : ∀ (x0 x1 x2 x3 : M), x0 = (op (op (op (op (op x1 (op x0 x2)) (op x0 x0)) x1) (op x1 x3)) x1)) :
+    ∀ ua ub : M, ua = ub := by
+  have e1 : ∀ (x0 x1 x2 x3 : M), x0 = (op (op (op (op (op x1 (op x0 x2)) (op x0 x0)) x1) (op x1 x3)) x1) := e0
+  have j2 : ∀ (c900 c901 : M), (op c900 c900) = (op c901 c901) → c900 = c901 := by
+    intro c900 c901 hyp
+    have s2_3 : ∀ (x0 x1 x2 x3 : M), (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1 := fun x0 x1 x2 x3 => ((e1 x1 x0 x2 x3).symm : (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1)
+    have s2_4 : (op c900 c900) = (op c901 c901) := (hyp : (op c900 c900) = (op c901 c901))
+    have s2_5 : c900 = c901 := (((((s2_3 c900 c900 c900 c900).symm : c900 = (op (op (op (op (op c900 (op c900 c900)) (op c900 c900)) c900) (op c900 c900)) c900)).trans ((congrArg (fun (h : M) => (op (op (op (op (op c900 h) (op c900 c900)) c900) (op c900 c900)) c900)) s2_4) : (op (op (op (op (op c900 (op c900 c900)) (op c900 c900)) c900) (op c900 c900)) c900) = (op (op (op (op (op c900 (op c901 c901)) (op c900 c900)) c900) (op c900 c900)) c900))).trans ((congrArg (fun (h : M) => (op (op (op (op (op c900 (op c901 c901)) h) c900) (op c900 c900)) c900)) s2_4) : (op (op (op (op (op c900 (op c901 c901)) (op c900 c900)) c900) (op c900 c900)) c900) = (op (op (op (op (op c900 (op c901 c901)) (op c901 c901)) c900) (op c900 c900)) c900))).trans ((s2_3 c900 c901 c901 c900) : (op (op (op (op (op c900 (op c901 c901)) (op c901 c901)) c900) (op c900 c900)) c900) = c901))
+    exact (s2_5 : c900 = c901)
+  obtain ⟨i1, e2⟩ : ∃ i1 : M → M, ∀ (x1 : M), (op (i1 x1) (i1 x1)) = x1 :=
+    ⟨fun x1 => Classical.choose (hinj (fun (x0 : M) => (op x0 x0)) (fun a b h => j2 a b h) x1), fun x1 => Classical.choose_spec (hinj (fun (x0 : M) => (op x0 x0)) (fun a b h => j2 a b h) x1)⟩
+  have j4 : ∀ (c910 c911 c900 c901 : M), (op (op c910 (op c900 c911)) (op c900 c900)) = (op (op c910 (op c901 c911)) (op c901 c901)) → c900 = c901 := by
+    intro c910 c911 c900 c901 hyp
+    have s4_5 : ∀ (x0 x1 x2 x3 : M), (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1 := fun x0 x1 x2 x3 => ((e1 x1 x0 x2 x3).symm : (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1)
+    have s4_8 : (op (op c910 (op c900 c911)) (op c900 c900)) = (op (op c910 (op c901 c911)) (op c901 c901)) := (hyp : (op (op c910 (op c900 c911)) (op c900 c900)) = (op (op c910 (op c901 c911)) (op c901 c901)))
+    have s4_19 : c900 = c901 := ((((s4_5 c910 c900 c911 c900).symm : c900 = (op (op (op (op (op c910 (op c900 c911)) (op c900 c900)) c910) (op c910 c900)) c910)).trans ((congrArg (fun (h : M) => (op (op (op h c910) (op c910 c900)) c910)) s4_8) : (op (op (op (op (op c910 (op c900 c911)) (op c900 c900)) c910) (op c910 c900)) c910) = (op (op (op (op (op c910 (op c901 c911)) (op c901 c901)) c910) (op c910 c900)) c910))).trans ((s4_5 c910 c901 c911 c900) : (op (op (op (op (op c910 (op c901 c911)) (op c901 c901)) c910) (op c910 c900)) c910) = c901))
+    exact (s4_19 : c900 = c901)
+  obtain ⟨i2, e4⟩ : ∃ i2 : M → M → M → M, ∀ (x1 x2 x3 : M), (op (op x1 (op (i2 x3 x1 x2) x2)) (op (i2 x3 x1 x2) (i2 x3 x1 x2))) = x3 :=
+    ⟨fun x3 x1 x2 => Classical.choose (hinj (fun (x0 : M) => (op (op x1 (op x0 x2)) (op x0 x0))) (fun a b h => j4 x1 x2 a b h) x3), fun x1 x2 x3 => Classical.choose_spec (hinj (fun (x0 : M) => (op (op x1 (op x0 x2)) (op x0 x0))) (fun a b h => j4 x1 x2 a b h) x3)⟩
+  have e5 : ∀ (x0 x1 x2 : M), (i2 (op (op x1 (op x0 x2)) (op x0 x0)) x1 x2) = x0 := fun x0 x1 x2 => j4 x1 x2 (i2 (op (op x1 (op x0 x2)) (op x0 x0)) x1 x2) x0 (e4 x1 x2 (op (op x1 (op x0 x2)) (op x0 x0)))
+  have j6 : ∀ (c910 c900 c901 : M), (op (op c910 c900) c900) = (op (op c910 c901) c901) → c900 = c901 := by
+    intro c910 c900 c901 hyp
+    have s6_7 : ∀ (x0 x1 x2 x3 : M), (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1 := fun x0 x1 x2 x3 => ((e1 x1 x0 x2 x3).symm : (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1)
+    have s6_8 : ∀ (x0 : M), (op (i1 x0) (i1 x0)) = x0 := fun x0 => ((e2 x0) : (op (i1 x0) (i1 x0)) = x0)
+    have s6_12 : (op (op c910 c900) c900) = (op (op c910 c901) c901) := (hyp : (op (op c910 c900) c900) = (op (op c910 c901) c901))
+    have s6_19 : ∀ (x0 x1 x2 : M), (op (op (op (op (op x0 x1) x1) x0) (op x0 x2)) x0) = (i1 x1) := fun x0 x1 x2 => ((((congrArg (fun (h : M) => (op (op (op (op (op x0 x1) h) x0) (op x0 x2)) x0)) (s6_8 x1).symm) : (op (op (op (op (op x0 x1) x1) x0) (op x0 x2)) x0) = (op (op (op (op (op x0 x1) (op (i1 x1) (i1 x1))) x0) (op x0 x2)) x0)).trans ((congrArg (fun (h : M) => (op (op (op (op (op x0 h) (op (i1 x1) (i1 x1))) x0) (op x0 x2)) x0)) (s6_8 x1).symm) : (op (op (op (op (op x0 x1) (op (i1 x1) (i1 x1))) x0) (op x0 x2)) x0) = (op (op (op (op (op x0 (op (i1 x1) (i1 x1))) (op (i1 x1) (i1 x1))) x0) (op x0 x2)) x0))).trans ((s6_7 x0 (i1 x1) (i1 x1) x2) : (op (op (op (op (op x0 (op (i1 x1) (i1 x1))) (op (i1 x1) (i1 x1))) x0) (op x0 x2)) x0) = (i1 x1)))
+    have s6_29 : (i1 c900) = (i1 c901) := ((((s6_19 c910 c900 c900).symm : (i1 c900) = (op (op (op (op (op c910 c900) c900) c910) (op c910 c900)) c910)).trans ((congrArg (fun (h : M) => (op (op (op h c910) (op c910 c900)) c910)) s6_12) : (op (op (op (op (op c910 c900) c900) c910) (op c910 c900)) c910) = (op (op (op (op (op c910 c901) c901) c910) (op c910 c900)) c910))).trans ((s6_19 c910 c901 c900) : (op (op (op (op (op c910 c901) c901) c910) (op c910 c900)) c910) = (i1 c901)))
+    have s6_36 : c900 = c901 := (((((s6_8 c900).symm : c900 = (op (i1 c900) (i1 c900))).trans ((congrArg (fun (h : M) => (op h (i1 c900))) s6_29) : (op (i1 c900) (i1 c900)) = (op (i1 c901) (i1 c900)))).trans ((congrArg (fun (h : M) => (op (i1 c901) h)) s6_29) : (op (i1 c901) (i1 c900)) = (op (i1 c901) (i1 c901)))).trans ((s6_8 c901) : (op (i1 c901) (i1 c901)) = c901))
+    exact (s6_36 : c900 = c901)
+  obtain ⟨i3, e6⟩ : ∃ i3 : M → M → M, ∀ (x1 x2 : M), (op (op x1 (i3 x2 x1)) (i3 x2 x1)) = x2 :=
+    ⟨fun x2 x1 => Classical.choose (hinj (fun (x0 : M) => (op (op x1 x0) x0)) (fun a b h => j6 x1 a b h) x2), fun x1 x2 => Classical.choose_spec (hinj (fun (x0 : M) => (op (op x1 x0) x0)) (fun a b h => j6 x1 a b h) x2)⟩
+  have e7 : ∀ (x0 x1 : M), (i3 (op (op x1 x0) x0) x1) = x0 := fun x0 x1 => j6 x1 (i3 (op (op x1 x0) x0) x1) x0 (e6 x1 (op (op x1 x0) x0))
+  have e8 : ∀ (x0 x1 x2 x3 : M), (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1 := fun x0 x1 x2 x3 => ((e1 x1 x0 x2 x3).symm : (op (op (op (op (op x0 (op x1 x2)) (op x1 x1)) x0) (op x0 x3)) x0) = x1)
+  have e9 : ∀ (x0 : M), (op (i1 x0) (i1 x0)) = x0 := fun x0 => ((e2 x0) : (op (i1 x0) (i1 x0)) = x0)
+  have e12 : ∀ (x0 x1 x2 : M), (i2 (op (op x0 (op x1 x2)) (op x1 x1)) x0 x2) = x1 := fun x0 x1 x2 => ((e5 x1 x0 x2) : (i2 (op (op x0 (op x1 x2)) (op x1 x1)) x0 x2) = x1)
+  have e13 : ∀ (x0 x1 : M), (op (op x0 (i3 x1 x0)) (i3 x1 x0)) = x1 := fun x0 x1 => ((e6 x0 x1) : (op (op x0 (i3 x1 x0)) (i3 x1 x0)) = x1)
+  have e14 : ∀ (x0 x1 : M), (i3 (op (op x0 x1) x1) x0) = x1 := fun x0 x1 => ((e7 x1 x0) : (i3 (op (op x0 x1) x1) x0) = x1)
+  have e17 : ∀ (x0 : M), (i3 (op x0 (i1 x0)) (i1 x0)) = (i1 x0) := fun x0 => (((congrArg (fun (h : M) => (i3 (op h (i1 x0)) (i1 x0))) (e9 x0).symm) : (i3 (op x0 (i1 x0)) (i1 x0)) = (i3 (op (op (i1 x0) (i1 x0)) (i1 x0)) (i1 x0))).trans ((e14 (i1 x0) (i1 x0)) : (i3 (op (op (i1 x0) (i1 x0)) (i1 x0)) (i1 x0)) = (i1 x0)))
+  obtain ⟨d1, e20⟩ : ∃ d1 : M → M → M → M, ∀ (x0 x1 x2 : M), (d1 x0 x1 x2) = (op (op x1 (op x0 x2)) (op x0 x0)) := ⟨fun x0 x1 x2 => (op (op x1 (op x0 x2)) (op x0 x0)), fun x0 x1 x2 => rfl⟩
+  have e21 : ∀ (x0 x1 x2 : M), (op (op x0 (op x1 x2)) (op x1 x1)) = (d1 x1 x0 x2) := fun x0 x1 x2 => ((e20 x1 x0 x2).symm : (op (op x0 (op x1 x2)) (op x1 x1)) = (d1 x1 x0 x2))
+  have e22 : ∀ (x0 x1 x2 : M), (i2 (d1 x0 x1 x2) x1 x2) = x0 := fun x0 x1 x2 => (((congrArg (fun (h : M) => (i2 h x1 x2)) (e20 x0 x1 x2)) : (i2 (d1 x0 x1 x2) x1 x2) = (i2 (op (op x1 (op x0 x2)) (op x0 x0)) x1 x2)).trans ((e12 x1 x0 x2) : (i2 (op (op x1 (op x0 x2)) (op x0 x0)) x1 x2) = x0))
+  have e24 : ∀ (x0 x1 : M), (i2 (op (op x0 x1) x1) x0 (i1 x1)) = (i1 x1) := fun x0 x1 => ((((congrArg (fun (h : M) => (i2 (op (op x0 x1) h) x0 (i1 x1))) (e9 x1).symm) : (i2 (op (op x0 x1) x1) x0 (i1 x1)) = (i2 (op (op x0 x1) (op (i1 x1) (i1 x1))) x0 (i1 x1))).trans ((congrArg (fun (h : M) => (i2 (op (op x0 h) (op (i1 x1) (i1 x1))) x0 (i1 x1))) (e9 x1).symm) : (i2 (op (op x0 x1) (op (i1 x1) (i1 x1))) x0 (i1 x1)) = (i2 (op (op x0 (op (i1 x1) (i1 x1))) (op (i1 x1) (i1 x1))) x0 (i1 x1)))).trans ((e12 x0 (i1 x1) (i1 x1)) : (i2 (op (op x0 (op (i1 x1) (i1 x1))) (op (i1 x1) (i1 x1))) x0 (i1 x1)) = (i1 x1)))
+  have e31 : ∀ (x0 x1 : M), (i3 (d1 x0 x1 x0) x1) = (op x0 x0) := fun x0 x1 => (((congrArg (fun (h : M) => (i3 h x1)) (e21 x1 x0 x0).symm) : (i3 (d1 x0 x1 x0) x1) = (i3 (op (op x1 (op x0 x0)) (op x0 x0)) x1)).trans ((e14 x1 (op x0 x0)) : (i3 (op (op x1 (op x0 x0)) (op x0 x0)) x1) = (op x0 x0)))
+  have e37 : ∀ (x0 x1 : M), (i2 x0 x1 (i1 (i3 x0 x1))) = (i1 (i3 x0 x1)) := fun x0 x1 => (((congrArg (fun (h : M) => (i2 h x1 (i1 (i3 x0 x1)))) (e13 x1 x0).symm) : (i2 x0 x1 (i1 (i3 x0 x1))) = (i2 (op (op x1 (i3 x0 x1)) (i3 x0 x1)) x1 (i1 (i3 x0 x1)))).trans ((e24 x1 (i3 x0 x1)) : (i2 (op (op x1 (i3 x0 x1)) (i3 x0 x1)) x1 (i1 (i3 x0 x1))) = (i1 (i3 x0 x1))))
+  have e49 : ∀ (x0 x1 x2 x3 : M), (op (op (op (d1 x0 x1 x2) x1) (op x1 x3)) x1) = x0 := fun x0 x1 x2 x3 => (((congrArg (fun (h : M) => (op (op (op h x1) (op x1 x3)) x1)) (e21 x1 x0 x2).symm) : (op (op (op (d1 x0 x1 x2) x1) (op x1 x3)) x1) = (op (op (op (op (op x1 (op x0 x2)) (op x0 x0)) x1) (op x1 x3)) x1)).trans ((e8 x1 x0 x2 x3) : (op (op (op (op (op x1 (op x0 x2)) (op x0 x0)) x1) (op x1 x3)) x1) = x0))
+  obtain ⟨d2, e51⟩ : ∃ d2 : M → M → M, ∀ (x0 x1 : M), (d2 x0 x1) = (op (op (d1 x0 x1 x0) x1) (op x1 x0)) := ⟨fun x0 x1 => (op (op (d1 x0 x1 x0) x1) (op x1 x0)), fun x0 x1 => rfl⟩
+  have e53 : ∀ (x0 x1 : M), (op (d2 x0 x1) x1) = x0 := fun x0 x1 => (((congrArg (fun (h : M) => (op h x1)) (e51 x0 x1)) : (op (d2 x0 x1) x1) = (op (op (op (d1 x0 x1 x0) x1) (op x1 x0)) x1)).trans ((e49 x0 x1 x0 x0) : (op (op (op (d1 x0 x1 x0) x1) (op x1 x0)) x1) = x0))
+  have e56 : ∀ (x1 x2 x3 x4 : M), (op (d1 (op (op x4 (op x1 x3)) x1) x1 x2) x1) = x4 := by
+    intro x1 x2 x3 x4
+    exact hfin (fun (h : M) => (op (op h (op x1 x3)) x1)) (fun (h : M) => ⟨(op (d1 h x1 x2) x1), (e49 h x1 x2 x3)⟩) (op (d1 (op (op x4 (op x1 x3)) x1) x1 x2) x1) x4 (e49 (op (op x4 (op x1 x3)) x1) x1 x2 x3)
+  obtain ⟨d3, e57⟩ : ∃ d3 : M → M → M, ∀ (x0 x1 : M), (d3 x0 x1) = (op (d1 x0 x1 x0) x1) := ⟨fun x0 x1 => (op (d1 x0 x1 x0) x1), fun x0 x1 => rfl⟩
+  have e59 : ∀ (x0 x1 x2 : M), (op (op (d3 x0 x1) (op x1 x2)) x1) = x0 := fun x0 x1 x2 => (((congrArg (fun (h : M) => (op (op h (op x1 x2)) x1)) (e57 x0 x1)) : (op (op (d3 x0 x1) (op x1 x2)) x1) = (op (op (op (d1 x0 x1 x0) x1) (op x1 x2)) x1)).trans ((e49 x0 x1 x0 x2) : (op (op (op (d1 x0 x1 x0) x1) (op x1 x2)) x1) = x0))
+  have e60 : ∀ (x0 x1 x2 : M), (d3 (op (op x0 (op x1 x2)) x1) x1) = x0 := fun x0 x1 x2 => (((e57 (op (op x0 (op x1 x2)) x1) x1) : (d3 (op (op x0 (op x1 x2)) x1) x1) = (op (d1 (op (op x0 (op x1 x2)) x1) x1 (op (op x0 (op x1 x2)) x1)) x1)).trans ((e56 x1 (op (op x0 (op x1 x2)) x1) x2 x0) : (op (d1 (op (op x0 (op x1 x2)) x1) x1 (op (op x0 (op x1 x2)) x1)) x1) = x0))
+  have e62 : ∀ (x1 x2 x3 x4 : M), (d1 (op (op (op x4 x1) (op x1 x3)) x1) x1 x2) = x4 := by
+    intro x1 x2 x3 x4
+    exact hfin (fun (h : M) => (op (op (op h x1) (op x1 x3)) x1)) (fun (h : M) => ⟨(d1 h x1 x2), (e49 h x1 x2 x3)⟩) (d1 (op (op (op x4 x1) (op x1 x3)) x1) x1 x2) x4 (e49 (op (op (op x4 x1) (op x1 x3)) x1) x1 x2 x3)
+  have e63 : ∀ (x0 x1 x2 x3 : M), (d1 (op (op (op x0 x1) (op x1 x2)) x1) x1 x3) = x0 := fun x0 x1 x2 x3 => ((e62 x1 x3 x2 x0) : (d1 (op (op (op x0 x1) (op x1 x2)) x1) x1 x3) = x0)
+  have e80 : ∀ (x0 x1 : M), (i3 (op x0 x1) (d2 x0 x1)) = x1 := fun x0 x1 => (((congrArg (fun (h : M) => (i3 (op h x1) (d2 x0 x1))) (e53 x0 x1).symm) : (i3 (op x0 x1) (d2 x0 x1)) = (i3 (op (op (d2 x0 x1) x1) x1) (d2 x0 x1))).trans ((e14 (d2 x0 x1) x1) : (i3 (op (op (d2 x0 x1) x1) x1) (d2 x0 x1)) = x1))
+  have e94 : ∀ (x1 x2 x3 : M), (op (d3 (op x3 x1) x1) (op x1 x2)) = x3 := by
+    intro x1 x2 x3
+    exact hfin (fun (h : M) => (op h x1)) (fun (h : M) => ⟨(op (d3 h x1) (op x1 x2)), (e59 h x1 x2)⟩) (op (d3 (op x3 x1) x1) (op x1 x2)) x3 (e59 (op x3 x1) x1 x2)
+  have e95 : ∀ (x0 x1 x2 : M), (op (d3 (op x0 x1) x1) (op x1 x2)) = x0 := fun x0 x1 x2 => ((e94 x1 x2 x0) : (op (d3 (op x0 x1) x1) (op x1 x2)) = x0)
+  have e237 : ∀ (x0 x1 : M), (i3 x0 (d2 (d2 x0 x1) x1)) = x1 := fun x0 x1 => (((congrArg (fun (h : M) => (i3 h (d2 (d2 x0 x1) x1))) (e53 x0 x1).symm) : (i3 x0 (d2 (d2 x0 x1) x1)) = (i3 (op (d2 x0 x1) x1) (d2 (d2 x0 x1) x1))).trans ((e80 (d2 x0 x1) x1) : (i3 (op (d2 x0 x1) x1) (d2 (d2 x0 x1) x1)) = x1))
+  have e243 : ∀ (x0 x2 : M), (d2 (d2 x0 (i3 x0 x2)) (i3 x0 x2)) = x2 := by
+    intro x0 x2
+    exact hfin (fun (h : M) => (i3 x0 h)) (fun (h : M) => ⟨(d2 (d2 x0 h) h), (e237 x0 h)⟩) (d2 (d2 x0 (i3 x0 x2)) (i3 x0 x2)) x2 (e237 x0 (i3 x0 x2))
+  have e244 : ∀ (x0 x1 : M), (d2 (d2 x0 (i3 x0 x1)) (i3 x0 x1)) = x1 := fun x0 x1 => ((e243 x0 x1) : (d2 (d2 x0 (i3 x0 x1)) (i3 x0 x1)) = x1)
+  have e341 : ∀ (x0 x1 x2 x3 : M), (d1 x0 x1 x2) = (d1 x0 x1 x3) := fun x0 x1 x2 x3 => (((congrArg (fun (h : M) => (d1 h x1 x2)) (e49 x0 x1 x3 x0).symm) : (d1 x0 x1 x2) = (d1 (op (op (op (d1 x0 x1 x3) x1) (op x1 x0)) x1) x1 x2)).trans ((e63 (d1 x0 x1 x3) x1 x0 x2) : (d1 (op (op (op (d1 x0 x1 x3) x1) (op x1 x0)) x1) x1 x2) = (d1 x0 x1 x3)))
+  have e359 : ∀ (x0 x1 x2 x3 : M), (i2 (d1 x0 x1 x2) x1 x3) = x0 := fun x0 x1 x2 x3 => (((congrArg (fun (h : M) => (i2 h x1 x3)) (e341 x0 x1 x3 x2).symm) : (i2 (d1 x0 x1 x2) x1 x3) = (i2 (d1 x0 x1 x3) x1 x3)).trans ((e22 x0 x1 x3) : (i2 (d1 x0 x1 x3) x1 x3) = x0))
+  have e373 : ∀ (x0 x1 x2 : M), (i1 (i3 (d1 x0 x1 x2) x1)) = x0 := fun x0 x1 x2 => (((e37 (d1 x0 x1 x2) x1).symm : (i1 (i3 (d1 x0 x1 x2) x1)) = (i2 (d1 x0 x1 x2) x1 (i1 (i3 (d1 x0 x1 x2) x1)))).trans ((e359 x0 x1 x2 (i1 (i3 (d1 x0 x1 x2) x1))) : (i2 (d1 x0 x1 x2) x1 (i1 (i3 (d1 x0 x1 x2) x1))) = x0))
+  obtain ⟨d5, e383⟩ : ∃ d5 : M → M, ∀ (x0 : M), (d5 x0) = (i3 (d1 x0 x0 x0) x0) := ⟨fun x0 => (i3 (d1 x0 x0 x0) x0), fun x0 => rfl⟩
+  have e384 : ∀ (x0 : M), (op x0 x0) = (d5 x0) := fun x0 => (((e31 x0 x0).symm : (op x0 x0) = (i3 (d1 x0 x0 x0) x0)).trans ((e383 x0).symm : (i3 (d1 x0 x0 x0) x0) = (d5 x0)))
+  have e385 : ∀ (x0 : M), (i1 (d5 x0)) = x0 := fun x0 => (((congrArg (fun (h : M) => (i1 h)) (e383 x0)) : (i1 (d5 x0)) = (i1 (i3 (d1 x0 x0 x0) x0))).trans ((e373 x0 x0 x0) : (i1 (i3 (d1 x0 x0 x0) x0)) = x0))
+  have e398 : ∀ (x0 : M), (i3 (op (d5 x0) x0) x0) = x0 := fun x0 => (((((congrArg (fun (h : M) => (i3 (op (d5 x0) x0) h)) (e385 x0).symm) : (i3 (op (d5 x0) x0) x0) = (i3 (op (d5 x0) x0) (i1 (d5 x0)))).trans ((congrArg (fun (h : M) => (i3 (op (d5 x0) h) (i1 (d5 x0)))) (e385 x0).symm) : (i3 (op (d5 x0) x0) (i1 (d5 x0))) = (i3 (op (d5 x0) (i1 (d5 x0))) (i1 (d5 x0))))).trans ((e17 (d5 x0)) : (i3 (op (d5 x0) (i1 (d5 x0))) (i1 (d5 x0))) = (i1 (d5 x0)))).trans ((e385 x0) : (i1 (d5 x0)) = x0))
+  have e412 : ∀ (x0 x1 : M), (d3 (op (op x0 (d5 x1)) x1) x1) = x0 := fun x0 x1 => (((congrArg (fun (h : M) => (d3 (op (op x0 h) x1) x1)) (e384 x1).symm) : (d3 (op (op x0 (d5 x1)) x1) x1) = (d3 (op (op x0 (op x1 x1)) x1) x1)).trans ((e60 x0 x1 x1) : (d3 (op (op x0 (op x1 x1)) x1) x1) = x0))
+  have e417 : ∀ (x0 : M), (i3 (d5 x0) (d2 x0 x0)) = x0 := fun x0 => (((congrArg (fun (h : M) => (i3 h (d2 x0 x0))) (e384 x0).symm) : (i3 (d5 x0) (d2 x0 x0)) = (i3 (op x0 x0) (d2 x0 x0))).trans ((e80 x0 x0) : (i3 (op x0 x0) (d2 x0 x0)) = x0))
+  have e558 : ∀ (x0 x1 x2 : M), (op x0 (op x1 x2)) = (op x0 (d5 x1)) := fun x0 x1 x2 => (((congrArg (fun (h : M) => (op h (op x1 x2))) (e412 x0 x1).symm) : (op x0 (op x1 x2)) = (op (d3 (op (op x0 (d5 x1)) x1) x1) (op x1 x2))).trans ((e95 (op x0 (d5 x1)) x1 x2) : (op (d3 (op (op x0 (d5 x1)) x1) x1) (op x1 x2)) = (op x0 (d5 x1))))
+  have e826 : ∀ (x0 x1 : M), (op x0 x1) = (d5 x0) := fun x0 x1 => (((((e14 x0 (op x0 x1)).symm : (op x0 x1) = (i3 (op (op x0 (op x0 x1)) (op x0 x1)) x0)).trans ((congrArg (fun (h : M) => (i3 h x0)) (e558 (op x0 (op x0 x1)) x0 x1)) : (i3 (op (op x0 (op x0 x1)) (op x0 x1)) x0) = (i3 (op (op x0 (op x0 x1)) (d5 x0)) x0))).trans ((congrArg (fun (h : M) => (i3 (op h (d5 x0)) x0)) (e558 x0 x0 x1)) : (i3 (op (op x0 (op x0 x1)) (d5 x0)) x0) = (i3 (op (op x0 (d5 x0)) (d5 x0)) x0))).trans ((e14 x0 (d5 x0)) : (i3 (op (op x0 (d5 x0)) (d5 x0)) x0) = (d5 x0)))
+  have e847 : ∀ (x0 x1 : M), (d5 (d2 x0 x1)) = x0 := fun x0 x1 => (((e826 (d2 x0 x1) x1).symm : (d5 (d2 x0 x1)) = (op (d2 x0 x1) x1)).trans ((e53 x0 x1) : (op (d2 x0 x1) x1) = x0))
+  have e850 : ∀ (x0 x1 : M), (d2 x0 (i3 x0 x1)) = (d5 x1) := fun x0 x1 => (((e847 (d2 x0 (i3 x0 x1)) (i3 x0 x1)).symm : (d2 x0 (i3 x0 x1)) = (d5 (d2 (d2 x0 (i3 x0 x1)) (i3 x0 x1)))).trans ((congrArg (fun (h : M) => (d5 h)) (e244 x0 x1)) : (d5 (d2 (d2 x0 (i3 x0 x1)) (i3 x0 x1))) = (d5 x1)))
+  have e851 : ∀ (x0 x1 : M), (d2 x0 x1) = (i1 x0) := fun x0 x1 => (((e385 (d2 x0 x1)).symm : (d2 x0 x1) = (i1 (d5 (d2 x0 x1)))).trans ((congrArg (fun (h : M) => (i1 h)) (e847 x0 x1)) : (i1 (d5 (d2 x0 x1))) = (i1 x0)))
+  have e887 : ∀ (x0 : M), (i3 (d5 (d5 x0)) x0) = x0 := fun x0 => (((congrArg (fun (h : M) => (i3 h x0)) (e826 (d5 x0) x0).symm) : (i3 (d5 (d5 x0)) x0) = (i3 (op (d5 x0) x0) x0)).trans ((e398 x0) : (i3 (op (d5 x0) x0) x0) = x0))
+  have e893 : ∀ (x0 : M), (i3 (d5 x0) (i1 x0)) = x0 := fun x0 => (((congrArg (fun (h : M) => (i3 (d5 x0) h)) (e851 x0 x0).symm) : (i3 (d5 x0) (i1 x0)) = (i3 (d5 x0) (d2 x0 x0))).trans ((e417 x0) : (i3 (d5 x0) (d2 x0 x0)) = x0))
+  have e894 : ∀ (x0 : M), (d5 x0) = x0 := fun x0 => ((((e893 (d5 x0)).symm : (d5 x0) = (i3 (d5 (d5 x0)) (i1 (d5 x0)))).trans ((congrArg (fun (h : M) => (i3 (d5 (d5 x0)) h)) (e385 x0)) : (i3 (d5 (d5 x0)) (i1 (d5 x0))) = (i3 (d5 (d5 x0)) x0))).trans ((e887 x0) : (i3 (d5 (d5 x0)) x0) = x0))
+  have e903 : ∀ (x0 : M), (i1 x0) = x0 := fun x0 => (((congrArg (fun (h : M) => (i1 h)) (e894 x0).symm) : (i1 x0) = (i1 (d5 x0))).trans ((e385 x0) : (i1 (d5 x0)) = x0))
+  have e908 : ∀ (x0 x1 : M), x0 = x1 := fun x0 x1 => (((((e903 x0).symm : x0 = (i1 x0)).trans ((e851 x0 (i3 x0 x1)).symm : (i1 x0) = (d2 x0 (i3 x0 x1)))).trans ((e850 x0 x1) : (d2 x0 (i3 x0 x1)) = (d5 x1))).trans ((e894 x1) : (d5 x1) = x1))
+  intro ua ub
+  exact (e908 ua ua).symm.trans (e908 ua ub)
+#print axioms fincollapse

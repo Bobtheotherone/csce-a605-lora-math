@@ -1,0 +1,1 @@
+lrs+10_2:3_to=lpo:sil=16000:sp=arity:bd=all:ss=on:sgt=4_1

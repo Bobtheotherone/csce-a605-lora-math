@@ -1,0 +1,542 @@
+[
+{
+"file": "runs9/shift/E13102__sq.p",
+"id": "E13102",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E13102__cubeL.p",
+"id": "E13102",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E13102__cubeR.p",
+"id": "E13102",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E13102__Ld.p",
+"id": "E13102",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E13102__Rd.p",
+"id": "E13102",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E13102__pair.p",
+"id": "E13102",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E33273__sq.p",
+"id": "E33273",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E33273__cubeL.p",
+"id": "E33273",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E33273__cubeR.p",
+"id": "E33273",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E33273__Ld.p",
+"id": "E33273",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E33273__Rd.p",
+"id": "E33273",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E33273__pair.p",
+"id": "E33273",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E20911__sq.p",
+"id": "E20911",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E20911__cubeL.p",
+"id": "E20911",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E20911__cubeR.p",
+"id": "E20911",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E20911__Ld.p",
+"id": "E20911",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E20911__Rd.p",
+"id": "E20911",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E20911__pair.p",
+"id": "E20911",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E25087__sq.p",
+"id": "E25087",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E25087__cubeL.p",
+"id": "E25087",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E25087__cubeR.p",
+"id": "E25087",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E25087__Ld.p",
+"id": "E25087",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E25087__Rd.p",
+"id": "E25087",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E25087__pair.p",
+"id": "E25087",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23337__sq.p",
+"id": "E23337",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23337__cubeL.p",
+"id": "E23337",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23337__cubeR.p",
+"id": "E23337",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23337__Ld.p",
+"id": "E23337",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23337__Rd.p",
+"id": "E23337",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23337__pair.p",
+"id": "E23337",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23354__sq.p",
+"id": "E23354",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23354__cubeL.p",
+"id": "E23354",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23354__cubeR.p",
+"id": "E23354",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23354__Ld.p",
+"id": "E23354",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23354__Rd.p",
+"id": "E23354",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23354__pair.p",
+"id": "E23354",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23357__sq.p",
+"id": "E23357",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23357__cubeL.p",
+"id": "E23357",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23357__cubeR.p",
+"id": "E23357",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23357__Ld.p",
+"id": "E23357",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23357__Rd.p",
+"id": "E23357",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23357__pair.p",
+"id": "E23357",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23653__sq.p",
+"id": "E23653",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23653__cubeL.p",
+"id": "E23653",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23653__cubeR.p",
+"id": "E23653",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23653__Ld.p",
+"id": "E23653",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23653__Rd.p",
+"id": "E23653",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E23653__pair.p",
+"id": "E23653",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E17260__sq.p",
+"id": "E17260",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E17260__cubeL.p",
+"id": "E17260",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E17260__cubeR.p",
+"id": "E17260",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E17260__Ld.p",
+"id": "E17260",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E17260__Rd.p",
+"id": "E17260",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E17260__pair.p",
+"id": "E17260",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E28740__sq.p",
+"id": "E28740",
+"map": "sq",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E28740__cubeL.p",
+"id": "E28740",
+"map": "cubeL",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E28740__cubeR.p",
+"id": "E28740",
+"map": "cubeR",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E28740__Ld.p",
+"id": "E28740",
+"map": "Ld",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E28740__Rd.p",
+"id": "E28740",
+"map": "Rd",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E28740__pair.p",
+"id": "E28740",
+"map": "pair",
+"kind": "open finite side"
+},
+{
+"file": "runs9/shift/E9663__sq.p",
+"id": "E9663",
+"map": "sq",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E9663__cubeL.p",
+"id": "E9663",
+"map": "cubeL",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E9663__cubeR.p",
+"id": "E9663",
+"map": "cubeR",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E9663__Ld.p",
+"id": "E9663",
+"map": "Ld",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E9663__Rd.p",
+"id": "E9663",
+"map": "Rd",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E9663__pair.p",
+"id": "E9663",
+"map": "pair",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E36487__sq.p",
+"id": "E36487",
+"map": "sq",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E36487__cubeL.p",
+"id": "E36487",
+"map": "cubeL",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E36487__cubeR.p",
+"id": "E36487",
+"map": "cubeR",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E36487__Ld.p",
+"id": "E36487",
+"map": "Ld",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E36487__Rd.p",
+"id": "E36487",
+"map": "Rd",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/E36487__pair.p",
+"id": "E36487",
+"map": "pair",
+"kind": "POSITIVE control (finite side public)"
+},
+{
+"file": "runs9/shift/HFM241__sq.p",
+"id": "HFM241",
+"map": "sq",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM241__cubeL.p",
+"id": "HFM241",
+"map": "cubeL",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM241__cubeR.p",
+"id": "HFM241",
+"map": "cubeR",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM241__Ld.p",
+"id": "HFM241",
+"map": "Ld",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM241__Rd.p",
+"id": "HFM241",
+"map": "Rd",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM241__pair.p",
+"id": "HFM241",
+"map": "pair",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM310__sq.p",
+"id": "HFM310",
+"map": "sq",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM310__cubeL.p",
+"id": "HFM310",
+"map": "cubeL",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM310__cubeR.p",
+"id": "HFM310",
+"map": "cubeR",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM310__Ld.p",
+"id": "HFM310",
+"map": "Ld",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM310__Rd.p",
+"id": "HFM310",
+"map": "Rd",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM310__pair.p",
+"id": "HFM310",
+"map": "pair",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM105__sq.p",
+"id": "HFM105",
+"map": "sq",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM105__cubeL.p",
+"id": "HFM105",
+"map": "cubeL",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM105__cubeR.p",
+"id": "HFM105",
+"map": "cubeR",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM105__Ld.p",
+"id": "HFM105",
+"map": "Ld",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM105__Rd.p",
+"id": "HFM105",
+"map": "Rd",
+"kind": "NEGATIVE control (has a finite model)"
+},
+{
+"file": "runs9/shift/HFM105__pair.p",
+"id": "HFM105",
+"map": "pair",
+"kind": "NEGATIVE control (has a finite model)"
+}
+]

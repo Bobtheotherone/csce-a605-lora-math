@@ -1,0 +1,18 @@
+{"header": {"n": 2, "theory": "runs9/fms/E20911_ss_pure.p", "law": "", "consts": {"e": 0}, "extra": [], "vars": 38, "clauses": 110, "build_secs": 0.0}}
+{"cube": [0, 0, 0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1, 0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1, 0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1, 1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0, 0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0, 0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0, 1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1, 0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1, 0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1, 1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"done": {"UNSAT": 16, "SAT": 0, "SPLIT": 0}, "secs": 0.2}

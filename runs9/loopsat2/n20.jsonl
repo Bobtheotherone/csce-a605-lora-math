@@ -1,0 +1,10 @@
+{"n": 20, "cycles": [9, 5, 5], "mode": "P", "sb": true, "status": "UNSAT", "secs": 379.8, "limit": 10800.0, "end": "22:45:30"}
+{"n": 20, "cycles": [7, 7, 5], "mode": "P", "sb": true, "secs": 106.9, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "22:57:05"}
+{"n": 20, "cycles": [7, 6, 6], "mode": "P", "sb": true, "secs": 82.0, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "22:58:27"}
+{"n": 20, "cycles": [8, 6, 5], "mode": "P", "sb": true, "secs": 85.9, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "22:59:52"}
+{"n": 20, "cycles": [10, 9], "mode": "P", "sb": true, "secs": 107.8, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "23:01:40"}
+{"n": 20, "cycles": [11, 8], "mode": "P", "sb": true, "secs": 100.1, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "23:03:20"}
+{"n": 20, "cycles": [12, 7], "mode": "P", "sb": true, "secs": 91.4, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "23:04:52"}
+{"n": 20, "cycles": [13, 6], "mode": "P", "sb": true, "secs": 73.4, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "23:06:05"}
+{"n": 20, "cycles": [14, 5], "mode": "P", "sb": true, "secs": 68.1, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "23:07:13"}
+{"n": 20, "cycles": [19], "mode": "P", "sb": true, "secs": 157.3, "stats": {"UNSAT": 380, "SPLIT": 0, "SAT": 0}, "status": "UNSAT", "open_cubes": 0, "workers": 18, "cube_secs": 600.0, "end": "23:09:51"}

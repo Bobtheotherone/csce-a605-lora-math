@@ -1,0 +1,26 @@
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem fincollapse (M : Type) (op : M → M → M)
+    (hfin : ∀ f : M → M, (∀ b, ∃ a, f a = b) → ∀ a1 a2, f a1 = f a2 → a1 = a2)
+    (hinj : ∀ f : M → M, (∀ a1 a2, f a1 = f a2 → a1 = a2) → ∀ b, ∃ a, f a = b)
+    (e0 : ∀ (x0 x1 x2 : M), x0 = (op x1 (op x1 (op x1 (op x2 (op x0 x1)))))) :
+    ∀ ua ub : M, ua = ub := by
+  have e1 : ∀ (x0 x1 x2 : M), x0 = (op x1 (op x1 (op x1 (op x2 (op x0 x1))))) := e0
+  have j2 : ∀ (c910 c900 c901 : M), (op c900 c910) = (op c901 c910) → c900 = c901 := by
+    intro c910 c900 c901 hyp
+    have s2_3 : ∀ (x0 x1 x2 : M), (op x0 (op x0 (op x0 (op x1 (op x2 x0))))) = x2 := fun x0 x1 x2 => ((e1 x2 x0 x1).symm : (op x0 (op x0 (op x0 (op x1 (op x2 x0))))) = x2)
+    have s2_4 : (op c900 c910) = (op c901 c910) := (hyp : (op c900 c910) = (op c901 c910))
+    have s2_5 : c900 = c901 := ((((s2_3 c910 c900 c900).symm : c900 = (op c910 (op c910 (op c910 (op c900 (op c900 c910)))))).trans ((congrArg (fun (h : M) => (op c910 (op c910 (op c910 (op c900 h))))) s2_4) : (op c910 (op c910 (op c910 (op c900 (op c900 c910))))) = (op c910 (op c910 (op c910 (op c900 (op c901 c910))))))).trans ((s2_3 c910 c900 c901) : (op c910 (op c910 (op c910 (op c900 (op c901 c910))))) = c901))
+    exact (s2_5 : c900 = c901)
+  obtain ⟨i1, e2⟩ : ∃ i1 : M → M → M, ∀ (x1 x2 : M), (op (i1 x2 x1) x1) = x2 :=
+    ⟨fun x2 x1 => Classical.choose (hinj (fun (x0 : M) => (op x0 x1)) (fun a b h => j2 x1 a b h) x2), fun x1 x2 => Classical.choose_spec (hinj (fun (x0 : M) => (op x0 x1)) (fun a b h => j2 x1 a b h) x2)⟩
+  have e14 : ∀ (x0 x1 x2 : M), (op x0 (op x0 (op x0 (op x1 (op x2 x0))))) = x2 := fun x0 x1 x2 => ((e1 x2 x0 x1).symm : (op x0 (op x0 (op x0 (op x1 (op x2 x0))))) = x2)
+  have e15 : ∀ (x0 x1 : M), (op (i1 x0 x1) x1) = x0 := fun x0 x1 => ((e2 x1 x0) : (op (i1 x0 x1) x1) = x0)
+  obtain ⟨d1, e36⟩ : ∃ d1 : M → M → M → M, ∀ (x0 x1 x2 : M), (d1 x0 x1 x2) = (op x0 (op x1 (op x2 x0))) := ⟨fun x0 x1 x2 => (op x0 (op x1 (op x2 x0))), fun x0 x1 x2 => rfl⟩
+  have e37 : ∀ (x0 x1 x2 : M), (op x0 (op x1 (op x2 x0))) = (d1 x0 x1 x2) := fun x0 x1 x2 => ((e36 x0 x1 x2).symm : (op x0 (op x1 (op x2 x0))) = (d1 x0 x1 x2))
+  have e45 : ∀ (x0 x1 x2 : M), (d1 x0 (i1 x1 (op x2 x0)) x2) = (op x0 x1) := fun x0 x1 x2 => (((e37 x0 (i1 x1 (op x2 x0)) x2).symm : (d1 x0 (i1 x1 (op x2 x0)) x2) = (op x0 (op (i1 x1 (op x2 x0)) (op x2 x0)))).trans ((congrArg (fun (h : M) => (op x0 h)) (e15 x1 (op x2 x0))) : (op x0 (op (i1 x1 (op x2 x0)) (op x2 x0))) = (op x0 x1)))
+  have e838 : ∀ (x0 x1 x2 : M), (op x0 (op x0 (d1 x0 x1 x2))) = x2 := fun x0 x1 x2 => (((congrArg (fun (h : M) => (op x0 (op x0 h))) (e37 x0 x1 x2).symm) : (op x0 (op x0 (d1 x0 x1 x2))) = (op x0 (op x0 (op x0 (op x1 (op x2 x0)))))).trans ((e14 x0 x1 x2) : (op x0 (op x0 (op x0 (op x1 (op x2 x0))))) = x2))
+  have e852 : ∀ (x0 x1 x2 : M), (op x0 (op x0 (op x0 x1))) = x2 := fun x0 x1 x2 => (((congrArg (fun (h : M) => (op x0 (op x0 h))) (e45 x0 x1 x2).symm) : (op x0 (op x0 (op x0 x1))) = (op x0 (op x0 (d1 x0 (i1 x1 (op x2 x0)) x2)))).trans ((e838 x0 (i1 x1 (op x2 x0)) x2) : (op x0 (op x0 (d1 x0 (i1 x1 (op x2 x0)) x2))) = x2))
+  intro ua ub
+  exact (e852 ua ua ua).symm.trans (e852 ua ua ub)
+#print axioms fincollapse

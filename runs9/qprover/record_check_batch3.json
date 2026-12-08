@@ -1,0 +1,146 @@
+[
+ {
+  "id": "O0675",
+  "law": "x = ((y*(x*y))*((x*((z*w)*w))*x))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1493",
+  "law": "x = y*(x*(((z*y)*x)*((w*y)*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1668",
+  "law": "x = y*(y*((z*((w*x)*x))*(x*(z*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1537",
+  "law": "x = y*(x*((y*x)*((z*x)*((x*y)*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0377",
+  "law": "x = (((y*x)*(x*z))*(x*y))*(y*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1530",
+  "law": "x = y*(x*((y*(z*x))*(((w*z)*y)*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1593",
+  "law": "x = y*(x*(y*((z*x)*((x*(w*y))*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0993",
+  "law": "x = (y*(z*(x*z)))*(x*(z*(z*z)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0251",
+  "law": "x = (((y*(x*(x*z)))*x)*y)*((y*w)*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0870",
+  "law": "x = ((y*z)*(y*(z*z)))*((x*x)*z)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0212",
+  "law": "x = (((y*((x*(y*z))*(y*w)))*x)*y)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1323",
+  "law": "x = y*((x*(x*x))*((((z*y)*x)*y)*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0066",
+  "law": "x = ((((y*x)*(x*z))*(y*z))*x)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0279",
+  "law": "x = (((y*(x*z))*x)*(y*x))*((y*w)*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0172",
+  "law": "x = ((((y*z)*y)*x)*(y*w))*(y*(x*z))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1361",
+  "law": "x = y*((x*x)*((((z*w)*(w*x))*y)*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1513",
+  "law": "x = y*(x*((x*y)*((z*x)*((x*y)*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0278",
+  "law": "x = (((y*(x*z))*x)*(x*y))*((y*w)*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ }
+]

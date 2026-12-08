@@ -1,0 +1,9 @@
+lrs+10_2:3_to=lpo:sil=16000:sp=arity:bd=all:ss=on:sgt=4_1
+lrs+10_1_sil=2000:sos=on:sd=2:gtg=position:ss=on_1
+ott+1011_2_sil=4000:lsd=20:rp=on:sac=on:newcnf=on:kws=arity:er=filter_1
+ott+10_1_sil=8000:drc=ordering:urr=on:br=off:cond=on:s2a=on:gtg=position:ss=on:sgt=8_6
+lrs+10_16:1_bsr=unit_only:sil=2000:sp=reverse_frequency:lcm=predicate:avsq=on:bs=unit_only:kws=inv_frequency:gtg=exists_sym_3
+dis+1010_3_tgt=full:sil=2000:plsq=on:drc=off:fde=unused:sp=arity:acc=on:nwc=20:flr=on:avsqc=2:sac=on:s2pl=on:st=3:avsq=on:s2at=5:sd=10:avsqr=52993,1048576:gtg=exists_sym:ss=on_2
+dis+11_4_sil=4000:prc=on:fd=preordered:kws=arity_squared:av=off_6
+lrs+1011_32_tgt=full:sil=2000:alpa=true:st=5:sd=1:ss=on:er=filter:ssat=axiom_1
+ott+1010_1_to=lpo:sil=32000:fde=none:sos=on:urr=on:st=2.5:cts=off:sd=4:ins=10:gsp=on:ss=on_2

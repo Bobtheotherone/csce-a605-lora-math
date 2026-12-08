@@ -1,0 +1,1 @@
+20:59:33 E17260 n=12 STOPPED by hand after ~4120 s (row-0 cube tree diverging: depth-6 SPLIT 95 vs UNSAT 11); records kept in E17260_n12_D.jsonl for resume

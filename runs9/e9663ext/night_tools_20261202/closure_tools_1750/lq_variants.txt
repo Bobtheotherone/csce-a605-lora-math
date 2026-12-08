@@ -1,0 +1,12 @@
+Lq_rr1: Bb*Aa=P, Bb*P=B, R1*Aa=A, U*CU=P2, U*P2=Bb, R*CU=Aa, CU*A=B
+Lq_rr2r: Bb*Aa=P, Bb*P=B, R1*Aa=A, U*CU=P2, U*P2=Bb, R*CU=Aa, R3*W=A, CU*W=P3, CU*P3=B
+Lq_rr2u: Bb*Aa=P, Bb*P=B, R1*Aa=A, U*CU=P2, U*P2=Bb, R*CU=Aa, A*X3=K3, X3*K3=W, CU*W=P3, CU*P3=B
+Lq_ru1: Bb*Aa=P, Bb*P=B, R1*Aa=A, U*CU=P2, U*P2=Bb, Aa*X2=K2, X2*K2=CU, CU*A=B
+Lq_ru2r: Bb*Aa=P, Bb*P=B, R1*Aa=A, U*CU=P2, U*P2=Bb, Aa*X2=K2, X2*K2=CU, R3*W=A, CU*W=P3, CU*P3=B
+Lq_ru2u: Bb*Aa=P, Bb*P=B, R1*Aa=A, U*CU=P2, U*P2=Bb, Aa*X2=K2, X2*K2=CU, A*X3=K3, X3*K3=W, CU*W=P3, CU*P3=B
+Lq_ur1: Bb*Aa=P, Bb*P=B, A*X1=K1, X1*K1=Aa, U*CU=P2, U*P2=Bb, R*CU=Aa, CU*A=B
+Lq_ur2r: Bb*Aa=P, Bb*P=B, A*X1=K1, X1*K1=Aa, U*CU=P2, U*P2=Bb, R*CU=Aa, R3*W=A, CU*W=P3, CU*P3=B
+Lq_ur2u: Bb*Aa=P, Bb*P=B, A*X1=K1, X1*K1=Aa, U*CU=P2, U*P2=Bb, R*CU=Aa, A*X3=K3, X3*K3=W, CU*W=P3, CU*P3=B
+Lq_uu1: Bb*Aa=P, Bb*P=B, A*X1=K1, X1*K1=Aa, U*CU=P2, U*P2=Bb, Aa*X2=K2, X2*K2=CU, CU*A=B
+Lq_uu2r: Bb*Aa=P, Bb*P=B, A*X1=K1, X1*K1=Aa, U*CU=P2, U*P2=Bb, Aa*X2=K2, X2*K2=CU, R3*W=A, CU*W=P3, CU*P3=B
+Lq_uu2u: Bb*Aa=P, Bb*P=B, A*X1=K1, X1*K1=Aa, U*CU=P2, U*P2=Bb, Aa*X2=K2, X2*K2=CU, A*X3=K3, X3*K3=W, CU*W=P3, CU*P3=B

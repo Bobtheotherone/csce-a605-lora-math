@@ -1,0 +1,33 @@
+{"n": 16, "cycles": [15], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.3, "check": null}
+{"n": 16, "cycles": [10, 5], "mode": "M", "sb": true, "status": "UNSAT", "secs": 0.5, "check": null}
+{"n": 16, "cycles": [10, 5], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.6, "check": null}
+{"n": 16, "cycles": [15], "mode": "M", "sb": false, "status": "UNSAT", "secs": 0.6, "check": null}
+{"n": 16, "cycles": [15], "mode": "M", "sb": true, "status": "UNSAT", "secs": 0.8, "check": null}
+{"n": 16, "cycles": [9, 6], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.5, "check": null}
+{"n": 16, "cycles": [9, 6], "mode": "M", "sb": false, "status": "UNSAT", "secs": 0.9, "check": null}
+{"n": 16, "cycles": [9, 6], "mode": "M", "sb": true, "status": "UNSAT", "secs": 1.0, "check": null}
+{"n": 16, "cycles": [8, 7], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.4, "check": null}
+{"n": 16, "cycles": [10, 5], "mode": "M", "sb": false, "status": "UNSAT", "secs": 1.2, "check": null}
+{"n": 16, "cycles": [5, 5, 5], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.4, "check": null}
+{"n": 16, "cycles": [8, 7], "mode": "M", "sb": false, "status": "UNSAT", "secs": 0.8, "check": null}
+{"n": 16, "cycles": [5, 5, 5], "mode": "M", "sb": false, "status": "UNSAT", "secs": 0.7, "check": null}
+{"n": 16, "cycles": [5, 5, 5], "mode": "M", "sb": true, "status": "UNSAT", "secs": 0.7, "check": null}
+{"n": 16, "cycles": [8, 7], "mode": "M", "sb": true, "status": "UNSAT", "secs": 1.0, "check": null}
+{"n": 17, "cycles": [16], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.7, "check": null}
+{"n": 17, "cycles": [10, 6], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.3, "check": null}
+{"n": 17, "cycles": [11, 5], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.8, "check": null}
+{"n": 17, "cycles": [11, 5], "mode": "M", "sb": true, "status": "UNSAT", "secs": 1.2, "check": null}
+{"n": 17, "cycles": [9, 7], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.8, "check": null}
+{"n": 17, "cycles": [10, 6], "mode": "M", "sb": true, "status": "UNSAT", "secs": 2.0, "check": null}
+{"n": 17, "cycles": [10, 6], "mode": "M", "sb": false, "status": "UNSAT", "secs": 2.3, "check": null}
+{"n": 17, "cycles": [16], "mode": "M", "sb": true, "status": "UNSAT", "secs": 4.1, "check": null}
+{"n": 17, "cycles": [8, 8], "mode": "P", "sb": true, "status": "UNSAT", "secs": 1.5, "check": null}
+{"n": 17, "cycles": [9, 7], "mode": "M", "sb": true, "status": "UNSAT", "secs": 3.3, "check": null}
+{"n": 17, "cycles": [8, 8], "mode": "M", "sb": true, "status": "UNSAT", "secs": 2.4, "check": null}
+{"n": 17, "cycles": [9, 7], "mode": "M", "sb": false, "status": "UNSAT", "secs": 3.7, "check": null}
+{"n": 17, "cycles": [6, 5, 5], "mode": "M", "sb": true, "status": "UNSAT", "secs": 0.7, "check": null}
+{"n": 17, "cycles": [6, 5, 5], "mode": "P", "sb": true, "status": "UNSAT", "secs": 0.6, "check": null}
+{"n": 17, "cycles": [16], "mode": "M", "sb": false, "status": "UNSAT", "secs": 5.3, "check": null}
+{"n": 17, "cycles": [8, 8], "mode": "M", "sb": false, "status": "UNSAT", "secs": 4.8, "check": null}
+{"n": 17, "cycles": [11, 5], "mode": "M", "sb": false, "status": "UNSAT", "secs": 7.1, "check": null}
+{"n": 17, "cycles": [6, 5, 5], "mode": "M", "sb": false, "status": "UNSAT", "secs": 3.8, "check": null}

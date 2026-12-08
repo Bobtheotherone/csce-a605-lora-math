@@ -1,0 +1,645 @@
+[
+ {
+  "id": "O1268",
+  "law": "x = y*(((z*y)*x)*(((x*x)*x)*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1217",
+  "law": "x = y*(((y*(y*x))*(x*(z*z)))*(z*z))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1411",
+  "law": "x = y*((y*(x*y))*(x*((z*y)*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1272",
+  "law": "x = y*(((z*y)*x)*((x*(w*(x*w)))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0599",
+  "law": "x = ((y*((x*z)*(x*y)))*(y*x))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0549",
+  "law": "x = ((y*((x*((z*x)*w))*x))*(x*y))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0590",
+  "law": "x = ((y*((x*y)*((x*y)*(z*w))))*x)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0903",
+  "law": "x = (y*(((y*z)*(y*(z*y)))*x))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1684",
+  "law": "x = y*(y*(x*((z*(((w*x)*x)*x))*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0257",
+  "law": "x = (((y*(x*(z*w)))*(x*(y*z)))*x)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1448",
+  "law": "x = y*((y*x)*(z*(z*(y*(x*z)))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0541",
+  "law": "x = ((y*(((y*x)*(x*x))*z))*(x*y))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0658",
+  "law": "x = ((y*(x*(y*z)))*(y*(y*x)))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1686",
+  "law": "x = y*(y*(x*((z*(((w*z)*x)*x))*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0876",
+  "law": "x = (y*z)*(x*(z*(z*(w*((z*x)*z)))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1142",
+  "law": "x = (y*z)*((y*x)*((z*z)*(x*z)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0272",
+  "law": "x = (((y*(x*z))*((x*y)*y))*x)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1667",
+  "law": "x = y*(y*((z*(((w*z)*x)*x))*(x*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0061",
+  "law": "x = ((((y*x)*((x*(y*z))*w))*x)*y)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0886",
+  "law": "x = (y*(((x*y)*(z*x))*(x*z)))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1665",
+  "law": "x = y*(y*((y*x)*((z*(x*x))*(x*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1572",
+  "law": "x = y*(x*(y*(((z*(w*z))*x)*(w*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1674",
+  "law": "x = y*(y*((z*x)*((z*((w*x)*x))*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1444",
+  "law": "x = y*((y*x)*(x*((z*(z*x))*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1250",
+  "law": "x = y*(((z*(y*y))*x)*((x*(w*x))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0882",
+  "law": "x = (y*((((z*x)*x)*x)*(z*y)))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1475",
+  "law": "x = y*((z*x)*(y*(((w*z)*x)*(x*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1387",
+  "law": "x = y*((x*y)*(x*(y*((z*y)*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1182",
+  "law": "x = y*((((z*w)*w)*x)*(y*(x*(w*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0244",
+  "law": "x = (((y*((y*z)*x))*y)*(y*x))*y",
+  "verdict": "IMPLIED",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": [
+   "candidate is an instance of ETP order-5 E9337 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = y*((x*y)*(y*(z*y)))",
+   "candidate is an instance of ETP order-5 E36867 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = (((y*z)*y)*(y*x))*y"
+  ]
+ },
+ {
+  "id": "O0769",
+  "law": "x = ((y*(z*x))*((x*(y*y))*x))*(y*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0038",
+  "law": "x = ((((y*(x*z))*(x*z))*y)*x)*(y*w)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0874",
+  "law": "x = (y*z)*(x*(z*(z*((w*x)*z))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1673",
+  "law": "x = y*(y*((z*(y*x))*(x*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1535",
+  "law": "x = y*(x*((y*z)*(((w*(z*w))*x)*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1400",
+  "law": "x = y*((y*((y*z)*x))*(y*(x*(z*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0807",
+  "law": "x = ((y*x)*(y*((x*(x*z))*z)))*z",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0264",
+  "law": "x = (((y*(x*y))*(x*z))*(y*(y*x)))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1666",
+  "law": "x = y*(y*((z*(((w*w)*x)*x))*(x*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1576",
+  "law": "x = y*(x*(y*(((z*w)*(w*x))*(y*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0703",
+  "law": "x = ((y*(y*((x*y)*z)))*(x*(w*w)))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1430",
+  "law": "x = y*((y*x)*((z*(x*y))*(x*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0037",
+  "law": "x = ((((y*(x*y))*z)*x)*(z*x))*z",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1126",
+  "law": "x = (y*z)*(x*(y*(z*(x*z))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0274",
+  "law": "x = (((y*(x*z))*(x*(x*z)))*y)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0568",
+  "law": "x = ((y*((x*(z*w))*x))*(x*y))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0634",
+  "law": "x = ((y*(z*x))*(y*((x*w)*(w*z))))*w",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0690",
+  "law": "x = ((y*(x*z))*(y*(y*x)))*(y*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0566",
+  "law": "x = ((y*((x*(z*w))*(x*y)))*(y*x))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1433",
+  "law": "x = y*((y*x)*((z*(z*x))*(x*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0259",
+  "law": "x = (((y*(x*(z*y)))*((x*y)*y))*x)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0213",
+  "law": "x = (((y*((x*(y*z))*(w*w)))*x)*y)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0389",
+  "law": "x = (((y*x)*(y*z))*(((x*y)*y)*x))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1252",
+  "law": "x = y*(((z*(z*y))*x)*((x*(w*x))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0359",
+  "law": "x = (((y*x)*((x*x)*z))*y)*(y*y)",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1424",
+  "law": "x = y*((y*x)*((x*(z*x))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1340",
+  "law": "x = y*((x*(y*x))*((z*(x*(y*x)))*y))",
+  "verdict": "IMPLIED",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": [
+   "candidate is an instance of ETP order-5 E11081 (Austin: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | Trace-Tree v3 (arXiv 2609.05690): certified Austin (abstract-level list held in record5) | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = y*((x*(y*x))*(z*y))",
+   "candidate is an instance of ETP order-5 E35036 (Austin: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | Trace-Tree v3 (arXiv 2609.05690): certified Austin (abstract-level list held in record5) | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = ((y*z)*((x*y)*x))*y"
+  ]
+ },
+ {
+  "id": "O1574",
+  "law": "x = y*(x*(y*(((z*(z*w))*x)*(w*y))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0443",
+  "law": "x = (((y*y)*x)*((y*y)*(x*(z*x))))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0642",
+  "law": "x = ((y*(x*((y*z)*x)))*(y*x))*y",
+  "verdict": "IMPLIED",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": [
+   "candidate is an instance of ETP order-5 E10218 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = y*((x*y)*((z*x)*y))",
+   "candidate is an instance of ETP order-5 E35685 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = ((y*(x*z))*(y*x))*y"
+  ]
+ },
+ {
+  "id": "O0530",
+  "law": "x = ((y*(((x*x)*z)*(x*x)))*(x*y))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0045",
+  "law": "x = ((((y*(x*z))*y)*z)*x)*z",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1445",
+  "law": "x = y*((y*x)*(x*(y*((z*x)*z))))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1376",
+  "law": "x = y*((x*y)*(((x*(z*y))*y)*y))",
+  "verdict": "IMPLIED",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": [
+   "candidate is an instance of ETP order-5 E10222 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = y*((x*y)*((z*y)*y))",
+   "candidate is an instance of ETP order-5 E35836 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = ((y*(y*z))*(y*x))*y"
+  ]
+ },
+ {
+  "id": "O1419",
+  "law": "x = y*((y*x)*((x*((z*x)*x))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0693",
+  "law": "x = ((y*(y*(((x*z)*y)*(z*w))))*x)*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0030",
+  "law": "x = ((((y*((x*z)*z))*x)*y)*y)*y",
+  "verdict": "IMPLIED",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": [
+   "candidate is an instance of ETP order-5 E5093 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = y*(y*(y*(x*(z*y))))",
+   "candidate is an instance of ETP order-5 E41179 (claimed, unrefereed: ETP Table 20.2: finite models trivial, infinite side open in the blueprint | YanbiaoLab/Order5-Austin-Law-Proofs: nontrivial infinite model claimed (unrefereed)) [model]: x = ((((y*z)*x)*y)*y)*y",
+   "candidate is an instance of web row E2: teorth/equational_theories commit dbc9a2bf (paper/conclusions.tex, +1/-1), statu [model]: x = y*(y*(y*(x*(z*y))))",
+   "candidate is an instance of web row E2 (E5093): teorth/equational_theories commit dbc9a2bf (paper/conclusions.tex, +1/-1), statu [model]: x = y*(y*(y*(x*(z*y))))",
+   "candidate is an instance of web row Z4: Lean Zulip, Equational > 'A countably infinite model of Equation 5093' (vkg 2026 [model]: x = y \u25c7 (y \u25c7 (y \u25c7 (x \u25c7 (z \u25c7 y))))",
+   "candidate is an instance of web row Z4 (E5093): Lean Zulip, Equational > 'A countably infinite model of Equation 5093' (vkg 2026 [model]: x = y*(y*(y*(x*(z*y))))"
+  ]
+ },
+ {
+  "id": "O0095",
+  "law": "x = ((((y*y)*(x*x))*(y*y))*(x*z))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0742",
+  "law": "x = ((y*(y*x))*(y*(x*z)))*z",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1629",
+  "law": "x = y*(y*(((x*(x*z))*(z*x))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1209",
+  "law": "x = y*(((y*(y*(x*x)))*(x*z))*(z*z))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0804",
+  "law": "x = ((y*x)*((z*y)*(x*z)))*z",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0143",
+  "law": "x = ((((y*z)*(x*z))*(x*x))*(y*x))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1688",
+  "law": "x = y*(y*(x*((z*(x*((w*z)*x)))*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O0529",
+  "law": "x = ((y*(((x*x)*z)*(x*w)))*(x*y))*y",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1412",
+  "law": "x = y*((y*(x*z))*(x*((z*y)*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1671",
+  "law": "x = y*(y*((z*(x*(x*z)))*(x*y)))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ },
+ {
+  "id": "O1240",
+  "law": "x = y*(((z*(x*y))*x)*((x*(w*x))*y))",
+  "verdict": "NO PUBLIC RECORD FOUND",
+  "official": "ALPS OPEN (unclassified at release 2026-08-16)",
+  "listed": [],
+  "implied": []
+ }
+]

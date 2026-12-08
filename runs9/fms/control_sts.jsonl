@@ -1,0 +1,49 @@
+{"header": {"n": 5, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 145, "clauses": 680, "build_secs": 0.0}}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2], "status": "UNSAT", "secs": 0.0}
+{"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 0.1}
+{"header": {"n": 6, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 246, "clauses": 1272, "build_secs": 0.0}}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2], "status": "UNSAT", "secs": 0.0}
+{"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 0.1}
+{"header": {"n": 7, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 385, "clauses": 2177, "build_secs": 0.0}}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5], [2, 1, 0, 6, 5, 4, 3], [1, 0, 2, 5, 6, 3, 4], [4, 6, 5, 3, 0, 2, 1], [3, 5, 6, 0, 4, 1, 2], [6, 4, 3, 2, 1, 5, 0], [5, 3, 4, 1, 2, 0, 6]], "law_ok": true}
+{"FOUND": {"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5], [2, 1, 0, 6, 5, 4, 3], [1, 0, 2, 5, 6, 3, 4], [4, 6, 5, 3, 0, 2, 1], [3, 5, 6, 0, 4, 1, 2], [6, 4, 3, 2, 1, 5, 0], [5, 3, 4, 1, 2, 0, 6]], "law_ok": true}}
+{"header": {"n": 8, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 568, "clauses": 3488, "build_secs": 0.0}}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2], "status": "UNSAT", "secs": 0.0}
+{"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 0.1}
+{"header": {"n": 9, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 801, "clauses": 5310, "build_secs": 0.0}}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5, 8, 7], [2, 1, 0, 8, 5, 4, 7, 6, 3], [1, 0, 2, 6, 7, 8, 3, 4, 5], [4, 8, 6, 3, 0, 7, 2, 5, 1], [3, 5, 7, 0, 4, 1, 8, 2, 6], [6, 4, 8, 7, 1, 5, 0, 3, 2], [5, 7, 3, 2, 8, 0, 6, 1, 4], [8, 6, 4, 5, 2, 3, 1, 7, 0], [7, 3, 5, 1, 6, 2, 4, 0, 8]], "law_ok": true}
+{"FOUND": {"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5, 8, 7], [2, 1, 0, 8, 5, 4, 7, 6, 3], [1, 0, 2, 6, 7, 8, 3, 4, 5], [4, 8, 6, 3, 0, 7, 2, 5, 1], [3, 5, 7, 0, 4, 1, 8, 2, 6], [6, 4, 8, 7, 1, 5, 0, 3, 2], [5, 7, 3, 2, 8, 0, 6, 1, 4], [8, 6, 4, 5, 2, 3, 1, 7, 0], [7, 3, 5, 1, 6, 2, 4, 0, 8]], "law_ok": true}}
+{"header": {"n": 7, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 385, "clauses": 1883, "build_secs": 0.0}}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5], [2, 1, 0, 6, 5, 4, 3], [1, 0, 2, 5, 6, 3, 4], [4, 6, 5, 3, 0, 2, 1], [3, 5, 6, 0, 4, 1, 2], [6, 4, 3, 2, 1, 5, 0], [5, 3, 4, 1, 2, 0, 6]], "law_ok": true}
+{"FOUND": {"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5], [2, 1, 0, 6, 5, 4, 3], [1, 0, 2, 5, 6, 3, 4], [4, 6, 5, 3, 0, 2, 1], [3, 5, 6, 0, 4, 1, 2], [6, 4, 3, 2, 1, 5, 0], [5, 3, 4, 1, 2, 0, 6]], "law_ok": true}}
+{"header": {"n": 9, "theory": "", "law": "x = x*(x*x)", "consts": {}, "extra": ["m(X,X) = X", "m(X,Y) = m(Y,X)", "m(X,m(X,Y)) = Y"], "vars": 801, "clauses": 4662, "build_secs": 0.0}}
+{"cube": [0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5, 8, 7], [2, 1, 0, 8, 5, 4, 7, 6, 3], [1, 0, 2, 6, 7, 8, 3, 4, 5], [4, 8, 6, 3, 0, 7, 2, 5, 1], [3, 5, 7, 0, 4, 1, 8, 2, 6], [6, 4, 8, 7, 1, 5, 0, 3, 2], [5, 7, 3, 2, 8, 0, 6, 1, 4], [8, 6, 4, 5, 2, 3, 1, 7, 0], [7, 3, 5, 1, 6, 2, 4, 0, 8]], "law_ok": true}
+{"FOUND": {"cube": [0, 2], "status": "SAT", "secs": 0.0, "table": [[0, 2, 1, 4, 3, 6, 5, 8, 7], [2, 1, 0, 8, 5, 4, 7, 6, 3], [1, 0, 2, 6, 7, 8, 3, 4, 5], [4, 8, 6, 3, 0, 7, 2, 5, 1], [3, 5, 7, 0, 4, 1, 8, 2, 6], [6, 4, 8, 7, 1, 5, 0, 3, 2], [5, 7, 3, 2, 8, 0, 6, 1, 4], [8, 6, 4, 5, 2, 3, 1, 7, 0], [7, 3, 5, 1, 6, 2, 4, 0, 8]], "law_ok": true}}

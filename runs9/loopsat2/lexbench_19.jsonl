@@ -1,0 +1,34 @@
+/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/p9/loopsat2.py:202: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  For every σ in C(λ) \ {id}: row f1 of T <=_lex row f1 of σ(T), where σ(T)[a][b] = σ(T[σ⁻¹a][σ⁻¹b]), so row f1 of
+/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/p9/loopsat2.py:202: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  For every σ in C(λ) \ {id}: row f1 of T <=_lex row f1 of σ(T), where σ(T)[a][b] = σ(T[σ⁻¹a][σ⁻¹b]), so row f1 of
+/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/p9/loopsat2.py:202: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  For every σ in C(λ) \ {id}: row f1 of T <=_lex row f1 of σ(T), where σ(T)[a][b] = σ(T[σ⁻¹a][σ⁻¹b]), so row f1 of
+/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/p9/loopsat2.py:202: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  For every σ in C(λ) \ {id}: row f1 of T <=_lex row f1 of σ(T), where σ(T)[a][b] = σ(T[σ⁻¹a][σ⁻¹b]), so row f1 of
+/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/p9/loopsat2.py:202: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  For every σ in C(λ) \ {id}: row f1 of T <=_lex row f1 of σ(T), where σ(T)[a][b] = σ(T[σ⁻¹a][σ⁻¹b]), so row f1 of
+/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/p9/loopsat2.py:202: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  For every σ in C(λ) \ {id}: row f1 of T <=_lex row f1 of σ(T), where σ(T)[a][b] = σ(T[σ⁻¹a][σ⁻¹b]), so row f1 of
+{"n": 19, "cycles": [6, 6, 6], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 22.4}
+{"n": 19, "cycles": [9, 9], "mode": "P", "sb": "lex", "status": "UNSAT", "secs": 34.1}
+{"n": 19, "cycles": [9, 9], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 63.2}
+{"n": 19, "cycles": [6, 6, 6], "mode": "P", "sb": "lex", "status": "UNSAT", "secs": 116.8}
+{"n": 19, "cycles": [18], "mode": "P", "sb": "lex", "status": "UNSAT", "secs": 131.2}
+{"n": 19, "cycles": [18], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 249.8}
+{"n": 19, "cycles": [6, 6, 6], "mode": "P", "sb": "lex:200:6", "status": "UNSAT", "secs": 27.7}
+{"n": 19, "cycles": [6, 6, 6], "mode": "P", "sb": "lex::5", "status": "UNSAT", "secs": 32.4}
+{"n": 19, "cycles": [9, 9], "mode": "P", "sb": "lex::5", "status": "UNSAT", "secs": 33.3}
+{"n": 19, "cycles": [6, 6, 6], "mode": "P", "sb": "lex:120:", "status": "UNSAT", "secs": 47.1}
+{"n": 19, "cycles": [6, 6, 6], "mode": "P", "sb": "lex:60:4", "status": "UNSAT", "secs": 63.9}
+{"n": 19, "cycles": [18], "mode": "P", "sb": "lex::5", "status": "UNSAT", "secs": 197.4}
+{"n": 19, "cycles": [8, 5, 5], "mode": "P", "sb": "lex:200:6", "status": "UNSAT", "secs": 17.6}
+{"n": 19, "cycles": [7, 6, 5], "mode": "P", "sb": "lex:200:6", "status": "UNSAT", "secs": 24.2}
+{"n": 19, "cycles": [8, 5, 5], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 29.3}
+{"n": 19, "cycles": [12, 6], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 46.3}
+{"n": 19, "cycles": [7, 6, 5], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 47.8}
+{"n": 19, "cycles": [13, 5], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 53.2}
+{"n": 19, "cycles": [12, 6], "mode": "P", "sb": "lex", "status": "UNSAT", "secs": 68.8}
+{"n": 19, "cycles": [13, 5], "mode": "P", "sb": "lex", "status": "UNSAT", "secs": 77.3}
+{"n": 19, "cycles": [10, 8], "mode": "P", "sb": "True", "status": "UNSAT", "secs": 79.9}
+{"n": 19, "cycles": [10, 8], "mode": "P", "sb": "lex", "status": "UNSAT", "secs": 80.0}

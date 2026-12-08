@@ -1,0 +1,8 @@
+{"header": {"n": 6, "theory": "runs9/fms/E23357_red.p", "law": "x = ((y*x)*y)*(x*(y*z))", "consts": {}, "extra": [], "vars": 714, "clauses": 21030, "build_secs": 0.0}}
+{"cube": [1, 2, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2, 3], "status": "UNSAT", "secs": 0.0}
+{"done": {"UNSAT": 2, "SAT": 0, "SPLIT": 0}, "secs": 0.1}
+{"header": {"n": 7, "theory": "runs9/fms/E23357_red.p", "law": "x = ((y*x)*y)*(x*(y*z))", "consts": {}, "extra": [], "vars": 1120, "clauses": 43624, "build_secs": 0.1}}
+{"cube": [1, 2, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [1, 2, 3], "status": "UNSAT", "secs": 0.0}
+{"done": {"UNSAT": 2, "SAT": 0, "SPLIT": 0}, "secs": 0.2}

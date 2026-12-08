@@ -1,0 +1,24 @@
+{
+ "written": "2026-12-01 16:05:24",
+ "name": "big1",
+ "rows": 2334,
+ "train": 2008,
+ "held_out": 326,
+ "train_laws": 1856,
+ "held_out_laws": 326,
+ "train_by_kind": {
+  "lean-verified model (hard tier)": 1234,
+  "lean-verified model (ALPS-OPEN)": 422,
+  "mask": 14,
+  "archive": 231,
+  "repair": 9,
+  "instance": 40,
+  "implication": 58
+ },
+ "dropped": {},
+ "note": "every row is a certified program (rule A3): programs whose Lean model file compiled on 2026-12-01, plus the development rows of devA; the classes of the twelve named order-five laws are excluded",
+ "sha256": {
+  "rows_train.json": "5a5cd88f0bf359dc81e9c9b03539bbd1fd5a965e7a2180c70dae7078a8dd6947",
+  "rows_heldout.json": "b57005e56b0baa3af1bba80bd0b9cd3191276f0b39501e3c46b87b82a3616f4a"
+ }
+}

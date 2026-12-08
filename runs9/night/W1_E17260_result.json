@@ -1,0 +1,86 @@
+{
+ "E17260": {
+  "id": "E17260",
+  "headline": "Not settled, but the finite side of E17260 is reduced to one case: a finite model with an idempotent, with injective or surjective squaring, with g(z,x)=z*(x*(z*z)) independent of z, or with all right-translation images of equal size is trivial (machine-checked), so a nontrivial finite model must have no idempotent, non-injective non-surjective squaring, and no square of the form z*(x*(z*z)).",
+  "settled": false,
+  "claims": [
+   {
+    "statement": "SQ: any model of E17260 (finite or infinite) in which every element is a square is trivial.",
+    "status": "machine-proved",
+    "evidence": "TPTP /home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/runs9/night/E17260/c9_sqrt_only.p ; output /home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/runs9/vmrun/E17260_c9_sqrt_only.twee.out (RESULT: Unsatisfiable). The only extra axiom m(r(X),r(X))=X is the hypothesis itself. Consequence: in a finite model, injective squaring implies surjective squaring implies trivial."
+   },
+   {
+    "statement": "In any model with an idempotent e, squaring is injective: x = s*(s*(s*((e*((s*s)*e))*(s*s)))) with s = x*x.",
+    "status": "machine-proved",
+    "evidence": "TPTP .../runs9/night/E17260/c7_idem_sqinj.p ; output .../runs9/vmrun/E17260_c7_idem_sqinj.twee.out (Unsatisfiable; purely equational). Hand proof, with g(z,x)=z*(x*(z*z)): (i) (x*e)*e=e (law y:=x,x:=e,z:=e). (ii) with t=x*e, (u*t)*e=t for all u (law x:=t,z:=e). (iii) f=e*t has f*e=t, so g(e,f)=f; rule 2 [x*g(z',g(z,x))=g(z,x)] gives f*f=f; so e*(x*e) is an idempotent in G_x for every x. (iv) for any p take f=e*(p*e): (u*p)*f=p, so g(f,u*p)=f*p=:h for all u. (v) with p=x*(z*z): x => z*p => h, so rule 2 gives g(z,x)=x*h, which depends on z only through z*z. (vi) g(x,s)=x*(s*s)=s*h(s*s), g(s,x)=s*g(x,s), and the law with y:=x, z:=s gives x=s*g(s,x)."
+   },
+   {
+    "statement": "THEOREM ID: every finite model of E17260 that contains an idempotent is trivial.",
+    "status": "machine-proved",
+    "evidence": "TPTP .../runs9/night/E17260/c8_idem_sqrt.p ; output .../runs9/vmrun/E17260_c8_idem_sqrt.twee.out (Unsatisfiable). Axioms: law; m(e,e)=e (hypothesis); m(r(X),r(X))=X, sound for finite models with an idempotent because squaring is injective there (c7) and hence onto. Independently: c7 + finiteness + c9."
+   },
+   {
+    "statement": "Two equational lemmas: (a) if a square c*c equals d*(t*(d*d)) then c*t is idempotent; (b) if y*x = z*(x*(z*z)) then (y*x)*y is idempotent.",
+    "status": "machine-proved",
+    "evidence": "(a) .../runs9/night/E17260/c10_square_in_G.p -> .../runs9/vmrun/E17260_c10_square_in_G.twee.out (Unsatisfiable). (b) .../runs9/night/E17260/c11_C_meets_G.p -> .../runs9/vmrun/E17260_c11_C_meets_G.twee.out (Unsatisfiable). Only the law and the stated hypothesis are used."
+   },
+   {
+    "statement": "COROLLARY (where a nontrivial finite model must live). In a nontrivial finite model: no idempotent; squaring is neither injective nor surjective; no square is of the form z*(x*(z*z)); y*x != z*(x*(z*z)) for all x,y,z; c is never in M*(c*c); no map g_z has a fixed point or a 2-cycle, so |Im g_z| >= 3 and |M*s| >= 3 for every square s; there are at least 4 squares.",
+    "status": "hand-derived",
+    "evidence": "From ID, SQ, c10, c11. c in M*(c*c), say c=y*(c*c), gives g(c,y)=c*c, a square in Im g, hence an idempotent (c10). A fixed point w=g(z,w) is idempotent by rule 2. A 2-cycle x=>w=>x gives x*x=w (rule 2), a square in Im g. Squaring has periodic points; period 1 is an idempotent; period 2 (s0^2=s1, s1^2=s0) gives g(s0,s1)=s0*(s1*s1)=s1, so s1 is idempotent. So there is a squaring cycle of length >=3. If there were exactly 3 squares s0,s1,s2 (a 3-cycle): for a square s no c in M*s has c*c=s (previous point) or c*c=s*s (take a root x of s, a=x*(s*s)=g(x,s); then c*a=s by the law and c*a=g(c,x), a square in Im g). Hence M*s_i lies in A_{i-1}, where A_j is the set of square roots of s_j. The map x -> x*s_{i+1} is injective on A_i (two roots of s_i have disjoint G-sets), with values g(x,s_i), which are non-squares, inside M*s_{i+1}, hence inside A_i minus squares. But s_{i-1} is a square in A_i: pigeonhole contradiction."
+   },
+   {
+    "statement": "A model in which every right translation is onto is trivial; a model in which every left translation is bijective is trivial (so: finite and left-cancellative implies trivial).",
+    "status": "machine-proved",
+    "evidence": ".../runs9/night/E17260/c3_rightcanc.p -> .../runs9/vmrun/E17260_c3_rightcanc.twee.out (Unsatisfiable); .../runs9/night/E17260/c1_leftcanc.p -> .../runs9/vmrun/E17260_c1_leftcanc.twee.out (Unsatisfiable). The division axioms are the stated hypotheses."
+   },
+   {
+    "statement": "D1: a finite model in which g(z,x)=z*(x*(z*z)) does not depend on z is trivial.",
+    "status": "machine-proved",
+    "evidence": ".../runs9/night/E17260/c6_d1_sqrt.p -> .../runs9/vmrun/E17260_c6_d1_sqrt.twee.out (Unsatisfiable). Axioms: law; g(z,x)=gam(x) (hypothesis); m(r(X),r(X))=X, sound by hand: gam(x*x)=x*((x*x)*(x*x)) and gam(x)=(x*x)*(x*((x*x)*(x*x)))=(x*x)*gam(x*x), and x=(x*x)*gam(x), so x is a function of x*x; squaring is injective, hence onto in a finite model."
+   },
+   {
+    "statement": "The hypothesis 'g(z,x) independent of z' alone does not force triviality; neither does the identity T2 alone, nor a squaring 3-cycle s0->s1->s2->s0 (which also does not collapse s0=s1).",
+    "status": "refuted",
+    "evidence": "Twee completes each theory to a finite convergent system without proving the goal (RESULT: Satisfiable): .../c2_gconst.p -> .../runs9/vmrun/E17260_c2_gconst.twee.out ; .../c4_regular_T2.p -> .../runs9/vmrun/E17260_c4_regular_T2.twee.out ; .../e1t_sqperiod3_twee.p -> .../runs9/vmrun/E17260_e1t_sqperiod3.twee.out. So periodicity of squaring cannot by itself produce an idempotent; the remaining case needs counting."
+   },
+   {
+    "statement": "THEOREM R: a finite model in which all right translations R_x (y -> y*x) have images of the same size k is trivial. Also: if the minimum of |M*x| over x is attained at a square, the model is of this kind.",
+    "status": "machine-proved",
+    "evidence": "Machine part: .../runs9/night/E17260/c4b_regular_full.p -> .../runs9/vmrun/E17260_c4b_regular_full.vampire.out (SZS Theorem; uses law, T2, T3, T5). Hand part (soundness of T2, T3, T5). Notation: C_x=M*x, G_x={g(z,x)}, x=>v iff v in G_x, in(v)={x: x=>v}, g_z=g(z,.), W_z=Im g_z, F_w=g_z^{-1}(w). Facts from the law: c in C_x and v in G_x give c*v=x; x=>v gives x in C_v; so for fixed v the sets C_x (x in in(v)) are pairwise disjoint, R_v maps C_x to x, and in(v) lies in C_v. Hence (I2) n >= sum_{x in in(v)}|C_x| + |C_v| - |in(v)|. Also M is the disjoint union of F_w (w in W_z), F_w lies in in(w), and |W_z| <= |C_{zz}|. If all |C_x|=k (k=1 is trivial: x*y=phi(y), law reads x=phi^4(z)): I2 gives |in(v)| <= (n-k)/(k-1), and n <= sum_{w in W_z}|in(w)| <= k*k, while n/k <= max|in(w)| <= (n-k)/(k-1) gives k^2 <= n. So n=k^2 and everything is tight: F_w=in(w)=C_w for w in W_z (T2: g(z,y*g(z,x))=g(z,x)); for v in Im g the C_x (x in C_v) partition M, so u is in C_{u*v} (T3); every c lies in some C_x with x in F_w (T5). Second statement: if k=min|C_x|=|C_s|, s=z*z, then |in(w)|*k <= n by I2, and n <= sum_{W_z}|in(w)| <= |W_z|*n/k <= n forces |C_x|=k for every x."
+   },
+   {
+    "statement": "No identity f(h(x))=x with one-place term maps f,h (other variables as parameters, neither the identity) holds in the equational theory of E17260. This is why the Dedekind (injective iff surjective) axioms for term maps saturate.",
+    "status": "hand-derived",
+    "evidence": "Use the convergent system R1: (y*x)*(z*(x*(z*z)))->x, R2: x*(y*((z*(x*(z*z)))*(y*y)))->z*(x*(z*z)). Let T=A*B have normal form x, where a proper subterm U of T contains every occurrence of x. Normalise A and B first. A root step by R2 yields a subterm of its left side, already normal, so the last step is R1 at the root: nf(A)=Y*x and nf(B)=Z*(x*(Z*Z)). Rewriting never creates variable occurrences, so x occurs in both A and B; no proper subterm contains all occurrences. Contradiction."
+   },
+   {
+    "statement": "NORMALISATION and DELETION lemmas (sound reduction for SAT). If E17260 has a nontrivial model on n elements, it has one on the same set in which every cell (y,x) satisfies y*x=x*x, or x is a square, or x in M*(y*y), or x in G_{y*x}. In such a model of least size every element is a square, or of the form x*(z*z), or of the form z*(x*(z*z)). Equivalently the law may be replaced by its instances (a) (x*x)*g(z,x)=x, (b) x*g(z',g(z,x))=g(z,x), (c) g(z,x)*g(z',x*(z*z))=x*(z*z), (d) (u*(t*t))*g(z,t*t)=t*t.",
+    "status": "hand-derived",
+    "evidence": "Let Q be the squares. Essential cells: E1 (z,z); E2 (x,s) with s in Q; E3 (z,p) with p in M*(z*z). K-cells: (c,v) with v in G_x and c in Co_x := {x*x} U in(x) U {z*x : x in M*(z*z)} U (M*x if x in Q); by (a)-(d) such a cell has value x. Define *' by keeping E- and K-cells and setting every other cell (y,x) to x*x. Squares, the products x*(z*z) and z*(x*(z*z)) are unchanged, so g'=g. Every value y*'x lies in Co_x (cases E1, E2, E3, K with witness t gives value t in in(x), default x*x), so the cell (y*'x, g(z,x)) is a K-cell with value x: *' satisfies the law, and each cell has one of the four stated forms. Deletion: let t be neither a square, nor in M*Q, nor in Im g. Then Co_t={t*t} and the cells with value t are exactly (t*t,v), v in G_t; none of them is an E-cell (that would put t in Q, M*Q or Im g). Remove t and set those cells to v*v: g is unchanged on the rest; for an unchanged cell (y,x) the outer cell (y*x, g(z,x)) has value x != t and is unchanged; for a changed cell the new value v*v satisfies (v*v)*g(z,v)=v. So M minus t is a model, contradicting least size."
+   },
+   {
+    "statement": "No nontrivial finite model of size <= 11 (re-confirmed with a new relational encoding in which every clause has at most 4 variables). Sizes 12 and 13 remain undecided after 1200 s each, even with all the proved restrictions added.",
+    "status": "machine-proved",
+    "evidence": "Vampire finite-model building. .../runs9/night/E17260/fm_b_nf.p -> .../runs9/vmrun/E17260_fm_b_nf.vfmb.out: sizes 1..11 refuted, 'TRYING [12]' at the time limit (extra axiom 'some element is not a square' is sound by SQ; its NF clause is vacuous there). .../fm_d_wlog.p -> .../runs9/vmrun/E17260_fm_d_wlog.vfmb.out: sizes 1..11 refuted in under 900 s with the full reduced theory. Plain encoding .../fm_a_plain.p -> E17260_fm_a_plain.vfmb.out refuted sizes <= 10 only. Undecided: size 12 in fm_c_nf12, fm_e_wlog12, fm_f_wlog12; size 13 in fm_e_wlog13 (all 'Time limit reached', peak memory under 300 MB). A Vampire saturation attempt on the reduced theory (tag E17260_fm_d_refute) timed out at 900 s."
+   },
+   {
+    "statement": "E17260 has no nontrivial affine model x*y = a x + b y + c over any module (finite or infinite), and no model in which each output coordinate of x*y on U^k is a unary function of one input coordinate (matrix powers of unary algebras).",
+    "status": "hand-derived",
+    "evidence": "Affine: the law gives a^2=0, ab+b^2a=1, ba+b^3a+b^4=0. Then aba=a, b^4a=0, b^5=-b^2a=ab-1; b commutes with b^5, so bab=ab^2 and (ab)^2=a(bab)=a^2b^2=0; so ab-1 is invertible, b is invertible, a=0, and 0=1. Coordinates: let J be the output positions fed from the right factor (source map sigma), the others fed from the left factor (source map tau). Tracing dependence on x in (y*x)*(z*(x*(z*z))): a position j in J needs sigma(j) in J and sigma^2(j) not in J; a position i not in J needs tau(i) in J and sigma(tau(i))=i. But then j=tau(i) in J has sigma(j)=i not in J. Contradiction, for every k and every choice of unary twists."
+   },
+   {
+    "statement": "A nontrivial finite model of least size is simple, has no proper subalgebras (not even one-element ones), and is quasiprimal (the ternary discriminator is a term operation; its automorphism group acts freely).",
+    "status": "conjecture",
+    "evidence": "Simple and subalgebra-free: a proper quotient or a proper subalgebra with more than one element would be a smaller nontrivial model, and a one-element subalgebra is an idempotent (excluded by ID). The operation is onto since x=(y*x)*(...). Quasiprimality then follows from A. Szendrei, 'Simple surjective algebras having no proper subalgebras' (J. Austral. Math. Soc. 1990: such an algebra is quasiprimal, affine, or term equivalent to a matrix power of a unary permutational algebra), with the last two excluded by the previous claim. The theorem is quoted from memory and was not checked against the paper (no web access), hence 'conjecture'."
+   },
+   {
+    "statement": "Every finite model of E17260 is trivial. Equivalently, by the corollary: in every finite model some map g_z has a fixed point, i.e. some c lies in M*(c*c).",
+    "status": "conjecture",
+    "evidence": "Open. Everything above reduces the finite question to the single remaining case (no idempotent, no square in Im g). The counting used for Theorem R gives only inequalities that are tight for square-root-of-n profiles in that case, and the equational theory with a squaring 3-cycle is consistent (e1t), so either a new counting argument or a model of size >= 12 is needed."
+   }
+  ],
+  "next_steps": "1. Model search: run a real SAT solver on the reduced theory /home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/runs9/night/E17260/fm_d_wlog.p for sizes 12 to 20, on the VM, with more than 1200 s per size. Vampire's finite-model builder needs under 900 s for sizes up to 11 but does not finish size 12. Ready variants: fm_e_wlog12/13/14/16.p (start at the given size via distinct constants) and fm_f_wlog12.p (adds propagation clauses and named witnesses: a squaring cycle of length >= 3 and two elements with equal squares). fm_a_plain.p is the same relational encoding with no extra assumptions, for cross-checking.\n2. Theory: the only open case is a finite model with no idempotent. Target: show that some c lies in M*(c*c) (equivalently some g_z has a fixed point). The three-squares pigeonhole in the corollary is the template: for a square s, the squares of elements of M*s avoid s and s*s, and x -> x*(s*s) maps the square roots of s injectively to non-squares in M*(s*s). Extending it needs control of which square-root classes M*t meets.\n3. Check Szendrei's 1990 theorem against the paper; if it is as quoted, a least model is quasiprimal, which allows discriminator-variety tools.\n4. Housekeeping: REPORT.md was not written, because the harness refused report files from a subagent; this output is the report, and every TPTP file in runs9/night/E17260/ carries its own soundness comments. Files written but never submitted: c5_idem.p, e1_sqperiod3.p, fm_e_wlog14.p, fm_e_wlog16.p. One stale comment: the (ID) note inside fm_d_wlog.p cites Theorem R; the cleaner justification is c7 + c9.",
+  "reduced_theory_file": "/home/<user>/Documents/LoRA_project/LoRA/Project_LoRA/lab/runs9/night/E17260/fm_d_wlog.p"
+ }
+}

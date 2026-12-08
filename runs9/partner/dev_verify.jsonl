@@ -1,0 +1,325 @@
+{"header": true, "pass": "verify", "time": "2026-11-30 15:18:13", "cands": "runs9/partner/dev_cands.json", "cands_sha256": "1848ba0a70761b7c9f91084c1eb90f1e0ca037556b860ddcebe8c912dc7f8088", "lib": "runs9/joint/dev_lib.json", "lib_sha256": "0522880e4904259dad1a252bf72b20c7f7cd21d67e6992b315ec0d8122cf0e24", "library": 299, "candidates": 26, "select": "", "light": {"sld_depth": 4, "sld_steps_root": 20000, "inner_depth": 2, "sld_steps_inner": 2000}, "wcheck_settings": {"sld_depth": 6, "sld_steps_root": 200000, "inner_depth": 3, "sld_steps_inner": 5000}, "host": "eib-301j-Dell-Pro-Max-Tower-T2-FCT2250", "python": "3.14.4", "sha256": {"p9/partner.py": "d07ae19524741ce81419d3cb38b6500149a8c35768b24256ea3a075f03c821fc", "p9/implies.py": "818425279c4a82395091755c9553b3b2fb74a103d3b5b725e8fecc5575187f31", "p9/wcheck.py": "4179644a563f1b6779ed3b3821204cd4a92ce28852cd0971d410275a1c448903"}}
+{"ci": 10, "j": 178, "mode": "joint", "partner": "P0185", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 4, "j": 97, "mode": "joint", "partner": "P0103", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 25, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 9, "j": 213, "mode": "joint", "partner": "P0223", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 72, "mode": "joint", "partner": "P0076", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 23, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.01}
+{"ci": 18, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 17, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.0}
+{"ci": 25, "j": 24, "mode": "joint", "partner": "P0024", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 21, "j": 0, "mode": "joint", "partner": "P0000", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 19, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 4, "j": 273, "mode": "joint", "partner": "P0284", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 10, "j": 212, "mode": "joint", "partner": "P0221", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 2, "j": 218, "mode": "joint", "partner": "P0228", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 5, "j": 119, "mode": "joint", "partner": "P0125", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 21, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 10, "j": 111, "mode": "joint", "partner": "P0117", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 20, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 23, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 17, "j": 233, "mode": "joint", "partner": "P0243", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 25, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 22, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.0}
+{"ci": 16, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 23, "j": 147, "mode": "joint", "partner": "P0154", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 11, "j": 118, "mode": "joint", "partner": "P0124", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 22, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 1, "j": 12, "mode": "joint", "partner": "P0012", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 19, "j": 160, "mode": "joint", "partner": "P0167", "accepted": false, "wcheck": true, "functional": false, "branches": 20, "secs": 0.02}
+{"ci": 24, "j": 216, "mode": "joint", "partner": "P0226", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 23, "j": 296, "mode": "joint", "partner": "Mdev_o7:0494", "accepted": false, "wcheck": false, "secs": 0.05}
+{"ci": 17, "j": 3, "mode": "joint", "partner": "P0003", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 14, "j": 158, "mode": "joint", "partner": "P0165", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 25, "j": 217, "mode": "joint", "partner": "P0227", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 18, "j": 169, "mode": "joint", "partner": "P0176", "accepted": false, "wcheck": false, "secs": 0.05}
+{"ci": 10, "j": 187, "mode": "joint", "partner": "P0195", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 15, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.0}
+{"ci": 0, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.02}
+{"ci": 9, "j": 146, "mode": "alone", "partner": "P0153", "accepted": true, "secs": 0.04}
+{"ci": 21, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.05}
+{"ci": 15, "j": 234, "mode": "joint", "partner": "P0244", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 19, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 3, "j": 14, "mode": "joint", "partner": "P0014", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 19, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 22, "j": 52, "mode": "joint", "partner": "P0056", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 1, "j": 283, "mode": "joint", "partner": "Mdev_o7:0225", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 15, "j": 109, "mode": "joint", "partner": "P0115", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 0, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.02}
+{"ci": 24, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 9, "j": 149, "mode": "joint", "partner": "P0156", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 185, "mode": "joint", "partner": "P0193", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 14, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 0, "j": 5, "mode": "joint", "partner": "P0005", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 178, "mode": "joint", "partner": "P0185", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 21, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 8, "j": 165, "mode": "joint", "partner": "P0172", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 18, "j": 3, "mode": "joint", "partner": "P0003", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 20, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.03}
+{"ci": 11, "j": 179, "mode": "joint", "partner": "P0186", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 19, "j": 73, "mode": "joint", "partner": "P0077", "accepted": false, "wcheck": false, "secs": 0.09}
+{"ci": 14, "j": 297, "mode": "joint", "partner": "Mdev_o7:0496", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 1, "j": 215, "mode": "joint", "partner": "P0225", "accepted": true, "wcheck": true, "functional": true, "branches": 3, "secs": 0.17}
+{"ci": 20, "j": 80, "mode": "joint", "partner": "P0084", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 22, "j": 254, "mode": "joint", "partner": "P0265", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 8, "j": 104, "mode": "joint", "partner": "P0110", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 20, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.02}
+{"ci": 22, "j": 131, "mode": "alone", "partner": "P0137", "accepted": true, "secs": 0.0}
+{"ci": 14, "j": 31, "mode": "joint", "partner": "P0031", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 16, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 16, "j": 64, "mode": "alone", "partner": "P0068", "accepted": true, "secs": 0.0}
+{"ci": 2, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.23}
+{"ci": 6, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.24}
+{"ci": 24, "j": 41, "mode": "joint", "partner": "P0042", "accepted": false, "wcheck": true, "functional": false, "branches": 27, "secs": 0.02}
+{"ci": 2, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.25}
+{"ci": 11, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.28}
+{"ci": 2, "j": 206, "mode": "joint", "partner": "P0214", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 5, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.27}
+{"ci": 4, "j": 212, "mode": "joint", "partner": "P0221", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 17, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.06}
+{"ci": 17, "j": 263, "mode": "joint", "partner": "P0274", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 22, "j": 0, "mode": "joint", "partner": "P0000", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 10, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.26}
+{"ci": 16, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.07}
+{"ci": 10, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.34}
+{"ci": 8, "j": 196, "mode": "alone", "partner": "P0204", "accepted": true, "secs": 0.3}
+{"ci": 14, "j": 183, "mode": "joint", "partner": "P0190", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 5, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.38}
+{"ci": 16, "j": 298, "mode": "joint", "partner": "Mdev_o7:0530", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 18, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.01}
+{"ci": 20, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.07}
+{"ci": 5, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.35}
+{"ci": 8, "j": 268, "mode": "joint", "partner": "P0279", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 17, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 3, "j": 188, "mode": "joint", "partner": "P0196", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 3, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.33}
+{"ci": 4, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.37}
+{"ci": 20, "j": 232, "mode": "joint", "partner": "P0242", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 7, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.27}
+{"ci": 1, "j": 151, "mode": "joint", "partner": "P0158", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 6, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.24}
+{"ci": 11, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.26}
+{"ci": 18, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 19, "j": 288, "mode": "joint", "partner": "Mdev_o7:0328", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 25, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 0, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.01}
+{"ci": 15, "j": 161, "mode": "joint", "partner": "P0168", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 220, "mode": "joint", "partner": "P0230", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 23, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 16, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 1, "j": 130, "mode": "joint", "partner": "P0136", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 16, "j": 113, "mode": "joint", "partner": "P0119", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 3, "j": 31, "mode": "alone", "partner": "P0031", "accepted": true, "secs": 0.18}
+{"ci": 25, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 19, "j": 86, "mode": "joint", "partner": "P0090", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 14, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.02}
+{"ci": 20, "j": 136, "mode": "joint", "partner": "P0143", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 9, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.02}
+{"ci": 10, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.3}
+{"ci": 23, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.01}
+{"ci": 9, "j": 287, "mode": "joint", "partner": "Mdev_o7:0308", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 18, "j": 168, "mode": "joint", "partner": "P0175", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 8, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.23}
+{"ci": 8, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.35}
+{"ci": 11, "j": 190, "mode": "joint", "partner": "P0198", "accepted": false, "wcheck": false, "secs": 0.14}
+{"ci": 22, "j": 91, "mode": "joint", "partner": "P0095", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 23, "j": 180, "mode": "alone", "partner": "P0187", "accepted": true, "secs": 0.01}
+{"ci": 20, "j": 205, "mode": "joint", "partner": "P0213", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 5, "j": 207, "mode": "joint", "partner": "P0215", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 24, "j": 211, "mode": "joint", "partner": "P0220", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 24, "j": 160, "mode": "joint", "partner": "P0167", "accepted": false, "wcheck": true, "functional": false, "branches": 27, "secs": 0.03}
+{"ci": 18, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 16, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 11, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.32}
+{"ci": 2, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.26}
+{"ci": 7, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.36}
+{"ci": 21, "j": 84, "mode": "joint", "partner": "P0088", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 6, "j": 224, "mode": "joint", "partner": "P0234", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.27}
+{"ci": 0, "j": 274, "mode": "joint", "partner": "Mdev_o7:0042", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 3, "j": 80, "mode": "joint", "partner": "P0084", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 6, "j": 29, "mode": "joint", "partner": "P0029", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 2, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.2}
+{"ci": 22, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 9, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.03}
+{"ci": 16, "j": 10, "mode": "joint", "partner": "P0010", "accepted": false, "wcheck": false, "secs": 0.07}
+{"ci": 18, "j": 212, "mode": "joint", "partner": "P0221", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 1, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.0}
+{"ci": 19, "j": 10, "mode": "joint", "partner": "P0010", "accepted": false, "wcheck": false, "secs": 0.07}
+{"ci": 16, "j": 100, "mode": "joint", "partner": "P0106", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 15, "j": 128, "mode": "joint", "partner": "P0134", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 64, "mode": "joint", "partner": "P0068", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 19, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.0}
+{"ci": 9, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.05}
+{"ci": 24, "j": 8, "mode": "joint", "partner": "P0008", "accepted": false, "wcheck": false, "secs": 0.58}
+{"ci": 14, "j": 227, "mode": "joint", "partner": "P0237", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 19, "j": 60, "mode": "joint", "partner": "P0064", "accepted": true, "wcheck": true, "functional": true, "branches": 21, "secs": 0.03}
+{"ci": 25, "j": 215, "mode": "joint", "partner": "P0225", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 6, "j": 5, "mode": "joint", "partner": "P0005", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 22, "j": 126, "mode": "joint", "partner": "P0132", "accepted": false, "wcheck": false, "secs": 0.24}
+{"ci": 1, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.01}
+{"ci": 4, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.32}
+{"ci": 14, "j": 97, "mode": "joint", "partner": "P0103", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 3, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.26}
+{"ci": 0, "j": 108, "mode": "joint", "partner": "P0114", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 18, "j": 214, "mode": "joint", "partner": "P0224", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 5, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.35}
+{"ci": 1, "j": 74, "mode": "joint", "partner": "P0078", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 7, "j": 53, "mode": "joint", "partner": "P0057", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 17, "j": 137, "mode": "joint", "partner": "P0144", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 21, "j": 278, "mode": "joint", "partner": "Mdev_o7:0143", "accepted": true, "wcheck": true, "functional": true, "branches": 15, "secs": 0.37}
+{"ci": 23, "j": 41, "mode": "joint", "partner": "P0042", "accepted": false, "wcheck": true, "functional": false, "branches": 9, "secs": 0.07}
+{"ci": 2, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.27}
+{"ci": 22, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 8, "j": 60, "mode": "joint", "partner": "P0064", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 23, "j": 247, "mode": "joint", "partner": "P0257", "accepted": false, "wcheck": false, "secs": 1.44}
+{"ci": 19, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 4, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.33}
+{"ci": 3, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.32}
+{"ci": 8, "j": 181, "mode": "joint", "partner": "P0188", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 14, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 6, "j": 112, "mode": "joint", "partner": "P0118", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 21, "j": 41, "mode": "joint", "partner": "P0042", "accepted": false, "wcheck": true, "functional": false, "branches": 17, "secs": 0.02}
+{"ci": 0, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.01}
+{"ci": 16, "j": 246, "mode": "joint", "partner": "P0256", "accepted": false, "wcheck": true, "functional": false, "branches": 20, "secs": 1.85}
+{"ci": 17, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 22, "j": 98, "mode": "joint", "partner": "P0104", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 10, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.27}
+{"ci": 8, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.29}
+{"ci": 20, "j": 214, "mode": "joint", "partner": "P0224", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 25, "j": 128, "mode": "joint", "partner": "P0134", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 17, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.01}
+{"ci": 11, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.36}
+{"ci": 5, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.23}
+{"ci": 8, "j": 61, "mode": "joint", "partner": "P0065", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 14, "j": 161, "mode": "joint", "partner": "P0168", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 4, "j": 209, "mode": "joint", "partner": "P0218", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 18, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.08}
+{"ci": 23, "j": 271, "mode": "joint", "partner": "P0282", "accepted": false, "wcheck": false, "secs": 0.05}
+{"ci": 24, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.06}
+{"ci": 23, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.03}
+{"ci": 15, "j": 34, "mode": "joint", "partner": "P0034", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 2, "j": 258, "mode": "joint", "partner": "P0269", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 21, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.0}
+{"ci": 2, "j": 178, "mode": "joint", "partner": "P0185", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 15, "j": 84, "mode": "joint", "partner": "P0088", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 9, "j": 35, "mode": "joint", "partner": "P0035", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 10, "j": 108, "mode": "joint", "partner": "P0114", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 21, "j": 101, "mode": "joint", "partner": "P0107", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 4, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.31}
+{"ci": 21, "j": 231, "mode": "joint", "partner": "P0241", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 14, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.01}
+{"ci": 0, "j": 169, "mode": "joint", "partner": "P0176", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 25, "j": 40, "mode": "joint", "partner": "P0041", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 10, "j": 150, "mode": "joint", "partner": "P0157", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 20, "j": 131, "mode": "alone", "partner": "P0137", "accepted": true, "secs": 0.0}
+{"ci": 5, "j": 240, "mode": "joint", "partner": "P0250", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 0, "j": 60, "mode": "joint", "partner": "P0064", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 10, "j": 182, "mode": "joint", "partner": "P0189", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 10, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.33}
+{"ci": 23, "j": 293, "mode": "joint", "partner": "Mdev_o7:0441", "accepted": false, "wcheck": true, "functional": false, "branches": 6, "secs": 0.05}
+{"ci": 17, "j": 218, "mode": "joint", "partner": "P0228", "accepted": false, "wcheck": true, "functional": false, "branches": 24, "secs": 1.96}
+{"ci": 25, "j": 31, "mode": "joint", "partner": "P0031", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 1, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.0}
+{"ci": 15, "j": 87, "mode": "joint", "partner": "P0091", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 25, "j": 8, "mode": "joint", "partner": "P0008", "accepted": false, "wcheck": false, "secs": 0.5}
+{"ci": 11, "j": 16, "mode": "joint", "partner": "P0016", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 9, "j": 243, "mode": "joint", "partner": "P0253", "accepted": false, "wcheck": true, "functional": false, "branches": 6, "secs": 2.84}
+{"ci": 7, "j": 88, "mode": "joint", "partner": "P0092", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 0, "j": 54, "mode": "joint", "partner": "P0058", "accepted": false, "wcheck": true, "functional": false, "branches": 5, "secs": 3.18}
+{"ci": 23, "j": 218, "mode": "joint", "partner": "P0228", "accepted": false, "wcheck": true, "functional": false, "branches": 6, "secs": 2.58}
+{"ci": 7, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.24}
+{"ci": 24, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.01}
+{"ci": 14, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 4, "j": 140, "mode": "joint", "partner": "P0147", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 3, "j": 165, "mode": "joint", "partner": "P0172", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 1, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.0}
+{"ci": 17, "j": 162, "mode": "joint", "partner": "P0169", "accepted": false, "wcheck": true, "functional": false, "branches": 21, "secs": 0.02}
+{"ci": 9, "j": 45, "mode": "joint", "partner": "P0046", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 23, "j": 186, "mode": "joint", "partner": "P0194", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 21, "j": 13, "mode": "joint", "partner": "P0013", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 15, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.0}
+{"ci": 24, "j": 191, "mode": "alone", "partner": "P0199", "accepted": true, "secs": 0.0}
+{"ci": 3, "j": 82, "mode": "joint", "partner": "P0086", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 6, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.25}
+{"ci": 25, "j": 10, "mode": "joint", "partner": "P0010", "accepted": false, "wcheck": false, "secs": 0.05}
+{"ci": 11, "j": 97, "mode": "joint", "partner": "P0103", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 19, "j": 93, "mode": "joint", "partner": "P0099", "accepted": false, "wcheck": false, "secs": 0.08}
+{"ci": 4, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.29}
+{"ci": 22, "j": 102, "mode": "joint", "partner": "P0108", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 24, "j": 54, "mode": "joint", "partner": "P0058", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 2, "j": 276, "mode": "joint", "partner": "Mdev_o7:0086", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 2, "j": 220, "mode": "joint", "partner": "P0230", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 3, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.35}
+{"ci": 16, "j": 146, "mode": "joint", "partner": "P0153", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 18, "j": 202, "mode": "joint", "partner": "P0210", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 3, "j": 207, "mode": "joint", "partner": "P0215", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 11, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.28}
+{"ci": 10, "j": 271, "mode": "alone", "partner": "P0282", "accepted": true, "secs": 0.34}
+{"ci": 7, "j": 196, "mode": "alone", "partner": "P0204", "accepted": true, "secs": 0.25}
+{"ci": 15, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.0}
+{"ci": 24, "j": 33, "mode": "alone", "partner": "P0033", "accepted": true, "secs": 0.02}
+{"ci": 22, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 14, "j": 298, "mode": "joint", "partner": "Mdev_o7:0530", "accepted": false, "wcheck": false, "secs": 0.09}
+{"ci": 20, "j": 207, "mode": "alone", "partner": "P0215", "accepted": true, "secs": 0.01}
+{"ci": 4, "j": 185, "mode": "joint", "partner": "P0193", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 24, "j": 124, "mode": "alone", "partner": "P0130", "accepted": true, "secs": 0.01}
+{"ci": 4, "j": 162, "mode": "joint", "partner": "P0169", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 8, "j": 145, "mode": "alone", "partner": "P0152", "accepted": true, "secs": 0.23}
+{"ci": 0, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.02}
+{"ci": 9, "j": 200, "mode": "joint", "partner": "P0208", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 17, "j": 75, "mode": "joint", "partner": "P0079", "accepted": false, "wcheck": false, "secs": 0.15}
+{"ci": 1, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.01}
+{"ci": 20, "j": 249, "mode": "joint", "partner": "P0260", "accepted": false, "wcheck": true, "functional": false, "branches": 27, "secs": 0.04}
+{"ci": 6, "j": 136, "mode": "alone", "partner": "P0143", "accepted": true, "secs": 0.25}
+{"ci": 0, "j": 266, "mode": "joint", "partner": "P0277", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 18, "j": 197, "mode": "joint", "partner": "P0205", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 11, "j": 2, "mode": "joint", "partner": "P0002", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 24, "j": 120, "mode": "joint", "partner": "P0126", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 20, "j": 189, "mode": "joint", "partner": "P0197", "accepted": false, "wcheck": false, "secs": 0.02}
+{"ci": 21, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 8, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.38}
+{"ci": 11, "j": 235, "mode": "joint", "partner": "P0245", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 6, "j": 35, "mode": "joint", "partner": "P0035", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 9, "j": 263, "mode": "alone", "partner": "P0274", "accepted": true, "secs": 0.03}
+{"ci": 21, "j": 129, "mode": "joint", "partner": "P0135", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 15, "j": 125, "mode": "joint", "partner": "P0131", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 4, "j": 111, "mode": "joint", "partner": "P0117", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 6, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.34}
+{"ci": 9, "j": 51, "mode": "alone", "partner": "P0055", "accepted": true, "secs": 0.04}
+{"ci": 3, "j": 209, "mode": "joint", "partner": "P0218", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 15, "j": 151, "mode": "alone", "partner": "P0158", "accepted": true, "secs": 0.0}
+{"ci": 19, "j": 7, "mode": "joint", "partner": "P0007", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 25, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.07}
+{"ci": 7, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.27}
+{"ci": 20, "j": 247, "mode": "joint", "partner": "P0257", "accepted": false, "wcheck": false, "secs": 3.17}
+{"ci": 1, "j": 126, "mode": "joint", "partner": "P0132", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 15, "j": 38, "mode": "alone", "partner": "P0039", "accepted": true, "secs": 0.01}
+{"ci": 17, "j": 17, "mode": "joint", "partner": "P0017", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 24, "j": 145, "mode": "joint", "partner": "P0152", "accepted": false, "wcheck": false, "secs": 0.26}
+{"ci": 22, "j": 267, "mode": "alone", "partner": "P0278", "accepted": true, "secs": 0.01}
+{"ci": 6, "j": 123, "mode": "joint", "partner": "P0129", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 22, "j": 281, "mode": "joint", "partner": "Mdev_o7:0197", "accepted": false, "wcheck": false, "secs": 0.03}
+{"ci": 8, "j": 10, "mode": "alone", "partner": "P0010", "accepted": true, "secs": 0.45}
+{"ci": 16, "j": 8, "mode": "joint", "partner": "P0008", "accepted": false, "wcheck": false, "secs": 0.43}
+{"ci": 16, "j": 208, "mode": "joint", "partner": "P0217", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 18, "j": 51, "mode": "joint", "partner": "P0055", "accepted": false, "wcheck": false, "secs": 0.04}
+{"ci": 0, "j": 270, "mode": "joint", "partner": "P0281", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 3, "j": 221, "mode": "alone", "partner": "P0231", "accepted": true, "secs": 0.25}
+{"ci": 10, "j": 175, "mode": "joint", "partner": "P0182", "accepted": false, "wcheck": false, "secs": 0.0}
+{"ci": 8, "j": 173, "mode": "joint", "partner": "P0180", "accepted": false, "wcheck": false, "secs": 0.01}
+{"ci": 1, "j": 230, "mode": "joint", "partner": "P0240", "accepted": false, "wcheck": true, "functional": false, "branches": 3, "secs": 2.56}
+{"ci": 9, "j": 248, "mode": "joint", "partner": "P0258", "accepted": false, "wcheck": true, "functional": false, "branches": 10, "secs": 1.02}
+{"ci": 11, "j": 110, "mode": "joint", "partner": "P0116", "accepted": false, "wcheck": true, "functional": false, "branches": 23, "secs": 11.62}
+{"ci": 6, "j": 282, "mode": "joint", "partner": "Mdev_o7:0153", "accepted": false, "killed": true}
+{"ci": 2, "j": 193, "mode": "joint", "partner": "P0201", "accepted": false, "killed": true}
+{"ci": 5, "j": 31, "mode": "joint", "partner": "P0031", "accepted": false, "killed": true}
+{"ci": 8, "j": 215, "mode": "joint", "partner": "P0225", "accepted": false, "killed": true}
+{"ci": 7, "j": 215, "mode": "joint", "partner": "P0225", "accepted": false, "killed": true}
+{"ci": 5, "j": 193, "mode": "joint", "partner": "P0201", "accepted": false, "killed": true}
+{"ci": 5, "j": 98, "mode": "joint", "partner": "P0104", "accepted": false, "killed": true}
+{"ci": 6, "j": 193, "mode": "joint", "partner": "P0201", "accepted": false, "killed": true}
+{"ci": 5, "j": 54, "mode": "joint", "partner": "P0058", "accepted": false, "killed": true}
+{"ci": 5, "j": 230, "mode": "joint", "partner": "P0240", "accepted": false, "killed": true}
+{"ci": 3, "j": 282, "mode": "joint", "partner": "Mdev_o7:0153", "accepted": false, "killed": true}
+{"ci": 2, "j": 58, "mode": "joint", "partner": "P0062", "accepted": false, "killed": true}

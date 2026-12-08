@@ -1,0 +1,50 @@
+seeds 100000..100408 step 1 (408), fresh steps 1522520, adverse pairs 15, conflicts 0, skipped ['lm_ww']
+VIOL       15  lx_up_CONTROL  ex (850, 6, 1478)  seeds [100015, 100036, 100061, 100080, 100142]
+members with 0 violations: 33 of 34
+seeds 200000..200394 step 1 (394), fresh steps 1566340, adverse pairs 14, conflicts 0, skipped ['lm_ww']
+VIOL        1  lm_W1  ex (238, 1476, 1477)  seeds [200010]
+VIOL        1  lm_W1dA  ex (2928, 2929, 2930)  seeds [200376]
+VIOL       14  lx_up_CONTROL  ex (7, 3, 11500)  seeds [200057, 200119, 200122, 200138, 200161]
+members with 0 violations: 31 of 34
+seeds 1100000..1100430 step 1 (430), fresh steps 1590720, adverse pairs 17, conflicts 0, skipped ['lm_ww']
+VIOL       17  lx_up_CONTROL  ex (382, 2, 3747)  seeds [1100055, 1100063, 1100067, 1100088, 1100100]
+members with 0 violations: 33 of 34
+seeds 1200000..1200396 step 1 (396), fresh steps 1441187, adverse pairs 13, conflicts 0, skipped ['lm_ww']
+VIOL       13  lx_up_CONTROL  ex (83, 2, 2616)  seeds [1200076, 1200170, 1200208, 1200214, 1200215]
+members with 0 violations: 33 of 34
+seeds 1300000..1300362 step 1 (362), fresh steps 1480263, adverse pairs 17, conflicts 0, skipped ['lm_ww']
+VIOL        1  lm_W1dA  ex (8, 18, 56)  seeds [1300305]
+VIOL       17  lx_up_CONTROL  ex (1225, 3, 4008)  seeds [1300003, 1300004, 1300006, 1300044, 1300084]
+members with 0 violations: 32 of 34
+seeds 1400000..1400367 step 1 (367), fresh steps 1455250, adverse pairs 10, conflicts 0, skipped ['lm_ww']
+VIOL       10  lx_up_CONTROL  ex (1091, 2, 2838)  seeds [1400048, 1400126, 1400139, 1400153, 1400230]
+members with 0 violations: 33 of 34
+seeds 300000..300390 step 1 (390), fresh steps 1498481, adverse pairs 6, conflicts 0, skipped ['lm_ww']
+VIOL        6  lx_up_CONTROL  ex (3580, 9, 5093)  seeds [300022, 300093, 300158, 300228, 300339]
+members with 0 violations: 33 of 34
+seeds 400000..400404 step 1 (404), fresh steps 1613435, adverse pairs 14, conflicts 0, skipped ['lm_ww']
+VIOL        1  lm_W1dA  ex (355, 356, 357)  seeds [400240]
+VIOL       14  lx_up_CONTROL  ex (248, 2, 5121)  seeds [400032, 400074, 400077, 400107, 400184]
+members with 0 violations: 32 of 34
+seeds 500000..500379 step 1 (379), fresh steps 1485461, adverse pairs 12, conflicts 0, skipped ['lm_ww']
+VIOL        2  lm_W1dA  ex (4266, 4267, 4268)  seeds [500000, 500169]
+VIOL       12  lx_up_CONTROL  ex (95, 2, 691)  seeds [500007, 500065, 500137, 500207, 500218]
+members with 0 violations: 32 of 34
+seeds 600000..600395 step 1 (395), fresh steps 1485836, adverse pairs 11, conflicts 0, skipped ['lm_ww']
+VIOL        1  lm_W1dA  ex (976, 977, 978)  seeds [600147]
+VIOL       11  lx_up_CONTROL  ex (518, 11, 1586)  seeds [600013, 600045, 600058, 600067, 600134]
+members with 0 violations: 32 of 34
+seeds 700000..700401 step 1 (401), fresh steps 1506574, adverse pairs 8, conflicts 0, skipped ['lm_ww']
+VIOL        3  lm_W1  ex (72, 6210, 6211)  seeds [700237, 700369]
+VIOL        8  lx_up_CONTROL  ex (4, 0, 1155)  seeds [700123, 700276, 700308, 700328, 700354]
+members with 0 violations: 32 of 34
+seeds 800000..800345 step 1 (345), fresh steps 1288935, adverse pairs 12, conflicts 0, skipped ['lm_ww']
+VIOL       12  lx_up_CONTROL  ex (2510, 8, 4586)  seeds [800053, 800108, 800135, 800191, 800195]
+members with 0 violations: 33 of 34
+seeds 900000..900398 step 1 (398), fresh steps 1574127, adverse pairs 6, conflicts 0, skipped ['lm_ww']
+VIOL        2  lm_W1dA  ex (2055, 2056, 2057)  seeds [900145, 900242]
+VIOL        6  lx_up_CONTROL  ex (154, 2, 594)  seeds [900162, 900209, 900223, 900239, 900251]
+members with 0 violations: 32 of 34
+seeds 1000000..1000373 step 1 (373), fresh steps 1506208, adverse pairs 11, conflicts 0, skipped ['lm_ww']
+VIOL       11  lx_up_CONTROL  ex (26, 2, 891)  seeds [1000031, 1000111, 1000138, 1000145, 1000208]
+members with 0 violations: 33 of 34

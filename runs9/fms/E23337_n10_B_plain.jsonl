@@ -1,0 +1,26 @@
+{"header": {"n": 10, "theory": "runs9/fms/E23337_plain.p", "law": "x = ((y*x)*x)*(z*(x*z))", "consts": {"e": 0}, "extra": ["m(e,e) = e", "m(X,X) != X | X = e", "m(X,Y) != X | X = e", "m(X,Y) != X | Y = e", "m(X,Y) != Y | Y = e"], "vars": 3090, "clauses": 134330, "build_secs": 0.1}}
+{"cube": [0, 0, 0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 0, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 0, 4], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 1, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 1, 4], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 3, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 3, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 3, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 0, 3, 4], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 0, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 0, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 0, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 0, 4], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 1, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 1, 1], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 1, 4], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 3, 0], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 1, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 3, 2], "status": "UNSAT", "secs": 0.0}
+{"cube": [0, 2, 3, 4], "status": "UNSAT", "secs": 0.57}
+{"cube": [0, 2, 3, 1], "status": "UNSAT", "secs": 0.64}
+{"done": {"UNSAT": 24, "SAT": 0, "SPLIT": 0}, "secs": 1.0}

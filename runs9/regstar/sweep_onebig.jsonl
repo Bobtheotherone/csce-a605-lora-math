@@ -1,0 +1,8 @@
+{"group": "m44_g0:M(11,4,10,0)", "m": 44, "n": 45, "l": 4, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 34.79}
+{"group": "m44_g0:M(11,4,10,0)", "m": 44, "n": 45, "l": 6, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 92.27}
+{"group": "m44_g1:M(22,2,21,0)", "m": 44, "n": 45, "l": 4, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 82.04}
+{"group": "m44_g1:M(22,2,21,0)", "m": 44, "n": 45, "l": 2, "mode": "star", "clauses": 221897, "status": "UNSAT", "secs": 234.48}
+{"group": "m46_g0:M(23,2,22,0)", "m": 46, "n": 47, "l": 2, "mode": "star", "clauses": 253097, "status": "OPEN", "secs": 600.63}
+{"group": "m50_g0:M(5,10,4,0)", "m": 50, "n": 51, "l": 1, "mode": "star", "clauses": 324005, "status": "OPEN", "secs": 600.93}
+{"group": "m50_g0:M(5,10,4,0)", "m": 50, "n": 51, "l": 2, "mode": "star", "clauses": 324005, "status": "OPEN", "secs": 600.31}
+{"group": "m50_g0:M(5,10,4,0)", "m": 50, "n": 51, "l": 10, "mode": "star", "clauses": 324005, "status": "OPEN", "secs": 600.13}

@@ -1,0 +1,8 @@
+{"header": {"n": 10, "theory": "runs9/fms/E23337_plain.p", "law": "x = ((y*x)*x)*(z*(x*z))", "consts": {"e": 0}, "extra": ["m(X,Y) != X", "m(X,Y) != Y"], "vars": 3090, "clauses": 134250, "build_secs": 0.1}}
+{"cube": [1, 2, 3, 2], "status": "UNSAT", "secs": 1.77}
+{"cube": [1, 2, 1, 2], "status": "UNSAT", "secs": 2.01}
+{"cube": [1, 2, 1, 1], "status": "UNSAT", "secs": 3.66}
+{"cube": [1, 2, 1, 4], "status": "UNSAT", "secs": 3.69}
+{"cube": [1, 2, 3, 4], "status": "UNSAT", "secs": 6.48}
+{"cube": [1, 2, 3, 1], "status": "UNSAT", "secs": 8.43}
+{"done": {"UNSAT": 6, "SAT": 0, "SPLIT": 0}, "secs": 8.8}
